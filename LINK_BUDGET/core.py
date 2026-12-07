@@ -2,8 +2,7 @@
 Motor de cálculo del link budget TVWS — sin dependencias de interfaz.
 
 Reconstruye desde cero (potencia TX, pérdidas de cable/conector, ganancias de
-antena, cascada de ruido RX) los mismos números que aparecen en README.md §9.1,
-claudedocs/bladerf_2_micro_xa4_specs.md y claudedocs/requisitos_pa_lna.md, para
+antena, cascada de ruido RX) los números que cita README.md §9.1, para
 que cualquier cambio futuro (modulación, hardware, potencias) se recalcule
 automáticamente en vez de editarse a mano en varios documentos.
 
@@ -72,7 +71,7 @@ class EntornoParams:
                                                     # 6.144 MSPS) la señal ocupa 5.532 MHz, lo que daría +0.35 dB de
                                                     # margen. Se mantiene 6.0 a propósito para no mover las cifras
                                                     # canónicas por una diferencia a favor.
-    separacion_mastil_m: float = 1.5               # Separación TX/RX en el mismo mástil (claudedocs/presupuesto_enlace_sin_filtro.xlsx)
+    separacion_mastil_m: float = 1.5               # Separación TX/RX en el mismo mástil (valor de la hoja de cálculo original, reemplazada por esta calculadora)
     margen_disenio_autointerferencia_db: float = 10.0  # Colchón de SNR exigido sobre la sensibilidad al evaluar autointerferencia (xlsx)
 
 
@@ -83,7 +82,7 @@ class EntornoParams:
 @dataclass
 class CadenaTX:
     nombre_nodo: str
-    potencia_sdr_dbm: float = 6.0                  # bladeRF TX máx. real (ganancia 66 dB ≈ +6 dBm) — bladerf_2_micro_xa4_specs.md
+    potencia_sdr_dbm: float = 6.0                  # bladeRF TX máx. real (ganancia 66 dB ≈ +6 dBm) — SPECS EQUIPOS/SDR_ENLACE
     perdida_pigtail_db: float = 0.3                # RG-316 pigtail SDR→PA/antena — estimado (no documentado tramo a tramo)
     pa_habilitado: bool = True                     # Ambos nodos tienen PA instalado (actualizado 30/07/2026 — antes el
                                                     # Cliente transmitía sin PA).
@@ -246,9 +245,9 @@ PARAM_HELP: dict[str, str] = {
     "perdida_nlos_db": "Pérdida adicional por obstrucción NLOS sobre la FSPL. Default: 0 dB — estudio de sitio confirmó línea de vista (LOS) despejada entre Gateway y Cliente a 4 km (04-05/09/2026), no un supuesto NLOS. Campo conservado para modelar un escenario NLOS hipotético si hiciera falta.",
     "perdida_extra_db": "Margen libre para lluvia, desalineación de antena, polarización, u otro factor no modelado explícitamente. Default: 0 dB.",
     "ancho_banda_mhz": "Ancho del canal TVWS. Default: 6 MHz (README §5.1).",
-    "separacion_mastil_m": "Separación física entre la LPDA TX y la LPDA RX del mismo nodo, en el mástil. Default: 1.5 m (claudedocs/presupuesto_enlace_sin_filtro.xlsx).",
+    "separacion_mastil_m": "Separación física entre la LPDA TX y la LPDA RX del mismo nodo, en el mástil. Default: 1.5 m (valor de la hoja de cálculo original del proyecto).",
     "margen_disenio_autointerferencia_db": "Colchón de SNR exigido sobre la sensibilidad al evaluar si la autointerferencia es tolerable. Default: 10 dB (xlsx).",
-    "potencia_sdr_dbm": "Potencia TX del bladeRF antes de cualquier PA, AL MÁXIMO de ganancia del SDR. Default: 6 dBm (claudedocs/bladerf_2_micro_xa4_specs.md — SPECS EQUIPOS/SDR_ENLACE no lista este número explícitamente). ⚠ No representa la potencia real que se le entrega al PA: con el PA real (SPECS EQUIPOS/PA.md, ganancia típica 30 dB @500MHz, entrada máxima tolerada +3 dBm), operar el bladeRF a su ganancia máxima sobrecargaría la entrada del PA — en la práctica hay que BAJAR la ganancia TX del bladeRF por software (a ~-5 a -6 dBm de salida) para no exceder ni el nivel de entrada del PA ni el punto de operación de backoff objetivo. Este campo modela el máximo teórico del SDR, no el punto de operación real con PA — ver `potencia_entrada_pa_dbm()`.",
+    "potencia_sdr_dbm": "Potencia TX del bladeRF antes de cualquier PA, AL MÁXIMO de ganancia del SDR. Default: 6 dBm (SPECS EQUIPOS/SDR_ENLACE, dato del foro oficial de Nuand). ⚠ No representa la potencia real que se le entrega al PA: con el PA real (SPECS EQUIPOS/PA.md, ganancia típica 30 dB @500MHz, entrada máxima tolerada +3 dBm), operar el bladeRF a su ganancia máxima sobrecargaría la entrada del PA — en la práctica hay que BAJAR la ganancia TX del bladeRF por software (a ~-5 a -6 dBm de salida) para no exceder ni el nivel de entrada del PA ni el punto de operación de backoff objetivo. Este campo modela el máximo teórico del SDR, no el punto de operación real con PA — ver `potencia_entrada_pa_dbm()`.",
     "perdida_pigtail_db": "Pérdida del pigtail RG-316 entre el SDR y la siguiente etapa (PA o cable). Default: 0.3 dB — estimado, el proyecto no documenta esta pérdida tramo a tramo.",
     "pa_habilitado": "Si el nodo tiene amplificador de potencia (PA) instalado. Default: sí en ambos nodos (actualizado 30/07/2026 — el Cliente ahora también tiene PA; antes transmitía sin PA, ver requisitos_pa_lna.md).",
     "pa_p1db_dbm": "P1dB del PA, de su hoja técnica. Junto con el backoff, DETERMINA la potencia de salida promedio (Salida = P1dB − backoff). Default (ambos nodos, actualizado 28/08/2026, SPECS EQUIPOS/PA.md — 'PA OEM 2W 1-900MHz'): 32 dBm — la hoja técnica real da 'P1dB > +32 dBm' y '+33 dBm' como Psat/potencia máxima (cifras distintas); se usa el piso de P1dB (32) para no sobreestimar. Ganancia típica documentada: 30 dB a 500 MHz, clase A.",
@@ -278,7 +277,7 @@ def fspl_db(distancia_km: float, freq_mhz: float) -> float:
 
 def aislamiento_espacio_libre_db(freq_mhz: float, distancia_m: float) -> float:
     """Aislamiento entre dos antenas separadas `distancia_m`, misma fórmula que
-    claudedocs/presupuesto_enlace_sin_filtro.xlsx. ⚠ A distancias tan cortas
+    la hoja de cálculo original del proyecto. ⚠ A distancias tan cortas
     (mismo mástil) las antenas están en campo cercano/reactivo, donde Friis de
     espacio libre es optimista — riesgos_arquitectura_transmision.md cita un
     rango empírico más realista de 30-50 dB para separación física únicamente.

@@ -14,60 +14,20 @@
 
 ---
 
-## 0. Decisiones y hallazgos de esta revisión (28/08/2026)
+## 0. Decisiones de base
 
-1. **Sin GDT.** El proyecto decidió no usar descargador de sobretensión en
-   ninguna rama RF, en ningún nodo. El enlace de validación opera de forma
-   continua solo **~3 horas** — no es una instalación permanente expuesta
-   a una temporada de tormentas. **Si el proyecto pasa a un despliegue
-   permanente más adelante, reintroducir GDT** — la ausencia de GDT es una
-   decisión válida para *esta* ventana de uso, no una conclusión general.
-2. **Longitudes de cable no fijas.** El LMR-400 real se corta en sitio
-   según §3.0.
-3. **Toda la cadena de RF (antena, LNA, PA) resultó ser SMA, no N.** Las
-   hojas técnicas reales muestran que la antena LPDA, el LNA y el PA tienen
-   conector **SMA-hembra** — el diseño anterior de este documento asumía
-   conectores N-tipo en varios tramos (heredado del spec de compra
-   original de la antena, que pedía "N-hembra con balun") que no coincide
-   con lo que realmente se compró. Esto simplifica la cadena: en principio
-   no hacen falta adaptadores N↔SMA en ningún punto, salvo en el LMR-400
-   si se compró pre-terminado en N (a confirmar, ver §7) y en la discone
-   de sensado (conector SO-239 confirmado, sí necesita adaptador).
-4. **El bias-tee para el LNA en el tope del mástil es una función del
-   propio bladeRF, no un componente aparte.** `SPECS EQUIPOS/SDR_ENLACE`
-   confirma que el bladeRF trae "circuito Bias-Tee de 3.3V controlado por
-   software integrado en todos los puertos RF, capaz de suministrar
-   energía a amplificadores LNA". No hay que comprar ni instalar un
-   inyector de bias-tee separado — se activa por software (libbladeRF/
-   `gr-bladeRF`) en el puerto RX correspondiente.
-5. **El mástil real puede que ya resuelva el requisito de "no penetrante".**
-   `SPECS EQUIPOS/MASTILES` describe el mástil comprado como **"Mástil Tipo
-   Trípode de 3 Metros"** — una estructura de trípode autosoportada, no un
-   simple poste que necesite anclaje a una pared/techo. Esto podría ser
-   ya la solución al requisito "sin penetrar techo/piso" que la memoria
-   `hardware-mastiles-antenas` marcaba como pendiente de cotizar por
-   separado (ESYCOM/PCenterPerú) — **a confirmar con el equipo**: ¿el
-   trípode de 24kg por sí solo es la base no-penetrante, o todavía hace
-   falta una base/lastre adicional para pararlo sin anclaje? Ver §5.
-6. **Hallazgo nuevo: la discone de sensado no calza en el mástil real.**
-   `SPECS EQUIPOS/ANTENA_OMNIDIRECCIONAL` especifica un diámetro de mástil
-   máximo de 35mm; el mástil real tiene dos tramos, Ø60mm y Ø48mm — ninguno
-   cabe en la abrazadera de la discone. Ver §3.3 y §5.
-7. **El PA tiene una entrada máxima tolerada de +3 dBm**, menor que el TX
-   máximo del bladeRF (~+6 dBm). Hay que operar el bladeRF a ganancia
-   reducida antes de conectar el PA — ver §3.1 y §6.3.
+1. **Sin GDT.** No hay descargador de sobretensión en ninguna rama RF. El
+   enlace de validación opera de forma continua solo **~3 horas**, no es una
+   instalación permanente expuesta a una temporada de tormentas. **Si el
+   proyecto pasa a un despliegue permanente, reintroducir GDT.**
+2. **Longitudes de cable no fijas.** El LMR-400 se corta en sitio (§3.0).
+3. **Toda la cadena es SMA** (antenas LPDA, LNA, PA, bladeRF). Solo la
+   discone (SO-239) necesita adaptador, y el LMR-400 si viniera terminado
+   en N (§7).
+4. **El bias-tee del LNA es del propio bladeRF**, activado por software en
+   el puerto RX: no hace falta inyector aparte (§6.1).
 
-Hallazgos que siguen abiertos (no resueltos por lo anterior):
-
-- **El Cliente no tiene ningún ítem de alimentación en el presupuesto**
-  (sin panel solar, batería, ni controlador de carga) — ahora con un dato
-  concreto de consumo del PA (12V DC, 300-400mA, `SPECS EQUIPOS/PA.md`)
-  para dimensionar. Ver §6.2.
-- **La ganancia y polarización reales de la discone de sensado no están
-  documentadas** ni en el spec de compra ni en la hoja técnica real — ver
-  `claudedocs/requisitos_antena_sensado.md`.
-- **El ACPR/OIP3 real del PA no está documentado** — ver
-  `claudedocs/requisitos_pa_lna.md` §3.3.
+Pendientes de instalación: tabla de §7.
 
 ---
 
@@ -363,9 +323,8 @@ para no arriesgar un brownout del bias-tee bajo carga sostenida.
   ASTM-A36/A500 Gr.A, soldadura MIG, galvanizado en caliente ASTM-A123.
 - **¿Resuelve el requisito "no penetrante"?** Al ser un trípode
   autosoportado (no un poste que necesite anclaje a pared/techo), es
-  candidato a ser ya la solución al requisito de la memoria
-  `hardware-mastiles-antenas` (no perforar techo/piso, presupuesto
-  separado de S/1000 para una base). **Confirmar con el equipo antes de
+  candidato a ser ya la solución al requisito de no perforar techo ni piso
+  (con un presupuesto separado de S/1000 para una base). **Confirmar con el equipo antes de
   cotizar una base adicional** — si el trípode de 24kg ya para solo (con
   o sin lastre extra), ese presupuesto de S/1000 podría no hacer falta, o
   reducirse solo a lastre (bloques/bidones) en vez de una base a medida
@@ -424,7 +383,7 @@ bloquea la instalación física del Cliente si no se resuelve antes.
 
 ### 6.3 ⚠ No conectar el PA a la ganancia máxima del bladeRF
 
-Hallazgo de esta revisión (§0 punto 7): el PA real tolera un máximo de
+El PA real tolera un máximo de
 +3 dBm de entrada; el bladeRF a su ganancia TX máxima entrega ~+5.7 dBm
 tras el pigtail — por encima del límite. Antes de conectar el PA en
 cualquiera de los dos nodos, configurar la ganancia TX del bladeRF por
@@ -442,16 +401,16 @@ quiere confirmar sin depender solo de la calibración de ganancia del SDR.
 | # | Componente | Estado | Qué falta |
 |---|---|---|---|
 | 1 | ACPR/OIP3 real del PA | No documentado en `SPECS EQUIPOS/PA.md` | Sin instrumentación propia para medirlo — operar dentro del backoff decidido (7.5 dB) como única mitigación disponible, ver `claudedocs/requisitos_pa_lna.md` §3.3 |
-| 2 | Conector de terminación del LMR-400 comprado | No especificado en el presupuesto ni en `SPECS EQUIPOS/` (no hay archivo de cable) | Confirmar si viene en N o SMA — todo el resto de la cadena es SMA (§0 punto 3); si es N, comprar adaptadores N↔SMA |
+| 2 | Conector de terminación del LMR-400 comprado | No especificado en el presupuesto ni en `SPECS EQUIPOS/` (no hay archivo de cable) | Confirmar si viene en N o SMA; si es N, comprar adaptadores N↔SMA |
 | 3 | Reductor de mástil para la discone (35mm máx. vs. 60/48mm real) | Problema físico confirmado, sin solución comprada | Conseguir abrazadera reductora o mástil auxiliar angosto — ver §5 |
-| 4 | ¿El trípode ya es la base no-penetrante? | Sin confirmar con el equipo | Definir si hace falta cotizar una base adicional (ESYCOM/PCenterPerú, memoria `hardware-mastiles-antenas`) o si el trípode de 24kg ya basta, posiblemente con lastre extra |
+| 4 | ¿El trípode ya es la base no-penetrante? | Sin confirmar con el equipo | Definir si hace falta cotizar una base adicional (ESYCOM/PCenterPerú) o si el trípode de 24 kg ya basta, posiblemente con lastre extra |
 | 5 | Alimentación del Cliente (batería/solar) | **No presupuestada** | Ver §6.2 — ya hay datos reales de consumo del PA/LNA, falta sumar Orange Pi 5 y bladeRF y dimensionar |
-| 6 | Ganancia y polarización reales de la discone | No documentadas ni en el spec de compra ni en la hoja técnica real | Ver `claudedocs/requisitos_antena_sensado.md` §3 |
+| 6 | Ganancia y polarización reales de la discone | No documentadas en la hoja técnica (`SPECS EQUIPOS/ANTENA_OMNIDIRECCIONAL`) | Hoja completa del fabricante o medición con generador de referencia |
 | 7 | Cinta autofusionable / sellado de conectores exteriores | No presupuestado (consumible menor) | Agregar como insumo de instalación |
 | 8 | Carcasa de intemperie del LNA en tope de mástil | El LNA ya viene "encapsulado" (`SPECS EQUIPOS/LNA.md`) | Confirmar que ese encapsulado es apto para exterior por la duración de la prueba |
 | 9 | Asignación de los 2 gabinetes IP65 | Comprados x2 | `README.md` solo asigna gabinete al Cliente explícitamente — confirmar si el segundo es repuesto o tiene otro uso |
 | 10 | Consumo del bladeRF y de la Orange Pi 5 | No cubierto por `SPECS EQUIPOS/` | Necesario para cerrar el cálculo de §6.2 |
-| 11 | Aislamiento TX→RX medido en cada nodo (agregado 09/11/2026) | Sin medir; se requieren ≥ ~52 dB (§2.1) | Medir en sitio antes de conectar LNA y bladeRF con el PA activo; si no alcanza, polarización cruzada, más separación o protección entre LNA y SDR |
+| 11 | Aislamiento TX→RX medido en cada nodo | Sin medir; se requieren ≥ ~52 dB (§2.1) | Medir en sitio antes de conectar LNA y bladeRF con el PA activo; si no alcanza, polarización cruzada, más separación o protección entre LNA y SDR |
 
 ---
 
@@ -463,8 +422,5 @@ quiere confirmar sin depender solo de la calibración de ganancia del SDR.
 | `README.md` §4 | Lista de componentes por nodo (alineada con `SPECS EQUIPOS/`) y cadena RF *lógica* |
 | `LINK_BUDGET/` | Cifras de dB (EIRP, NF, margen) — corre la calculadora, no copiar números aquí |
 | `claudedocs/requisitos_pa_lna.md` | Verificación punto por punto del PA y el LNA reales contra los requisitos del proyecto |
-| `claudedocs/requisitos_antena_sensado.md` | Verificación de la antena discone de sensado real |
-| Memoria `hardware-mastiles-antenas` | Restricción no-penetrante, presupuesto de soportes, proveedores — a revisar contra el hallazgo del §5 (el trípode puede ya resolver esto) |
 | **Este documento** | Geometría de montaje, orden físico de componentes en cada cadena, conectores por tramo, huecos pendientes |
 
-*Última actualización: 28/08/2026 — con hojas técnicas reales de `SPECS EQUIPOS/`.*

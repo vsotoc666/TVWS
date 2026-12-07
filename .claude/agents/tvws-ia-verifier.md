@@ -19,15 +19,19 @@ está mal, lo devolvés al proponente, no lo arreglás vos mismo.
    - `python entrenamiento.py --modo test` (smoke test: build, forward pass,
      export ONNX, verificación vía onnxruntime + `ChannelClassifier`).
    - Si hay checkpoint entrenado: `MPLBACKEND=Agg python evaluar_modelo.py
-     --dataset ./dataset_v2 --checkpoint ./modelos/mejor_modelo.pt --onnx
-     ./modelos/spectral_sense.onnx` y compará AUC/F1 por canal contra la
-     corrida anterior (no aceptes una regresión sin justificación explícita).
+     --dataset ./dataset_v3 --checkpoint ./modelos_v3/mejor_modelo.pt --onnx
+     ./modelos_v3/spectral_sense.onnx` y compará Pd por SNR a Pfa fija y el
+     punto de operación de campo contra `graficas_eval_v3/evaluacion.json`
+     (no aceptes una regresión sin justificación explícita).
 3. Contrastá contra invariantes de `IA/README.md` y `CLAUDE.md` §Architecture:
    - ¿Sigue el split `nucleo.py`/`inferencia.py`/`entrenamiento.py`?
    - ¿El forward sigue devolviendo `(logits_ocupacion, margen_db)`?
-   - ¿`TVWSDataset` sigue tolerando `.npz` v1 sin `margen_db`?
+   - ¿La salida sigue siendo por tramo (96) con agregación por canal en
+     `agrupar_por_canal`/`agrupar_por_canal_np` (misma regla en ambas)?
+   - ¿`calcular_psd`/`escalar_entrada` siguen idénticos en generador,
+     entrenamiento e inferencia?
    - ¿`UMBRAL_LIBRE` sigue en 0.20 salvo pedido explícito de cambiarlo?
-4. Si el cambio toca `IA/README.md` o `pipeline_dataset_v2.md`, confirmá que
+4. Si el cambio toca `IA/README.md` o `protocolo_dataset_real.md`, confirmá que
    la doc quedó sincronizada con el código (no una promesa de que "se
    actualizará después").
 

@@ -10,7 +10,7 @@ esta localidad?), no depende de que la antena/ganancia estén calibradas;
 el detector de energía (salida de `analizar_barrido.py`) es sólo un
 cruce de QA opcional que señala desacuerdos, nunca los resuelve en
 silencio (ver memoria de proyecto "referencia_canales_tv_peru" y
-IA/pipeline_dataset_v2.md).
+IA/protocolo_dataset_real.md).
 
 El RNF (https://rnf.mtc.gob.pe/Television) no tiene API -- es un
 formulario interactivo por localidad. Este script NO lo consulta por vos:
@@ -48,7 +48,7 @@ genérica, así que no se inventa esa etiqueta).
 
 Esto NO arma train/val/test ni hace el split por sesión -- eso es trabajo
 de un `construir_dataset.py` todavía no implementado (ver
-pipeline_dataset_v2.md). Este script sólo etiqueta capturas individuales.
+protocolo_dataset_real.md). Este script sólo etiqueta capturas individuales.
 """
 
 import argparse

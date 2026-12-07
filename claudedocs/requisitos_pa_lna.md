@@ -1,91 +1,20 @@
-# Requisitos de PA, LNA y otros elementos RF — verificación contra hoja técnica real
+# PA y LNA — verificación contra la hoja técnica real
 
-> **Propósito de este documento (actualizado 28/08/2026):** hasta el
-> 28/08/2026 este documento era una guía para **buscar** candidatos
-> comerciales de PA/LNA. Ya no lo es — el PA y el LNA están comprados, y
-> `SPECS EQUIPOS/` tiene su hoja técnica real (`PA.md`, `LNA.md`). Este
-> documento ahora es un **checklist de verificación**: compara los
-> requisitos que el proyecto necesita contra lo que el componente
-> realmente comprado cumple, punto por punto. Si en el futuro se evalúa un
-> componente de repuesto o un modelo alternativo, la lista de requisitos
-> (§3, §4) sigue sirviendo para eso también.
->
-> **Fuente de las especificaciones reales: `SPECS EQUIPOS/`** — no este
-> documento ni `PRESUPUESTO COMPLETO.xlsx`. Si una hoja técnica cambia,
-> corregir ahí primero.
+Compara lo que el proyecto necesita del PA y del LNA con lo que cumplen los
+modelos comprados. Las especificaciones viven en `SPECS EQUIPOS/PA.md` y
+`SPECS EQUIPOS/LNA.md`; las cifras de enlace, en `LINK_BUDGET/`. Si se
+evalúa un repuesto, se usa el mismo checklist punto por punto, sin asumir
+que cumple lo que su hoja técnica no dice.
 
----
-
-## 1. Contexto del proyecto (lo mínimo necesario para entender el "por qué")
-
-Proyecto universitario (UNI, Perú, VRI 2026): radio cognitiva TVWS
-(TV White Space, UHF 470–698 MHz) que da Internet a una comunidad rural sin
-fibra, vía enlace punto a punto de 4 km (distancia final, 28/08/2026) con
-dos nodos:
-
-- **Gateway** (localidad con fibra): PC de especificación genérica (10-20
-  núcleos, ver `SPECS EQUIPOS/COMPUTADORA_GATEWAY` — marca/modelo real sin
-  confirmar), bladeRF 2.0 micro xA4. Corre toda la lógica cognitiva (CNN de
-  sensado espectral + decisión de canal).
-- **Cliente** (comunidad rural, sin red eléctrica confiable — batería/solar
-  sin presupuestar todavía, ver `claudedocs/estructura_fisica_instalacion.md`
-  §6.2): Orange Pi 5, **el mismo bladeRF 2.0 micro xA4** (mismo modelo que
-  el Gateway). Solo demodula y ejecuta órdenes de salto de canal recibidas
-  por control in-band.
-
-Ambos nodos usan **OFDM** (512 subportadoras, 6 MHz de canal, modulación
-adaptativa BPSK/QPSK/16-QAM, FEC convolucional o LDPC) y transmiten en la
-**misma banda donde operan transmisores de TV licenciados (primarios)** —
-por lo que cualquier distorsión que genere emisiones fuera de canal
-(spectral regrowth) es un riesgo regulatorio real, no solo un problema de
-calidad de señal. Esto es exactamente lo que la hoja técnica real del PA
-**no** documenta (ACPR/OIP3 — ver §3.3), así que sigue siendo el gap más
-importante de este checklist.
-
-Presupuesto ajustado (algunos rubros del proyecto tienen tope ≤S/1000),
-equipo de estudiantes sin instrumentación de laboratorio RF de precisión, y
-**no existe distribuidor local en Perú para SDR/RF de nicho** (verificado —
-ver `claudedocs/research_proveedores_bladerf_peru_20260702.md`).
-
----
-
-## 2. Presupuesto de enlace actual (fuente: `LINK_BUDGET/`)
-
-> Snapshot regenerado 05/09/2026, con las hojas técnicas reales de
-> `SPECS EQUIPOS/PA.md` y `SPECS EQUIPOS/ANTENA_DIRECCIONAL`, la
-> distancia final del enlace (4 km), y LOS confirmado por estudio de sitio
-> — **no** recalcular a mano en este documento, correr `LINK_BUDGET/`.
-
-| Parámetro | Downlink y Uplink (simétrico, mismo PA real ambos nodos) |
-|---|---|
-| TX SDR (a ganancia máxima) | +6 dBm — **no es el punto de operación real con PA conectado, ver §3.4** |
-| Ganancia de antena (TX y RX) | 5 dBi a 500 MHz (real, WA5VJB — antes 6 dBi conservador, antes de eso 10 dBi de spec de compra nunca confirmado) |
-| PA | "OEM 2W 1-900MHz" real, P1dB >32 dBm, clase A, backoff 7.5 dB → salida promedio +24.5 dBm |
-| EIRP | +28.8 dBm (sin GDT) |
-| Distancia de diseño | 4 km (final, 28/08/2026 — antes 6 km/rango 5-6 km) |
-| Línea de vista | LOS confirmado por estudio de sitio (05/09/2026) — ya no se asume NLOS |
-| Potencia recibida | ~-66.2 dBm (FSPL pura, sin término NLOS) |
-| Margen BPSK / QPSK / 16-QAM | +34.5 / +31.5 / +25.5 dB |
-
-**Conclusión:** el enlace cierra en las tres modulaciones con margen
-amplio. Con LOS confirmado por estudio de sitio (05/09/2026, ya no NLOS),
-incluso 16-QAM, bajo la reserva de fading estadístico (~10 dB,
-`claudedocs/arquitectura_enlace_datos.md` §6), queda con margen residual
-de **+15.5 dB** — un colchón amplio, no ajustado como en el snapshot
-NLOS anterior (que dejaba solo +0.5 dB). Aun así, la reserva de ~10 dB en
-sí sigue siendo una regla práctica sin medición de campo propia — su
-justificación original (multipath NLOS) ya no aplica bajo LOS y necesita
-revisarse cuando haya datos reales (`claudedocs/arquitectura_enlace_datos.md`
-§8).
+Las secciones conservan su numeración (§3, §4) porque `LINK_BUDGET/` y
+otros docs las citan.
 
 ---
 
 ## 3. Verificación del PA contra `SPECS EQUIPOS/PA.md`
 
 El componente real es **"PA OEM 2W 1-900MHz"**, mismo modelo en ambos
-nodos (Gateway y Cliente) — ya no aplica la distinción "PA Gateway más
-potente / PA Cliente a medida" que este documento tenía hasta el
-20/08/2026 (ambos nodos confirmaron PA de 2W simétrico esa fecha).
+nodos (Gateway y Cliente).
 
 ### 3.1 Checklist punto por punto
 
@@ -125,10 +54,10 @@ sigue siendo válido, calculado desde P1dB real) pero sí:
 
 El único requisito que el datasheet real **no cubre** es la métrica más
 directamente ligada al riesgo regulatorio (punto 6). El proyecto no tiene
-instrumentación de laboratorio RF de precisión (§1) para medir esto de
+instrumentación de laboratorio RF de precisión para medir esto de
 forma independiente. Mientras no se mida:
 
-- Operar dentro del rango de backoff decidido (7.5 dB, §2) es la única
+- Operar dentro del rango de backoff decidido (7.5 dB, `claudedocs/arquitectura_enlace_datos.md` §5) es la única
   mitigación disponible — más backoff reduce distorsión, aunque no hay
   cifra de ACPR confirmada que diga cuánto exactamente.
 - Tratar el cumplimiento normativo de PSD (`claudedocs/cumplimiento_normativo_tvws.md`)
@@ -171,40 +100,3 @@ compradas (Gateway RX1, Cliente RX1, Gateway RX2/sensado).
 **Conclusión LNA:** el componente real cumple todos los requisitos del
 proyecto sin reservas — es el componente mejor verificado de los dos
 (a diferencia del PA, que tiene el gap de ACPR).
-
----
-
-## 5. Otros elementos RF ya definidos
-
-| Elemento | Especificación real | Notas |
-|---|---|---|
-| Cable coaxial | LMR-400, longitud no fija — dimensionada en sitio (`claudedocs/estructura_fisica_instalacion.md`) | Conectores de terminación del cable comprado sin confirmar — todo el resto de la cadena (antena, LNA, PA, bladeRF) es SMA, ver `claudedocs/estructura_fisica_instalacion.md` |
-| Antena LPDA (TX y RX, dedicadas) | WA5VJB 400-1000 MHz, **5 dBi a 500 MHz**, montaje SMA para PCB (`SPECS EQUIPOS/ANTENA_DIRECCIONAL`) | 4 compradas: 2 por nodo — presupuesto ítem #10. El spec de compra pedía ≥10 dBi; la hoja técnica real del fabricante da 5 dBi — `LINK_BUDGET/` ya usa este valor real |
-| Antena discone (solo Gateway, sensado RX2) | Tram 1411, 25-1300 MHz, VSWR ≤1.5:1, **conector SO-239 confirmado**, montaje en mástil ≤35mm (`SPECS EQUIPOS/ANTENA_OMNIDIRECCIONAL`) | No aplica al Cliente — presupuesto ítem #12. Ver `claudedocs/requisitos_antena_sensado.md` para el detalle y el conflicto de diámetro de mástil |
-| Mástil | Trípode 3m, 2 tramos (Ø60mm y Ø48mm), 24kg, acero galvanizado ASTM-A123 (`SPECS EQUIPOS/MASTILES`) | Ver `claudedocs/estructura_fisica_instalacion.md` §5 |
-| Gabinete Cliente | IP65, 300×250×150mm | 2 unidades compradas (presupuesto ítem #13), ver `claudedocs/estructura_fisica_instalacion.md` §7 sobre el destino de la segunda |
-
-**GDT (protección de sobretensión):** eliminado del diseño el 28/08/2026 —
-el enlace de validación opera continuo solo ~3 horas, no como instalación
-permanente expuesta a temporada de tormentas, así que no hay línea de GDT
-en el presupuesto ni en la cadena RF. Ver `claudedocs/estructura_fisica_instalacion.md`
-para el razonamiento; reintroducir si el proyecto pasa a despliegue
-permanente.
-
----
-
-## 6. Si se evalúa un componente de repuesto o alternativo
-
-Aunque el propósito principal de este documento cambió (de "buscar" a
-"verificar"), la lista de requisitos de §3 y §4 sigue siendo válida para
-evaluar un repuesto o modelo alternativo. Formato esperado:
-
-1. **Indicar contra cuál checklist se evalúa** (PA §3, LNA §4).
-2. **Tabla punto por punto**: cumple / no cumple / no especificado en la
-   hoja técnica — mismo formato que las tablas de §3.1 y §4.
-3. **Veredicto:** apto / apto con reservas / no apto — y por qué.
-4. **Precio y disponibilidad de envío a Perú** si se puede determinar, sin
-   inventar cifras si no hay dato confirmado.
-5. Si falta un dato clave (ej. ACPR, IIP3), decirlo explícitamente en vez
-   de asumir que cumple — el PA real comprado ya tiene este gap (§3.3), no
-   repetir el mismo error de omisión con un candidato nuevo.

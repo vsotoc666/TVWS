@@ -14,3 +14,8 @@
 * Radiales inferiores: 6 elementos fijos de 81 cm (32 pulgadas) y 2 elementos ajustables de 122 cm a 132 cm (48 a 52 pulgadas).
 * Látigo superior (Top whip): 139 cm (55 pulgadas) de longitud.
 * Diámetro de montaje: Diseñada para instalarse en mástiles con un diámetro máximo de 35 mm (1 3/8 pulgadas).
+
+## Datos que la hoja técnica no da
+* Ganancia en 470-698 MHz: no publicada. Solo se puede cerrar con la hoja completa del fabricante o midiendo con un generador de referencia.
+* Polarización: no publicada. Los discones suelen ser de polarización vertical, pero no está confirmado para este modelo.
+* Consecuencias de instalación (mástil de 60/48 mm, adaptador SO-239↔SMA): `claudedocs/estructura_fisica_instalacion.md`.

@@ -501,7 +501,6 @@ campo **"Pérdida cable ANTES del LNA"** en Downlink/Uplink para explorar ese es
 
 Cuando cambie cualquier dato "documentado" (nueva hoja técnica, componente distinto, medición de campo real),
 actualiza el campo correspondiente aquí — los resultados y el resumen exportable reflejan el cambio en toda la
-cadena automáticamente, en vez de tener que recalcular a mano en README.md, `requisitos_pa_lna.md` y
-`bladerf_2_micro_xa4_specs.md` por separado.
+cadena automáticamente, en vez de tener que recalcular a mano en README.md y otros documentos.
         """
     )

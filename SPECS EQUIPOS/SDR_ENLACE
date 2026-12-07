@@ -7,6 +7,8 @@
 * Arquitectura de canales: 2x2 MIMO (Múltiple Entrada Múltiple Salida) en modo Full-Duplex. Los 2 RX comparten oscilador local y los 2 TX comparten otro; ver §"Restricciones de arquitectura" al final.
 * Transceptor RF integrado: Analog Devices AD9361.
 * Reloj del sistema (Oscilador): VCTCXO de 38.4 MHz calibrado en fábrica con una precisión de ±1 ppm.
+* ADC/DAC: 12 bits.
+* Rango de ganancia TX: −23.5 dB a 66 dB. Potencia TX máxima: ≈ +6 dBm con ganancia 66 dB (≈ 0 dBm con 60 dB). Fuente: [foro oficial de Nuand](https://nuand.com/forums/viewtopic.php?t=12862), no una hoja técnica formal; no dice a qué frecuencia se midió, así que la cifra exacta en 470-698 MHz está sin confirmar.
 
 ## Especificaciones de Hardware, FPGA y Energía
 * FPGA: Intel (Altera) Cyclone V con 49KLE (Elementos Lógicos) para procesamiento de señales personalizado y aceleración por hardware.
@@ -67,8 +69,8 @@ verificado contra el PDF completo en papel):
 * +5.5 dBm pico si la entrada fuera diferencial (no aplica a este
   hardware).
 
-**Por qué importa**: el bladeRF entrega hasta **+6 dBm de TX** (ver
-`claudedocs/requisitos_pa_lna.md`) — **3.5 dB por encima** del máximo
+**Por qué importa**: el bladeRF entrega hasta **+6 dBm de TX** (primera
+sección de este archivo) — **3.5 dB por encima** del máximo
 que el RX tolera. Cualquier prueba de banco que conecte un puerto TX
 directo a un puerto RX (cable/atenuador, sin antena — p.ej.
 `claudedocs/brief_pruebas_banco_cableado_fullduplex.md`) **debe**

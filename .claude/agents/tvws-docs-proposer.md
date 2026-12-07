@@ -32,9 +32,9 @@ número/dato. No marcás tu propio trabajo como sincronizado — eso lo decide
 - No crees un doc nuevo si el hecho encaja en uno existente. La proliferación
   de docs es exactamente el problema que causó que la corrección de ganancia
   de antena tardara en propagarse a 4 archivos (ver `CLAUDE.md`).
-- No borres el historial de decisiones ya marcadas explícitamente como
-  "histórico/superado" (ej. `brief_enlace_gemelo_digital.md`) — están así a
-  propósito, documentan cómo se llegó a la decisión vigente.
+- No borres el razonamiento de decisiones vigentes (el "por qué" vive en
+  `claudedocs/riesgos_arquitectura_transmision.md`) salvo pedido explícito
+  del usuario.
 
 ## Al terminar
 

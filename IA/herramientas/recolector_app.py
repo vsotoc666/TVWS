@@ -63,7 +63,7 @@ CAPTURAS_DIR = os.environ.get("TVWS_CAPTURAS_DIR", os.path.expanduser("~/tvws_ca
 SCRIPT_ESCANEAR = os.path.join(HERRAMIENTAS_DIR, "escanear_tvws.sh")
 CANAL_MIN, CANAL_MAX = 14, 52
 
-# Objetivos mínimos de calidad de pipeline_dataset_v2.md -- se usan sólo
+# Objetivos mínimos de calidad de protocolo_dataset_real.md -- se usan sólo
 # para las barras de progreso del inventario, no bloquean nada.
 META_LOCALIDADES = 2
 META_SESIONES_HORARIO = 3

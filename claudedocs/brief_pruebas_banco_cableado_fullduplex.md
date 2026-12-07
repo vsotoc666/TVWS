@@ -1,7 +1,6 @@
 # Brief — Pruebas alternativas: banco cableado full-duplex (sin LNA/PA)
 
-> **Tipo de doc:** kickoff/brief (como `brief_enlace_gemelo_digital.md` en su
-> momento) — punto de partida para desarrollar esta línea de pruebas a lo
+> **Tipo de doc:** kickoff/brief — punto de partida para desarrollar esta línea de pruebas a lo
 > largo de muchas sesiones futuras, no la especificación cerrada. Actualizar
 > este mismo archivo a medida que se cierren decisiones; no crear un doc
 > paralelo (ver "Cómo mantener esta documentación sincronizada" en

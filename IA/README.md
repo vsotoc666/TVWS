@@ -45,14 +45,12 @@ El proyecto implementa un enlace de radio cognitiva punto a punto para llevar co
 └────────────────────────────────────────┘
 ```
 
-> **Modelo v3 (07/12/2026), por la reformulación del 09/11/2026.** RX1 y RX2
-> del bladeRF comparten oscilador local y tasa de muestreo
-> (`SPECS EQUIPOS/SDR_ENLACE`, §"Restricciones de arquitectura"), así que el
-> barrido continuo de 5 sub-bandas de 56 MHz del modelo v2 no es posible en
-> campo. El sensado se hace en ventanas de silencio del TDD con capturas de
-> 18.432 MHz (`claudedocs/arquitectura_enlace_datos.md` §2.5). El código de
-> este módulo ya implementa ese formato; el v2 queda en el historial de git y
-> en `modelos/` (sin tocar) como referencia.
+> **Modelo v3 (07/12/2026).** RX1 y RX2 del bladeRF comparten oscilador
+> local y tasa de muestreo (`SPECS EQUIPOS/SDR_ENLACE`, §"Restricciones de
+> arquitectura"), así que el sensado se hace en ventanas de silencio del TDD
+> con capturas de 18.432 MHz (`claudedocs/arquitectura_enlace_datos.md`
+> §2.5). El modelo v2 (barrido de 5 sub-bandas de 56 MHz, inviable en campo)
+> queda solo en el historial de git.
 
 Toda la inteligencia del sistema reside en el Gateway. El modelo clasifica una captura de 18.432 MHz por inferencia: en una **VS1** (cada ~150 ms, LO en el centro del canal activo, ~4.17 ms) ve el canal activo y sus dos vecinos; en una **VS2** (anunciada con el Formato D, LO en el borde entre dos canales, 1 ms por posición) ve dos canales completos y los bordes de los vecinos. `SpectralOccupancyMap` arma el mapa de los canales 14–51 que consume el `CognitiveEngine`.
 
@@ -188,7 +186,7 @@ Interfaces entre capas en `claudedocs/arquitectura_transmision_datos.md`. No hay
 ```
 IA/
 ├── README.md                      # este archivo
-├── pipeline_dataset_v2.md         # pipeline de recolección y construcción del dataset (captura real RTL-SDR)
+├── protocolo_dataset_real.md      # protocolo de campo del dataset real: ubicaciones, horarios, etiquetado, split por sesión, metas
 │
 ├── nucleo.py                      # constantes, geometría de captura, PSD, modelo por tramos, agrupación, pérdidas (+ legado v2)
 ├── inferencia.py                  # ChannelClassifier (ONNX, una captura de 18.432 MHz) + SpectralOccupancyMap
@@ -205,12 +203,10 @@ IA/
 │   ├── recolector_app.py          # GUI (tkinter) de campo: barrido+espectro, RNF, captura+etiquetado, inventario
 │   └── requirements.txt           # requests -- instalar en el mismo entorno que nucleo.py
 │
-├── dataset/                       # (real, Fase 1) train/val/test en .npz — formato per-canal
 ├── dataset_real/                  # (real, en progreso) sesiones reales etiquetadas + CSVs de RNF consultados
-├── modelos/                       # modelo v2 de referencia (56 MHz), sin tocar
-├── modelos_v3/                    # (generado) checkpoint, ONNX e historial del modelo v3
+├── modelos_v3/                    # checkpoint, ONNX e historial del modelo v3
 ├── dataset_v3/                    # (generado) dataset sintético v3, regenerable con semilla 42
-└── graficas_eval_v3/              # (generado) evaluacion.json y pd_vs_snr.png
+└── graficas_eval_v3/              # evaluacion.json y pd_vs_snr.png
 ```
 
 `IA/herramientas/recolector_app.py` es la interfaz de campo recomendada para recolectar el dataset real (reemplaza correr `escanear_tvws.sh`/`etiquetar_rnf.py` a mano repetidamente) — ver uso rápido §5. `construir_dataset.py` (split train/val/test por sesión, sobre lo que ya junta `recolector_app.py`) sigue sin implementarse.
@@ -299,7 +295,7 @@ python IA/herramientas/etiquetar_rnf.py --capturas ~/tvws_capturas --rnf rnf_mi_
     --qa ~/tvws_capturas/scan_..._canales.csv --salida ./dataset_real/etiquetado
 ```
 
-Produce un `.npz` por captura en formato v2 de legado. Esto **no** arma train/val/test ni hace el split por sesión — eso sigue pendiente (`construir_dataset.py`, protocolo completo en `pipeline_dataset_v2.md`).
+Produce un `.npz` por captura en formato v2 de legado. Esto **no** arma train/val/test ni hace el split por sesión — eso sigue pendiente (`construir_dataset.py`, protocolo en `protocolo_dataset_real.md`).
 
 **Para recolectar en campo (varias zonas/sesiones de horario), usar la GUI en vez de los comandos de arriba a mano:**
 
@@ -308,7 +304,7 @@ Produce un `.npz` por captura en formato v2 de legado. Esto **no** arma train/va
 ~/envs/IA/bin/python3 IA/herramientas/recolector_app.py
 ```
 
-Interfaz de escritorio tkinter (no web) que envuelve `escanear_tvws.sh`/`etiquetar_rnf.py`/`rnf_web.py` en pestañas: **Espectro** (barrido + distribución de energía en toda la banda, gráfico embebido con matplotlib), **RNF** (consulta en vivo a rnf.mtc.gob.pe para cualquier distrito de Lima provincia, o cargar un CSV ya guardado), **Captura + etiquetado** (captura los 39 canales y etiqueta en un solo paso, con barra de progreso y los mismos avisos de QA de `etiquetar_rnf.py`), **Inventario** (cuántas muestras hay por localidad/hora de sesión, contra los mínimos de `pipeline_dataset_v2.md`) y **Hardware** (detección del dispositivo, `rtl_test`). La barra de sesión (arriba de las pestañas) pide una hora exacta (HH:MM, no una categoría mañana/tarde/noche) para poder correlacionar después la ocupación con el horario real de la captura. Cada sesión etiquetada queda con un `_sesion.json` (zona, distrito, hora exacta, ganancia, LNA sí/no) para trazabilidad. Las operaciones largas (barrido, consulta RNF, captura de 39 canales) corren en un hilo de fondo para no congelar la ventana.
+Interfaz de escritorio tkinter (no web) que envuelve `escanear_tvws.sh`/`etiquetar_rnf.py`/`rnf_web.py` en pestañas: **Espectro** (barrido + distribución de energía en toda la banda, gráfico embebido con matplotlib), **RNF** (consulta en vivo a rnf.mtc.gob.pe para cualquier distrito de Lima provincia, o cargar un CSV ya guardado), **Captura + etiquetado** (captura los 39 canales y etiqueta en un solo paso, con barra de progreso y los mismos avisos de QA de `etiquetar_rnf.py`), **Inventario** (cuántas muestras hay por localidad/hora de sesión, contra los mínimos de `protocolo_dataset_real.md`) y **Hardware** (detección del dispositivo, `rtl_test`). La barra de sesión (arriba de las pestañas) pide una hora exacta (HH:MM, no una categoría mañana/tarde/noche) para poder correlacionar después la ocupación con el horario real de la captura. Cada sesión etiquetada queda con un `_sesion.json` (zona, distrito, hora exacta, ganancia, LNA sí/no) para trazabilidad. Las operaciones largas (barrido, consulta RNF, captura de 39 canales) corren en un hilo de fondo para no congelar la ventana.
 
 ### 6. Inferencia en campo (uso en producción dentro del Gateway)
 
@@ -355,7 +351,7 @@ Probabilidad de detección de ISDB-Tb según el SNR de canal, con Pfa = 5 % fija
 **Lectura:**
 - La CNN le gana a las dos líneas base justo donde importa, cerca del ruido. El detector calibrado pierde porque el ruido ambiente (0–3 dB en la mitad de las capturas) no está en la calibración: para no dar falsas alarmas tiene que subir el umbral. El detector con piso local corrige eso, pero falla cuando la captura entera está ocupada. La CNN usa la forma: los bordes de la meseta y el contraste con el resto de la captura.
 - **Son datos sintéticos.** El ISDB-Tb simulado tiene bordes nítidos y el piso es plano salvo el filtro. En campo habrá interferencias angostas, recrecimiento de vecinos más irregular, desvanecimiento y un piso que cambia con la temperatura. Estas cifras validan el diseño (geometría, escala, agrupación, evaluación), no el desempeño en campo. La validación real necesita el dataset del bladeRF y el piso medido en banco.
-- El modelo v2 (`modelos/`, AUC 1.0 sobre sub-bandas de 56 MHz con primarios ≥10 dB) no es comparable: medía una tarea más fácil y con un formato que ya no existe en campo.
+- El modelo v2 (AUC 1.0 sobre sub-bandas de 56 MHz con primarios ≥10 dB) no es comparable: medía una tarea más fácil y con un formato que ya no existe en campo.
 
 El umbral operativo (`UMBRAL_LIBRE = 0.20`, no 0.5) está elegido para minimizar falsos negativos: declarar libre un canal con un primario activo es un error regulatorio grave, mientras que declarar ocupado un canal libre solo cuesta eficiencia espectral.
 
@@ -371,23 +367,15 @@ MPLBACKEND=Agg python evaluar_modelo.py --dataset ./dataset_v3
 
 ## Roadmap
 
-- [x] Arquitectura del modelo definida y validada (backbone + cabeza dual ocupación/margen)
-- [x] División en módulos: `nucleo.py` / `inferencia.py` / `entrenamiento.py`
-- [x] Pipeline de entrenamiento con manejo correcto de etiquetas desconocidas (`BCEWithLogitsLossMasked`, `MargenLossMasked`)
-- [x] Dataset sintético v2 (sub-banda de 56 MHz, con etiqueta de margen; reemplazado por el v3)
-- [x] `SpectralOccupancyMap`: agregación de 5 sub-bandas en mapa de 39 canales con timestamp por canal (v2)
-- [x] Eliminación de LoRa: inferencia usa OpenVINO/CPU, sin ninguna dependencia de transporte de control
-- [x] Re-entrenamiento completo y medición de métricas con pooling posicional (corrige la atribución canal-logit que la cabeza dual original, con GlobalAveragePool, no garantizaba)
-- [x] **Modelo v3 por la reformulación del 09/11/2026 (07/12/2026):** capturas de 18.432 MHz (VS1/VS2, 19 posiciones, canales 14-51), Welch sobre toda la captura, dB sobre piso calibrado, salida por tramos con agrupación por máscara, margen medible, generador I/Q (corrige el ruido y la fuga de `claudedocs/espectro_tv_digital_peru.md` §8.3), evaluación Pd vs SNR contra detector de energía, `SpectralOccupancyMap` con fuente y evidencia parcial
+- [x] Pipeline completo: módulos `nucleo.py` / `inferencia.py` / `entrenamiento.py`, pérdidas enmascaradas, exportación ONNX, inferencia con OpenVINO/CPU
+- [x] **Modelo v3 (07/12/2026):** capturas de 18.432 MHz (VS1/VS2, 19 posiciones, canales 14-51), Welch sobre toda la captura, dB sobre piso calibrado, salida por tramos con agrupación por máscara, margen medible, generador I/Q, evaluación Pd vs SNR contra detector de energía, `SpectralOccupancyMap` con fuente y evidencia parcial
 - [ ] Medir en banco el piso de RX2 con carga de 50 Ω por ganancia, la banda útil real (supuesto ±8.6 MHz) y la fuga DC (Prueba 4a-0); ajustar `MEDIA_BANDA_UTIL_MHZ` y el generador
-- [ ] Captura del dataset real v3 con el bladeRF: adaptar `recolector_app.py` (18.432 MSPS, ganancia fija, guardar `psd_rel_db` y algunos `.iq`), etiquetar por canal contra el RNF
+- [ ] Dataset real v3 con el bladeRF: adaptar `recolector_app.py` (18.432 MSPS, ganancia fija, guardar `psd_rel_db` y algunos `.iq`), adaptar `etiquetar_rnf.py`, implementar `construir_dataset.py` y capturar según `protocolo_dataset_real.md`
+- [ ] Evaluar el modelo sintético sobre capturas reales, ajustar (fine-tuning o mezcla) y recalibrar el umbral 0.20
 - [ ] Detección por prefijo cíclico para bajar del límite del detector de energía (`claudedocs/espectro_tv_digital_peru.md` §7.4)
-- [ ] Dataset real en el formato nuevo: capturarlo con el bladeRF a 18.432 MSPS. El RTL-SDR (2.4 MHz) sigue sirviendo para el QA de ocupación y el etiquetado contra el RNF, pero no produce este formato.
-- [ ] Captura de dataset real con RTL-SDR V4 en Lima (Fase 1; solo QA de ocupación desde el v3)
-- [ ] Re-entrenamiento y validación con dataset real
-- [ ] Integración con `CognitiveEngine` (Fase 2) — política de selección, canal refugio, control in-band
-- [ ] Despliegue e inferencia en el Gateway (OptiWork SFF 3050)
-- [ ] Pruebas de campo en enlace piloto urbano (Fase 3)
+- [ ] Integración con el `CognitiveEngine`: disparador D1, Top 4, Formatos A/B/D
+- [ ] Despliegue e inferencia en el Gateway real
+- [ ] Pruebas de campo en el enlace piloto urbano (Fase 3)
 
 ### Ideas de IA adicionales (propuestas 09/11/2026, revisadas 07/12/2026)
 

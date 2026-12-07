@@ -6,8 +6,8 @@ a partir del historial.json generado por entrenamiento.py.
 
 Uso:
   python analizar_entrenamiento.py
-  python analizar_entrenamiento.py --historial ./modelos/historial.json
-  python analizar_entrenamiento.py --historial ./modelos/historial.json --salida ./graficas
+  python analizar_entrenamiento.py --historial ./modelos_v3/historial.json
+  python analizar_entrenamiento.py --historial ./modelos_v3/historial.json --salida ./graficas
 """
 
 import os
@@ -287,8 +287,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Analiza métricas del entrenamiento SpectralSense"
     )
-    parser.add_argument("--historial", default="./modelos/historial.json",
-                        help="Ruta al historial.json (default: ./modelos/historial.json)")
+    parser.add_argument("--historial", default="./modelos_v3/historial.json",
+                        help="Ruta al historial.json (default: ./modelos_v3/historial.json)")
     parser.add_argument("--salida",    default="./graficas",
                         help="Directorio donde guardar las gráficas (default: ./graficas)")
     args = parser.parse_args()
@@ -296,7 +296,7 @@ def main():
     if not os.path.exists(args.historial):
         print(f"ERROR: No se encontró {args.historial}")
         print("Asegúrate de haber corrido primero:")
-        print("  python entrenamiento.py --modo entrenar --dataset ./dataset_v2")
+        print("  python entrenamiento.py --modo entrenar --dataset ./dataset_v3")
         return
 
     print(f"Cargando historial: {args.historial}")

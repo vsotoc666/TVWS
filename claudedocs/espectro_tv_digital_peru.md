@@ -17,10 +17,9 @@ de enlace viven en `LINK_BUDGET/` y el análisis legal en
 
 - Un canal digital ocupado es una meseta OFDM casi plana de 5.57 MHz, sin piloto
   fuerte y con flancos muy abruptos, corrida +1/7 MHz dentro del canal de 6 MHz.
-- Un canal analógico NTSC-M son tres portadoras angostas. El modelo actual, entrenado
-  solo con ISDB-Tb, las declara libres (§8.3).
-- La banda legal de TVWS es 470-698 MHz, es decir, canales 14-51. El código usa
-  14-52 (§7.1).
+- Un canal analógico NTSC-M son tres portadoras angostas. El modelo v3, entrenado
+  solo con ISDB-Tb, declara libre el 5.2 % de los NTSC sintéticos (§8.2).
+- La banda legal de TVWS es 470-698 MHz, es decir, canales 14-51 (§7.1).
 - Hay antecedentes de TVWS en países con ISDB-T, pero no encontramos ninguno con
   resultados medidos en el Perú. El más útil es el de Brasil (§6.2).
 - Brasil combina base de datos y sensado, el mismo esquema que podría resolver el
@@ -303,10 +302,9 @@ FCC no reconoció el sensado solo "hasta ~2015". No verificamos qué cambió des
 
 ### 7.1 El canal 52 está fuera de la banda legal
 
-`IA/nucleo.py:28` define `CANALES_TVWS_PE = list(range(14, 53))`, es decir, 39 canales
-hasta 704 MHz. El decreto llega a 698 MHz (canales 14-51, 38 canales). El comentario
-del propio código habla de 228 MHz, que corresponde a 38. El canal 52 debe poder
-marcarse como ocupado o quitarse de la lista, pero nunca elegirse. **Pendiente.**
+El decreto llega a 698 MHz: canales 14-51, 38 canales. El modelo v3 de
+`IA/` ya usa 14-51; las herramientas RTL-SDR de legado (formato v2) todavía
+barren hasta el 52, que nunca debe elegirse.
 
 ### 7.2 Separación necesaria [cálculo]
 
@@ -335,7 +333,7 @@ de ese doc: hace falta filtro de salida.
 El ruido térmico en 5.57 MHz es de −106.5 dBm. Detectar −114 dBm implica una SNR de
 −7.5 dB aun con un receptor ideal, fuera del alcance de un detector de energía.
 ISDB-Tb tiene prefijo cíclico: en modo 3 se repite con retardo de 1.008 ms, unas 2419
-muestras a 2.4 MS/s. Existe trabajo previo de detección cicloestacionaria para ISDB-T
+muestras a 2.4 MS/s; a 18.432 MS/s son ~18 580, más que una captura VS2 de 1 ms, así que haría falta una VS1 [cálculo]. Existe trabajo previo de detección cicloestacionaria para ISDB-T
 (IEICE 2007). **No lo probamos** sobre capturas reales. Serviría como QA independiente
 del RNF, no como sustituto de la base de datos.
 
@@ -363,36 +361,16 @@ Análisis de las 37 muestras de `IA/dataset_real/etiquetado_losolivos_20261014/`
 Esos 8 se parecen a un canal vacío. El QA señaló 12 canales sin energía, pero ese reporte
 no está en el repo, así que no se pudieron cruzar.
 
-### 8.2 Opción NTSC del generador
+### 8.2 NTSC-M en el modelo
 
-`generar_dataset_sintetico.py --prob_ntsc P` hace que cada canal ocupado sea NTSC-M con
-probabilidad P. Cada `.npz` guarda `tipo_senal` (−1 no visible, 0 libre, 1 ISDB-Tb,
-2 NTSC-M). Con P=0 (default), la misma semilla reproduce los datasets anteriores
-(verificado en 300 muestras).
-
-Las posiciones de las portadoras son del estándar. **Los niveles relativos y las bandas
-laterales son rangos aproximados, elegidos por nosotros**, sin captura real detrás.
-
-### 8.3 Efecto en el modelo
-
-450 sub-bandas de prueba con 30 % de los canales ocupados en NTSC:
-
-| Canal | Cantidad | Modelo actual: declarado libre | Prueba: declarado libre |
-|---|---|---|---|
-| Libre | 2596 | 100 % | 90.2 % |
-| ISDB-Tb | 892 | 0.7 % | 0 % |
-| **NTSC-M** | 386 | **100 %** | **18.4 %** |
-
-"Prueba" es un modelo descartable: 3000 sub-bandas y 25 épocas, con 30 % de NTSC. No se
-guardó en el repo. Estos porcentajes no predicen el desempeño en campo, porque no hay
-NTSC real detrás.
-
-Dos simplificaciones del generador pueden afectar el resultado:
-
-- El ruido usa un solo periodograma, mientras `calcular_psd` promedia 20 segmentos, lo
-  que puede ocultar más los picos angostos.
-- La fuga hacia el canal vecino parece invertida: vale 0 junto al canal y es máxima lejos
-  de él. No se corrigió para no cambiar los datasets existentes.
+`generar_dataset_sintetico.py --prob_ntsc P` hace que cada canal ocupado sea
+NTSC-M con probabilidad P. Las posiciones de las portadoras son del
+estándar; **los niveles relativos y las bandas laterales son rangos
+elegidos por nosotros**, sin captura real detrás. El modelo v2, entrenado
+solo con ISDB-Tb, declaraba libre el 100 % de los canales NTSC sintéticos;
+el v3, también sin NTSC en el entrenamiento, declara libre el 5.2 %
+(`IA/README.md`, §Métricas). Ninguna de las dos cifras predice el campo,
+porque no hay NTSC real detrás.
 
 ## 9. Pendientes
 
@@ -405,12 +383,10 @@ Dos simplificaciones del generador pueden afectar el resultado:
 
 **En el proyecto:**
 
-- ~~Quitar o bloquear el canal 52 (§7.1)~~. Hecho en el modelo v3 de `IA/` (07/12/2026): canales 14-51. Las herramientas RTL-SDR de legado (formato v2) todavía lo incluyen.
 - Guardar en cada sesión de campo el PSD en dB sin normalizar y conservar algunos `.iq`.
-- Reentrenar con `--prob_ntsc` y guardar el modelo en otra carpeta, sin reemplazar
-  `modelos/`. Fijar la proporción y validar con datos reales si aparece analógico UHF.
+- Reentrenar con `--prob_ntsc` si aparece analógico UHF en la zona de despliegue, y
+  validar con datos reales.
 - Probar la detección por prefijo cíclico (§7.4).
-- ~~Revisar el ruido y la fuga del generador (§8.3)~~. Resuelto en el generador v3 (07/12/2026): simula I/Q y usa el mismo `calcular_psd`, y los hombros decaen al alejarse del canal.
 - Revisar la frase sobre la FCC (§6.5).
 
 **Fuentes por leer:**

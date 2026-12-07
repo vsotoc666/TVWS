@@ -32,7 +32,7 @@
 #   potencia reportada sea comparable entre barridos/sesiones -- el AGC
 #   cambiaría la ganancia en el tiempo y rompería esa comparabilidad, que
 #   es lo que se necesita para futuro etiquetado por energía (QA cruzado
-#   contra el RNF, ver IA/pipeline_dataset_v2.md). 40 dB es una ganancia
+#   contra el RNF, ver IA/protocolo_dataset_real.md). 40 dB es una ganancia
 #   media-alta: deja margen sobre el piso de ruido sin acercarse a la
 #   compresión del front-end si hay una estación fuerte cerca de la antena.
 # - Tiempo de integración -i 15: suficiente promediado para que el piso de
@@ -55,7 +55,7 @@
 # barrido de banda completa (`scan`, que sintoniza salto a salto) es la
 # forma correcta de caracterizar la banda, y `iq` es sólo para sanity-check
 # puntual o para alimentar el pipeline de dataset real (que ya asume esta
-# limitación, ver pipeline_dataset_v2.md).
+# limitación, ver protocolo_dataset_real.md).
 
 set -euo pipefail
 

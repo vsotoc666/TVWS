@@ -7,7 +7,7 @@ IA/nucleo.py / IA/inferencia.py), reportando para cada uno:
 
     - potencia media dentro del canal (dB, relativo al nivel que reporta
       rtl_power -- no es una medida absoluta calibrada, la antena genérica
-      no está calibrada, ver IA/pipeline_dataset_v2.md)
+      no está calibrada, ver IA/protocolo_dataset_real.md)
     - margen sobre el piso de ruido global (percentil 10 de todo el barrido)
     - dispersión interna del canal (std de los bins dentro de su ancho)
     - candidato_ocupado: margen > umbral (default 7dB, ajustable)
