@@ -155,6 +155,14 @@ está documentado (`claudedocs/requisitos_pa_lna.md` §3.3), así que esta
 cifra de PSD media no garantiza ausencia de spectral regrowth fuera de
 canal; confirmar con analizador de espectro en cuanto haya hardware real.
 
+**Nota (09/11/2026), ancho ocupado:** el término de 17.3-17.8 dB corresponde
+a repartir la potencia en ~5.4-6 MHz. Con la tasa OFDM corregida (6.144
+MSPS, 5.532 MHz ocupados, `README.md` §5.1) da 17.4 dB, es decir
+~6.4 dBm/100 kHz: dentro del rango de arriba. La especificación anterior
+(7.68 MSPS) ocupaba 6.9 MHz y ponía ~0.46 MHz de señal por lado **fuera**
+del canal, lo que violaba también el Art. 10 (Problema 6). Detalle en
+`riesgos_arquitectura_transmision.md`, Problema 7.
+
 **Nota de consistencia:** este cálculo usa el EIRP/potencia de
 `README.md` §9.1, que a su vez cita `LINK_BUDGET/` como fuente de verdad
 — si esa cifra cambia, recalcular esta sección también.
@@ -166,7 +174,16 @@ con la potencia mínima necesaria para un enlace fiable.
 
 **Qué hace el proyecto:** ninguna capa del bloque cognitivo tiene lógica de
 ajuste dinámico de potencia TX (`README.md` §2.2) — el PA opera a ganancia
-fija (+27 dB). Esto es además la solución más directa al Problema 4: con TPC
+fija (+27 dB).
+
+**Avance (09/11/2026), solo el mecanismo:** el Formato D subtipo 01
+(`README.md` §7.4b) permite que el Gateway ordene al Cliente una atenuación
+de TX de 0-31 dB. El Formato C ahora reporta RSSI y SNR sin saturarse
+(`README.md` §7.3), así que hay con qué cerrar el lazo. Sigue abierta la
+**política** de TPC; la propuesta inicial es usar la mínima potencia que
+mantenga el SNR medido ≥ requisito de la modulación actual + margen de
+histéresis (`arquitectura_enlace_datos.md` §4.1). Con +25.5 dB de margen en
+16-QAM a 4 km, el TPC puede bajar bastante la potencia. Esto es además la solución más directa al Problema 4: con TPC
 real, bajar ~2-3 dB de potencia en el Gateway resolvería el exceso de PSD
 sin tocar hardware.
 
@@ -181,6 +198,14 @@ bandas de guarda digitales dentro del símbolo OFDM, que no atenúan
 armónicos ni productos de intermodulación generados por un PA de banda
 ancha 400-1000 MHz. Sin filtro físico es razonable esperar que no cumpla
 este límite; no hay dato en el repo que lo descarte ni que lo confirme.
+
+**Actualización (09/11/2026):** además, la especificación OFDM anterior
+ocupaba 6.9 MHz en un canal de 6 MHz, así que las propias subportadoras
+caían fuera del canal. Se corrigió a 5.532 MHz y se agregó una interfaz ×3
+(18.432 MSPS) con filtro de canal digital (`README.md` §5.1). Eso controla
+los lóbulos laterales del OFDM dentro de la banda que ve el SDR, pero no
+reemplaza al filtro analógico ni resuelve el recrecimiento del PA. La
+emisión fuera de canal sigue sin medir (prueba 4a-0 del brief de banco).
 
 ---
 

@@ -26,6 +26,11 @@
 > operar en TDD por software (ver `claudedocs/riesgos_arquitectura_transmision.md`,
 > "Problema 1"), así que el chip nunca transmite y recibe al mismo tiempo en
 > la práctica, aunque sea capaz de hacerlo.
+>
+> Nota (07/12/2026): "2×2 MIMO" tampoco significa cuatro cadenas
+> independientes. Los 2 RX comparten un oscilador local, los 2 TX comparten
+> otro, y hay límites de tasa y de USB. Ver `SPECS EQUIPOS/SDR_ENLACE`,
+> §"Restricciones de arquitectura".
 
 ## Specs confirmadas
 

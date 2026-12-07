@@ -56,7 +56,7 @@ sys.path.insert(0, IA_DIR)
 import rnf_web  # noqa: E402
 from analizar_barrido import construir_tabla_canales, leer_rtl_power_csv  # noqa: E402
 from etiquetar_rnf import _canal_a_posicion, cargar_rnf, leer_iq_uint8  # noqa: E402
-from nucleo import N_CANALES_MAX, PSD_LENGTH, iq_a_psd_normalizado  # noqa: E402
+from nucleo import N_CANALES_MAX_V2, PSD_LENGTH_V2, iq_a_psd_normalizado  # noqa: E402
 
 DATASET_REAL_DIR = os.path.join(IA_DIR, "dataset_real")
 CAPTURAS_DIR = os.environ.get("TVWS_CAPTURAS_DIR", os.path.expanduser("~/tvws_capturas"))
@@ -555,11 +555,11 @@ class RecolectorApp(tk.Tk):
                         self._cola.put(("captura_aviso", f"QA canal {canal}: disponible por RNF pero con energía detectada (¿interferencia?)"))
 
                 posicion_idx, indice_local = canal_a_posicion[canal]
-                etiquetas = np.full(N_CANALES_MAX, -1, dtype=np.float32)
+                etiquetas = np.full(N_CANALES_MAX_V2, -1, dtype=np.float32)
                 etiquetas[indice_local] = float(label)
 
                 iq = leer_iq_uint8(iq_path)
-                psd = iq_a_psd_normalizado(iq, n_fft=PSD_LENGTH)
+                psd = iq_a_psd_normalizado(iq, n_fft=PSD_LENGTH_V2)
 
                 nombre_salida = f"muestra_real_c{canal:02d}_{n_escritos:04d}.npz"
                 np.savez(

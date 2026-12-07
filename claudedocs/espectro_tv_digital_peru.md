@@ -405,12 +405,12 @@ Dos simplificaciones del generador pueden afectar el resultado:
 
 **En el proyecto:**
 
-- Quitar o bloquear el canal 52 (§7.1), revisando todo lo que asume 39 canales.
+- ~~Quitar o bloquear el canal 52 (§7.1)~~. Hecho en el modelo v3 de `IA/` (07/12/2026): canales 14-51. Las herramientas RTL-SDR de legado (formato v2) todavía lo incluyen.
 - Guardar en cada sesión de campo el PSD en dB sin normalizar y conservar algunos `.iq`.
 - Reentrenar con `--prob_ntsc` y guardar el modelo en otra carpeta, sin reemplazar
   `modelos/`. Fijar la proporción y validar con datos reales si aparece analógico UHF.
 - Probar la detección por prefijo cíclico (§7.4).
-- Revisar el ruido y la fuga del generador (§8.3).
+- ~~Revisar el ruido y la fuga del generador (§8.3)~~. Resuelto en el generador v3 (07/12/2026): simula I/Q y usa el mismo `calcular_psd`, y los hombros decaen al alejarse del canal.
 - Revisar la frase sobre la FCC (§6.5).
 
 **Fuentes por leer:**

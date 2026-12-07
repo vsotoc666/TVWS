@@ -5,7 +5,8 @@ Capa de Control In-Band para Radio Cognitiva TVWS.
 Implementa el empaquetado, inyección y extracción de bits de control
 en las subportadoras OFDM #254, #256 y #257.
 
-Diseño basado en el README Punto 7: 3 Formatos de Control y Contingencia Rendezvous.
+Diseño basado en el README Punto 7: 4 Formatos de Control (A-D; D agregado
+09/11/2026) y Contingencia Rendezvous.
 """
 
 import numpy as np
@@ -38,44 +39,141 @@ def crc16(data: bytes) -> int:
 
 class InbandPacketBuilder:
     """
-    Construye las palabras de 32 bits (words) para los 3 formatos del protocolo.
+    Construye las palabras de 32 bits (words) para los 4 formatos del protocolo.
     Estructura general: [Payload 16 bits] + [CRC-16 16 bits] = 32 bits.
     """
+
+    # Convenciones de los campos de canal y tiempo (corregidas 07/12/2026,
+    # README §7.1): Channel_ID = canal − 14 (0-37 para los canales 14-51 de la
+    # banda legal); t_hop en ciclos TDD de ~4.307 ms (máx. 255 ≈ 1.1 s). Antes
+    # el código enviaba el número de canal y el README decía "slots de 10 ms".
+    CANAL_BASE = 14
+    CANAL_MAX = 51
+    CICLO_TDD_MS = 4.307
+
+    @staticmethod
+    def canal_a_id(canal: int) -> int:
+        b = InbandPacketBuilder
+        if not b.CANAL_BASE <= canal <= b.CANAL_MAX:
+            raise ValueError(f"canal {canal} fuera de la banda TVWS legal (14-51)")
+        return canal - b.CANAL_BASE
+
+    @staticmethod
+    def id_a_canal(channel_id: int) -> int:
+        return channel_id + InbandPacketBuilder.CANAL_BASE
+
+    @staticmethod
+    def ms_a_ciclos(t_ms: float) -> int:
+        """Milisegundos -> ciclos TDD enteros (redondeo hacia arriba), validado a 8 bits."""
+        ciclos = int(np.ceil(t_ms / InbandPacketBuilder.CICLO_TDD_MS))
+        if not 0 <= ciclos <= 255:
+            raise ValueError("t_hop fuera de rango: 0-255 ciclos (~0-1.1 s)")
+        return ciclos
 
     @staticmethod
     def build_format_a(next_ch: int, t_hop: int) -> int:
         """
         Formato A: Salto Inmediato. (Flag 00)
         GW -> Cliente.
+        next_ch: Channel_ID (canal − 14, 0-37). t_hop: ciclos TDD hasta el salto.
+        Preferir build_format_a_canal, que valida y convierte.
         """
         payload = (0b00) | ((next_ch & 0x3F) << 2) | ((t_hop & 0xFF) << 8)
         crc = crc16(payload.to_bytes(2, 'big'))
         return payload | (crc << 16)
 
     @staticmethod
+    def build_format_a_canal(canal: int, t_hop_ciclos: int) -> int:
+        """Formato A a partir del número de canal (14-51) y ciclos TDD (0-255)."""
+        if not 0 <= t_hop_ciclos <= 255:
+            raise ValueError("t_hop fuera de rango: 0-255 ciclos")
+        b = InbandPacketBuilder
+        return b.build_format_a(b.canal_a_id(canal), t_hop_ciclos)
+
+    @staticmethod
     def build_format_b(rank: int, channel: int, mod: int, power: int, quiet: int) -> int:
         """
         Formato B: Actualización de Respaldo Proactiva. (Flag 01)
         GW -> Cliente. (Top-4 Targeted Rendezvous).
+        channel: Channel_ID (canal − 14), igual que en el Formato A.
+        quiet=1: el primer ciclo en el canal nuevo es una VS1 (README §7.2).
         """
         payload = (0b01) | ((rank & 0x3) << 2) | ((channel & 0x3F) << 4)
         payload |= ((mod & 0x3) << 10) | ((power & 0x1) << 12) | ((quiet & 0x1) << 13)
         crc = crc16(payload.to_bytes(2, 'big'))
         return payload | (crc << 16)
 
+    # Mapeo de telemetría del Formato C (corregido 09/11/2026, README §7.3).
+    # El mapeo anterior (RSSI -100..-68 dBm, SNR 0..31 dB) se saturaba en
+    # operación normal: a 4 km la PRx es -64..-68 dBm y el SNR térmico ~39 dB.
+    # Los códigos 0 y 31 son valores censurados (<= mínimo / >= máximo).
+    RSSI_MIN_DBM = -115.0
+    RSSI_PASO_DB = 3.0      # código 31 -> -22 dBm
+    SNR_MIN_DB = -3.0
+    SNR_PASO_DB = 1.5       # código 31 -> 43.5 dB
+
+    @staticmethod
+    def _cuantizar(valor: float, minimo: float, paso: float) -> int:
+        return int(min(31, max(0, round((valor - minimo) / paso))))
+
     @staticmethod
     def build_format_c(ack_type: int, rank_ack: int, rssi_dbm: float, snr_db: float) -> int:
         """
         Formato C: ACK y Métricas Uplink. (Flag 10)
         Cliente -> GW.
-        Mapea el RSSI de [-100, -68] dBm a [0, 31] enteros.
-        Mapea el SNR de [0, 31] dB a [0, 31] enteros.
+        RSSI (dBm, referido al conector de antena): código k = -115 + 3k.
+        SNR (dB, post-ecualización sobre pilotos del slot): código k = -3 + 1.5k.
         """
-        rssi_bits = int(max(0, min(31, rssi_dbm + 100)))
-        snr_bits = int(max(0, min(31, snr_db)))
-        
+        b = InbandPacketBuilder
+        rssi_bits = b._cuantizar(rssi_dbm, b.RSSI_MIN_DBM, b.RSSI_PASO_DB)
+        snr_bits = b._cuantizar(snr_db, b.SNR_MIN_DB, b.SNR_PASO_DB)
+
         payload = (0b10) | ((ack_type & 0x3) << 2) | ((rank_ack & 0x3) << 4)
         payload |= ((rssi_bits & 0x1F) << 6) | ((snr_bits & 0x1F) << 11)
+        crc = crc16(payload.to_bytes(2, 'big'))
+        return payload | (crc << 16)
+
+    @staticmethod
+    def decode_format_c_metricas(word: int) -> Tuple[float, float, bool, bool]:
+        """
+        Devuelve (rssi_dbm, snr_db, rssi_censurado, snr_censurado) de un
+        Formato C. "censurado" = el código está en un extremo (0 o 31), así
+        que el valor real puede estar más allá del reportado.
+        """
+        b = InbandPacketBuilder
+        payload = word & 0xFFFF
+        rssi_bits = (payload >> 6) & 0x1F
+        snr_bits = (payload >> 11) & 0x1F
+        rssi = b.RSSI_MIN_DBM + b.RSSI_PASO_DB * rssi_bits
+        snr = b.SNR_MIN_DB + b.SNR_PASO_DB * snr_bits
+        return rssi, snr, rssi_bits in (0, 31), snr_bits in (0, 31)
+
+    @staticmethod
+    def build_format_d_silencio(inicio_ciclos: int, duracion_ciclos: int) -> int:
+        """
+        Formato D, subtipo 00: Silencio programado (VS2). (Flag 11)
+        GW -> Cliente. Agregado 09/11/2026 (README §7.4b).
+        inicio: ciclos TDD hasta el silencio (0-31); duración: ciclos (1-127).
+        """
+        if not 0 <= inicio_ciclos <= 31 or not 1 <= duracion_ciclos <= 127:
+            raise ValueError("inicio 0-31 y duración 1-127 ciclos")
+        payload = (0b11) | (0b00 << 2) | ((inicio_ciclos & 0x1F) << 4)
+        payload |= ((duracion_ciclos & 0x7F) << 9)
+        crc = crc16(payload.to_bytes(2, 'big'))
+        return payload | (crc << 16)
+
+    @staticmethod
+    def build_format_d_ajuste_ul(mod: int, tasa_34: int, atenuacion_db: int) -> int:
+        """
+        Formato D, subtipo 01: Ajuste de enlace UL. (Flag 11)
+        GW -> Cliente. Agregado 09/11/2026 (README §7.4b).
+        mod: 0=BPSK, 1=QPSK, 2=16QAM; tasa_34: 0=1/2, 1=3/4;
+        atenuacion_db: atenuación de la ganancia TX del Cliente (0-31 dB).
+        """
+        if mod not in (0, 1, 2) or tasa_34 not in (0, 1) or not 0 <= atenuacion_db <= 31:
+            raise ValueError("mod 0-2, tasa_34 0/1, atenuación 0-31 dB")
+        payload = (0b11) | (0b01 << 2) | ((mod & 0x3) << 4) | ((tasa_34 & 0x1) << 6)
+        payload |= ((atenuacion_db & 0x1F) << 7)  # bits 12-15 reservados (0)
         crc = crc16(payload.to_bytes(2, 'big'))
         return payload | (crc << 16)
 

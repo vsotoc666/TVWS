@@ -67,7 +67,11 @@ class EntornoParams:
     perdida_extra_db: float = 0.0                  # Margen libre: lluvia, desalineación de antena, polarización, o para
                                                     # modelar el ~5-6 dB de colchón no trazable que tenía el Downlink
                                                     # original antes de esta calculadora (ver claudedocs si se investiga)
-    ancho_banda_mhz: float = 6.0                   # Ancho de canal TVWS estándar (README §5.1)
+    ancho_banda_mhz: float = 6.0                   # Ancho de canal TVWS estándar (README §5.1). Supuesto conservador
+                                                    # del ancho de ruido: con la tasa OFDM corregida (09/11/2026,
+                                                    # 6.144 MSPS) la señal ocupa 5.532 MHz, lo que daría +0.35 dB de
+                                                    # margen. Se mantiene 6.0 a propósito para no mover las cifras
+                                                    # canónicas por una diferencia a favor.
     separacion_mastil_m: float = 1.5               # Separación TX/RX en el mismo mástil (claudedocs/presupuesto_enlace_sin_filtro.xlsx)
     margen_disenio_autointerferencia_db: float = 10.0  # Colchón de SNR exigido sobre la sensibilidad al evaluar autointerferencia (xlsx)
 

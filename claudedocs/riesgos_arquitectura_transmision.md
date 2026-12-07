@@ -152,8 +152,12 @@ de funcionar:
    conmutar TX on/off (a medir — se espera bastante menor que los 10 ms
    ya usados como guarda de salto de canal, porque ahí la guarda es por
    retuning de PLL, no por apagar/encender potencia).
-5. RX2 (sensado, discone del Gateway) sigue operando en paralelo, sin
-   relación con este esquema — no comparte antena ni cadena con TX1/RX1.
+5. ~~RX2 (sensado, discone del Gateway) sigue operando en paralelo, sin
+   relación con este esquema — no comparte antena ni cadena con TX1/RX1.~~
+   **Corregido (09/11/2026):** RX2 no comparte antena con RX1, pero sí
+   comparte su oscilador local y su reloj de muestreo (mismo AD9361), así
+   que no puede barrer en paralelo. El sensado pasa a hacerse en ventanas
+   de silencio — ver Problema 6.
 
 **Sincronización entre nodos (sin canal fuera de banda):** sin LoRa ni
 control OOB (ver `CLAUDE.md`), la sincronización de slots se resuelve con
@@ -470,7 +474,8 @@ un slot de 20 símbolos a la modulación activa — si un payload lo excede
 tabla de símbolos-por-modo y propuesta de cambio de header en
 `claudedocs/arquitectura_enlace_datos.md` §2.4 — no se duplica aquí.
 Beneficio de paso: acota el peor caso de bloqueo del canal de control
-in-band a un slot (~1.78 ms) en vez de los ~4.5-5.7 ms de un frame
+in-band a un slot (~2.08 ms con la tasa corregida del Problema 7; antes
+se citaba ~1.78 ms) en vez de los ~4.5-5.7 ms de un frame
 monolítico grande.
 
 **✅ Implementado (04/09/2026)** — detalle completo en
@@ -478,8 +483,351 @@ monolítico grande.
 
 ---
 
+## Reformulación del 09/11/2026: cuatro hallazgos que cambian la arquitectura
+
+Al revisar el proyecto entero aparecieron cuatro errores de especificación,
+confirmados por el equipo el 09/11/2026. Ninguno invalida las pruebas de
+software de las Fases 1-3, porque la cadena de pruebas trabaja por índices
+de FFT y no usa la tasa de muestreo. Sí cambian cómo se sensa, la tasa del
+OFDM, la telemetría y la lógica de decisión. Esta sección registra el
+análisis y la decisión. La especificación resultante vive en los docs
+canónicos: `arquitectura_enlace_datos.md` (framing, ventanas de silencio,
+modulación, métricas), `README.md` §5/§7 (OFDM y formatos de control) y
+`arquitectura_transmision_datos.md` (capas de software).
+
+Las cifras de enlace salen de `LINK_BUDGET/core.py` con sus valores por
+defecto (4 km, LOS, 600 MHz): EIRP +28.8 dBm, PRx −66.2 dBm, NF de sistema
+0.94 dB.
+
+### Problema 6 (🔴): RX1 y RX2 comparten oscilador local, así que el barrido "en paralelo" no es posible
+
+**Qué decía el diseño.** RX2 (discone) barría 5 posiciones de 56 MHz cada
+100-200 ms, en paralelo e independiente de TX1/RX1 (`README.md` §2.2,
+§3.3, §4.1, §6.4; punto 5 del Problema 1 de este doc; prueba 4a-7 del brief
+de banco cableado).
+
+**Hechos** (registrados como características del hardware en `SPECS EQUIPOS/SDR_ENLACE`, §"Restricciones de arquitectura").
+
+- El AD9361 tiene un sintetizador para recepción, compartido por RX1 y
+  RX2, y otro para transmisión, compartido por TX1 y TX2. La documentación
+  de libbladeRF lo dice explícitamente: en un bladeRF Micro, sintonizar
+  RX(0) cambia también RX(1)
+  ([notas de versión de libbladeRF](https://nuand.com/libbladeRF-doc/v1.7.2/relnotes_2_0.html)).
+- Hay un solo PLL de banda base (BBPLL). Según reportes en el foro de
+  Nuand, RX y TX muestrean a la última tasa configurada
+  ([foro Nuand](https://nuand.com/forums/viewtopic.php?p=17978)). Esto no
+  está en documentación oficial; se confirma en banco.
+- Dos canales RX a 61.44 MSPS suman 122 Msps. libbladeRF advierte que eso
+  supera el máximo recomendado de 80 Msps y que puede perder muestras.
+
+**Consecuencias.**
+
+1. Cada paso del barrido de RX2 saca a RX1 del canal de datos. El Gateway
+   perdería el uplink durante el barrido.
+2. Capturar 56 MHz por RX2 obliga a RX1 (y probablemente a TX) a muestrear
+   a ≥56 MSPS, y con ambos RX activos se excede el USB.
+3. Aunque el LO no fuera compartido, sensar durante el slot DL propio no
+   sirve: la discone recibe el PA del propio Gateway (ver Problema 6b).
+4. El diseño tampoco podía detectar un primario que aparece en el canal
+   activo mientras se transmite. Esto ya era cierto antes y no estaba
+   tratado.
+
+**Alternativas evaluadas.**
+
+| Opción | Veredicto |
+|---|---|
+| A. Cambiar la tasa de muestreo para cada barrido | Descartada como base. Reconfigura el BBPLL y los filtros, cambia también la tasa de TX y obliga a reiniciar el stream. Su duración no se conoce y probablemente es de decenas de ms |
+| B. Ambos RX a 61.44 MSPS fijos | Descartada. Supera el USB recomendado y no resuelve el LO compartido |
+| C. Segundo receptor dedicado al sensado | Resuelve todo, pero hay que comprar otro SDR de ≥20 MHz. El RTL-SDR disponible solo ve 2.4 MHz. Queda como plan B si las mediciones de la opción D no cierran |
+| **D. Usar el LO compartido a favor: sensado por niveles en ventanas de silencio** | **Elegida** |
+
+**Decisión propuesta (opción D).**
+
+- **Tasa de interfaz única y fija de 18.432 MSPS** en TX y en ambos RX, en
+  los dos nodos. Es 3 veces la tasa OFDM corregida del Problema 7. No se
+  cambia la tasa durante la operación. Carga USB del Gateway: 2 × 18.432
+  (RX) + 18.432 (TX) ≈ 55 Msps, bajo el límite de 80.
+- **RX2 entrega muestras siempre, con el mismo LO que RX1.** El LO
+  compartido deja de ser un obstáculo: cuando el Gateway recibe datos, RX2
+  ya está mirando el canal activo.
+- **Nivel 1, canal activo, sin re-sintonía (VS1).** El Gateway omite un
+  slot DL. Por la regla nueva de MAC (abajo), el Cliente tampoco transmite
+  en el slot UL siguiente. Resultado: un ciclo de silencio de 4.31 ms, con
+  ~4.17 ms útiles (~76 800 muestras). A 18.432 MSPS, RX2 ve el canal activo
+  completo y parte de los dos vecinos. Período inicial: 150 ms (~35
+  ciclos), lo que cuesta ~2.9 % del tiempo de enlace.
+- **Niveles 2 y 3, otros canales, con re-sintonía (VS2).** El Gateway
+  anuncia la ventana con el Formato D (abajo) y, durante ella, repite
+  re-sintonía + captura de 1 ms (dos canales por captura), y al final
+  vuelve al canal de datos. Duración ≈ n_capturas × (T_retune + 1 ms) +
+  T_retune.
+  - Nivel 2: lista de respaldo Top 4 y vecinos, cada ~1-2 s.
+  - Nivel 3: banda completa, 19 capturas para los canales 14-51, repartidas
+    en varias VS2, cada ~10-30 s.
+  - La baja frecuencia está justificada: los primarios de TV son casi
+    estáticos (`espectro_tv_digital_peru.md`) y la autorización legal viene
+    de la base de datos con refresco de 24 h (Art. 17-18), no del sensado.
+  - Cada captura se centra en el borde entre dos canales, así que la fuga
+    DC del receptor cae en el hueco entre canales.
+- **Regla nueva de MAC: "UL solo tras DL".** El Cliente transmite en un
+  slot UL solo si recibió el preámbulo del slot DL inmediatamente anterior.
+  Así VS1 sale gratis, y el Cliente nunca transmite si el Gateway no está
+  activo.
+- **Timeout del Cliente.** Declara caída del enlace solo después de N
+  ciclos sin DL que no estén cubiertos por una VS anunciada, con N ≥ 12
+  (~52 ms, más largo que una VS1). El peor caso de reconexión pasa a ser
+  ~52 ms de detección + 80 ms de recorrido de la lista ≈ 132 ms. Antes se
+  citaban 80 ms, sin contar la detección.
+- **Formato D (Flag_Type 11, el único libre).** Subtipo 00: silencio
+  programado (inicio y duración en ciclos). Subtipo 01: ajuste del enlace
+  UL (Problema 9). Especificación en `README.md` §7.
+- **Latencia de evacuación.** ≈ 150 ms (período VS1) + ~47 ms (pre-anuncio
+  de 20 repeticiones del Formato A) + ≤4.3 ms (espera de slot) + 10 ms
+  (guarda de salto) ≈ 212 ms. Cumple el objetivo de <300 ms.
+- **Extensión posible, no especificada.** Durante una VS1, el Cliente
+  también podría medir su canal activo con RX1 y reportarlo, lo que
+  detectaría un primario cercano al Cliente que el Gateway no ve. No
+  requiere hardware nuevo.
+- **Impacto en `IA/`.** El modelo deja de recibir sub-bandas de 56 MHz. Su
+  nueva entrada es una captura de 18.432 MHz: dos canales completos más
+  los bordes de los vecinos. Hay que rediseñar el generador sintético,
+  `POSICIONES_BARRIDO` (19 posiciones) y los kernels, y reentrenar. El
+  código actual queda como línea base del pipeline. El dataset real de
+  este formato hay que capturarlo con el bladeRF, porque el RTL-SDR solo
+  ve 2.4 MHz. Detalle en `IA/README.md`.
+
+**Qué falta medir.** Bloquea la implementación de VS2, no la de VS1.
+
+1. T_retune: tiempo de re-sintonía del LO de RX vía libbladeRF, con y sin
+   perfiles de sintonía rápida.
+2. Si RX y TX comparten tasa de muestreo.
+3. Que 55 Msps por USB no pierdan muestras, tanto en el Gateway como en el
+   Orange Pi 5 (que solo usa TX + RX1, ~37 Msps).
+4. Tiempo de re-sincronización del enlace al terminar una VS.
+5. Costo de CPU de interpolar y diezmar ×3 en el Orange Pi 5.
+
+### Problema 6b (🔴, derivado del 6): el front-end RX propio recibe el PA propio en cada slot DL
+
+Con TDD sin conmutador, los receptores de cada nodo siguen conectados a
+sus antenas mientras el PA del mismo nodo transmite. El Problema 1 solo
+analizó la fuga con el TX apagado, no este caso.
+
+| Dato | Valor | Fuente |
+|---|---|---|
+| Potencia del PA (promedio / pico) | +24.5 / +33 dBm (+23.8 / +32.3 en el conector de antena) | `LINK_BUDGET/`, `SPECS EQUIPOS/PA.md` |
+| Aislamiento entre antenas del mismo mástil | 30-50 dB (estimación de este doc, Problema 1) | Sin medir |
+| LaNA: entrada máxima / OP1dB | 0 dBm / ~+18 dBm | `SPECS EQUIPOS/LNA.md` |
+| AD9361: entrada RX máxima | +2.5 dBm pico | `SPECS EQUIPOS/SDR_ENLACE` |
+
+[cálculo] Nivel en la entrada del SDR (LNA de +20 dB, ~1 dB de cables
+después del LNA):
+
+| Aislamiento | Entrada LNA (prom. / pico) | Entrada SDR (prom. / pico) |
+|---|---|---|
+| 30 dB | −6 / +1 dBm | +13 / +19 dBm |
+| 40 dB | −16 / −9 dBm | +3 / +10 dBm |
+| 50 dB | −26 / −19 dBm | −7 / 0 dBm |
+| 60 dB | −36 / −29 dBm | −17 / −10 dBm |
+
+Para no superar el máximo del AD9361 con 3 dB de margen hace falta un
+aislamiento de **≥ ~52 dB**. Para proteger la entrada del LaNA basta con
+**≥ ~35 dB**. Con la estimación actual (30-50 dB), ninguno de los dos está
+garantizado. Afecta a RX1 (LPDA) y RX2 (discone) en el Gateway, y a RX1 en
+el Cliente, porque ambos nodos tienen PA.
+
+Lo mismo pasa en pruebas a corta distancia. En la prueba "misma azotea"
+(~30 m), la PRx es de −21.6 dBm: unos −2.6 dBm promedio en el SDR, con
+picos por encima de +2.5 dBm. Nunca deben correrse con el PA a potencia
+nominal.
+
+**Mitigación propuesta, de menor a mayor costo** (detalle de montaje en
+`estructura_fisica_instalacion.md` §2.1):
+
+1. **Polarización cruzada DL/UL.** Por ejemplo, TX del Gateway y RX del
+   Cliente en horizontal; TX del Cliente y RX del Gateway en vertical. Cada
+   sentido del enlace sigue copolarizado de punta a punta, pero en cada
+   nodo el TX y el RX quedan cruzados. Típico: 15-25 dB extra con LPDA, a
+   medir. No ayuda a la discone, cuya polarización no está documentada.
+2. **Separación vertical ≥2 m** entre la antena TX y las antenas RX, con la
+   discone en el punto más alto. Como orientación, la fórmula de separación
+   vertical da ~52 dB a 2 m y 600 MHz.
+3. **Medir el acoplamiento en sitio antes de conectar LNA y SDR**, con el
+   PA apagado o a baja potencia.
+4. Si el aislamiento medido queda bajo 52 dB: agregar protección
+   (limitador o atenuador fijo entre LNA y SDR), evaluando cuánto empeora
+   el NF.
+
+**Bloquea:** conectar antenas con el PA activo (despliegue de campo). No
+afecta a la Fase 4a por cable, que no usa PA y ya tiene la regla de nunca
+dejar el atenuador en 0 dB.
+
+### Problema 7 (🔴): los parámetros OFDM no caben en el canal de 6 MHz
+
+**Qué decía el diseño.** 7.68 MSPS, FFT de 512, subportadoras activas en
+los índices 26-486 (461 bins), símbolo de ~89 µs y CP de ~56 µs
+(`README.md` §5.1).
+
+**[cálculo] Lo que daban esos números.**
+
+- Separación de 15 kHz, así que lo ocupado es 461 × 15 kHz = **6.915 MHz**.
+  Eso deja 0.46 MHz fuera del canal por cada lado, justo encima de las
+  portadoras del ISDB-Tb vecino, cuya meseta empieza 0.357 MHz sobre el
+  borde inferior del canal (`espectro_tv_digital_peru.md` §3.1).
+- El Art. 10 limita la emisión fuera de canal a −42.8 dBm/100 kHz, y el
+  diseño ponía ahí ~6 dBm/100 kHz: unos 49 dB por encima del límite.
+- Además, el símbolo real era de 83.3 µs (no 89) y el CP de 16.7 µs
+  (no 56).
+- La tabla de throughput vieja (BPSK 1/2 ≈ 1.9 Mbps) no correspondía a
+  7.68 MSPS, que habría dado ~2.4 Mbps. En cambio, era coherente con un
+  símbolo de ~104 µs.
+
+**Alternativas evaluadas.**
+
+| Opción | Veredicto |
+|---|---|
+| A. Mantener 7.68 MSPS y ensanchar las guardas hasta ≤373 bins | Descartada. Pierde ~19 % de subportadoras y obliga a rehacer el pool de pilotos, los índices de datos, las constantes de las Pruebas 10, 11 y 14 y el umbral de fragmentación |
+| **B. Bajar la tasa OFDM a 6.144 MSPS y mantener FFT 512 y todos los índices** | **Elegida** |
+
+**Decisión (opción B).**
+
+| Parámetro | Nuevo valor [cálculo] |
+|---|---|
+| Separación entre subportadoras | 12 kHz |
+| Ancho ocupado | 5.532 MHz, con 0.234 MHz de guarda por lado. Similar a la meseta del ISDB-Tb (5.572 MHz) |
+| Símbolo / parte útil / CP | 104.17 µs / 83.33 µs / 20.83 µs |
+| Slot de 20 símbolos | 2.083 ms |
+| Ciclo TDD (guarda 2 × 70 µs) | 4.307 ms, con 96.7 % de eficiencia |
+| CFO máximo (±1 ppm por nodo, 698 MHz) | 1.4 kHz ≈ 0.12 de la separación. Schmidl-Cox lo corrige como fraccional |
+
+- Ningún código de `TRANSMISION/pruebas/` usa la tasa de muestreo; todo se
+  maneja por índices. Las 15 pruebas siguen valiendo tal cual, y el umbral
+  de fragmentación (medido en símbolos) no cambia.
+- **Contención espectral (Art. 10).** Corregir la tasa no alcanza. Los
+  lóbulos laterales del OFDM sin ventana decaen lento, y el PA agrega
+  recrecimiento espectral (Problema 6 de `cumplimiento_normativo_tvws.md`).
+  Propuesta:
+  - Interfaz ×3 (18.432 MSPS, la misma del Problema 6), con interpolación
+    y filtro de canal (o ventana WOLA) en el host de ambos nodos.
+  - Medir la emisión fuera de canal en banco.
+  - El filtro analógico y el ACLR del PA siguen abiertos.
+  - El ×3 deja además lugar para una predistorsión futura: el recrecimiento
+    de tercer orden ocupa ~16.6 MHz, menos que 18.4 MHz.
+- **Link budget.** El ancho de ruido real baja a 5.53 MHz, lo que da
+  +0.35 dB de margen. `LINK_BUDGET/` mantiene 6 MHz como supuesto
+  conservador, así que las cifras canónicas no cambian.
+- **Densidad espectral legal.** 23.8 dBm − 10·log10(5.532 MHz / 100 kHz) ≈
+  6.4 dBm/100 kHz, dentro del rango ya documentado en
+  `cumplimiento_normativo_tvws.md` (Problema 4).
+
+### Problema 8 (🟠): la telemetría del Formato C se satura en operación normal
+
+**Qué decía el diseño.** `RSSI_rx`: 5 bits, de −100 a −68 dBm en pasos de
+1 dB (33 valores para 32 códigos). `SNR_rx`: 5 bits, de 0 a 31 dB. No se
+definía cómo se mide el SNR (hueco 3 de `arquitectura_transmision_datos.md`).
+
+**[cálculo] Valores reales esperados.**
+
+| Escenario | PRx | Efecto en el campo |
+|---|---|---|
+| 4 km a 470 / 600 / 698 MHz | −64.1 / −66.2 / −67.6 dBm | RSSI clavada en el máximo en casi toda la banda |
+| SNR térmico a 4 km (piso de ruido −105.3 dBm) | — | ~39 dB, por encima del tope de 31 |
+| Banco de la Fase 4a con margen 0 dB | ~−100.8 dBm | En el piso del rango |
+| Prueba "misma azotea" | ~−22 dBm | Fuera del rango por arriba |
+
+Con este mapeo, el Gateway no podría distinguir el enlace nominal a 4 km de
+uno a 30 m. El control de potencia (Art. 11), la modulación adaptativa y
+cualquier análisis posterior trabajarían con valores recortados.
+
+**Decisión.**
+
+- Se mantiene la distribución de bits del Formato C y se cambia solo el
+  mapeo:
+  - `RSSI_rx`: pasos de 3 dB. Código k = −115 + 3k dBm, es decir, de ≤−115
+    a ≥−22 dBm.
+  - `SNR_rx`: pasos de 1.5 dB. Código k = −3 + 1.5k dB, es decir, de ≤−3 a
+    ≥43.5 dB.
+  - Los códigos 0 y 31 son valores censurados (≤ o ≥), no lecturas exactas.
+    Quien los consuma debe tratarlos así.
+- **Definición del SNR.** Se mide después de la ecualización, sobre los
+  pilotos del slot recibido: SNR = 1 / mean(|ŷ_p − p|²), donde p = ±1 es el
+  piloto conocido e ŷ_p el piloto ecualizado. Son ~1150 pilotos por slot,
+  suficientes para un estimador estable.
+- **Definición de la RSSI.** Potencia referida al conector de antena.
+  Requiere calibrar la ganancia RX en banco con una señal de nivel
+  conocido.
+- **Quién mide qué.** El Gateway mide el SNR del UL localmente, lo que
+  llena `snr_actual_db` para esa dirección. El SNR del DL llega en el
+  Formato C.
+- La resolución de 1.5 dB alcanza, porque los umbrales entre modos de
+  modulación están separados 3-6 dB.
+- Código actualizado en `SDR/inband_control.py`.
+
+### Problema 9 (🟠): "la CNN predice degradación" no tiene implementación, la modulación adaptativa dependía del margen de la CNN y la modulación no se señaliza
+
+**Qué decía el diseño.**
+
+- `README.md` §7.1: el Formato A "se usa cuando la CNN predice degradación
+  gradual".
+- `arquitectura_enlace_datos.md` §4.1: la modulación adaptativa depende de
+  `margen_db` de la CNN.
+- La Capa 4 tiene un "umbral de degradación" sin fuente de datos.
+
+**Por qué no funciona.**
+
+- La CNN clasifica una PSD por vez y no tiene memoria, así que no predice
+  nada.
+- `margen_db` estima la holgura de un canal candidato en la antena de
+  sensado del Gateway. No es el SNR del enlace en el receptor del Cliente.
+- En el código de pruebas, el receptor conoce de antemano la modulación y
+  el largo del frame (`rx_chain.py` solo demodula BPSK y recibe
+  `n_bytes_frame_mac` como parámetro). El campo `mod_scheme` viaja dentro
+  del payload modulado, así que con modulación adaptativa real el receptor
+  no tendría cómo saber qué modulación le llega.
+
+**Decisión.**
+
+- **Disparadores explícitos del `CognitiveEngine`:**
+
+  | # | Evento | Acción |
+  |---|---|---|
+  | D1 | Primario detectado en el canal activo durante una VS1 | Formato A inmediato hacia el Top 1, sin esperar confirmación (por la asimetría de costos) |
+  | D2 | Degradación medida del enlace: promedio móvil exponencial (EWMA) del SNR, local para UL y vía Formato C para DL | Primero bajar la modulación. Si ya está en BPSK 1/2 y el SNR promediado sigue bajo el umbral de BPSK + 3 dB durante ≥1 s, Formato A planificado hacia el Top 1 |
+  | D3 | La consulta a la base de datos o al RNF (Art. 18, al menos cada 24 h) retira el canal activo | Formato A planificado |
+  | D4 | Caída abrupta: N ciclos sin preámbulo fuera de una VS | Targeted Rendezvous, sin cambios |
+
+- **Modulación adaptativa con SNR medido e histéresis.** Valores
+  iniciales, a calibrar con las curvas de BER del banco:
+  - Requisitos de SNR tomados de `LINK_BUDGET/`: BPSK 4.5, QPSK 7.5 y
+    16-QAM 13.5 dB. No distinguen tasa 1/2 de 3/4.
+  - Subir de modo si el SNR promediado ≥ requisito del modo siguiente +
+    6 dB durante 1 s.
+  - Bajar de modo si el SNR promediado < requisito del modo actual + 3 dB.
+  - `margen_db` de la CNN queda solo para ordenar canales candidatos y
+    elegir el `Mod_Scheme` de aterrizaje del Formato B.
+- **Señalización.**
+  - DL: una cabecera PHY fija en BPSK 1/2 en el primer símbolo de datos de
+    cada slot, con modulación, tasa, longitud y CRC (el mismo patrón que el
+    campo SIGNAL de 802.11). Hoy no existe y las pruebas la reemplazan con
+    datos conocidos de antemano. Pendiente de implementar.
+  - UL: Formato D subtipo 01, del Gateway al Cliente, con modulación, tasa
+    y atenuación de TX. Además le da al control de potencia del Art. 11 un
+    mecanismo en el UL. En el DL, el Gateway aplica el control de potencia
+    localmente.
+- Un predictor con IA queda como trabajo futuro, solo si los datos de campo
+  muestran degradaciones lentas que el promedio móvil no anticipa a
+  tiempo.
+
+---
+
 ## Prioridad sugerida para quien retome esto
 
+0. **Reformulación del 09/11/2026 (Problemas 6-9)**: va antes que todo lo
+   demás, porque cambia la tasa, el sensado y la lógica de decisión sobre
+   las que se apoyan las Fases 4-5.
+   - Primeras mediciones de banco: T_retune, tasa compartida entre RX y TX,
+     USB a 55 Msps y emisión fuera de canal a 18.432 MSPS.
+   - Antes de conectar antenas con PA: medir el acoplamiento TX→RX
+     (Problema 6b).
 1. **Problema 1 (full-duplex)** — el de mayor impacto. **Decisión tomada
    (26/07/2026):** se descarta full-duplex real co-canal; se adopta TDD
    por software (ver "Solución recomendada" arriba) — sin switch RF ni

@@ -6,3 +6,5 @@ __pycache__/
 *$py.class
 # Salida del smoke test (entrenamiento.py --modo test), regenerable
 IA/modelos_test/
+# Dataset sintético v3, regenerable con generar_dataset_sintetico.py (semilla 42)
+IA/dataset_v3/

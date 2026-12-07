@@ -9,6 +9,13 @@
 > `nucleo.py`/`inferencia.py`/`entrenamiento.py`, el módulo actual — el
 > archivo `spectral_sense.py` que este doc citaba originalmente ya no
 > existe, fue dividido (ver `CLAUDE.md`, "Module split").
+>
+> **Aviso (07/12/2026):** este pipeline produce el formato v2 (PSD de 512
+> puntos normalizada por percentiles, capturas RTL-SDR de 2.4 MHz). El modelo
+> v3 usa capturas de 18.432 MHz del bladeRF en dB sobre un piso calibrado, así
+> que este pipeline queda para QA de ocupación contra el RNF, no para entrenar.
+> Los snippets que usan `iq_a_psd_normalizado`/`POSICIONES_BARRIDO` refieren al
+> legado v2 (`nucleo.py`, sufijo `_V2`). Formato v3 en `IA/README.md`.
 
 ---
 

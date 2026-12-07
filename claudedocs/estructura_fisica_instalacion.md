@@ -126,18 +126,53 @@ adicional (§5):
 (WA5VJB) nunca confirmó; usar la hoja técnica real, no el spec de compra,
 para cualquier cálculo.
 
-### 2.1 Separación entre antenas en el mismo mástil (abierto, no cuantificado)
+### 2.1 Separación entre antenas en el mismo mástil (requisito fijado el 09/11/2026, falta medir)
 
-`claudedocs/riesgos_arquitectura_transmision.md` solo dice que las cadenas
-TX/RX necesitan "separación física/angular adecuada" sin dar una cifra en
-metros. Con TDD por software (no full-duplex real) el requisito de
-aislamiento es menos duro que los 90-110 dB que exigiría un full-duplex
-simultáneo, pero sigue siendo relevante para evitar que el front-end de
-recepción se sature durante el instante de conmutación TX→RX. **No hay
-todavía un número de diseño** — pendiente de definir antes de fijar las
-abrazaderas. Recomendación práctica mientras no se mida: separar TX y RX
-al menos ~0.5–1 m verticalmente en el mástil (varias longitudes de onda a
-600 MHz, λ≈0.5 m) y evitar apuntarlas una contra el otro en el mismo eje.
+**Por qué importa.** Con TDD sin conmutador, los receptores de cada nodo
+siguen conectados a sus antenas mientras el PA del mismo nodo transmite en
+el slot DL. No es solo saturación en la conmutación: es una exposición
+continua del front-end. Análisis completo en
+`claudedocs/riesgos_arquitectura_transmision.md`, Problema 6b.
+
+**Requisito.** El aislamiento entre la antena TX y cada antena RX del
+mismo nodo (LPDA RX en ambos nodos, discone en el Gateway) debe ser
+**≥ ~52 dB**.
+
+- Con eso, el pico del PA (+32.3 dBm en el conector de antena), amplificado
+  por el LaNA (+20 dB), llega al AD9361 con menos de su máximo de +2.5 dBm
+  de pico, con 3 dB de margen.
+- Para proteger solo la entrada del LaNA (máximo 0 dBm) bastan ≥ ~35 dB.
+- La estimación previa de 30-50 dB por separación física no garantiza
+  ninguno de los dos.
+
+**Cómo llegar a 52 dB, de menor a mayor costo:**
+
+1. **Polarización cruzada DL/UL.** Por ejemplo: TX del Gateway y RX del
+   Cliente en polarización horizontal; TX del Cliente y RX del Gateway en
+   vertical. Cada sentido del enlace queda copolarizado de punta a punta (no
+   cambia el link budget si se alinean bien), y en cada nodo el TX y el RX
+   quedan cruzados. Con LPDA se suelen obtener 15-25 dB extra, a medir. No
+   requiere comprar nada, solo rotar las antenas 90°.
+2. **Separación vertical ≥2 m** entre la antena TX y las antenas RX, sin
+   apuntarlas en el mismo eje. Como orientación, la fórmula de separación
+   vertical da ~52 dB a 2 m y 600 MHz (λ ≈ 0.5 m); a 0.5-1 m da bastante
+   menos. La recomendación anterior de 0.5-1 m queda reemplazada.
+3. **Discone en el punto más alto del mástil**, por encima de las LPDA. La
+   polarización cruzada no la protege, porque su polarización no está
+   documentada (§7, ítem 6).
+4. **Medir antes de conectar** (ítem 11 de §7). Inyectar una señal de
+   prueba en la antena TX con el PA apagado o con el bladeRF a baja
+   ganancia, y medir lo que llega a cada antena RX con un SDR protegido por
+   atenuación. Recién con el aislamiento medido se conectan el LNA y el
+   bladeRF y se sube la potencia en pasos.
+5. **Si el aislamiento medido queda bajo 52 dB:** agregar protección entre
+   el LNA y el SDR (limitador, o atenuador fijo evaluando cuánto empeora el
+   NF). La elección depende de cuánto falte.
+
+**Pruebas a corta distancia** (por ejemplo, ambos nodos en la misma
+azotea): a ~30 m la señal del otro nodo llega a ~−22 dBm, lo que ya pone
+la entrada del SDR cerca de su máximo. Nunca correrlas con el PA a
+potencia nominal.
 
 ---
 
@@ -227,7 +262,7 @@ en el tope del mástil — el LNA Nooelec ya viene encapsulado (`SPECS EQUIPOS/L
 "Construcción mecánica: Módulo encapsulado", 80×30×20mm) — verificar que
 ese encapsulado es apto para exterior por la duración de la prueba.
 
-### 3.3 RX2 — Sensado espectral (independiente, solo Gateway)
+### 3.3 RX2 — Sensado espectral (antena y cadena propias, solo Gateway; comparte LO y tasa con RX1, ver `SPECS EQUIPOS/SDR_ENLACE`)
 
 ```
 Discone Tram 1411 (SO-239) — ⚠ montaje: la abrazadera de la discone
@@ -242,8 +277,9 @@ LNA de sensado (mismo modelo Nooelec LaNA) — en el tope del mástil,
   │
 LMR-400 (longitud según distancia real)
   ▼
-bladeRF RX2
-  → Barrido continuo 470–698 MHz → CNN cada 100–200 ms
+bladeRF RX2 (mismo oscilador local y tasa que RX1)
+  → Sensado en ventanas de silencio, no barrido continuo (`README.md` §2.2,
+    Capa 2; corregido 09/11/2026) → CNN
 ```
 
 ---
@@ -415,6 +451,7 @@ quiere confirmar sin depender solo de la calibración de ganancia del SDR.
 | 8 | Carcasa de intemperie del LNA en tope de mástil | El LNA ya viene "encapsulado" (`SPECS EQUIPOS/LNA.md`) | Confirmar que ese encapsulado es apto para exterior por la duración de la prueba |
 | 9 | Asignación de los 2 gabinetes IP65 | Comprados x2 | `README.md` solo asigna gabinete al Cliente explícitamente — confirmar si el segundo es repuesto o tiene otro uso |
 | 10 | Consumo del bladeRF y de la Orange Pi 5 | No cubierto por `SPECS EQUIPOS/` | Necesario para cerrar el cálculo de §6.2 |
+| 11 | Aislamiento TX→RX medido en cada nodo (agregado 09/11/2026) | Sin medir; se requieren ≥ ~52 dB (§2.1) | Medir en sitio antes de conectar LNA y bladeRF con el PA activo; si no alcanza, polarización cruzada, más separación o protección entre LNA y SDR |
 
 ---
 

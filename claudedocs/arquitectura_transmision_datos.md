@@ -57,7 +57,7 @@ Es una **laptop de desarrollo**, no el hardware de campo — pero al ser tambié
 
 GNU Radio tiene dos mecanismos de conexión entre bloques que **no deben mezclarse**:
 
-- **Puertos de flujo (streaming)**: continuos, con deadline real de símbolo OFDM (~89 µs). Únicamente la ruta RX1/TX1 (datos) y su paso por Control In-Band usan esto.
+- **Puertos de flujo (streaming)**: continuos, con deadline real de símbolo OFDM (~104 µs a 6.144 MSPS). Únicamente la ruta RX1/TX1 (datos) y su paso por Control In-Band usan esto.
 - **Puertos de mensajes (PMT, asíncronos)**: todo lo demás — retuning de sensado, cálculo de PSD, inferencia CNN, decisión cognitiva, orden de salto. Sin deadline de símbolo. El cómputo pesado (NumPy, CRC-16, ONNX Runtime) debe vivir aquí, **nunca** dentro de un `work()` de streaming.
 
 Error de diseño ya corregido una vez: tratar las capas 1-4 como hilos Python con `queue.Queue` y la capa 5 como `gr.sync_block` — son paradigmas incompatibles. La regla fija ahora es: **streaming solo para la ruta de datos, mensajes para todo el control-plane.**
@@ -82,7 +82,7 @@ No es una capa nueva de las 6 de abajo — es el tramo que en README §6.1 apare
 | 3 | MAC — Empaquetado | PDU (IP crudo) | PDU con header: `seq_num`\|`next_ch`\|`mod_scheme`\|CRC + payload | mensajes |
 | 4 | FEC + MOD | PDU (bits del frame MAC) | PDU de símbolos I/Q (BPSK/QPSK/16-QAM) | mensajes |
 | 5 | "PDU to Tagged Stream" | PDU de símbolos | Stream `gr_complex` tageado con longitud | **frontera mensajes→streaming** |
-| 6 | OFDM Carrier Allocator → IFFT → CP | Stream `gr_complex` | Stream `gr_complex[512]` → CP → continuo a 7.68 MSPS | streaming |
+| 6 | OFDM Carrier Allocator → IFFT → CP | Stream `gr_complex` | Stream `gr_complex[512]` → CP → continuo a 6.144 MSPS (interpolado ×3 a 18.432 MSPS con filtro de canal antes del SDR) | streaming |
 | 7 | `RadioInterfaceDatos` TX1 (Capa 1) | Stream `gr_complex` | RF | streaming |
 
 Recepción en el Cliente (espejo): `RadioInterfaceDatos` RX1 → FFT → EQ (streaming) → "Tagged Stream to PDU" (frontera inversa) → DEMOD/Viterbi/LDPC (PDU) → MAC (valida CRC, quita header) (PDU) → `blocks.tuntap_pdu` del Cliente escribe en su `tun0` → kernel del Orange Pi enruta a `wlan0` (AP WiFi) → usuario final.
@@ -134,47 +134,59 @@ Esto permite validar el framing MAC/FEC/MOD y la frontera PDU↔streaming de for
 
 **`RadioInterfaceDatos`** (RX1/TX1 — bladeRF Gateway o bladeRF Cliente, mismo modelo)
 - Sin API Python de "pedir muestras". Es wiring de flowgraph puro.
-- Entrada: puerto de flujo (sink TX1) — `gr_complex`, tasa de símbolo (~7.68 MSPS)
-- Salida: puerto de flujo (source RX1) — `gr_complex`, misma tasa
+- Entrada: puerto de flujo (sink TX1) — `gr_complex`, 6.144 MSPS (tasa OFDM), interpolado ×3 en el host a la tasa de interfaz de 18.432 MSPS con un filtro de canal
+- Salida: puerto de flujo (source RX1) — `gr_complex`, 18.432 MSPS del SDR diezmados ×3 a 6.144 MSPS
+- Corregido el 09/11/2026: antes figuraban ~7.68 MSPS, una tasa que ocupaba 6.9 MHz, más que el canal (`riesgos_arquitectura_transmision.md`, Problema 7)
 
-**`RadioInterfaceSensado`** (RX2 — barrido de sensado)
-- Entrada: mensaje `retune` — PMT (índice de posición 0-4, o frecuencia en Hz)
+**`RadioInterfaceSensado`** (RX2 — sensado en ventanas de silencio)
+- **Corregido el 09/11/2026.** RX2 comparte oscilador local con RX1 (y, según reportes, también la tasa de muestreo), así que no puede barrer en paralelo a los datos (`riesgos_arquitectura_transmision.md`, Problema 6). RX2 entrega muestras siempre, a 18.432 MSPS, con el LO de RX1.
+- Entrada: mensaje `capturar` — PMT (duración y, opcionalmente, frecuencia central). Sin frecuencia, captura el canal activo sin re-sintonía. Con frecuencia, re-sintoniza el LO de RX, lo que mueve también a RX1, y solo se acepta dentro de una VS2.
 - Salida: mensaje `captura` — PMT vector `gr_complex[N]`
-- **Abierto:** N (tamaño de ráfaga) no está fijado. Welch necesita varios segmentos con solape para una PSD razonable, no basta con 512 muestras crudas.
+- **Tamaño de ráfaga (antes abierto, ahora fijado):** VS1 ≈ 4.17 ms útiles (~76 800 muestras); nivel 2/3 = 1 ms por captura (18 432 muestras; Welch de 384 puntos con 50 % de solape, ~95 segmentos).
 
 Parámetros configurables: frecuencia central, ancho de banda de muestreo, ganancia RX, `hardware` (`bladerf`|`cliente_fd`|`generic`).
 
 ### Capa 2 — `SpectralSensor`
 
-Bloque **sin puertos de flujo** (`io_signature(0,0,0)`), solo mensajes — es una máquina de estados de barrido, no parte de la ruta de muestras.
+Bloque **sin puertos de flujo** (`io_signature(0,0,0)`), solo mensajes. Es una máquina de estados de sensado por niveles, coordinada con las ventanas de silencio (VS) del TDD, no parte de la ruta de muestras. Reformulado el 09/11/2026; especificación de las VS en `arquitectura_enlace_datos.md` §2.5.
 
-- Entrada: mensaje `captura` (de Capa 1)
-- Salida: mensaje `retune` (a Capa 1) — avanza a la siguiente de las 5 posiciones
-- Salida: mensaje `psd_out` (a Capa 3) — PMT `float32[512]` normalizado [0,1] + metadata (posición, timestamp)
+- Entrada: mensaje `ventana` (de Capa 4) — tipo VS1/VS2, instante y duración
+- Salida: mensaje `capturar` (a Capa 1) — durante la ventana: nivel 1 sin re-sintonía; niveles 2/3 con re-sintonía a capturas centradas en el borde entre dos canales
+- Entrada: mensaje `captura` (de Capa 1) — I/Q + metadata: frecuencia del LO, tasa (18.432 MSPS), ganancia fija de RX2, tipo de ventana (VS1/VS2), timestamp
+- Llamada síncrona a la Capa 3 dentro del mismo handler (decisión 07/12/2026, ver Capa 3)
 
-El handler de `captura` calcula la PSD (FFT 512 pts, Hann, Welch) reusando `calcular_psd`/`normalizar_psd` de `IA/nucleo.py`. Como no hay deadline de símbolo sobre este cómputo, usar NumPy/SciPy aquí es seguro — no compite con el scheduler de streaming.
+El handler de `captura` calcula la entrada del modelo con `iq_a_entrada` de `IA/nucleo.py`: PSD de 384 puntos por Welch sobre toda la captura, en dB sobre el piso de ruido calibrado (no normalizada por percentiles). El piso se mide una vez por ganancia con una carga de 50 Ω. Como no hay deadline de símbolo sobre este cómputo, usar NumPy/SciPy aquí es seguro — no compite con el scheduler de streaming.
 
-Parámetros configurables: posiciones de barrido, ancho de sub-banda, tamaño FFT, período de ciclo.
+Parámetros configurables: período de VS1 (inicial 150 ms), períodos de los niveles 2/3, duración de captura, ganancia de RX2 y su piso calibrado.
 
 ### Capa 3 — `ChannelClassifier` + `SpectralOccupancyMap` (única implementada, en `IA/`)
 
-- Entrada: `float32[512]` → `ChannelClassifier.classify_subbanda(psd_vector, posicion_idx)`
-- Salida por sub-banda: `dict` — `prob_por_canal`, `margen_por_canal` (dB), `libres_globales`, `inference_ms`, `confidence`
-- Salida agregada (`SpectralOccupancyMap.mapa_actual()`, tras las 5 sub-bandas del ciclo): `canales{prob_ocupado, margen_db, libre, antiguedad_ms}` (14-52), `libres_por_indice`, `confianza_global`
+Modelo v3 (07/12/2026): capturas de 18.432 MHz, una salida por tramo de 192 kHz agrupada en canales según la geometría de la captura.
 
-**Abierto:** no está decidido si esto debe envolverse como bloque de mensajes propio (con su propio `psd_out`→`mapa_actualizado`) o si simplemente se llama de forma síncrona dentro del handler de la Capa 2. Cualquiera de las dos es válida; falta declararlo.
+- Entrada: `ChannelClassifier.classify_captura(iq, f_centro_mhz, piso_db)` (o `classify_entrada` con la entrada ya escalada, `float32[384]`)
+- Salida por captura: `canales{canal: prob_ocupado, margen_db, fraccion, decide, estado}` para cada canal visible. `decide` = fracción visible ≥ 0.9; `estado` = libre (<0.20) / ocupado / sospechoso (≥0.65) / emergencia (≥0.95)
+- Salida agregada (`SpectralOccupancyMap.mapa_actual()`): `canales{prob_ocupado, margen_db, libre, estado, antiguedad_ms, fuente}` (14-51; `fuente` = VS1/VS2), `libres_por_indice`, `sin_lectura`, `evidencia_parcial` (canales vistos a medias, para `Power_Flag`; nunca liberan un canal)
+
+**Decidido (07/12/2026):** se llama de forma síncrona dentro del handler de la Capa 2, sin bloque propio. La inferencia toma <1 ms y no hay deadline de símbolo en esa ruta.
 
 Detalle de arquitectura del modelo (CNN dual-head, umbral 0.20, etc.) — no se duplica aquí, ver `IA/README.md`.
 
 ### Capa 4 — `CognitiveEngine`
 
-- Entrada: `mapa_actual()` (de Capa 3, presumiblemente vía mensaje `mapa_actualizado`)
-- Entrada: `snr_actual_db` del canal de datos activo — **sin interfaz definida todavía.** Ninguna capa calcula hoy el SNR post-ecualización del enlace RX1; es un hueco funcional real, no solo de nomenclatura.
+- Entrada: `mapa_actual()` (de Capa 3, vía mensaje `mapa_actualizado` que publica la Capa 2 tras cada captura). Disparador D1 con los estados de la Capa 3: `emergencia` en el canal activo → Formato A inmediato; `sospechoso` → VS1 extra en el ciclo siguiente para confirmar
+- Entrada: mensaje `snr_slot` — SNR post-ecualización de cada slot recibido. Interfaz definida el 09/11/2026: la publica la cadena RX después de la ecualización, como SNR = 1/mean(|ŷ_p − p|²) sobre los pilotos del slot. En el Gateway da el SNR del UL; el del DL llega en el Formato C (`README.md` §7.3).
 - Salida: mensaje `orden_salto` (a Capa 5 TX) — PMT `(next_ch, t_hop, flag)`
+- Salida: mensaje `ventana` (a Capa 2) y orden de Formato D a la Capa 5 cuando programa una VS2
+- Salida: modulación/potencia del UL (Formato D subtipo 01) y del DL (aplicada localmente)
 
-Responsabilidades: política de selección (`lowest_free`|`max_margin`|`least_used`), umbral de degradación → protocolo de canal refugio.
+Responsabilidades: política de selección (`lowest_free`|`max_margin`|`least_used`), programación de las ventanas de silencio, modulación adaptativa con histéresis sobre el SNR medido (`arquitectura_enlace_datos.md` §4.1) y disparadores explícitos de salto. Estos últimos reemplazan la idea de que "la CNN predice degradación" (`riesgos_arquitectura_transmision.md`, Problema 9):
 
-Parámetros configurables: política, canal(es) de refugio, tiempo de pre-anuncio, nº de confirmaciones CRC, umbral de degradación.
+- D1: primario en el canal activo detectado en una VS1 → Formato A inmediato.
+- D2: SNR promediado en caída, ya en BPSK 1/2 → Formato A planificado.
+- D3: retiro del canal por la base de datos o el RNF → Formato A planificado.
+- D4: caída abrupta → Targeted Rendezvous.
+
+Parámetros configurables: política, tiempo de pre-anuncio, nº de confirmaciones CRC, umbrales de SNR/histéresis, períodos de las VS, timeout de rendezvous.
 
 ### Capa 5 — Control In-Band (Opción A), dos bloques
 
@@ -188,7 +200,7 @@ Parámetros configurables: política, canal(es) de refugio, tiempo de pre-anunci
 - `work()` acumula 3 bits/símbolo × 11 símbolos; al completar, valida CRC-16
 - Salida: mensaje `control_recibido` (solo si CRC válido) — PMT `(next_ch, t_hop, flag)`
 
-**Ejecutor del salto** (suscrito a `control_recibido`): programa la retunning real de `RadioInterfaceDatos` a `t_hop * 10 ms`. Es el componente que resuelve "quién ejecuta el salto" — antes quedaba implícito entre Capa 4 y Capa 1.
+**Ejecutor del salto** (suscrito a `control_recibido`): programa la retunning real de `RadioInterfaceDatos` a `t_hop` ciclos TDD (~4.307 ms cada uno; corregido 07/12/2026, antes decía `t_hop * 10 ms`). `next_ch` y `Channel_ID` son canal − 14. Es el componente que resuelve "quién ejecuta el salto" — antes quedaba implícito entre Capa 4 y Capa 1. También despacha el **Formato D** (agregado 09/11/2026): silencio programado (el Cliente no transmite ni cuenta esos ciclos para su timeout) y ajuste de modulación/potencia del UL. Además aplica la regla de MAC "UL solo tras DL": el Cliente no transmite en un slot UL si no recibió el DL anterior.
 
 Asimetría esperada (no es fallo): solo el DL lleva campo de control; el UL no (ver README §6.3).
 
@@ -210,10 +222,10 @@ Paneles: espectrograma, mapa de ocupación + confianza CNN, canal activo/próxim
 | Capa | Entrada | Salida | Tipo |
 |---|---|---|---|
 | 1 — RadioInterfaceDatos | stream `gr_complex` (TX1) | stream `gr_complex` (RX1) | streaming |
-| 1 — RadioInterfaceSensado | msg `retune` (PMT idx/freq) | msg `captura` (PMT `gr_complex[N]`) | mensajes |
-| 2 — SpectralSensor | msg `captura` | msg `retune` + msg `psd_out` (PMT `float32[512]`) | mensajes |
-| 3 — ChannelClassifier/Map | `float32[512]` | `dict` (prob/margen/libres) → `mapa_actual()` | llamada directa (Python) |
-| 4 — CognitiveEngine | `mapa_actual()` + `snr_actual_db` (falta) | msg `orden_salto` (PMT next_ch/t_hop/flag) | mensajes |
+| 1 — RadioInterfaceSensado | msg `capturar` (PMT duración, frecuencia opcional) | msg `captura` (PMT `gr_complex[N]`) | mensajes |
+| 2 — SpectralSensor | msg `ventana` + msg `captura` (I/Q + metadata) | msg `capturar` + msg `mapa_actualizado` | mensajes |
+| 3 — ChannelClassifier/Map | I/Q + f_LO + piso (o `float32[384]`) | `dict` por canal visible → `mapa_actual()` | llamada síncrona desde la Capa 2 |
+| 4 — CognitiveEngine | `mapa_actual()` + msg `snr_slot` + Formato C | msg `orden_salto`, msg `ventana`, Formato D | mensajes |
 | 5 — InbandControlTX | msg `orden_salto` + stream `gr_complex[512]` | stream `gr_complex[512]` (pass-through modificado) | mixto |
 | 5 — InbandControlRX | stream `gr_complex[512]` | msg `control_recibido` (PMT, si CRC OK) | mixto |
 | 6 — MonitoringDashboard | lectura de todos los topics | JSON/WebSocket | observador, proceso separado |
@@ -222,15 +234,17 @@ Paneles: espectrograma, mapa de ocupación + confianza CNN, canal activo/próxim
 
 ## Huecos abiertos (pendientes de decidir antes de implementar)
 
-1. **Tamaño de ráfaga IQ** entre `RadioInterfaceSensado` → `SpectralSensor` (Welch necesita > 512 muestras con solape).
+1. ~~**Tamaño de ráfaga IQ**~~ — fijado el 09/11/2026 por las ventanas de silencio (ver Capa 1).
 2. **Capa 3**: ¿bloque de mensajes propio o librería llamada desde el handler de Capa 2? No decidido.
-3. **Fuente de `snr_actual_db`** para `CognitiveEngine.evaluar_degradacion()` — ninguna capa lo calcula hoy.
+3. ~~**Fuente de `snr_actual_db`**~~ — definida el 09/11/2026 como el mensaje `snr_slot` (ver Capa 4). Falta implementarla en la cadena RX.
 4. **Puente PMT ↔ ZMQ/WebSocket** para que Capa 6 (proceso separado) escuche sin bloquear el flowgraph.
 5. Reparto de código entre `GATEWAY/` y `CLIENTE/` para el protocolo de control compartido (evitar que `CLIENTE/` importe módulos de `GATEWAY/`).
 6. Dependencia de `torch` si `SpectralSensor` termina importando `IA/nucleo.py` directamente en el Gateway de campo (inferencia solo necesita ONNX Runtime, no PyTorch).
 7. NAT vs IP pública ruteada en el tramo Internet↔`tun0` del Gateway (depende de asignación del ISP/RNP).
 8. MTU efectiva de `tun0` y política de fragmentación de paquetes IP grandes en el MAC (`seq_num` ya reservado en el header, tamaño óptimo sin calcular).
 9. Un `tun0` por nodo (full-duplex) vs dos dispositivos separados TX/RX — probablemente uno basta, falta confirmar.
+10. **Cabecera PHY** (agregado 09/11/2026): el receptor necesita conocer la modulación y la longitud antes de demodular. Hoy las pruebas pasan ambos datos como conocidos (`rx_chain.py`). Propuesta: un símbolo en BPSK 1/2 al inicio de cada slot (`arquitectura_enlace_datos.md` §4.1).
+11. **Interpolación/diezmado ×3 y filtro de canal** entre la tasa OFDM (6.144 MSPS) y la interfaz (18.432 MSPS), en ambos nodos (agregado 09/11/2026). Falta implementarlos y medir su costo de CPU en el Orange Pi 5.
 
 ---
 
@@ -275,6 +289,8 @@ Orden pensado para aislar el tipo de falla en cada fase, en vez de depurar el si
 | # | Prueba | Qué confirma |
 |---|---|---|
 | 16 | TX→cable/atenuador→RX del mismo bladeRF (o dos bladeRF por cable) | El hardware real (DAC/ADC, up/down-conversion) no rompe lo validado en Fase 3 |
+| 16b | Re-sintonía del LO de RX y ventanas de silencio (agregado 09/11/2026) | Mide T_retune; confirma que RX1 y RX2 se mueven juntos y si RX y TX comparten tasa; valida VS1/VS2 y la re-sincronización posterior |
+| 16c | Tasa de interfaz 18.432 MSPS con filtro de canal (agregado 09/11/2026) | Sin pérdidas de muestras por USB (~55 Msps en el Gateway); emisión fuera de canal frente al Art. 10 (−42.8 dBm/100 kHz) |
 | 17 | Orden de salto simulada a mitad de transmisión | Pérdida de paquetes acotada a la ventana de guarda de 10 ms |
 | 18 | bladeRF Gateway ↔ bladeRF Cliente real, por cable | Interoperabilidad de driver/calibración antes de exponerlo a la antena (mismo modelo en ambos, riesgo reducido) |
 
@@ -282,7 +298,7 @@ Orden pensado para aislar el tipo de falla en cada fase, en vez de depurar el si
 
 | # | Prueba | Qué confirma |
 |---|---|---|
-| 19 | Enlace corto real (misma azotea) | BER/throughput real vs. link budget de §9.1 |
+| 19 | Enlace corto real (misma azotea) | BER/throughput real vs. link budget de §9.1. A ~30 m la PRx ronda −22 dBm: correr con el PA apagado o con atenuación, nunca a potencia nominal, y medir antes el acoplamiento TX→RX propio (`riesgos_arquitectura_transmision.md`, Problema 6b) |
 
 ### Fase 6 — Integración final en un solo proceso
 

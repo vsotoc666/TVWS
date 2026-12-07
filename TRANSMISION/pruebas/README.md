@@ -64,10 +64,11 @@ tabla completa.
 Línea de pruebas alternativa (no reemplaza la Fase 4/5 del plan original,
 las desarrolla en detalle) — ver
 [`claudedocs/brief_pruebas_banco_cableado_fullduplex.md`](../../claudedocs/brief_pruebas_banco_cableado_fullduplex.md)
-para la motivación completa y la tabla de 8 sub-pruebas (4a-1 a 4a-8).
+para la motivación completa y la tabla de 9 sub-pruebas (4a-0 a 4a-8; 4a-0 agregada el 09/11/2026 para las mediciones de la reformulación).
 
 | # | Prueba | Carpeta | Estado |
 |---|--------|---------|--------|
+| 4a-0 | Mediciones de la reformulación del 09/11/2026: T_retune del LO de RX, tasa compartida RX/TX, USB a 18.432 MSPS, emisión fuera de canal con tasa OFDM de 6.144 MSPS | — (por crear) | ⬜ Definida en el brief §5, sin diseñar ni correr |
 | 4a-1 | Aislamiento intra-chip TX1→RX1 (mismo bladeRF, sin cable cruzado) | [`fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip`](fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/) | 🟡 Diseñada y auto-validada en software (`--simular`, sin hardware) 13/09/2026 — pendiente de correr con bladeRF real |
 
 ## Nota operativa: `tun0` no sobrevive un reboot

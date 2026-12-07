@@ -208,7 +208,7 @@ aislamiento que un full-duplex real necesitaría):
 
 - Brief de diseño: `claudedocs/brief_pruebas_banco_cableado_fullduplex.md`
   §1 (pregunta de investigación 2), §2 (por qué se espera que esto
-  funcione), §5 (tabla de sub-pruebas 4a-1 a 4a-8).
+  funcione), §5 (tabla de sub-pruebas 4a-0 a 4a-8).
 - Antecedente que motiva esta prueba:
   `claudedocs/riesgos_arquitectura_transmision.md`, Problema 1.
 - Siguiente paso si el resultado es favorable: Prueba 4a-2 (loopback

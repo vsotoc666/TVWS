@@ -27,7 +27,7 @@ prueba se rehizo para validar el escenario real.
 
 ```
 capacidad de un simbolo OFDM: 457 bits codificados
-presupuesto de slot TDD: 20 simbolos (~1.78 ms)
+presupuesto de slot TDD: 20 simbolos (~2.08 ms a 6.144 MSPS)
 umbral de corte usado: 18 simbolos
 max bytes de payload IP por fragmento (a 18 simbolos, BPSK R=1/2): 505
 ```

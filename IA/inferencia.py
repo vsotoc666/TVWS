@@ -1,37 +1,36 @@
 """
 inferencia.py
 =============
-Inferencia en campo (Gateway): ChannelClassifier (wrapper ONNX, una
-sub-banda por llamada) y SpectralOccupancyMap (agrega las 5 sub-bandas
-en el mapa global de 39 canales que consume el CognitiveEngine).
+Inferencia en campo (Gateway), formato v3: ChannelClassifier (wrapper ONNX,
+una captura de 18.432 MHz por llamada, agrupa los tramos en los canales que
+la captura ve) y SpectralOccupancyMap (mapa de los canales 14-51 que consume
+el CognitiveEngine, con antigüedad y fuente por canal).
 
-Sin LoRa: este módulo no transporta nada, solo mide. La decisión y la
-señalización in-band (subportadoras OFDM #254/256/257) son responsabilidad
-del CognitiveEngine, fuera de este repo.
+Este módulo solo mide. La decisión (disparador D1, Top 4, Formatos A/B) y su
+codificación in-band son responsabilidad del CognitiveEngine. La antigua
+`get_control_payload` se eliminó el 07/12/2026: enviaba el número de canal
+donde el Formato A espera un ID (canal − 14), usaba `t_hop` en slots de 10 ms
+y fijaba BPSK; el reemplazo correcto es `SDR.inband_control.build_format_a_canal`.
 
-Proveedor ONNX Runtime: el Gateway corre Ubuntu 22.04 LTS (Linux) sobre un
-Intel Core Ultra 5 225 — DirectML NO está disponible ahí (es exclusivo de
-Windows). Se prioriza OpenVINOExecutionProvider (acelera en el iGPU Intel)
-con fallback automático a CPU; el modelo es lo bastante liviano (~90K
-parámetros, <1 ms/sub-banda) que CPU sola ya cumple el presupuesto.
+Proveedor ONNX Runtime: el Gateway corre Ubuntu 22.04 sobre un Intel Core
+Ultra 5 225 — se prioriza OpenVINOExecutionProvider con fallback a CPU.
 """
 
 import time
 import numpy as np
 
-from nucleo import iq_a_psd_normalizado, PSD_LENGTH, UMBRAL_LIBRE, POSICIONES_BARRIDO
+from nucleo import (
+    iq_a_entrada, canales_visibles, mascara_tramos, agrupar_por_canal_np,
+    clasificar_estado, UMBRAL_LIBRE, FRACCION_DECISION, CANALES_TVWS_PE,
+)
 
 
 class ChannelClassifier:
     """
-    Wrapper de ONNX Runtime para inferencia en campo. Clasifica UNA
-    sub-banda de 56 MHz por llamada (ver nucleo.SpectralSenseCNN — el
-    modelo no intenta cubrir los 228 MHz completos en una sola FFT,
-    porque el bladeRF no puede capturarlos de una sola vez).
-
     Uso:
-        clasificador = ChannelClassifier("spectral_sense.onnx")
-        resultado = clasificador.classify(psd_normalizado)
+        clf = ChannelClassifier("modelos_v3/spectral_sense.onnx")
+        r = clf.classify_captura(iq, f_centro_mhz=476.0, piso_db=piso)
+        r["canales"][14]["prob_ocupado"]
     """
 
     def __init__(self, model_path: str, threshold: float = UMBRAL_LIBRE):
@@ -43,161 +42,120 @@ class ChannelClassifier:
         disponibles = ort.get_available_providers()
         if "OpenVINOExecutionProvider" in disponibles:
             proveedores = ["OpenVINOExecutionProvider", "CPUExecutionProvider"]
-            print("ONNX Runtime: usando OpenVINO (iGPU Intel)")
         else:
             proveedores = ["CPUExecutionProvider"]
-            print("ONNX Runtime: usando CPU")
-
         self.session   = ort.InferenceSession(model_path, providers=proveedores)
         self.threshold = threshold
+        self._mascaras: dict = {}
 
-    def classify(self, psd_vector: np.ndarray) -> dict:
+    def classify(self, entrada: np.ndarray) -> tuple:
+        """entrada (384,) -> (logits por tramo (96,), margen por tramo (96,), ms)."""
+        t0 = time.perf_counter()
+        logits, margen = self.session.run(
+            ["logits_ocupacion", "margen_db"],
+            {"psd_input": entrada[np.newaxis, :].astype(np.float32)})
+        return logits[0], margen[0], (time.perf_counter() - t0) * 1000
+
+    def _mascara(self, offset_mhz: float) -> np.ndarray:
+        clave = round(offset_mhz, 3)
+        if clave not in self._mascaras:
+            self._mascaras[clave] = mascara_tramos(offset_mhz)
+        return self._mascaras[clave]
+
+    def classify_entrada(self, entrada: np.ndarray, f_centro_mhz: float) -> dict:
         """
-        Args:
-            psd_vector: array (512,) float32, PSD ya normalizado [0,1]
-                        (ver nucleo.iq_a_psd_normalizado)
+        Entrada ya escalada + frecuencia del LO -> resultado por canal visible.
 
         Returns:
             {
-                'occupancy':  np.ndarray (9,)  — P(ocupado) por canal local
-                'margen_db':  np.ndarray (9,)  — margen estimado por canal local
-                'free_local': list[int]        — índices locales libres
-                'inference_ms': float,
-                'confidence': float             — mean(|p-0.5|*2), margen real
-                                                   a la decisión (no mean(occupancy))
+              "canales": {canal: {prob_ocupado, margen_db, fraccion,
+                                  decide (fraccion ≥ 0.9), estado}},
+              "inference_ms": float,
             }
         """
-        t0 = time.perf_counter()
+        logits, margen, ms = self.classify(entrada)
+        canales = {}
+        for v in canales_visibles(f_centro_mhz):
+            lg, mg = agrupar_por_canal_np(logits, margen, self._mascara(v["offset_mhz"]))
+            if not np.isfinite(lg):
+                continue
+            p = float(1.0 / (1.0 + np.exp(-lg)))
+            canales[v["canal"]] = {
+                "prob_ocupado": p,
+                "margen_db":    mg,
+                "fraccion":     round(v["fraccion"], 3),
+                "decide":       v["fraccion"] >= FRACCION_DECISION,
+                "estado":       clasificar_estado(p),
+            }
+        return {"canales": canales, "inference_ms": round(ms, 3)}
 
-        inp = psd_vector[np.newaxis, :].astype(np.float32)
-        logits, margen = self.session.run(["logits_ocupacion", "margen_db"], {"psd_input": inp})
-        probs = 1.0 / (1.0 + np.exp(-logits[0]))
-
-        inference_ms = (time.perf_counter() - t0) * 1000
-
-        return {
-            "occupancy":    probs,
-            "margen_db":    margen[0],
-            "free_local":   [i for i, p in enumerate(probs) if p < self.threshold],
-            "inference_ms": round(inference_ms, 3),
-            "confidence":   float(np.mean(np.abs(probs - 0.5) * 2)),
-        }
-
-    def classify_subbanda(self, iq: np.ndarray, posicion_idx: int) -> dict:
-        """
-        Conveniencia: I/Q crudo de una sub-banda -> resultado mapeado a
-        canales globales (14-52) según la posición de barrido.
-        """
-        psd = iq_a_psd_normalizado(iq, n_fft=PSD_LENGTH)
-        r   = self.classify(psd)
-
-        canales = POSICIONES_BARRIDO[posicion_idx]["canales_globales"]
-        n_vis   = len(canales)
-
-        return {
-            "prob_por_canal":  {canales[i]: float(r["occupancy"][i]) for i in range(n_vis)},
-            "margen_por_canal": {canales[i]: float(r["margen_db"][i]) for i in range(n_vis)},
-            "libres_globales": [canales[i] for i in r["free_local"] if i < n_vis],
-            "inference_ms":    r["inference_ms"],
-            "confidence":      r["confidence"],
-        }
+    def classify_captura(self, iq: np.ndarray, f_centro_mhz: float, piso_db) -> dict:
+        """I/Q crudo + piso calibrado (escalar o vector de 384) -> por canal."""
+        return self.classify_entrada(iq_a_entrada(iq, piso_db), f_centro_mhz)
 
 
 class SpectralOccupancyMap:
     """
-    Agrega las 5 sub-bandas del barrido en el mapa global de 39 canales
-    (14-52) que consume el CognitiveEngine.
+    Mapa de los canales 14-51 armado a partir de capturas de VS1 y VS2.
 
-    Las 5 sub-bandas NO se capturan simultáneamente — se barren
-    secuencialmente a lo largo de un ciclo de ~100-200 ms. Por eso cada
-    canal del mapa lleva su propio timestamp de última actualización en
-    vez de tratarse como una foto instantánea: el CognitiveEngine puede
-    así aplicar su umbral de degradación sabiendo qué tan reciente es
-    cada lectura, no asumiendo que todo el mapa es igual de fresco.
+    Las capturas no son simultáneas y tienen frescura muy distinta según el
+    nivel (canal activo cada ~150 ms, Top 4 cada ~1-2 s, banda completa cada
+    ~10-30 s; `claudedocs/arquitectura_enlace_datos.md` §2.5). Por eso cada
+    canal lleva su antigüedad y la fuente de su última lectura.
+
+    Solo las lecturas con fracción visible ≥ FRACCION_DECISION actualizan la
+    decisión de un canal. Las parciales (bordes de una VS2) quedan como
+    `evidencia_parcial`, útil para saber si un vecino tiene TV activa
+    (`Power_Flag`), pero nunca liberan un canal.
 
     Uso:
         mapa = SpectralOccupancyMap()
-        for posicion_idx, iq in enumerate(capturas_de_un_ciclo):
-            resultado = clasificador.classify_subbanda(iq, posicion_idx)
-            mapa.actualizar(posicion_idx, resultado, timestamp=time.time())
-        print(mapa.mapa_actual())
+        mapa.actualizar(clf.classify_captura(iq, f_lo, piso), time.time(), "VS2")
+        mapa.mapa_actual()
     """
 
     def __init__(self):
-        self._canales: dict[int, dict] = {}
+        self._canales: dict = {}
+        self._parcial: dict = {}
 
-    def actualizar(self, posicion_idx: int, resultado_subbanda: dict, timestamp: float) -> None:
-        for canal, prob in resultado_subbanda["prob_por_canal"].items():
-            self._canales[canal] = {
-                "prob_ocupado":  prob,
-                "margen_db":     resultado_subbanda["margen_por_canal"][canal],
-                "libre":         prob < UMBRAL_LIBRE,
-                "actualizado_en": timestamp,
-            }
+    def actualizar(self, resultado: dict, timestamp: float, fuente: str) -> None:
+        for canal, v in resultado["canales"].items():
+            lectura = {"prob_ocupado": v["prob_ocupado"], "margen_db": v["margen_db"],
+                       "actualizado_en": timestamp, "fuente": fuente}
+            if v["decide"]:
+                self._canales[canal] = lectura
+            else:
+                self._parcial[canal] = lectura
 
     def mapa_actual(self, ahora: float = None) -> dict:
         """
         Returns:
             {
-              "canales": {14: {prob_ocupado, margen_db, libre, antiguedad_ms}, ...},
-              "libres_por_indice": [...],          # orden de canal, sin preordenar por política
-              "confianza_global": float,           # mean(|p-0.5|*2) sobre todos los canales conocidos
+              "canales": {canal: {prob_ocupado, margen_db, libre, estado,
+                                  antiguedad_ms, fuente}},
+              "libres_por_indice": [...],   # sin ranking: lo hace el CognitiveEngine
+              "sin_lectura": [...],          # canales 14-51 nunca sensados en forma completa
+              "evidencia_parcial": {canal: {prob_ocupado, antiguedad_ms}},
             }
-        El ranking por política (lowest_free/max_margin/least_used) es
-        responsabilidad del CognitiveEngine, no de este módulo.
         """
         if ahora is None:
             ahora = time.time()
-
         canales = {}
-        probs   = []
         for canal, v in sorted(self._canales.items()):
-            antiguedad_ms = (ahora - v["actualizado_en"]) * 1000
             canales[canal] = {
                 "prob_ocupado":  v["prob_ocupado"],
                 "margen_db":     v["margen_db"],
-                "libre":         v["libre"],
-                "antiguedad_ms": round(antiguedad_ms, 1),
+                "libre":         v["prob_ocupado"] < UMBRAL_LIBRE,
+                "estado":        clasificar_estado(v["prob_ocupado"]),
+                "antiguedad_ms": round((ahora - v["actualizado_en"]) * 1000, 1),
+                "fuente":        v["fuente"],
             }
-            probs.append(v["prob_ocupado"])
-
-        confianza = float(np.mean([abs(p - 0.5) * 2 for p in probs])) if probs else 0.0
-
+        parcial = {c: {"prob_ocupado": v["prob_ocupado"],
+                       "antiguedad_ms": round((ahora - v["actualizado_en"]) * 1000, 1)}
+                   for c, v in sorted(self._parcial.items())}
         return {
-            "canales":            canales,
-            "libres_por_indice":  sorted(c for c, v in canales.items() if v["libre"]),
-            "confianza_global":   confianza,
+            "canales": canales,
+            "libres_por_indice": [c for c, v in canales.items() if v["libre"]],
+            "sin_lectura": [c for c in CANALES_TVWS_PE if c not in canales],
+            "evidencia_parcial": parcial,
         }
-
-
-def get_control_payload(occupancy_map: dict) -> tuple[int, list[int]]:
-    """
-    Toma el resultado de obtener_mapa() y genera los payloads (words de 32 bits)
-    necesarios para el protocolo In-Band v2.
-    
-    Returns:
-        tuple(word_formato_a, lista_words_formato_b)
-    """
-    import sys
-    import os
-    # Aseguramos que SDR esté en el path para la importación
-    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-    from SDR.inband_control import InbandPacketBuilder
-    
-    libres = occupancy_map.get("libres_por_indice", [])
-    if not libres:
-        return 0, []
-        
-    mejor_canal = libres[0]
-    
-    # Formato A: Ordenar salto al mejor canal (10 slots de 10ms = 100ms)
-    word_a = InbandPacketBuilder.build_format_a(next_ch=mejor_canal, t_hop=10)
-    
-    # Formato B: Lista de respaldo (Top-4) para Targeted Rendezvous
-    words_b = []
-    for rank, ch in enumerate(libres[:4]):
-        # Mod=0 (BPSK), Power=0 (Normal), Quiet=0 (No silencio)
-        w = InbandPacketBuilder.build_format_b(rank=rank, channel=ch, mod=0, power=0, quiet=0)
-        words_b.append(w)
-        
-    return word_a, words_b

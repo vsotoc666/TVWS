@@ -4,7 +4,7 @@
 * Rango de frecuencia operativa: 47 MHz a 6 GHz.
 * Tasa de muestreo máxima (Sample rate): 61.44 MHz.
 * Ancho de banda de canal máximo (RF Bandwidth): 56 MHz.
-* Arquitectura de canales: 2x2 MIMO (Múltiple Entrada Múltiple Salida) en modo Full-Duplex.
+* Arquitectura de canales: 2x2 MIMO (Múltiple Entrada Múltiple Salida) en modo Full-Duplex. Los 2 RX comparten oscilador local y los 2 TX comparten otro; ver §"Restricciones de arquitectura" al final.
 * Transceptor RF integrado: Analog Devices AD9361.
 * Reloj del sistema (Oscilador): VCTCXO de 38.4 MHz calibrado en fábrica con una precisión de ±1 ppm.
 
@@ -75,3 +75,46 @@ directo a un puerto RX (cable/atenuador, sin antena — p.ej.
 calcular la atenuación en línea antes de conectar, y arrancar con toda
 la atenuación disponible puesta (nunca con 0 dB) para no arriesgar el
 front-end RX.
+
+## Restricciones de arquitectura del AD9361 y del bladeRF (agregado 07/12/2026)
+
+Hallazgos de la revisión del 09/11/2026
+(`claudedocs/riesgos_arquitectura_transmision.md`, Problemas 6 y 6b). La
+hoja de producto dice "2x2 MIMO", pero eso no significa cuatro cadenas
+independientes. Cada dato lleva su nivel de confianza.
+
+| Característica | Dato | Confianza / fuente |
+|---|---|---|
+| Oscilador local de RX | **Uno solo, compartido por RX1 y RX2.** Sintonizar RX1 cambia también RX2 | Confirmado: [notas de versión de libbladeRF 2.0](https://nuand.com/libbladeRF-doc/v1.7.2/relnotes_2_0.html) ("en un bladeRF Micro, sintonizar RX(0) cambia también RX(1)") |
+| Oscilador local de TX | **Uno solo, compartido por TX1 y TX2.** Independiente del de RX | Arquitectura del AD9361: un sintetizador RF para recepción y otro para transmisión |
+| Tasa de muestreo | Un solo PLL de banda base (BBPLL). RX y TX quedarían a la **última tasa configurada** | Sin confirmar: solo reportes del [foro de Nuand](https://nuand.com/forums/viewtopic.php?p=17978). Se mide en la Prueba 4a-0 |
+| Ancho de banda USB 3.0 | libbladeRF recomienda **≤ 80 Msps en total** (sumando todos los canales activos) y advierte pérdida de muestras por encima. 2 RX a 61.44 MSPS = 122.88 Msps, fuera del límite | Advertencia de libbladeRF. La cifra real con el host (Gateway, Orange Pi 5) se mide en la Prueba 4a-0 |
+| Tiempo de re-sintonía del LO | **No publicado.** libbladeRF ofrece sintonía rápida (`bladerf_get_quick_tune` / `bladerf_schedule_retune`), sin cifra de tiempo para este modelo | Sin dato. Se mide en la Prueba 4a-0 |
+| Conmutación TX/RX | **No hay conmutador interno.** TX y RX son puertos SMA separados, así que el RX sigue conectado a su antena mientras el TX transmite | Topología de la placa (4 SMA separados, ver §"Puertos") |
+
+**Qué implica para el diseño** (la decisión vive en los docs enlazados, no
+aquí):
+
+- **RX2 no puede barrer la banda mientras RX1 recibe datos.** El sensado se
+  hace en ventanas de silencio del TDD, con RX2 sobre el mismo LO que RX1
+  (`claudedocs/arquitectura_enlace_datos.md` §2.5).
+- **Tasa de interfaz única y fija de 18.432 MSPS** en TX y en ambos RX, en
+  los dos nodos. Así no importa si la tasa compartida se confirma, y la
+  carga USB queda en ~55 Msps en el Gateway (2 RX + TX) y ~37 Msps en el
+  Cliente (RX1 + TX), bajo el límite de 80 (misma sección).
+- **La captura de 56 MHz que asumía el modelo de IA no es viable en campo**
+  (`IA/README.md`, Roadmap).
+- **Dos frecuencias simultáneas muy separadas con TX1 + TX2 no son
+  posibles** (`claudedocs/arquitectura_enlace_datos.md` §3).
+- **Al no haber conmutador, el PA propio llega a los RX del mismo nodo en
+  cada slot de transmisión.** Hacen falta ≥ ~52 dB de aislamiento entre
+  antenas para no superar el +2.5 dBm de entrada del AD9361 (sección
+  anterior) ni el 0 dBm del LaNA (`SPECS EQUIPOS/LNA.md`). Análisis en el
+  Problema 6b de `claudedocs/riesgos_arquitectura_transmision.md` y
+  montaje en `claudedocs/estructura_fisica_instalacion.md` §2.1.
+
+**Pendiente de medir con un solo bladeRF (Prueba 4a-0,
+`claudedocs/brief_pruebas_banco_cableado_fullduplex.md`):** tiempo de
+re-sintonía, tasa compartida RX/TX, USB a 18.432 MSPS sin pérdida de
+muestras y emisión fuera de canal. Cuando haya cifras, se registran en esta
+sección.

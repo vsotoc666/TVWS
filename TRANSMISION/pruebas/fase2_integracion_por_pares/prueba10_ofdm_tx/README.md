@@ -49,7 +49,8 @@ interna del módulo que prueba.
 - **`ifft_mas_cp(vector)`**: `ifftshift` (pasar de la convención centrada
   a la nativa de FFT) → `ifft` → antepone las últimas 128 muestras como
   prefijo cíclico. Da el símbolo de 640 muestras listo para "streaming
-  continuo a 7.68 MSPS" (README).
+  continuo a 6.144 MSPS" (README §5.1; corregido 09/11/2026, antes 7.68
+  MSPS, que ocupaba 6.9 MHz -- este codigo no usa la tasa, trabaja por indices).
 - **`quitar_cp_y_fft(simbolo)`**: el inverso, para el chequeo de
   round-trip.
 - **`dividir_en_simbolos_ofdm(...)`**: reparte una lista larga de símbolos

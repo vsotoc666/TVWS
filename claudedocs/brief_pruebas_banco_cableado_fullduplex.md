@@ -29,10 +29,16 @@ Lo que este brief agrega sobre el plan original de Fase 4 (que solo decía
    directamente a antena+aire+LNA/PA; los niveles se controlan por
    atenuación fija/variable y ganancia de software del bladeRF, no por
    amplificación de hardware.
-3. **La cadena de sensado (RX2 + discone) sigue operando igual que en el
-   diseño de campo** — antena real, aire real, barrido de 5 posiciones,
-   CNN, mapa de 39 canales. Solo el enlace de **datos** (TX1/RX1) se
+3. **La cadena de sensado (RX2 + discone) usa antena y aire reales**, igual
+   que en el diseño de campo. Solo el enlace de **datos** (TX1/RX1) se
    reemplaza por cable; el sensado no se simula.
+   - **Corregido el 09/11/2026.** RX2 comparte oscilador local y tasa de
+     muestreo con RX1, así que no hay "barrido de 5 posiciones" en paralelo
+     al enlace.
+   - El canal activo se sensa sin re-sintonía. Los demás canales solo se
+     sensan pausando el enlace en ventanas de silencio.
+   - Ver `riesgos_arquitectura_transmision.md`, Problema 6, y
+     `arquitectura_enlace_datos.md` §2.5.
 4. **Dos sitios de ejecución: UNI (Lima) y Huánuco** — ver §7 para el
    supuesto de trabajo sobre el rol de cada uno (a confirmar con el equipo).
 
@@ -152,8 +158,8 @@ disponible en cada sitio — ver §7)
   ganancia del PA (negativa, en vez de positiva) y la pérdida de espacio
   libre; no hace falta el LNA porque no hay una pérdida de cable larga que
   compensar (el "cable" aquí es corto, de banco).
-- **RX2/discone/LNA-sensado sin cambios** respecto al diseño de campo — es
-  la única antena real de todo el banco, sensando el espectro TVWS real del
+- **RX2/discone/LNA-sensado sin cambios** respecto al diseño de campo. Comparte
+  LO y tasa con RX1 (ver punto 3 de §1). Es la única antena real de todo el banco, sensando el espectro TVWS real del
   sitio (Lima o Huánuco, con ocupación real de canales TV distinta en cada
   uno — dato interesante en sí mismo, ver §7).
 - **Ganancia TX/RX del bladeRF por software** ajustada para no saturar
@@ -289,12 +295,13 @@ con sub-carpetas `pruebaXX_nombre/` igual que las fases existentes.
 | # | Prueba | Qué confirma | Bloquea con |
 |---|---|---|---|
 | 4a-1 | Medir aislamiento TX1→RX1 intra-bladeRF (TX activo a potencia conocida, medir qué llega al RX1 del mismo equipo sin el cable cruzado conectado) | Verifica o refuta la hipótesis de §2 antes de construir nada más sobre ella | Nada — es la primera prueba, sin dependencias. **🟡 Diseñada y auto-validada en software 13/09/2026** — código + metodología completa en `TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/`, pendiente de correr con bladeRF real |
+| 4a-0 | Mediciones de la reformulación del 09/11/2026 (un bladeRF; agregado 09/11/2026): (a) T_retune del LO de RX y si RX1 y RX2 se mueven juntos; (b) si RX y TX comparten tasa de muestreo; (c) pérdidas de muestras por USB con 2 RX + TX a 18.432 MSPS; (d) emisión fuera de canal con la tasa OFDM de 6.144 MSPS interpolada ×3 con filtro de canal | Datos que bloquean la implementación de VS2 (`arquitectura_enlace_datos.md` §2.5) y la conformidad con el Art. 10 (§5.1 de `README.md`). Las cifras (a)-(c) se registran en `SPECS EQUIPOS/SDR_ENLACE` | Nada; se puede correr con un solo bladeRF y el kit de atenuadores |
 | 4a-2 | Loopback simple: un bladeRF, TX1→cable/ATT→RX1 propio (sin segundo nodo) | El hardware real (DAC/ADC) no rompe lo ya validado en software (Fase 3, `TRANSMISION/pruebas/fase3_loopback_completo/`) — equivale a la prueba #16 ya prevista, ahora con el atenuador calibrado de §4 | 4a-1 (saber cuánto aislamiento hay entre los dos puertos del mismo equipo antes de fiarse del loopback) |
 | 4a-3 | Dos bladeRF por cable, half-duplex (TDD software, como en el diseño de campo) — línea base de comparación | Confirma que el banco cableado reproduce el comportamiento ya conocido de TDD antes de complicar con full-duplex — equivale a la prueba #18 ya prevista | 4a-2 |
 | 4a-4 | Dos bladeRF por cable, **full-duplex real simultáneo** — DL y UL activos al mismo tiempo | Responde la pregunta central de este brief (§1.1-2): ¿el control in-band y la cadena OFDM sobreviven full-duplex real con este hardware? | 4a-1, 4a-3 (comparar contra la línea base half-duplex) |
 | 4a-5 | Full-duplex + salto de canal ordenado a mitad de transmisión (Formato A) | Pérdida de paquetes acotada, igual que la prueba #17 original pero en full-duplex | 4a-4 |
 | 4a-6 | Full-duplex + degradación abrupta simulada (subir atenuación de golpe) → Targeted Rendezvous (§7.4 `README.md`) | El protocolo de contingencia funciona con canal simulado, no solo en el papel | 4a-4 |
-| 4a-7 | Full-duplex + sensado real simultáneo (RX2/discone activa, CNN corriendo, `CognitiveEngine` recibiendo el mapa de 39 canales real del sitio) | Integración de las 5 capas completas, no solo el enlace de datos aislado | 4a-4, IA/ (modelo entrenado y exportado a ONNX) |
+| 4a-7 | Enlace + sensado real con ventanas de silencio. RX2/discone activa; nivel 1 sobre el canal activo sin re-sintonía; niveles 2/3 en VS2 anunciadas con el Formato D. CNN corriendo y `CognitiveEngine` recibiendo el mapa real del sitio. Redefinida el 09/11/2026: el "sensado simultáneo" de la versión anterior no es posible con el LO compartido | Integración de las 5 capas completas, incluidos los disparadores D1-D4 | 4a-0, 4a-3 (puede hacerse en TDD sin esperar a 4a-4), IA/ (modelo rediseñado para capturas de 18.432 MHz) |
 | 4a-8 | Throughput sostenido en full-duplex, por modo de modulación/FEC | Comparar contra la tabla de §5.3 de `README.md` (que asume TDD 50/50) — full-duplex sin duty cycle debería, en teoría, duplicar el throughput por dirección si el aislamiento cierra | 4a-4 |
 
 **Prioridad si el tiempo aprieta:** 4a-1 primero siempre — si el aislamiento

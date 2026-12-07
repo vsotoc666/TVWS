@@ -39,7 +39,9 @@ infiere de la frecuencia). Para capturas con otro origen/nombre, pasar
 
 Salida: un .npz por captura válida en --salida, con psd (512,), etiquetas
 (9,) (un solo índice válido, el resto -1) y posicion (0-4, índice en
-POSICIONES_BARRIDO) -- exactamente el formato que TVWSDataset ya sabe leer
+POSICIONES_BARRIDO_V2) -- formato v2 de legado (07/12/2026): sirve para QA
+de ocupación contra el RNF, pero el modelo v3 (capturas de 18.432 MHz con el
+bladeRF, ver IA/README.md) no puede entrenarse con él
 (sin margen_db, igual que el dataset real v1 legacy: no hay forma
 calibrada todavía de derivar un margen en dB confiable de esta antena
 genérica, así que no se inventa esa etiqueta).
@@ -59,7 +61,7 @@ import unicodedata
 import numpy as np
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from nucleo import POSICIONES_BARRIDO, N_CANALES_MAX, PSD_LENGTH, iq_a_psd_normalizado  # noqa: E402
+from nucleo import POSICIONES_BARRIDO_V2, N_CANALES_MAX_V2, PSD_LENGTH_V2, iq_a_psd_normalizado  # noqa: E402
 
 CANAL_MIN = 14
 CANAL_MAX = 52
@@ -79,12 +81,12 @@ def _normalizar_texto(s: str) -> str:
 
 def _canal_a_posicion():
     """Mapea canal global (14-52) -> (posicion_idx, indice_local), usando
-    la misma POSICIONES_BARRIDO que inferencia.py/entrenamiento.py. En los
+    la misma POSICIONES_BARRIDO_V2 de legado (nucleo.py). En los
     canales de borde que aparecen en dos posiciones adyacentes se queda con
     la primera -- no importa para el entrenamiento, 'posicion' es sólo
     metadata (TVWSDataset no la usa en el forward pass)."""
     mapa = {}
-    for idx, pos in enumerate(POSICIONES_BARRIDO):
+    for idx, pos in enumerate(POSICIONES_BARRIDO_V2):
         for i, canal in enumerate(pos["canales_globales"]):
             mapa.setdefault(canal, (idx, i))
     return mapa
@@ -239,11 +241,11 @@ def main():
                 print(f"QA: canal {canal} disponible según RNF pero CON energía detectada en el barrido (¿otra fuente/interferencia?) -- etiqueta RNF se mantiene")
 
         posicion_idx, indice_local = canal_a_posicion[canal]
-        etiquetas = np.full(N_CANALES_MAX, -1, dtype=np.float32)
+        etiquetas = np.full(N_CANALES_MAX_V2, -1, dtype=np.float32)
         etiquetas[indice_local] = float(label)
 
         iq = leer_iq_uint8(ruta)
-        psd = iq_a_psd_normalizado(iq, n_fft=PSD_LENGTH)
+        psd = iq_a_psd_normalizado(iq, n_fft=PSD_LENGTH_V2)
 
         nombre_salida = f"muestra_real_c{canal:02d}_{n_escritos:04d}.npz"
         np.savez(

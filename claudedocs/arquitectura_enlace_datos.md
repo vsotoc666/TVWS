@@ -25,6 +25,19 @@
 > sobre esto en una sesión bastante posterior, verificar contra
 > `LINK_BUDGET/` que los parámetros de PA/distancia siguen vigentes antes
 > de asumir que las cifras de este doc no cambiaron.
+>
+> **Reformulación del 09/11/2026.** Este doc se corrigió por cuatro
+> hallazgos:
+> - La tasa OFDM de 7.68 MSPS ocupaba 6.9 MHz, más que el canal.
+> - RX1 y RX2 comparten oscilador local, así que el sensado no podía barrer
+>   en paralelo.
+> - La telemetría del Formato C se saturaba.
+> - La CNN no predice degradación.
+>
+> Los tiempos de slot, el throughput y la latencia de abajo ya usan la tasa
+> corregida (6.144 MSPS) e incluyen las ventanas de silencio de §2.5. El
+> análisis completo está en `riesgos_arquitectura_transmision.md`,
+> Problemas 6-9.
 
 ---
 
@@ -33,20 +46,23 @@
 | Parámetro | Valor decidido |
 |---|---|
 | Duplexado | TDD por software (sin switch RF, sin filtro) |
-| Slot | 20 símbolos OFDM/dirección (~1.78 ms) |
+| Tasa OFDM | 6.144 MSPS, FFT 512, separación de 12 kHz, ocupa 5.532 MHz dentro del canal de 6 MHz (corregido 09/11/2026, antes 7.68 MSPS y 6.9 MHz; `README.md` §5.1) |
+| Tasa de interfaz con el AD9361 | 18.432 MSPS fija (×3) en TX y RX, en ambos nodos, con interpolación/diezmado y filtro de canal en el host (§2.5) |
+| Slot | 20 símbolos OFDM/dirección (~2.08 ms; antes se citaba ~1.78 ms) |
 | Guarda TDD | 25–70 µs (ver desglose §2.2) |
-| Duty cycle | 50/50 simétrico DL/UL |
+| Duty cycle | 50/50 simétrico DL/UL, con ventanas de silencio periódicas para sensar (§2.5) |
+| Regla de MAC | El Cliente solo transmite en el slot UL que sigue a un slot DL recibido (§2.5) |
 | Canales | 1 canal de 6 MHz (fase inicial) |
 | Fragmentación | Vía `seq_num`/PDU ID + bit MF, frames que no caben en 1 slot (§2.4) |
-| Modulación | Adaptativa BPSK/QPSK/16-QAM, ambas direcciones |
+| Modulación | Adaptativa BPSK/QPSK/16-QAM, ambas direcciones, guiada por el SNR medido del enlace (no por el margen de la CNN, §4.1) |
 | FEC | CCSDS K=7 convolucional, tasa 1/2 (línea base) / 3/4 vía perforado del mismo código madre (oportunista) — **cerrado 05/09/2026, LDPC descartado**, ver §4.3 |
 | PA (ambos nodos) | Real: "OEM 2W 1-900MHz" clase A, P1dB >32 dBm (`SPECS EQUIPOS/PA.md`), backoff 7.5 dB → salida promedio +24.5 dBm |
 | Distancia de diseño | 4 km (final, decidida 28/08/2026 — antes 6 km/rango 5-6 km) |
 | Línea de vista | LOS confirmado por estudio de sitio (05/09/2026) — ya no se asume NLOS |
 | Margen de enlace (4 km, simétrico, LOS) | BPSK +34.5 dB / QPSK +31.5 dB / 16-QAM +25.5 dB (recalculado 05/09/2026 tras confirmar LOS por estudio de sitio; hojas técnicas reales de PA/antena y distancia final de 4 km sin cambios) |
-| Throughput esperado (planificación) | ~1.9–2.8 Mbps por dirección (QPSK) |
-| Throughput piso garantizado | ~0.92 Mbps por dirección (BPSK, refugio) |
-| Throughput techo oportunista | ~5.6 Mbps por dirección (16-QAM, no garantizado) |
+| Throughput esperado (planificación) | ~1.6–2.4 Mbps por dirección (QPSK), estimado operativo de §7.1 |
+| Throughput piso garantizado | ~0.81 Mbps por dirección (BPSK 1/2) |
+| Throughput techo oportunista | ~4.8 Mbps por dirección (16-QAM 3/4, no garantizado) |
 
 ---
 
@@ -55,17 +71,22 @@
 ### 2.1 Estructura de trama
 
 ```
-Ciclo completo (símbolo OFDM = 89 µs, slot = 20 símbolos ≈ 1.78 ms):
+Ciclo completo (símbolo OFDM = 640 muestras a 6.144 MSPS = 104.17 µs,
+slot = 20 símbolos ≈ 2.083 ms):
 
 |←── slot DL (Gateway TX) ──→|←g→|←── slot UL (Cliente TX) ──→|←g→|
-        ~1.78 ms              ~50µs*      ~1.78 ms              ~50µs*
+        ~2.083 ms             ~50µs*      ~2.083 ms             ~50µs*
                           (+ ~20µs prop.)                  (+ ~20µs prop.)
 
 * pesimista, sin medir en banco — ver §2.2
 
-Periodo total del ciclo ≈ 2 × 1.78 ms + 2 × ~70 µs ≈ 3.70 ms
-Eficiencia de slot ≈ 2×1.78ms / 3.70ms ≈ 96.2% (con guarda pesimista)
+Periodo total del ciclo ≈ 2 × 2.083 ms + 2 × ~70 µs ≈ 4.31 ms
+Eficiencia de slot ≈ 2×2.083ms / 4.31ms ≈ 96.7% (con guarda pesimista)
 ```
+
+> Corregido el 09/11/2026. Antes figuraban 89 µs por símbolo, 1.78 ms por
+> slot y 3.70 ms por ciclo, cifras que no correspondían a ninguna tasa
+> consistente.
 
 Sincronización: sin canal fuera de banda (no hay LoRa en este diseño, ver
 `CLAUDE.md`). Cada nodo alinea su propia ventana de TX respecto al timing
@@ -98,15 +119,16 @@ Eficiencia = tiempo activo / (tiempo activo + guarda):
 
 | N símbolos/slot | duración slot | guarda 5µs | 15µs | 30µs | 50µs |
 |---|---|---|---|---|---|
-| 5 | 445 µs | 98.9% | 96.7% | 93.7% | 89.9% |
-| 10 | 890 µs | 99.4% | 98.3% | 96.7% | 94.7% |
-| **20** | **1.78 ms** | 99.7% | 99.2% | 98.3% | **97.3%** |
-| 50 | 4.45 ms | 99.9% | 99.7% | 99.3% | 98.9% |
+| 5 | 521 µs | 99.0% | 97.2% | 94.6% | 91.2% |
+| 10 | 1.042 ms | 99.5% | 98.6% | 97.2% | 95.4% |
+| **20** | **2.083 ms** | 99.8% | 99.3% | 98.6% | **97.7%** |
+| 50 | 5.208 ms | 99.9% | 99.7% | 99.4% | 99.0% |
 
-N=20 con guarda pesimista (70 µs total, incluyendo propagación) da ~96.2%
-de eficiencia — el punto elegido: buen balance entre latencia de espera
-por turno (~1.78 ms por dirección, ~3.7 ms peor caso de ciclo completo) y
-overhead de guarda.
+N=20 con guarda pesimista (70 µs total, incluyendo propagación) da ~96.7%
+de eficiencia. Es el punto elegido: buen balance entre la espera por turno
+(~2.08 ms por dirección, ~4.3 ms en el peor caso de ciclo completo) y el
+overhead de guarda. Tabla recalculada el 09/11/2026 con el símbolo de
+104.17 µs.
 
 ### 2.4 Fragmentación de frames grandes (decidido 21/08/2026)
 
@@ -149,8 +171,9 @@ Prueba 14 había dejado pendiente** (reabre esa prueba).
 - **Modulación fija por PDU:** todos los fragmentos de un mismo paquete
   usan la modulación decidida al momento de empezar a fragmentarlo (no se
   cambia de modulación a mitad de un paquete) — simplifica la reconstrucción
-  y es irrelevante en la práctica porque el margen de la CNN se actualiza
-  cada 100-200 ms, mucho más lento que la transmisión de un PDU completo.
+  y es irrelevante en la práctica porque la modulación cambia por
+  histéresis sobre el SNR promediado (§4.1), en escalas de ~1 s, mucho más
+  lento que la transmisión de un PDU completo.
 - **Cambio de header propuesto:** el campo `next_ch` de `mac_frame.py`
   (`seq_num|next_ch|mod_scheme|CRC`, `TRANSMISION/pruebas/fase1_unitarias/prueba04_mac_encap_decap/mac_frame.py`)
   resultó **vestigial** — ningún test lo liga a lógica real de salto de
@@ -174,7 +197,7 @@ Prueba 14 había dejado pendiente** (reabre esa prueba).
   ("¿cuánto puede ocupar un frame el canal de control in-band antes de
   retrasar un salto de emergencia?") se acota solo: con fragmentación, el
   peor caso pasa de ~4.5-5.7 ms (un frame monolítico de 1500B a BPSK) a
-  **un slot completo (~1.78 ms)**, porque ningún frame individual excede
+  **un slot completo (~2.08 ms)**, porque ningún frame individual excede
   ya un slot.
 
 **Explícitamente fuera de este diseño — no confundir con fragmentación:**
@@ -196,6 +219,50 @@ y `TRANSMISION/pruebas/fase3_loopback_completo/prueba14_paquete_grande/README.md
 El umbral de 18 símbolos es un valor razonable, no una medición de campo —
 ajustable si el settling real de guarda TDD (§2.2, sigue sin medir) termina
 dejando menos margen del asumido.
+
+### 2.5 Ventanas de silencio (VS) para sensar y tasa de interfaz (decidido 09/11/2026)
+
+**Por qué existen.** RX1 y RX2 comparten oscilador local y reloj de
+muestreo (mismo AD9361), así que RX2 no puede barrer la banda mientras RX1
+recibe datos. Además, durante el slot DL propio las antenas de recepción
+reciben el PA del mismo nodo. El análisis completo está en
+`riesgos_arquitectura_transmision.md`, Problemas 6 y 6b. La solución es
+sensar solo cuando ningún nodo transmite.
+
+**Tasa de interfaz.** El AD9361 de ambos nodos trabaja a **18.432 MSPS
+fijos** (3 × 6.144 MSPS) en TX y en RX. El host interpola ×3 con un filtro
+de canal antes de transmitir (contención espectral, `README.md` §5.1) y
+diezma ×3 después de recibir. La tasa no se cambia nunca durante la
+operación. Carga USB del Gateway: ~55 Msps (dos RX + TX). Cliente: ~37 Msps
+(TX + RX1).
+
+**Regla de MAC "UL solo tras DL".** El Cliente transmite en un slot UL
+solo si detectó el preámbulo del slot DL inmediatamente anterior. Si el
+Gateway omite un DL, el canal queda en silencio durante ese ciclo sin
+ninguna señalización extra.
+
+**Tipos de ventana:**
+
+| Tipo | Cómo se crea | Duración | Qué se sensa | Período inicial |
+|---|---|---|---|---|
+| **VS1** (nivel 1) | El Gateway omite 1 slot DL. El Cliente calla por la regla de MAC | 1 ciclo (4.31 ms), ~4.17 ms útiles | El canal activo y parte de los dos vecinos, **sin re-sintonía** (RX2 ya está en el canal de datos por el LO compartido) | 150 ms (~35 ciclos): ~2.9 % del tiempo |
+| **VS2** (niveles 2-3) | Anunciada con el Formato D, subtipo 00 (`README.md` §7) | n_capturas × (T_retune + 1 ms) + T_retune | Top 4 y vecinos (nivel 2). Banda completa por partes (nivel 3): 19 capturas de 2 canales | Nivel 2 cada ~1-2 s. Nivel 3 completo cada ~10-30 s. ~0.6 % del tiempo si T_retune ≈ 1 ms (sin medir) |
+
+- **Timeout del Cliente.** El Cliente declara el enlace caído solo después
+  de **N ≥ 12 ciclos (~52 ms)** sin DL que no estén cubiertos por una VS2
+  anunciada.
+- **Latencia de evacuación** (primario que aparece en el canal activo):
+  ≤150 ms hasta la siguiente VS1, más ~47 ms de pre-anuncio del Formato A
+  (20 repeticiones de 11 símbolos ≈ 11 slots DL), más ≤4.3 ms de espera de
+  slot, más 10 ms de guarda de salto: **~212 ms**. Cumple el objetivo de
+  <300 ms.
+- **Pendiente de medir en banco antes de implementar VS2:**
+  - T_retune del LO de RX.
+  - Si RX y TX comparten tasa de muestreo.
+  - Que ~55 Msps por USB no pierdan muestras.
+  - Re-sincronización al terminar una VS.
+
+  VS1 no depende de ninguna de estas mediciones, porque no re-sintoniza.
 
 ---
 
@@ -226,12 +293,11 @@ adyacente.**
 
 **Fuera de los 56 MHz (dos frecuencias muy separadas, usando TX1+TX2 del
 bladeRF a la vez):** casi seguro no es posible de forma simultánea con un
-solo bladeRF — el AD9361 típicamente comparte un solo sintetizador/LO de
-TX entre sus dos puertos (el modo 2×2 MIMO es para diversidad/beamforming
-a la *misma* frecuencia, no frecuencias independientes). **No confirmado
-explícitamente en `claudedocs/bladerf_2_micro_xa4_specs.md`** — verificar
-contra el datasheet del AD9361 (ya enlazado en ese doc) antes de asumirlo
-como decidido.
+solo bladeRF — el AD9361 tiene un solo sintetizador de TX, compartido por
+TX1 y TX2 (y otro de RX, compartido por RX1 y RX2). El modo 2×2 MIMO es para
+diversidad/beamforming a la *misma* frecuencia, no para frecuencias
+independientes. Registrado como característica del hardware en
+`SPECS EQUIPOS/SDR_ENLACE` (§"Restricciones de arquitectura", 07/12/2026).
 
 ---
 
@@ -240,11 +306,31 @@ como decidido.
 ### 4.1 Política de modulación
 
 Adaptativa, **ambas direcciones** (ya no BPSK forzado en UL — el margen
-dejó de estar asimétrico, ver §5). La selección en tiempo real depende de
-una señal de margen continuo por canal (cabeza `margen_db` de la CNN,
-`IA/README.md` — fuera de alcance de este documento cómo se calcula). Este
-documento especifica los modos disponibles y cuándo son seguros de usar,
-no el mecanismo de decisión en sí.
+dejó de estar asimétrico, ver §5).
+
+**Corregido el 09/11/2026.** La selección en tiempo real usa el **SNR
+medido del enlace activo**, no la cabeza `margen_db` de la CNN. Ese margen
+estima la holgura de un canal candidato en la antena de sensado del
+Gateway; no mide la calidad que ve el receptor del otro nodo. Sigue
+sirviendo para ordenar candidatos y elegir la modulación de aterrizaje del
+Formato B. Análisis en `riesgos_arquitectura_transmision.md`, Problema 9.
+
+- **Fuente del SNR.** Se mide después de la ecualización, sobre los
+  pilotos de cada slot recibido (definición en `README.md` §7.3). El
+  Gateway mide el UL localmente; el SNR del DL llega en el Formato C.
+- **Histéresis.** Valores iniciales, a calibrar con las curvas de BER del
+  banco:
+  - Requisitos de SNR de `LINK_BUDGET/`: BPSK 4.5, QPSK 7.5 y 16-QAM
+    13.5 dB. No distinguen tasa 1/2 de 3/4.
+  - Subir de modo si el SNR promediado (EWMA) ≥ requisito del modo
+    siguiente + 6 dB durante 1 s.
+  - Bajar si el SNR promediado < requisito del modo actual + 3 dB.
+- **Señalización (pendiente de implementar).**
+  - DL: cabecera PHY en BPSK 1/2 en el primer símbolo de datos de cada
+    slot, con modulación, tasa, longitud y CRC. Hoy las pruebas pasan la
+    modulación y el largo como datos conocidos.
+  - UL: el Gateway le ordena al Cliente modulación, tasa y potencia con el
+    Formato D, subtipo 01 (`README.md` §7).
 
 **Umbrales de disponibilidad recomendados** (ver §6 para el razonamiento
 completo de margen de fading):
@@ -412,30 +498,47 @@ razonable citar como rendimiento "esperado" por conservadurismo mientras
 no haya margen de fading medido en campo, pero 16-QAM ya no tiene el
 riesgo de margen ajustado que tenía bajo el supuesto NLOS; su límite
 práctico pasa a ser el duty cycle TDD y la política de modulación
-adaptativa de la CNN, no el link budget.
+adaptativa (SNR medido, §4.1), no el link budget.
 
 ---
 
 ## 7. Métricas de rendimiento esperadas
 
-### 7.1 Throughput (por dirección, ya con TDD 50/50 y eficiencia de guarda ~96.2% aplicados)
+### 7.1 Throughput por dirección (recalculado el 09/11/2026)
 
-| Modo | FEC | Throughput bruto | Neto (sin TDD) | **Neto con TDD 50/50** |
-|---|---|---|---|---|
-| BPSK | 1/2 | 6 Mbps | ~1.9 Mbps | **~0.92 Mbps** |
-| BPSK | 3/4 | 6 Mbps | ~2.9 Mbps | **~1.4 Mbps** |
-| QPSK | 1/2 | 12 Mbps | ~3.9 Mbps | **~1.9 Mbps** |
-| QPSK | 3/4 | 12 Mbps | ~5.8 Mbps | **~2.8 Mbps** |
-| 16-QAM | 3/4 | 24 Mbps | ~11.6 Mbps | **~5.6 Mbps** |
+[cálculo] Bits útiles por símbolo = 399.875 subportadoras de datos
+(promedio de los 8 offsets de pilotos) × bits por símbolo de la modulación
+× tasa del FEC. Cada símbolo dura 104.17 µs.
+
+- **Columna TDD:** aplica el 48.4 % del tiempo de cada dirección (slot /
+  ciclo).
+- **Columna operativa:** descuenta además, como supuestos, 1 símbolo de
+  preámbulo Schmidl-Cox y 1 de cabecera PHY por slot (×18/20) y ~3.5 % de
+  ventanas de silencio (§2.5).
+- Ninguna columna descuenta el header MAC de 5 bytes por frame.
+
+| Modo | FEC | Bruto (sin FEC) | Neto (sin TDD) | Con TDD 50/50 | **Estimado operativo** |
+|---|---|---|---|---|---|
+| BPSK | 1/2 | 3.84 Mbps | 1.92 Mbps | 0.93 Mbps | **~0.81 Mbps** |
+| BPSK | 3/4 | 3.84 Mbps | 2.88 Mbps | 1.39 Mbps | **~1.21 Mbps** |
+| QPSK | 1/2 | 7.68 Mbps | 3.84 Mbps | 1.86 Mbps | **~1.61 Mbps** |
+| QPSK | 3/4 | 7.68 Mbps | 5.76 Mbps | 2.79 Mbps | **~2.42 Mbps** |
+| 16-QAM | 3/4 | 15.36 Mbps | 11.52 Mbps | 5.57 Mbps | **~4.84 Mbps** |
+
+La columna TDD casi coincide con la tabla anterior (0.92-5.6 Mbps): esa
+tabla era coherente con un símbolo de ~104 µs, no con los 7.68 MSPS que
+declaraba. Lo que baja respecto de antes son los descuentos que la tabla
+vieja no aplicaba: preámbulo, cabecera PHY y ventanas de silencio.
 
 ### 7.2 Latencia
 
 | Componente | Valor |
 |---|---|
-| Espera de turno TDD (promedio / peor caso) | ~1.83 ms / ~3.66 ms |
+| Espera de turno TDD (promedio / peor caso) | ~2.15 ms / ~4.31 ms |
 | Propagación (4 km) | 0.013 ms |
-| Señalización de control in-band | <1 ms transmisión + hasta ~3.66 ms espera de slot |
-| Evacuación de canal (sensado + CNN + control + guarda) | <300 ms |
+| Señalización de control in-band | ~1.15 ms de transmisión (11 símbolos) + hasta ~4.31 ms de espera de slot |
+| Evacuación de canal (VS1 cada 150 ms + pre-anuncio + guarda, §2.5) | ~212 ms (objetivo <300 ms) |
+| Detección de caída por el Cliente + Targeted Rendezvous (peor caso) | ~52 ms + 80 ms ≈ 132 ms |
 
 ---
 
@@ -481,11 +584,14 @@ adaptativa de la CNN, no el link budget.
    pero esa hoja técnica no incluye ACPR ni OIP3 — la métrica más directa
    de riesgo regulatorio (spectral regrowth hacia canales TV vecinos) sigue
    sin confirmarse experimentalmente.
-6. **LO compartido del AD9361 entre TX1/TX2 asumido, no confirmado** en
-   los docs del proyecto (§3).
-7. **Umbrales de hysteresis para bajar/subir de modulación** — no
-   definidos; es una decisión de política de control, no de esta capa
-   física en sí.
+6. **LO compartido:** para los puertos RX está confirmado por la
+   documentación de libbladeRF (09/11/2026) y obliga a las ventanas de
+   silencio de §2.5. Para TX1/TX2 sigue asumido (§3). La tasa de muestreo
+   compartida entre RX y TX solo está reportada en el foro de Nuand; se
+   confirma en banco.
+7. **Umbrales de histéresis para subir/bajar de modulación:** hay valores
+   iniciales propuestos (09/11/2026, §4.1), pero falta calibrarlos con las
+   curvas de BER medidas en banco.
 8. **Fragmentación (§2.4) — ✅ implementada (04/09/2026)**, ver detalle
    arriba. Sigue sin cerrar: el umbral de 18 símbolos es una elección
    razonable, no una medición de campo — ajustar cuando se mida el
@@ -499,6 +605,18 @@ adaptativa de la CNN, no el link budget.
    esta arquitectura técnica, pero es el hallazgo más grande pendiente
    para cualquier despliegue real fuera de laboratorio — ver
    `claudedocs/cumplimiento_normativo_tvws.md`.
+10. **T_retune del LO de RX** (sin medir). Fija la duración de cada VS2 y
+    cada cuánto se refresca la banda completa (§2.5).
+11. **Emisión fuera de canal a 18.432 MSPS con filtro de canal** (sin
+    medir). Es lo que debe demostrar el cumplimiento del Art. 10 junto con
+    el ACLR del PA (punto 5).
+12. **Cabecera PHY para señalizar modulación y longitud** (sin
+    implementar). Sin ella, la modulación adaptativa no puede operar
+    (§4.1).
+13. **Acoplamiento TX→RX entre antenas del mismo nodo** (sin medir). Debe
+    ser ≥ ~52 dB para no superar la entrada máxima del AD9361 durante el
+    slot DL propio. Bloquea conectar antenas con el PA activo
+    (`riesgos_arquitectura_transmision.md`, Problema 6b).
 
 ---
 

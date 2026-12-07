@@ -46,6 +46,10 @@ este documento — ver §3.
   (correr la CNN, tomar decisiones de canal en base al sensado real) — el
   cableado de RX2 queda listo desde ahora, pero probar esa integración es
   4a-7 en la numeración del brief, posterior a esta línea base.
+  **Nota del 09/11/2026:** RX2 comparte oscilador local y tasa con RX1, así
+  que esa integración no es un barrido "en paralelo". Se hace con ventanas
+  de silencio (`claudedocs/arquitectura_enlace_datos.md` §2.5) y necesita
+  antes las mediciones de 4a-0.
 - El esquema full-duplex (4a-4, ver §1.1) — necesita esta línea base
   aprobada primero, más la Prueba 4a-1.
 - LNA/PA **en el enlace de datos** — el banco cableado los reemplaza por
@@ -146,7 +150,7 @@ formato que el resto de `TRANSMISION/pruebas/`.
 
 | Doc / prueba | Relación |
 |---|---|
-| `claudedocs/brief_pruebas_banco_cableado_fullduplex.md` §5 | Define esta prueba como fila `4a-3` de la tabla de 8 sub-pruebas — este documento es su desarrollo operativo, no reemplaza el brief |
+| `claudedocs/brief_pruebas_banco_cableado_fullduplex.md` §5 | Define esta prueba como fila `4a-3` de la tabla de sub-pruebas (4a-0 a 4a-8) — este documento es su desarrollo operativo, no reemplaza el brief |
 | `TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/` | 🟡 Diseñada, sin correr con hardware — **no bloquea 4a-3** (solo bloquea full-duplex, 4a-4+) |
 | Prueba 4a-2 (loopback simple, un solo bladeRF) | **Prerequisito real según el brief, todavía no creada.** Antes de esta prueba (dos equipos) conviene correr 4a-2 primero — confirma que el DAC/ADC/calibración de un bladeRF real no rompe lo ya validado en software (Fases 1-3) antes de sumar la variable de un segundo equipo. **Pendiente decidir si se salta o se hace primero** — ver §9 |
 | `TRANSMISION/pruebas/fase3_loopback_completo/` (✅ 15/15 software) | La cadena MAC/FEC/MOD/OFDM ya está validada sin SDR — esta prueba solo agrega el hardware real (2x AD9361) y el canal físico (cable+atenuador), no vuelve a probar la lógica de protocolo |

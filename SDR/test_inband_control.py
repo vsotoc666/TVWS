@@ -97,5 +97,66 @@ class TestInbandControl(unittest.TestCase):
             else:
                 self.assertIsNone(resultado)
 
+    def test_format_c_telemetria_sin_saturar(self):
+        # Mapeo corregido 09/11/2026 (README §7.3): los valores esperados a
+        # 4 km (PRx -66 dBm, SNR ~39 dB) ya no caen en los extremos.
+        b = InbandPacketBuilder
+        word = b.build_format_c(0b10, 0, -66.2, 39.0)
+        self.assertEqual(word & 0x3, 0b10)
+        rssi, snr, rssi_cens, snr_cens = b.decode_format_c_metricas(word)
+        self.assertFalse(rssi_cens)
+        self.assertFalse(snr_cens)
+        self.assertLessEqual(abs(rssi - (-66.2)), 1.5)   # media del paso de 3 dB
+        self.assertLessEqual(abs(snr - 39.0), 0.75)      # media del paso de 1.5 dB
+        # CRC del payload de 16 bits
+        self.assertEqual(word >> 16, crc16((word & 0xFFFF).to_bytes(2, 'big')))
+
+    def test_format_c_extremos_censurados(self):
+        b = InbandPacketBuilder
+        rssi, snr, rc, sc = b.decode_format_c_metricas(b.build_format_c(0, 0, -10.0, 60.0))
+        self.assertEqual((rssi, snr), (-22.0, 43.5))
+        self.assertTrue(rc and sc)
+        rssi, snr, rc, sc = b.decode_format_c_metricas(b.build_format_c(0, 0, -130.0, -10.0))
+        self.assertEqual((rssi, snr), (-115.0, -3.0))
+        self.assertTrue(rc and sc)
+
+    def test_format_d_silencio(self):
+        word = InbandPacketBuilder.build_format_d_silencio(5, 100)
+        payload = word & 0xFFFF
+        self.assertEqual(payload & 0x3, 0b11)
+        self.assertEqual((payload >> 2) & 0x3, 0b00)
+        self.assertEqual((payload >> 4) & 0x1F, 5)
+        self.assertEqual((payload >> 9) & 0x7F, 100)
+        self.assertEqual(word >> 16, crc16(payload.to_bytes(2, 'big')))
+        with self.assertRaises(ValueError):
+            InbandPacketBuilder.build_format_d_silencio(0, 0)
+
+    def test_format_d_ajuste_ul(self):
+        word = InbandPacketBuilder.build_format_d_ajuste_ul(2, 1, 17)
+        payload = word & 0xFFFF
+        self.assertEqual(payload & 0x3, 0b11)
+        self.assertEqual((payload >> 2) & 0x3, 0b01)
+        self.assertEqual((payload >> 4) & 0x3, 2)
+        self.assertEqual((payload >> 6) & 0x1, 1)
+        self.assertEqual((payload >> 7) & 0x1F, 17)
+        self.assertEqual(payload >> 12, 0)
+        with self.assertRaises(ValueError):
+            InbandPacketBuilder.build_format_d_ajuste_ul(3, 0, 0)
+
+    def test_format_a_canal_e_id(self):
+        # Channel_ID = canal - 14; t_hop en ciclos TDD (corregido 07/12/2026)
+        b = InbandPacketBuilder
+        word = b.build_format_a_canal(51, 11)
+        payload = word & 0xFFFF
+        self.assertEqual((payload >> 2) & 0x3F, 37)
+        self.assertEqual(b.id_a_canal((payload >> 2) & 0x3F), 51)
+        self.assertEqual((payload >> 8) & 0xFF, 11)
+        self.assertEqual(b.ms_a_ciclos(47.0), 11)   # pre-anuncio de ~47 ms
+        for malo in (13, 52):
+            with self.assertRaises(ValueError):
+                b.build_format_a_canal(malo, 10)
+        with self.assertRaises(ValueError):
+            b.build_format_a_canal(20, 256)
+
 if __name__ == '__main__':
     unittest.main()

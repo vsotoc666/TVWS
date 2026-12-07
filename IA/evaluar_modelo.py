@@ -1,353 +1,199 @@
 """
 evaluar_modelo.py
-==================
-Evaluación exhaustiva de SpectralSenseCNN sobre el split de test.
+=================
+Evaluación del modelo v3 sobre el split de test, comparado contra un
+detector de energía (dos líneas base: con el piso calibrado y con el piso
+estimado en la propia captura).
 
-Genera:
-  - Métricas globales (AUC, F1, accuracy) y por canal local (0-8)
-  - Curvas ROC por canal
-  - Matriz de confusión agregada (umbral de campo UMBRAL_LIBRE=0.20)
-  - Benchmark de latencia de inferencia (ONNX Runtime)
-  - Comparación de umbrales (0.20 vs 0.50) y su efecto en falsos negativos
+Por qué así (07/12/2026): el AUC global del modelo v2 era 1.0 porque los
+datos sintéticos solo tenían primarios fuertes. Lo que importa para no
+interferir a la TV es cuánto se detecta cerca del ruido, así que la métrica
+principal es la **probabilidad de detección (Pd) según el SNR**, con la tasa
+de falsas alarmas (Pfa) fijada sobre los canales libres de validación. Si la
+CNN no le gana al detector de energía, se usa el detector.
+
+Solo cuentan los slots con fracción visible ≥ FRACCION_DECISION (los que
+deciden en campo).
+
+Genera en --salida:
+  - evaluacion.json  (todas las cifras)
+  - pd_vs_snr.png    (CNN vs energía, Pfa = 5 %)
 
 Uso:
-  python evaluar_modelo.py --dataset ./dataset_v2 --checkpoint ./modelos/mejor_modelo.pt
-  python evaluar_modelo.py --dataset ./dataset_v2 --onnx ./modelos/spectral_sense.onnx
+  MPLBACKEND=Agg python evaluar_modelo.py --dataset ./dataset_v3 \
+      --checkpoint ./modelos_v3/mejor_modelo.pt --onnx ./modelos_v3/spectral_sense.onnx
 """
 
 import os
+import json
+import time
 import argparse
 import numpy as np
 import torch
-import matplotlib.pyplot as plt
-from sklearn.metrics import roc_auc_score, roc_curve, confusion_matrix, fbeta_score
+from torch.utils.data import DataLoader
+from sklearn.metrics import roc_auc_score
+from scipy.stats import spearmanr
 
-from nucleo import SpectralSenseCNN, N_CANALES_MAX, UMBRAL_LIBRE, POSICIONES_BARRIDO
-from entrenamiento import TVWSDataset
+from nucleo import (SpectralSenseCNN, UMBRAL_LIBRE, FRACCION_DECISION, PSD_LENGTH,
+                    MEDIA_BANDA_UTIL_MHZ, energia_canal_db, frecuencias_bins_mhz)
 
+DETECTORES = ("cnn", "energia", "energia_local")
+NOMBRES = {"cnn": "CNN", "energia": "Energía, piso calibrado",
+           "energia_local": "Energía, piso estimado en la captura"}
+from entrenamiento import TVWSDataset, inferir_canales
 
-# ─── Estilo visual (consistente con analizar_entrenamiento.py) ───────────────
-plt.rcParams.update({
-    "figure.facecolor":  "#0f1117",
-    "axes.facecolor":    "#1a1d27",
-    "axes.edgecolor":    "#3a3d4f",
-    "axes.labelcolor":   "#c8cad4",
-    "axes.titlecolor":   "#e8eaf0",
-    "xtick.color":       "#8890a8",
-    "ytick.color":       "#8890a8",
-    "grid.color":        "#2a2d3f",
-    "grid.linewidth":    0.6,
-    "text.color":        "#c8cad4",
-    "legend.facecolor":  "#1a1d27",
-    "legend.edgecolor":  "#3a3d4f",
-    "font.family":       "monospace",
-})
-
-AZUL, VERDE, NARANJA, MORADO, ROJO, GRIS = \
-    "#4f9cf9", "#4fc97e", "#f9844f", "#a78bfa", "#f97070", "#8890a8"
+TRAMOS_SNR = [(-8, -4), (-4, 0), (0, 3), (3, 6), (6, 10), (10, 20), (20, 51)]
+PFA_OBJETIVO = [0.01, 0.05, 0.10]
+TIPO_ISDB, TIPO_NTSC = 1, 2
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# CARGA DEL MODELO Y DATOS DE TEST
-# ─────────────────────────────────────────────────────────────────────────────
-
-def cargar_modelo_pytorch(ruta_checkpoint: str) -> SpectralSenseCNN:
-    modelo = SpectralSenseCNN(n_canales_salida=N_CANALES_MAX)
-    ckpt   = torch.load(ruta_checkpoint, map_location="cpu", weights_only=True)
-    modelo.load_state_dict(ckpt["model_state"])
-    modelo.eval()
-    return modelo
-
-
-def obtener_predicciones(modelo: SpectralSenseCNN, dataset_dir: str) -> dict:
-    """
-    Corre el modelo sobre todo el split de test y devuelve arrays
-    de probabilidades, etiquetas y posiciones.
-    """
-    ds = TVWSDataset(dataset_dir, split="test", augmentar=False)
-
-    todas_probs = []
-    todas_etiq  = []
-    todas_pos   = []
-
-    with torch.no_grad():
-        for i in range(len(ds)):
-            psd, etiq, _margen, _margen_valido = ds[i]
-            logits, _margen_pred = modelo(psd.unsqueeze(0))
-            probs     = torch.sigmoid(logits).squeeze().numpy()
-            todas_probs.append(probs)
-            todas_etiq.append(etiq.numpy())
-            todas_pos.append(ds.posicion[i])
-
-    return {
-        "probs":     np.array(todas_probs),     # (N, 9)
-        "etiquetas": np.array(todas_etiq),       # (N, 9)
-        "posicion":  np.array(todas_pos),        # (N,)
-        "n":         len(ds)
-    }
+def puntajes(ds: TVWSDataset, modelo: SpectralSenseCNN) -> dict:
+    loader = DataLoader(ds, batch_size=256, shuffle=False)
+    prob, margen = inferir_canales(modelo, loader, torch.device("cpu"))
+    energia = np.full_like(prob, np.nan)
+    energia_local = np.full_like(prob, np.nan)
+    util = np.abs(frecuencias_bins_mhz()) <= MEDIA_BANDA_UTIL_MHZ
+    for i in range(len(ds)):
+        # Segunda línea base: piso estimado en la propia captura (percentil 10
+        # de la banda útil). Corrige el ruido ambiente que la calibración no
+        # ve, pero falla si toda la captura está ocupada.
+        piso_local = np.percentile(ds.psd[i][util], 10)
+        for s, off in enumerate(ds.offsets[i]):
+            if ds.etiquetas[i, s] >= 0:
+                energia[i, s] = energia_canal_db(ds.psd[i], float(off))
+                energia_local[i, s] = energia_canal_db(ds.psd[i] - piso_local, float(off))
+    sel = (ds.etiquetas >= 0) & (ds.fraccion >= FRACCION_DECISION)
+    geo = np.repeat(ds.geometria[:, None], ds.etiquetas.shape[1], axis=1)
+    return {"y": ds.etiquetas[sel].astype(int), "cnn": prob[sel], "energia": energia[sel],
+            "energia_local": energia_local[sel],
+            "margen_pred": margen[sel], "margen_real": ds.margen[sel],
+            "snr": ds.snr[sel], "tipo": ds.tipo[sel], "geo": geo[sel]}
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# MÉTRICAS POR CANAL
-# ─────────────────────────────────────────────────────────────────────────────
-
-def metricas_por_canal(probs: np.ndarray, etiq: np.ndarray,
-                       umbral: float) -> list[dict]:
-    """Calcula AUC, F1(β=2) y matriz de confusión por posición local (0-8)."""
-    resultados = []
-    for c in range(N_CANALES_MAX):
-        p = probs[:, c]
-        e = etiq[:, c]
-        mask = e >= 0
-        p, e = p[mask], e[mask].astype(int)
-
-        if len(np.unique(e)) < 2:
-            resultados.append({
-                "canal": c, "n": len(e), "auc": None, "f1": None,
-                "tn": None, "fp": None, "fn": None, "tp": None
-            })
-            continue
-
-        auc  = roc_auc_score(e, p)
-        pred = (p >= umbral).astype(int)
-        f1   = fbeta_score(e, pred, beta=2, zero_division=0)
-        tn, fp, fn, tp = confusion_matrix(e, pred, labels=[0, 1]).ravel()
-
-        resultados.append({
-            "canal": c, "n": len(e), "auc": auc, "f1": f1,
-            "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)
-        })
-    return resultados
+def umbral_para_pfa(puntaje_libres: np.ndarray, pfa: float) -> float:
+    return float(np.quantile(puntaje_libres, 1 - pfa))
 
 
-def resumen_consola(probs: np.ndarray, etiq: np.ndarray):
-    """Imprime resumen global y por canal en consola."""
-    mask_global = etiq.flatten() >= 0
-    e_flat = etiq.flatten()[mask_global].astype(int)
-    p_flat = probs.flatten()[mask_global]
-
-    auc_global = roc_auc_score(e_flat, p_flat)
-
-    print(f"\n{'═'*64}")
-    print("  EVALUACIÓN EN TEST — RESUMEN GLOBAL")
-    print(f"{'═'*64}")
-    print(f"  Muestras de test         : {len(probs)}")
-    print(f"  Etiquetas válidas        : {mask_global.sum():,}")
-    print(f"  Balance ocupado/libre    : {e_flat.mean():.1%} / {1-e_flat.mean():.1%}")
-    print(f"  AUC-ROC global           : {auc_global:.4f}")
-
-    for umbral, nombre in [(0.20, "UMBRAL_LIBRE (campo, conservador)"),
-                            (0.50, "umbral 0.5 (referencia)")]:
-        pred = (p_flat >= umbral).astype(int)
-        f1   = fbeta_score(e_flat, pred, beta=2, zero_division=0)
-        tn, fp, fn, tp = confusion_matrix(e_flat, pred, labels=[0, 1]).ravel()
-        sens = tp / (tp + fn) if (tp + fn) > 0 else 0
-        espec= tn / (tn + fp) if (tn + fp) > 0 else 0
-        print(f"\n  --- Umbral {umbral:.2f} ({nombre}) ---")
-        print(f"    F1(β=2)              : {f1:.4f}")
-        print(f"    Sensibilidad (TPR)   : {sens:.4f}  (detección de primarios)")
-        print(f"    Especificidad        : {espec:.4f}  (canales libres bien detectados)")
-        print(f"    Falsos negativos     : {fn:4d}  ← CRÍTICO: primario no detectado")
-        print(f"    Falsos positivos     : {fp:4d}  (canal libre declarado ocupado)")
-
-    print(f"\n{'─'*64}")
-    print("  MÉTRICAS POR POSICIÓN LOCAL (0-8 dentro de la sub-banda)")
-    print(f"{'─'*64}")
-    print(f"  {'Canal':>5} {'N':>6} {'AUC':>7} {'F1(β2)':>7} {'TN':>5} {'FP':>5} {'FN':>5} {'TP':>5}")
-
-    for r in metricas_por_canal(probs, etiq, UMBRAL_LIBRE):
-        if r["auc"] is None:
-            print(f"  {r['canal']:>5} {r['n']:>6} {'--':>7} {'--':>7} "
-                  f"{'--':>5} {'--':>5} {'--':>5} {'--':>5}  (una sola clase)")
-        else:
-            print(f"  {r['canal']:>5} {r['n']:>6} {r['auc']:>7.4f} {r['f1']:>7.4f} "
-                  f"{r['tn']:>5} {r['fp']:>5} {r['fn']:>5} {r['tp']:>5}")
-
-    print(f"{'═'*64}\n")
-
-    # Diagnóstico final
-    if auc_global >= 0.92:
-        print("  ✓ AUC excelente — modelo listo para validar con datos reales")
-    elif auc_global >= 0.85:
-        print("  ✓ AUC aceptable — válido para Fase 1, ampliar dataset real ayudará")
-    else:
-        print("  ⚠ AUC por debajo de la meta (0.85) — revisar arquitectura o dataset")
-    print()
+def pd_por_snr(snr, puntaje, umbral, mascara) -> list:
+    out = []
+    for lo, hi in TRAMOS_SNR:
+        m = mascara & (snr >= lo) & (snr < hi)
+        out.append({"snr_db": f"[{lo},{hi})", "n": int(m.sum()),
+                    "pd": float(np.mean(puntaje[m] >= umbral)) if m.any() else None})
+    return out
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# GRÁFICAS
-# ─────────────────────────────────────────────────────────────────────────────
-
-def graficar_roc_por_canal(probs: np.ndarray, etiq: np.ndarray, salida: str):
-    """ROC de cada una de las 9 posiciones locales en una sola figura."""
-    fig, ax = plt.subplots(figsize=(7, 7))
-    cmap = plt.cm.plasma(np.linspace(0.15, 0.9, N_CANALES_MAX))
-
-    for c in range(N_CANALES_MAX):
-        p, e = probs[:, c], etiq[:, c]
-        mask = e >= 0
-        p, e = p[mask], e[mask].astype(int)
-        if len(np.unique(e)) < 2:
-            continue
-        fpr, tpr, _ = roc_curve(e, p)
-        auc = roc_auc_score(e, p)
-        ax.plot(fpr, tpr, color=cmap[c], linewidth=1.6,
-                label=f"Canal local {c} (AUC={auc:.3f})")
-
-    ax.plot([0, 1], [0, 1], color=GRIS, linewidth=0.8, linestyle="--",
-            label="Azar (AUC=0.5)")
-    ax.set_xlabel("Tasa de falsos positivos (FPR)")
-    ax.set_ylabel("Tasa de verdaderos positivos (TPR)")
-    ax.set_title("Curvas ROC por posición local en la sub-banda")
-    ax.legend(fontsize=7, loc="lower right")
-    ax.grid(True)
-    _estilo_ax(ax)
-    plt.tight_layout()
-    ruta = os.path.join(salida, "roc_por_canal.png")
-    plt.savefig(ruta, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
-    print(f"Gráfica guardada: {ruta}")
-    plt.show()
-
-
-def graficar_matriz_confusion(probs: np.ndarray, etiq: np.ndarray, salida: str):
-    """Matrices de confusión globales para umbral 0.20 y 0.50, lado a lado."""
-    mask = etiq.flatten() >= 0
-    e = etiq.flatten()[mask].astype(int)
-    p = probs.flatten()[mask]
-
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
-
-    for ax, umbral, titulo in [(axes[0], 0.20, "Umbral 0.20 (campo, conservador)"),
-                                (axes[1], 0.50, "Umbral 0.50 (referencia)")]:
-        pred = (p >= umbral).astype(int)
-        cm   = confusion_matrix(e, pred, labels=[0, 1])
-
-        im = ax.imshow(cm, cmap="Blues", aspect="auto")
-        for i in range(2):
-            for j in range(2):
-                color_txt = "#0c447c" if cm[i, j] < cm.max() * 0.5 else "white"
-                ax.text(j, i, f"{cm[i,j]:,}", ha="center", va="center",
-                        fontsize=13, color=color_txt, fontweight="bold")
-
-        ax.set_xticks([0, 1]); ax.set_xticklabels(["Libre (pred)", "Ocupado (pred)"], fontsize=8)
-        ax.set_yticks([0, 1]); ax.set_yticklabels(["Libre (real)", "Ocupado (real)"], fontsize=8)
-        ax.set_title(titulo, fontsize=10)
-        _estilo_ax(ax)
-
-    plt.suptitle("Matriz de confusión global — split de test", fontsize=11)
-    plt.tight_layout()
-    ruta = os.path.join(salida, "matriz_confusion.png")
-    plt.savefig(ruta, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
-    print(f"Gráfica guardada: {ruta}")
-    plt.show()
-
-
-def graficar_distribucion_probabilidades(probs: np.ndarray, etiq: np.ndarray, salida: str):
-    """Histograma de P(ocupado) separado por clase real — mide separabilidad."""
-    mask = etiq.flatten() >= 0
-    e = etiq.flatten()[mask].astype(int)
-    p = probs.flatten()[mask]
-
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    ax.hist(p[e == 0], bins=30, alpha=0.55, color=VERDE, label="Libre (real)", density=True)
-    ax.hist(p[e == 1], bins=30, alpha=0.55, color=NARANJA, label="Ocupado (real)", density=True)
-    ax.axvline(UMBRAL_LIBRE, color=ROJO, linestyle="--", linewidth=1.3,
-               label=f"UMBRAL_LIBRE={UMBRAL_LIBRE}")
-    ax.axvline(0.50, color=GRIS, linestyle=":", linewidth=1.0, label="umbral 0.50")
-    ax.set_xlabel("P(ocupado) predicha")
-    ax.set_ylabel("Densidad")
-    ax.set_title("Distribución de probabilidades por clase real")
-    ax.legend(fontsize=9)
-    ax.grid(True)
-    _estilo_ax(ax)
-    plt.tight_layout()
-    ruta = os.path.join(salida, "distribucion_probabilidades.png")
-    plt.savefig(ruta, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
-    print(f"Gráfica guardada: {ruta}")
-    plt.show()
-
-
-def _estilo_ax(ax):
-    ax.tick_params(colors="#8890a8", labelsize=8)
-    for spine in ax.spines.values():
-        spine.set_edgecolor("#3a3d4f")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# BENCHMARK DE LATENCIA (ONNX)
-# ─────────────────────────────────────────────────────────────────────────────
-
-def benchmark_latencia(ruta_onnx: str, n_iter: int = 200):
-    try:
-        import onnxruntime as ort
-    except ImportError:
-        print("onnxruntime no disponible — omitir benchmark de latencia")
-        return
-
-    import time
-    session = ort.InferenceSession(ruta_onnx, providers=["CPUExecutionProvider"])
-    entrada = np.random.rand(1, 512).astype(np.float32)
-
-    # Warm-up
-    for _ in range(10):
-        session.run(["logits_ocupacion"], {"psd_input": entrada})
-
-    tiempos = []
+def benchmark_latencia(ruta_onnx: str, n_iter: int = 300) -> dict:
+    import onnxruntime as ort
+    s = ort.InferenceSession(ruta_onnx, providers=["CPUExecutionProvider"])
+    x = np.random.rand(1, PSD_LENGTH).astype(np.float32)
+    for _ in range(20):
+        s.run(None, {"psd_input": x})
+    t = []
     for _ in range(n_iter):
         t0 = time.perf_counter()
-        session.run(["logits_ocupacion"], {"psd_input": entrada})
-        tiempos.append((time.perf_counter() - t0) * 1000)
+        s.run(None, {"psd_input": x})
+        t.append((time.perf_counter() - t0) * 1000)
+    return {"media_ms": round(float(np.mean(t)), 3), "p99_ms": round(float(np.percentile(t, 99)), 3)}
 
-    tiempos = np.array(tiempos)
-    print(f"\n{'─'*64}")
-    print("  BENCHMARK DE LATENCIA (ONNX Runtime, CPU)")
-    print(f"{'─'*64}")
-    print(f"  Media   : {tiempos.mean():.3f} ms")
-    print(f"  P50     : {np.percentile(tiempos, 50):.3f} ms")
-    print(f"  P95     : {np.percentile(tiempos, 95):.3f} ms")
-    print(f"  P99     : {np.percentile(tiempos, 99):.3f} ms")
-    print(f"  Máximo  : {tiempos.max():.3f} ms")
-    print(f"  Presupuesto de ciclo: ~137 ms (5 sub-bandas)")
-    print(f"  Margen disponible para 5 inferencias: "
-          f"{137 - 5*tiempos.mean():.1f} ms")
-    print(f"{'─'*64}\n")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# PUNTO DE ENTRADA
-# ─────────────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluación detallada de SpectralSenseCNN")
-    parser.add_argument("--dataset",    default="./dataset_v2")
-    parser.add_argument("--checkpoint", default="./modelos/mejor_modelo.pt")
-    parser.add_argument("--onnx",       default="./modelos/spectral_sense.onnx")
-    parser.add_argument("--salida",     default="./graficas_eval")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description="Evaluación del modelo v3 (Pd vs SNR, CNN vs energía)")
+    ap.add_argument("--dataset", default="./dataset_v3")
+    ap.add_argument("--checkpoint", default="./modelos_v3/mejor_modelo.pt")
+    ap.add_argument("--onnx", default="./modelos_v3/spectral_sense.onnx")
+    ap.add_argument("--salida", default="./graficas_eval_v3")
+    a = ap.parse_args()
+    os.makedirs(a.salida, exist_ok=True)
 
-    os.makedirs(args.salida, exist_ok=True)
+    modelo = SpectralSenseCNN()
+    modelo.load_state_dict(torch.load(a.checkpoint, map_location="cpu", weights_only=True)["model_state"])
+    modelo.eval()
 
-    print(f"Cargando modelo: {args.checkpoint}")
-    modelo = cargar_modelo_pytorch(args.checkpoint)
+    ds_val, ds_test = (TVWSDataset(a.dataset, s, augmentar=False) for s in ("val", "test"))
+    val, test = puntajes(ds_val, modelo), puntajes(ds_test, modelo)
 
-    print(f"Evaluando sobre: {args.dataset}/test")
-    datos = obtener_predicciones(modelo, args.dataset)
-    print(f"  {datos['n']} muestras de test cargadas")
+    res = {"n_canales_test": int(len(test["y"])), "ocupados_test": int(test["y"].sum())}
+    res["auc"] = {k: round(float(roc_auc_score(test["y"], test[k])), 4) for k in DETECTORES}
 
-    resumen_consola(datos["probs"], datos["etiquetas"])
+    # Umbrales con Pfa fijada sobre los libres de VALIDACIÓN, aplicados a test
+    res["por_pfa"] = {}
+    for pfa in PFA_OBJETIVO:
+        fila = {}
+        for k in DETECTORES:
+            u = umbral_para_pfa(val[k][val["y"] == 0], pfa)
+            libres, ocup = test["y"] == 0, test["y"] == 1
+            fila[k] = {
+                "umbral": round(u, 4),
+                "pfa_test": round(float(np.mean(test[k][libres] >= u)), 4),
+                "pd_global": round(float(np.mean(test[k][ocup] >= u)), 4),
+                "pd_por_snr_isdb": pd_por_snr(test["snr"], test[k], u, ocup & (test["tipo"] == TIPO_ISDB)),
+            }
+            if np.any(test["tipo"] == TIPO_NTSC):
+                fila[k]["pd_por_snr_ntsc"] = pd_por_snr(test["snr"], test[k], u,
+                                                        ocup & (test["tipo"] == TIPO_NTSC))
+        res["por_pfa"][f"{pfa:.2f}"] = fila
 
-    graficar_roc_por_canal(datos["probs"], datos["etiquetas"], args.salida)
-    graficar_matriz_confusion(datos["probs"], datos["etiquetas"], args.salida)
-    graficar_distribucion_probabilidades(datos["probs"], datos["etiquetas"], args.salida)
+    # Punto de operación de campo: libre si p < UMBRAL_LIBRE
+    oc = test["cnn"] >= UMBRAL_LIBRE
+    libres, ocup = test["y"] == 0, test["y"] == 1
+    res["umbral_campo"] = {
+        "umbral_libre": UMBRAL_LIBRE,
+        "pfa": round(float(np.mean(oc[libres])), 4),
+        "pd_global": round(float(np.mean(oc[ocup])), 4),
+        "pd_por_snr_isdb": pd_por_snr(test["snr"], test["cnn"], UMBRAL_LIBRE, ocup & (test["tipo"] == TIPO_ISDB)),
+        "pfa_por_geometria": {g: round(float(np.mean(oc[libres & (test["geo"] == i)])), 4)
+                              for i, g in ((0, "VS2"), (1, "VS1"))},
+    }
 
-    if os.path.exists(args.onnx):
-        benchmark_latencia(args.onnx)
-    else:
-        print(f"\n(omitido benchmark: {args.onnx} no existe — exportar primero con "
-              f"--modo exportar)")
+    # Margen: ¿sirve para ordenar canales libres?
+    ml = libres
+    rho = spearmanr(test["margen_pred"][ml], test["margen_real"][ml]).correlation
+    res["margen"] = {
+        "mae_db_todos": round(float(np.mean(np.abs(test["margen_pred"] - test["margen_real"]))), 3),
+        "spearman_libres": round(float(rho), 4),
+    }
+    if os.path.exists(a.onnx):
+        res["latencia_onnx_cpu"] = benchmark_latencia(a.onnx)
 
-    print(f"\nGráficas guardadas en: {args.salida}/")
+    with open(os.path.join(a.salida, "evaluacion.json"), "w") as fh:
+        json.dump(res, fh, indent=2)
+
+    # Consola
+    print(f"\nCanales de test que deciden: {res['n_canales_test']} ({res['ocupados_test']} ocupados)")
+    print("AUC  " + " | ".join(f"{NOMBRES[k]} {res['auc'][k]:.4f}" for k in DETECTORES))
+    f5 = res["por_pfa"]["0.05"]
+    print("Pfa objetivo 5 %: " + " | ".join(
+        f"{k} Pd {f5[k]['pd_global']:.3f} (Pfa test {f5[k]['pfa_test']:.3f})" for k in DETECTORES))
+    print("  Pd ISDB-Tb por SNR      CNN    E.calib  E.local")
+    for c, e, l in zip(*(f5[k]["pd_por_snr_isdb"] for k in DETECTORES)):
+        if c["pd"] is not None:
+            print(f"  {c['snr_db']:>9} dB (n={c['n']:4d})  {c['pd']:.3f}  {e['pd']:.3f}    {l['pd']:.3f}")
+    uc = res["umbral_campo"]
+    print(f"Umbral de campo p ≥ {UMBRAL_LIBRE}: Pd {uc['pd_global']:.3f}, Pfa {uc['pfa']:.3f} "
+          f"(VS2 {uc['pfa_por_geometria']['VS2']:.3f}, VS1 {uc['pfa_por_geometria']['VS1']:.3f})")
+    print(f"Margen: MAE {res['margen']['mae_db_todos']} dB, Spearman en libres {res['margen']['spearman_libres']}")
+    if "latencia_onnx_cpu" in res:
+        print(f"Latencia ONNX CPU: {res['latencia_onnx_cpu']}")
+
+    # Figura
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    x = [np.mean(t) for t in TRAMOS_SNR]
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for k, est in zip(DETECTORES, ("o-", "s--", "^:")):
+        y = [r["pd"] for r in f5[k]["pd_por_snr_isdb"]]
+        ax.plot(x, y, est, label=f"{NOMBRES[k]} (Pfa 5 %)")
+    ax.set_xlabel("SNR de canal del primario ISDB-Tb (dB)")
+    ax.set_ylabel("Probabilidad de detección")
+    ax.set_ylim(0, 1.02)
+    ax.grid(alpha=0.3)
+    ax.legend()
+    ax.set_title("Detección vs SNR — dataset sintético v3 (test)")
+    plt.tight_layout()
+    plt.savefig(os.path.join(a.salida, "pd_vs_snr.png"), dpi=120)
+    print(f"Resultados en {a.salida}/")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ anterior de esta prueba confirmo que un frame MAC monolitico de 1400B
 necesita 50 simbolos OFDM a BPSK R=1/2, y que eso no era un problema
 mientras no existiera framing TDD (un frame podia extenderse a cuantos
 simbolos hiciera falta). Con el slot TDD ya decidido (20 simbolos OFDM,
-~1.78 ms, S2.1), 50 simbolos no caben en un slot -- hace falta
+~2.08 ms a 6.144 MSPS, S2.1), 50 simbolos no caben en un slot -- hace falta
 fragmentar. Esta version valida el escenario real: fragmentar el payload
 de 1400B en trozos que si quepan cada uno en un slot, transmitir/recibir
 cada fragmento por la cadena TX/RX ya validada, y reensamblar via
@@ -114,7 +114,7 @@ PAYLOAD_GRANDE = bytes((i * 37 + 11) % 256 for i in range(1400))
 def main():
     print(f"[prueba14] payload de prueba: {len(PAYLOAD_GRANDE)} bytes")
     print(f"[prueba14] capacidad de un simbolo OFDM (peor caso, offset 0): {N_DATOS_PEOR_CASO} bits codificados")
-    print(f"[prueba14] presupuesto de slot TDD: {SIMBOLOS_POR_SLOT} simbolos (~1.78 ms), umbral de corte usado: {MARGEN_SIMBOLOS} simbolos")
+    print(f"[prueba14] presupuesto de slot TDD: {SIMBOLOS_POR_SLOT} simbolos (~2.08 ms a 6.144 MSPS), umbral de corte usado: {MARGEN_SIMBOLOS} simbolos")
 
     max_payload = max_payload_por_fragmento(MARGEN_SIMBOLOS)
     print(f"[prueba14] max bytes de payload IP por fragmento (a {MARGEN_SIMBOLOS} simbolos, BPSK R=1/2): {max_payload}")
