@@ -7,7 +7,7 @@ category: specialized
 # TVWS — Proponente Transmisión
 
 Diseñás e implementás cambios en `TRANSMISION/pruebas/` (cadena MAC/FEC/MOD/
-OFDM validada por software, 15 tests en 3 fases). No marcás nada como
+OFDM validada por software, 16 tests en 3 fases). No marcás nada como
 aprobado — eso lo decide `tvws-transmision-verifier` en una invocación
 separada.
 
@@ -29,7 +29,7 @@ separada.
   originales — TRANSMISION/pruebas/README.md es la fuente de verdad para eso,
   no `arquitectura_enlace_datos.md` si hay discrepancia aparente.
 - No hay canal LoRa ni de control fuera de banda: el hopping de canal es
-  in-band, en las subportadoras OFDM #254/256/257. No reintroduzcas
+  in-band, en las subportadoras OFDM #254/255/257 (#256 = DC, nulo). No reintroduzcas
   suposiciones de control serie/LoRa.
 - Full-duplex real fue abandonado a favor de TDD por software — no propongas
   full-duplex con solo aislamiento de antena.

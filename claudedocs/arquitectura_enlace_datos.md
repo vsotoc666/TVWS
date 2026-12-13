@@ -61,6 +61,11 @@ de trama que detecta en la señal entrante, usando el mismo preámbulo
 Schmidl-Cox que ya sincroniza el símbolo OFDM (`README.md` §6.2) — no
 requiere handshake aparte.
 
+**Dentro del slot** (cerrado 10/12/2026, detalle en `README.md` §5.4): n = 0
+preámbulo (secuencia distinta para DL y UL), n = 1 cabecera PHY, n = 2..19
+datos. El mensaje de control va en n = 1..11 y la referencia de control en
+n = 12..19. El offset de pilotos es (n − 1) % 8 y se reinicia en cada slot.
+
 ### 2.2 Guarda — dos componentes distintos, no confundir
 
 | Componente | Rango | ¿Necesita medición? | Qué gobierna |
@@ -99,8 +104,8 @@ overhead de guarda.
 ### 2.4 Fragmentación de frames grandes (✅ implementada 04/09/2026)
 
 El slot de 20 símbolos es más corto de lo que necesita un frame grande en
-los modos robustos. Escalado desde la medición de la Prueba 14 (1400 B =
-50 símbolos en BPSK 1/2):
+los modos robustos. Escalado desde la Prueba 14 (un frame de 1400 B
+ocupa 57 símbolos en BPSK 1/2, contando la cola del FEC):
 
 | Modo | Bytes/símbolo | Símbolos para MTU 1500 B | ¿Cabe en 1 slot? |
 |---|---|---|---|
@@ -113,8 +118,12 @@ los modos robustos. Escalado desde la medición de la Prueba 14 (1400 B =
 **Diseño:**
 
 - El TX calcula al encolar cuántos símbolos ocupa el paquete a la
-  modulación activa; si supera el umbral (**18 símbolos**, ~10 % de margen
-  bajo los 20), lo parte en fragmentos que quepan en un slot.
+  modulación activa; si supera el umbral (**18 símbolos**), lo parte en
+  fragmentos que quepan en un slot. 18 no es un margen: es exactamente la
+  zona de datos del slot (n = 2..19; n = 0 es el preámbulo y n = 1 la
+  cabecera PHY, `README.md` §5.4).
+- Un slot lleva de 1 a 4 frames MAC enteros (lo declara la cabecera PHY);
+  cada uno con su propio FEC.
 - El enlace es punto a punto y los fragmentos llegan en orden, así que no
   hace falta índice de fragmento: basta un bit **MF** ("más fragmentos") y
   el `seq_num` como ID de PDU.
@@ -124,13 +133,12 @@ los modos robustos. Escalado desde la medición de la Prueba 14 (1400 B =
   reservados). El header sigue siendo de 5 bytes.
 - El RX concatena por `seq_num` hasta el fragmento con MF=0. El CRC-16 se
   verifica por fragmento; uno corrupto invalida el PDU completo.
-- Efecto secundario: el peor bloqueo del control in-band queda acotado a un
-  slot (~2.08 ms).
 - **No hay ARQ.** La única protección es el FEC (§4.3).
 
 Implementación: `fragmentar()`/`reensamblar()` en
 `TRANSMISION/pruebas/fase1_unitarias/prueba04_mac_encap_decap/mac_frame.py`;
-la Prueba 14 fragmenta 1400 B en 3 piezas de ≤505 B y reensambla bit a bit.
+la Prueba 14 fragmenta 1400 B en 4 piezas de ≤439 B de payload (calculado
+con el offset de pilotos de peor caso) y reensambla bit a bit.
 
 ### 2.5 Ventanas de silencio (VS) para sensar y tasa de interfaz (decidido 09/11/2026)
 
@@ -164,10 +172,11 @@ ninguna señalización extra.
   de **N ≥ 12 ciclos (~52 ms)** sin DL que no estén cubiertos por una VS2
   anunciada.
 - **Latencia de evacuación** (primario que aparece en el canal activo):
-  ≤150 ms hasta la siguiente VS1, más ~47 ms de pre-anuncio del Formato A
-  (20 repeticiones de 11 símbolos ≈ 11 slots DL), más ≤4.3 ms de espera de
-  slot, más 10 ms de guarda de salto: **~212 ms**. Cumple el objetivo de
-  <300 ms.
+  ≤150 ms hasta la siguiente VS1, más ~86 ms de pre-anuncio del Formato A
+  (20 repeticiones, una por slot DL, `README.md` §7.5), más ≤4.3 ms de
+  espera de slot, más 10 ms de guarda de salto: **~250 ms**. Cumple el
+  objetivo de <300 ms con ~50 ms de holgura. Si hiciera falta más, bajar
+  las repeticiones a 10 ahorra ~43 ms.
 - **Pendiente de medir en banco antes de implementar VS2:**
   - T_retune del LO de RX.
   - Si RX y TX comparten tasa de muestreo.
@@ -234,11 +243,13 @@ Formato B. Análisis en `riesgos_arquitectura_transmision.md`, Problema 9.
     siguiente + 6 dB durante 1 s.
   - Bajar si el SNR promediado < requisito del modo actual + 3 dB.
 - **Señalización (pendiente de implementar).**
-  - DL: cabecera PHY en BPSK 1/2 en el primer símbolo de datos de cada
-    slot, con modulación, tasa, longitud y CRC. Hoy las pruebas pasan la
-    modulación y el largo como datos conocidos.
+  - Cada slot, DL y UL, lleva en n = 1 una cabecera PHY en BPSK 1/2 con
+    modulación, tasa, número y largo de los frames, y CRC (`README.md`
+    §5.4). Diseñada e implementada en la Prueba 16; la cadena de las
+    Pruebas 11-15 todavía recibe la modulación como dato conocido.
   - UL: el Gateway le ordena al Cliente modulación, tasa y potencia con el
-    Formato D, subtipo 01 (`README.md` §7).
+    Formato D, subtipo 01 (`README.md` §7). El Cliente las declara en su
+    cabecera.
 
 **Umbrales de disponibilidad recomendados** (ver §6 para el razonamiento
 completo de margen de fading):
@@ -335,8 +346,8 @@ adaptativa (SNR medido, §4.1), no el link budget.
 - **Columna TDD:** aplica el 48.4 % del tiempo de cada dirección (slot /
   ciclo).
 - **Columna operativa:** descuenta además, como supuestos, 1 símbolo de
-  preámbulo Schmidl-Cox y 1 de cabecera PHY por slot (×18/20) y ~3.5 % de
-  ventanas de silencio (§2.5).
+  preámbulo Schmidl-Cox y 1 de cabecera PHY por slot (×18/20, estructura
+  de `README.md` §5.4) y ~3.5 % de ventanas de silencio (§2.5).
 - Ninguna columna descuenta el header MAC de 5 bytes por frame.
 
 | Modo | FEC | Bruto (sin FEC) | Neto (sin TDD) | Con TDD 50/50 | **Estimado operativo** |
@@ -345,6 +356,7 @@ adaptativa (SNR medido, §4.1), no el link budget.
 | BPSK | 3/4 | 3.84 Mbps | 2.88 Mbps | 1.39 Mbps | **~1.21 Mbps** |
 | QPSK | 1/2 | 7.68 Mbps | 3.84 Mbps | 1.86 Mbps | **~1.61 Mbps** |
 | QPSK | 3/4 | 7.68 Mbps | 5.76 Mbps | 2.79 Mbps | **~2.42 Mbps** |
+| 16-QAM | 1/2 | 15.36 Mbps | 7.68 Mbps | 3.72 Mbps | **~3.23 Mbps** |
 | 16-QAM | 3/4 | 15.36 Mbps | 11.52 Mbps | 5.57 Mbps | **~4.84 Mbps** |
 
 ### 7.2 Latencia
@@ -353,8 +365,8 @@ adaptativa (SNR medido, §4.1), no el link budget.
 |---|---|
 | Espera de turno TDD (promedio / peor caso) | ~2.15 ms / ~4.31 ms |
 | Propagación (4 km) | 0.013 ms |
-| Señalización de control in-band | ~1.15 ms de transmisión (11 símbolos) + hasta ~4.31 ms de espera de slot |
-| Evacuación de canal (VS1 cada 150 ms + pre-anuncio + guarda, §2.5) | ~212 ms (objetivo <300 ms) |
+| Señalización de control in-band | 1 mensaje por slot: ~1.25 ms (preámbulo + 11 símbolos) + hasta ~4.31 ms de espera de slot; A, B y D se aplican tras 2 recepciones coherentes |
+| Evacuación de canal (VS1 cada 150 ms + pre-anuncio + guarda, §2.5) | ~250 ms (objetivo <300 ms) |
 | Detección de caída por el Cliente + Targeted Rendezvous (peor caso) | ~52 ms + 80 ms ≈ 132 ms |
 
 ---
@@ -377,9 +389,9 @@ adaptativa (SNR medido, §4.1), no el link budget.
    reportada en el foro de Nuand; se confirma en banco.
 6. **Umbrales de histéresis de modulación** — valores iniciales (§4.1),
    falta calibrarlos con curvas de BER de banco.
-7. **Umbral de fragmentación de 18 símbolos** (§2.4) — razonable, no
-   medido; ajustar cuando se mida la guarda real. No hay ARQ: un fragmento
-   corrupto descarta el PDU completo.
+7. **Fragmentación sin ARQ** (§2.4): el umbral de 18 símbolos ya es la
+   zona de datos exacta del slot, pero un fragmento corrupto descarta el
+   PDU completo.
 8. **Regulatorio:** la norma exige una base de datos de canales (Art.
    17-18) como mecanismo primario; el sensado no la sustituye
    (`claudedocs/cumplimiento_normativo_tvws.md`).
@@ -387,11 +399,16 @@ adaptativa (SNR medido, §4.1), no el link budget.
    cada cuánto se refresca la banda completa (§2.5).
 10. **Emisión fuera de canal a 18.432 MSPS con filtro de canal** (sin
     medir). Junto con el ACLR del PA, es lo que debe demostrar el Art. 10.
-11. **Cabecera PHY** para señalizar modulación y longitud (sin
-    implementar). Sin ella la modulación adaptativa no opera (§4.1).
+11. **Cabecera PHY y trama de slot**: diseñadas e implementadas en
+    software (Prueba 16, datos solo en BPSK 1/2). Falta llevarlas a los
+    bloques GNU Radio y probar QPSK/16-QAM en la cadena completa (§4.1).
 12. **Acoplamiento TX→RX entre antenas del mismo nodo** (sin medir). Debe
     ser ≥ ~52 dB; bloquea conectar antenas con el PA activo
     (`riesgos_arquitectura_transmision.md`, Problema 6b).
+13. **Ancho real de la fuga DC** (sin medir, MT-09). El diseño anula solo
+    el #256 y pone control en −24, −12 y +12 kHz. Si la fuga ocupa más de ±1
+    subportadora, hay que mover el control
+    (`riesgos_arquitectura_transmision.md`, Problema 2).
 
 ---
 

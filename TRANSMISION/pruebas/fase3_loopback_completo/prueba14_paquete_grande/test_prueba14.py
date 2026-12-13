@@ -47,13 +47,9 @@ MAC_OVERHEAD_BYTES = 5  # seq_num(1) + frag_flags(1) + mod_scheme(1) + crc16(2),
 # --- Presupuesto de slot TDD (claudedocs/arquitectura_enlace_datos.md S2.1/S2.4) ---
 SIMBOLOS_POR_SLOT = 20
 
-# El umbral exacto de corte (18 vs 20 simbolos) queda explicitamente como
-# "detalle de implementacion" en S2.4. Se elige 18/20 (10% de margen bajo
-# el presupuesto completo del slot) para no quedar al limite exacto del
-# slot -- evita que un fragmento que calza justo en el peor caso teorico
-# termine, por redondeo o por un simbolo de control adicional en el
-# futuro, empujando al fragmento fuera del slot. 18 sigue siendo un
-# numero "redondo" simple de justificar, no una optimizacion fina.
+# Umbral de corte: 18 simbolos = exactamente la zona de datos del slot
+# (n = 2..19; n = 0 es el preambulo y n = 1 la cabecera PHY, README.md raiz
+# S5.4, cerrado 10/12/2026). No es un margen.
 MARGEN_SIMBOLOS = 18
 
 # Patron de pilotos escalonado (stride 8, ver ofdm_symbol.py): la capacidad
@@ -166,11 +162,11 @@ def main():
     print(
         "\n[hallazgo] Con el framing TDD decidido (slot de 20 simbolos OFDM, "
         "claudedocs/arquitectura_enlace_datos.md S2.1), un frame MAC monolitico "
-        "de 1400B (50 simbolos) YA NO cabe en un slot. La fragmentacion via "
+        "de 1400B (57 simbolos) YA NO cabe en un slot. La fragmentacion via "
         "mac_frame.fragmentar()/reensamblar() (S2.4: seq_num como ID de PDU + "
         "bit MF en frag_flags) resuelve esto: fragmentando a un maximo de "
         f"{max_payload} bytes de payload por fragmento (umbral de {MARGEN_SIMBOLOS} "
-        "simbolos, con margen bajo el presupuesto completo del slot), cada "
+        "simbolos = zona de datos del slot, n = 2..19), cada "
         "fragmento del paquete de 1400B cabe en su slot y el PDU se reensambla "
         "bit-exacto en el receptor."
     )

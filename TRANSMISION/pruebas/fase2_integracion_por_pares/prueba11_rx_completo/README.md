@@ -45,9 +45,11 @@ completa.
 
 ## Qué hace `rx_chain.py`
 
-- **`extraer_control(vector_freq)`**: lee #254/#256/#257 (decisión BPSK
-  dura — el control sí se demodula duro, porque no pasa por FEC) y
-  descarta #255 (evitada, Prueba 10).
+- **`extraer_control(vector_freq)`**: lee #254/#255/#257 (decisión BPSK
+  dura — el control sí se demodula duro, porque no pasa por FEC); el #256
+  es el DC y no lleva nada (corregido 10/12/2026). Sin ecualizar, solo
+  sirve en este loopback sin canal; la versión con ecualización y
+  alineada al slot está en la Prueba 16.
 - **`ofdm_a_frame_mac(simbolos_tiempo, n_simbolos_datos, n_bytes_frame_mac)`**:
   para cada símbolo OFDM, quita el CP y hace FFT (`ofdm_symbol.quitar_cp_y_fft`,
   Prueba 10), extrae los símbolos de datos en `DATOS_IDX`, descarta el

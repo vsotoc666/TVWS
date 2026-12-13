@@ -10,6 +10,7 @@ Referencia: [`claudedocs/arquitectura_transmision_datos.md`](../../../claudedocs
 | 13 | Igual que 12 con canal sintético de errores de bit | [`prueba13_canal_sintetico`](prueba13_canal_sintetico/) | ✅ Aprobada |
 | 14 | Paquete IP más grande que el payload útil de un símbolo OFDM | [`prueba14_paquete_grande`](prueba14_paquete_grande/) | ✅ Aprobada |
 | 15 | Throughput sostenido por modo de modulación/FEC | [`prueba15_throughput_sostenido`](prueba15_throughput_sostenido/) | ✅ Aprobada |
+| 16 | Trama de slot completa (preámbulo, cabecera PHY, ecualización, control alineado) sobre canal con CFO y multitrayecto | [`prueba16_trama_slot`](prueba16_trama_slot/) | ✅ Aprobada 10/12/2026 |
 
 ## Piezas reutilizadas (ninguna reimplementada en esta fase)
 
@@ -26,17 +27,20 @@ Cada prueba de esta fase encadena módulos ya validados en Fase 1 y Fase 2
 
 ## Hallazgos de esta fase (con impacto fuera de `TRANSMISION/pruebas/`)
 
-1. **Fragmentación vía `seq_num` no implementada, y no hace falta con el
-   diseño actual** (Prueba 14) — un frame MAC puede extenderse a un número
-   arbitrario de símbolos OFDM. Queda una pregunta abierta sobre el
-   presupuesto de latencia de control in-band para frames muy grandes —
-   documentada como "Problema 5" en
-   [`claudedocs/riesgos_arquitectura_transmision.md`](../../../claudedocs/riesgos_arquitectura_transmision.md).
+1. **Un frame monolítico de 1400 B no cabe en un slot** (Prueba 14). Se
+   resolvió con fragmentación vía `seq_num` + bit MF (Problema 5 de
+   [`claudedocs/riesgos_arquitectura_transmision.md`](../../../claudedocs/riesgos_arquitectura_transmision.md)).
 2. **El throughput medido es ~0.35x del objetivo de diseño** (Prueba 15),
    pero por una razón de implementación conocida y acotada (overhead de
    crear un `gr.top_block()` por paquete dentro de `ccsds_fec.py`), no por
    un problema de arquitectura — ver la sección "Interpretación" del
    README de la Prueba 15 para el desglose y la solución propuesta.
+
+3. **El bin DC era el #256 y el slot no tenía estructura** (Prueba 16,
+   10/12/2026). Se corrigió el campo de control y se cerró la trama:
+   preámbulo, cabecera PHY, datos, ecualización y control alineado al slot
+   (`README.md` raíz §5.4). Las Pruebas 12-15 siguen usando la cadena de
+   vectores sin preámbulo; migrarlas a `trama_slot.py` queda pendiente.
 
 ## Notas operativas heredadas de fases anteriores
 

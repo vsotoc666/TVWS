@@ -14,9 +14,9 @@ Extrae datos usando DATOS_IDX_POR_OFFSET[indice_simbolo % 8] (patron de
 pilotos escalonado, ver ofdm_symbol.py) -- cada simbolo OFDM del ciclo de
 8 tiene un subconjunto distinto de posiciones piloto, asi que hay que
 excluir las posiciones correctas segun el offset real de CADA simbolo, no
-un DATOS_IDX fijo. No implementa ecualizacion con los pilotos todavia
-(fuera de alcance, trabajo de Fase 4) -- solo evita tratar pilotos como
-datos.
+un DATOS_IDX fijo. No ecualiza (loopback sin canal); la ecualizacion con
+los pilotos, la cabecera PHY y el preambulo estan en
+`fase3_loopback_completo/prueba16_trama_slot/trama_slot.py`.
 """
 import os
 import sys
@@ -31,19 +31,16 @@ sys.path.insert(0, os.path.abspath(os.path.join(_FASE2, "prueba10_ofdm_tx")))
 from mac_frame import MACFrameError, decapsular  # noqa: E402
 from ccsds_fec import decodificar  # noqa: E402
 from constelaciones import ESQUEMAS  # noqa: E402
-from ofdm_symbol import CONTROL_IDX, CONTROL_EVITADA, DATOS_IDX_POR_OFFSET, PILOTO_STRIDE, quitar_cp_y_fft  # noqa: E402
+from ofdm_symbol import CONTROL_IDX, DATOS_IDX_POR_OFFSET, PILOTO_STRIDE, quitar_cp_y_fft  # noqa: E402
 
 _BPSK = ESQUEMAS["BPSK"]
 
 
 def extraer_control(vector_freq) -> tuple:
-    """#254/#256/#257 -> 3 bits (BPSK). #255 se ignora (evitada, ver Prueba 10)."""
-    bits = []
-    for idx in CONTROL_IDX:
-        if idx == CONTROL_EVITADA:
-            continue
-        bits.append(_BPSK.decision_maker_v([vector_freq[idx]]))
-    return tuple(bits)
+    """CONTROL_IDX = #254/#255/#257 -> 3 bits (BPSK). El DC (#256) no lleva
+    control (ver ofdm_symbol.py). Sin ecualizar: valido solo en este loopback
+    sin canal; la extraccion con ecualizacion es trama_slot.py (Prueba 16)."""
+    return tuple(_BPSK.decision_maker_v([vector_freq[idx]]) for idx in CONTROL_IDX)
 
 
 def ofdm_a_frame_mac(simbolos_tiempo: list, n_simbolos_datos: int, n_bytes_frame_mac: int):

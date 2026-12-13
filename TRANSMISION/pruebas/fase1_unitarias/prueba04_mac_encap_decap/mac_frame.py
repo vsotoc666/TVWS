@@ -16,7 +16,7 @@ cerrada en `claudedocs/arquitectura_enlace_datos.md` S2.4 (21/08/2026):
   provisional de versiones anteriores de este modulo -- `next_ch` resulto
   vestigial (ningun test lo ligaba a logica real de salto de canal: el
   salto de canal real lo maneja el canal de control in-band dedicado,
-  subportadoras #254/256/257, no el header MAC). Repurpuesar ese byte
+  subportadoras #254/255/257, no el header MAC). Repurpuesar ese byte
   evita agregar overhead nuevo al header (sigue siendo 5 bytes).
 - mod_scheme: enum MOD_BPSK/MOD_QPSK/MOD_16QAM.
 - crc16: CRC-16-CCITT (poly 0x1021, init 0xFFFF) sobre header[:3] + payload,

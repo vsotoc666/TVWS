@@ -10,11 +10,12 @@ durante la Fase 4, con hardware real.
 | Problema | Estado |
 |---|---|
 | 1. Full-duplex co-canal aislado solo por antenas | ✅ Decidido (26/07/2026): TDD por software. Falta medir el aislamiento con TX apagado y el settling del PA |
-| 2. Subportadoras de control junto a la fuga DC | 🟡 Mitad resuelta (08/09/2026). Falta medir el ancho espectral de la fuga |
+| 2. Subportadoras de control junto a la fuga DC | 🟡 Índices corregidos (10/12/2026: DC = #256, control en #254/#255/#257). Falta medir el ancho espectral de la fuga (MT-09) |
 | 3. FEC | ✅ Decidido (05/09/2026): CCSDS K=7 + perforado 3/4, LDPC descartado |
 | 4. Patrón de pilotos | ✅ Decidido e implementado (07/09/2026) |
 | 5. Tamaño máximo de frame | ✅ Decidido (21/08/2026) e implementado (04/09/2026) |
 | 6, 6b, 7, 8, 9 | Reformulación del 09/11/2026 (abajo) |
+| Revisión de OFDM y control | ✅ Decidida e implementada en software (10/12/2026, abajo) |
 
 ---
 
@@ -67,9 +68,9 @@ nodo) se analiza en el Problema 6b.
 
 ## Problema 2: subportadoras de control junto a la zona de peor ruido (fuga DC)
 
-**El riesgo.** El campo de control in-band usa los índices #254, #256 y
-#257 del vector OFDM de 512 puntos y solo evita el #255, donde cae la fuga
-DC del AD9361. Es el único canal de control del sistema: si la fuga real se
+**El riesgo.** El campo de control in-band usa tres subportadoras junto al
+DC del vector OFDM de 512 puntos y solo anula el bin DC, donde cae la fuga
+del AD9361 (índices corregidos el 10/12/2026, ver abajo). Es el único canal de control del sistema: si la fuga real se
 extiende un poco más allá de un bin, se corrompe la señalización de salto,
 incluido el salto de emergencia que saca al sistema de un canal ocupado por
 un primario. La Prueba 10 confirmó que la estructura del símbolo es la
@@ -87,6 +88,37 @@ Se mide en banco (Fase 4). Si no alcanza: alejar el campo de control de DC
 (rediseñar `InbandControlTX`/`RX`) o sumar redundancia a la que ya da el
 pre-anuncio repetido.
 
+**Hallazgo del 10/12/2026: el bin DC era el #256, no el #255.** En
+`ofdm_symbol.py` el vector centrado de 512 pasa por `np.fft.ifftshift`,
+que pone el índice 256 en la frecuencia 0. Verificado numéricamente y
+coherente con las guardas simétricas (26-255 y 257-486, 230 bins a cada
+lado del 256). Consecuencia: el nulo #255 estaba a −12 kHz y el **bit de
+control #256 caía justo sobre la fuga DC**. Además, el bin DC del enlace
+recibe la fuga de portadora del TX remoto (−50 a −32 dBc, `SPECS
+EQUIPOS/SDR_ENLACE`), mayor que la fuga del LO de RX. La Prueba 10 no lo
+detectó porque validó índices, no frecuencias.
+
+**Decisión (10/12/2026).** Se mantiene la convención (256 = DC) y se
+mueve el campo: **#256 nulo, control en #254/#255/#257** (bits 0/1/2, a
+−24, −12 y +12 kHz), con amplitud ±√2 (+3 dB sobre datos). El pool de
+pilotos y datos no cambia (457 posiciones), así que el peine, las cuentas
+de datos, el throughput y la fragmentación quedan iguales. Se descartó
+cambiar la convención de índices porque movía las guardas y el pool.
+Medidas complementarias:
+
+- **Imagen IQ.** El #255 y el #257 son imagen uno del otro alrededor del
+  DC; el #254, del #258 (dato). El +3 dB y la referencia conocida en
+  n = 12..19 del slot (`README.md` §5.4) lo mitigan.
+- **Ecualización.** El control se ecualiza con el canal interpolado de los
+  pilotos y, en n = 12..19, con su propia referencia. Antes se decidía
+  sin ecualizar.
+- **Plan B.** Si MT-09 (`claudedocs/protocolo_mediciones.md`) mide una
+  fuga más ancha que ±1 subportadora, se mueve el control lejos del DC
+  (p. ej. a ±8 subportadoras), sacando 3 posiciones del pool.
+
+Implementado en `ofdm_symbol.py`, `rx_chain.py` y `SDR/inband_control.py`;
+la Prueba 10 verifica que el #256 da componente DC.
+
 ---
 
 ## Problema 3: FEC — convolucional vs. LDPC
@@ -100,7 +132,7 @@ tasa 1/2** (no un segundo códec). Implementado en
 
 **LDPC se evaluó y se descartó**, por tres razones:
 
-1. Es un código de bloque: el umbral de fragmentación (505 bytes / 18
+1. Es un código de bloque: el umbral de fragmentación (439 bytes / 18
    símbolos, `arquitectura_enlace_datos.md` §2.4) se derivó para el modelo
    de streaming del convolucional y habría que rehacerlo.
 2. **El enlace TDD es simétrico:** el Cliente (Orange Pi 5, ARM64) también
@@ -129,16 +161,17 @@ arquitectura del códec. Detalle en
 en el enlace real.
 
 **Decisión (07/09/2026).** Comb escalonado, stride 8, como en LTE: el
-subconjunto de pilotos rota símbolo a símbolo (`offset = indice_simbolo %
-8`) y cubre las 457 subportadoras del pool en 8 símbolos. Cuesta ~12-13 %
+subconjunto de pilotos rota símbolo a símbolo y cubre las 457 subportadoras del pool en 8 símbolos. Cuesta ~12-13 %
 de pilotos. Se acepta que el peine se ensanche de 8 a 12 subportadoras
 alrededor del hueco de control. Fórmula y valores en `README.md` §5.2;
 implementación en `prueba10_ofdm_tx/ofdm_symbol.py` (`PILOTOS_POR_OFFSET`),
-verificada en las Pruebas 10, 11 y 14.
+verificada en las Pruebas 10, 11 y 14. Desde el 10/12/2026 el offset es
+`(n − 1) % 8` con n el símbolo dentro del slot (antes, un contador global
+que el receptor no podía conocer); la ecualización con estos pilotos está
+implementada en software en la Prueba 16.
 
 **Diferido:** migrar `ofdm_symbol.py` al bloque nativo
-`digital.ofdm_carrier_allocator_cvc` de GNU Radio, y la ecualización real
-con estos pilotos (Fase 4).
+`digital.ofdm_carrier_allocator_cvc` de GNU Radio (Fase 4).
 
 ---
 
@@ -150,8 +183,7 @@ sin tope podía retrasar una orden de salto de emergencia.
 **Decisión (21/08/2026).** Un frame no puede exceder lo que cabe en un slot
 de 20 símbolos a la modulación activa; si lo excede (pasa con BPSK y
 QPSK 1/2 para un MTU de 1500 B), se fragmenta con `seq_num` como ID de PDU
-y un bit MF. Así el peor bloqueo del control queda acotado a un slot
-(~2.08 ms). Implementado el 04/09/2026; diseño en
+y un bit MF. Implementado el 04/09/2026; diseño en
 `arquitectura_enlace_datos.md` §2.4.
 
 ---
@@ -251,9 +283,11 @@ defecto (4 km, LOS, 600 MHz): EIRP +28.8 dBm, PRx −66.2 dBm, NF de sistema
 - **Formato D (Flag_Type 11, el único libre).** Subtipo 00: silencio
   programado (inicio y duración en ciclos). Subtipo 01: ajuste del enlace
   UL (Problema 9). Especificación en `README.md` §7.
-- **Latencia de evacuación.** ≈ 150 ms (período VS1) + ~47 ms (pre-anuncio
-  de 20 repeticiones del Formato A) + ≤4.3 ms (espera de slot) + 10 ms
-  (guarda de salto) ≈ 212 ms. Cumple el objetivo de <300 ms.
+- **Latencia de evacuación.** ≈ 150 ms (período VS1) + ~86 ms (pre-anuncio
+  de 20 repeticiones del Formato A, una por slot DL desde el 10/12/2026)
+  + ≤4.3 ms (espera de slot) + 10 ms (guarda de salto) ≈ 250 ms. Cumple el
+  objetivo de <300 ms. Hasta el 10/12 se estimaban ~212 ms, suponiendo
+  11 símbolos por repetición sin alinear al slot.
 - **Extensión posible, no especificada.** Durante una VS1, el Cliente
   también podría medir su canal activo con RX1 y reportarlo, lo que
   detectaría un primario cercano al Cliente que el Gateway no ve. No
@@ -367,7 +401,7 @@ los índices 26-486 (461 bins), símbolo de ~89 µs y CP de ~56 µs
 | CFO máximo (±1 ppm por nodo, 698 MHz) | 1.4 kHz ≈ 0.12 de la separación. Schmidl-Cox lo corrige como fraccional |
 
 - Ningún código de `TRANSMISION/pruebas/` usa la tasa de muestreo; todo se
-  maneja por índices. Las 15 pruebas siguen valiendo tal cual, y el umbral
+  maneja por índices. Las pruebas siguen valiendo tal cual, y el umbral
   de fragmentación (medido en símbolos) no cambia.
 - **Contención espectral (Art. 10).** Corregir la tasa no alcanza. Los
   lóbulos laterales del OFDM sin ventana decaen lento, y el PA agrega
@@ -415,10 +449,13 @@ cualquier análisis posterior trabajarían con valores recortados.
     ≥43.5 dB.
   - Los códigos 0 y 31 son valores censurados (≤ o ≥), no lecturas exactas.
     Quien los consuma debe tratarlos así.
-- **Definición del SNR.** Se mide después de la ecualización, sobre los
-  pilotos del slot recibido: SNR = 1 / mean(|ŷ_p − p|²), donde p = ±1 es el
-  piloto conocido e ŷ_p el piloto ecualizado. Son ~1150 pilotos por slot,
-  suficientes para un estimador estable.
+- **Definición del SNR** (corregida 10/12/2026). La fórmula original,
+  SNR = 1 / mean(|ŷ_p − p|²) sobre los pilotos ecualizados, da infinito con
+  la ecualización LS, que pasa exactamente por los pilotos. Se mide dejando
+  uno afuera: cada piloto se ecualiza con el canal interpolado de sus
+  4 vecinos y se corrige el ruido de esa interpolación. Validado en la
+  Prueba 16 a 10, 20 y 30 dB con error < 1 dB (definición y cifras en
+  `README.md` §7.3).
 - **Definición de la RSSI.** Potencia referida al conector de antena.
   Requiere calibrar la ganancia RX en banco con una señal de nivel
   conocido.
@@ -472,10 +509,11 @@ cualquier análisis posterior trabajarían con valores recortados.
   - `margen_db` de la CNN queda solo para ordenar canales candidatos y
     elegir el `Mod_Scheme` de aterrizaje del Formato B.
 - **Señalización.**
-  - DL: una cabecera PHY fija en BPSK 1/2 en el primer símbolo de datos de
-    cada slot, con modulación, tasa, longitud y CRC (el mismo patrón que el
-    campo SIGNAL de 802.11). Hoy no existe y las pruebas la reemplazan con
-    datos conocidos de antemano. Pendiente de implementar.
+  - Cabecera PHY en BPSK 1/2 en el símbolo n = 1 de cada slot, DL y UL,
+    con modulación, tasa, número y largo de los frames, y CRC (el mismo
+    patrón que el campo SIGNAL de 802.11). **Cerrada 10/12/2026**: formato
+    en `README.md` §5.4, implementada en la Prueba 16. Las Pruebas 11-15
+    todavía reciben la modulación como dato conocido.
   - UL: Formato D subtipo 01, del Gateway al Cliente, con modulación, tasa
     y atenuación de TX. Además le da al control de potencia del Art. 11 un
     mecanismo en el UL. En el DL, el Gateway aplica el control de potencia
@@ -486,6 +524,33 @@ cualquier análisis posterior trabajarían con valores recortados.
 
 ---
 
+## Revisión del 10/12/2026: OFDM, subportadoras y control in-band
+
+Una revisión conjunta de la trama OFDM y del control encontró 15
+inconsistencias. Las decisiones, ya implementadas en software, son:
+
+| # | Problema | Decisión |
+|---|---|---|
+| 1 | El DC era el #256 y un bit de control caía sobre la fuga | #256 nulo, control en #254/#255/#257 (Problema 2) |
+| 2 | El RX probaba el CRC en una ventana deslizante: con ruido, ~1 aceptación falsa cada 65 000 símbolos (~7 s) | Un mensaje por slot en n = 1..11; CRC probado una vez, solo tras el preámbulo |
+| 3 | El slot no tenía estructura escrita: preámbulo, cabecera y datos se suponían, pero nadie los ubicaba | n = 0 preámbulo, n = 1 cabecera PHY, n = 2..19 datos (`README.md` §5.4) |
+| 4 | No había ecualización: el control se decidía sobre la fase cruda | LS por pilotos + interpolación; referencia de control en n = 12..19 |
+| 5 | El offset de pilotos dependía de un contador global | `(n − 1) % 8`, se reinicia en cada slot (Problema 4) |
+| 6 | Nada impedía cambiar la palabra de control a mitad del mensaje ni ordenaba los formatos | `PlanificadorControl`: cambio solo en el borde de slot, prioridad A > D0 > D1 > B |
+| 7 | El orden de los bits no estaba escrito | MSB primero; CRC primero, `Flag_Type` al final (`README.md` §7) |
+| 8 | La Capa 5 describía TX solo en el Gateway y RX solo en el Cliente | TX y RX en ambos nodos (`arquitectura_transmision_datos.md`, Capa 5) |
+| 9 | El flujo del README seguía con `next_ch` en el header MAC y el RX solo decodificaba A | Corregido (`frag_flags`; el RX decodifica todos los formatos) |
+| 10 | En full-duplex de banco un nodo podía decodificar su propio control fugado | Preámbulo distinto por dirección + confirmación doble; se mide en MT-21 |
+| 11 | El control tenía la misma energía que un dato y ninguna protección extra | +3 dB (amplitud √2) |
+| 12 | La imagen IQ cruza bits de control | Documentada (#255↔#257); mitigada por el +3 dB y la referencia |
+| 13 | Las guardas figuraban como "~52 (26 por extremo)" | 26 + 25 = 51, simétricas ±230 alrededor del DC |
+| 14 | Faltaba el modo 16-QAM 1/2 en la tabla de throughput | Agregado (`arquitectura_enlace_datos.md` §7.1) |
+| 15 | CP de 1/4, sin revisar contra el enlace LOS | Se mantiene; un CP de 1/8 queda como oportunidad tras medir el retardo |
+
+Además, el estimador de SNR del Problema 9 daba infinito con la
+ecualización LS y se redefinió (Problema 8). Costo de la confirmación
+doble: la evacuación pasa de ~212 a ~250 ms (Problema 6).
+
 ## Pendientes, en orden de prioridad
 
 1. **Mediciones de banco de la reformulación** (Prueba 4a-0, un solo
@@ -493,7 +558,9 @@ cualquier análisis posterior trabajarían con valores recortados.
    de canal a 18.432 MSPS.
 2. **Acoplamiento TX→RX entre antenas** antes de conectar antenas con el PA
    activo (Problema 6b).
-3. **Cabecera PHY** para señalizar modulación y longitud (Problema 9).
+3. **Llevar la trama de slot a GNU Radio** (preámbulo, cabecera PHY,
+   ecualización, control alineado) y probar QPSK/16-QAM de punta a punta;
+   hoy solo existe en la Prueba 16 con datos BPSK 1/2.
 4. Aislamiento con TX apagado y settling del PA (Problema 1).
-5. Ancho espectral de la fuga DC (Problema 2).
+5. Ancho espectral de la fuga DC (Problema 2, MT-09); decide si hace falta el plan B.
 6. Costo de Viterbi en el Orange Pi 5 (Problema 3).

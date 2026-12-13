@@ -42,7 +42,7 @@ fase: kernel↔GNU Radio, PDU↔streaming, streaming↔RF); esta carpeta guarda 
 
 Detalle en [`fase2_integracion_por_pares/README.md`](fase2_integracion_por_pares/README.md).
 
-## Estado — Fase 3 (loopback digital completo, mismo proceso, sin SDR) — ✅ 4/4 completa
+## Estado — Fase 3 (loopback digital completo, mismo proceso, sin SDR) — ✅ 5/5 completa
 
 | # | Prueba | Carpeta | Estado |
 |---|--------|---------|--------|
@@ -50,11 +50,15 @@ Detalle en [`fase2_integracion_por_pares/README.md`](fase2_integracion_por_pares
 | 13 | Igual que 12 con canal sintético de errores de bit | [`fase3_loopback_completo/prueba13_canal_sintetico`](fase3_loopback_completo/prueba13_canal_sintetico/) | ✅ Aprobada |
 | 14 | Paquete IP más grande que el payload útil de un símbolo OFDM | [`fase3_loopback_completo/prueba14_paquete_grande`](fase3_loopback_completo/prueba14_paquete_grande/) | ✅ Aprobada |
 | 15 | Throughput sostenido por modo de modulación/FEC | [`fase3_loopback_completo/prueba15_throughput_sostenido`](fase3_loopback_completo/prueba15_throughput_sostenido/) | ✅ Aprobada |
+| 16 | Trama de slot completa: preámbulo DL/UL, cabecera PHY, ecualización por pilotos, control alineado al slot y SNR por pilotos, sobre canal con CFO, multitrayecto y ruido | [`fase3_loopback_completo/prueba16_trama_slot`](fase3_loopback_completo/prueba16_trama_slot/) | ✅ Aprobada 10/12/2026 (25/25) |
 
 Detalle, piezas reutilizadas y hallazgos de esta fase en
 [`fase3_loopback_completo/README.md`](fase3_loopback_completo/README.md).
 
-Fases 1, 2 y 3 completas (15/15). Las Fases 4+ (con hardware real:
+Fases 1, 2 y 3 completas (16/16). El 10/12/2026 se corrigió el bin DC
+(#256 nulo, control en #254/#255/#257) y se cerró la estructura del slot
+(`README.md` raíz §5.4); las Pruebas 10, 11 y la batería de
+`SDR/test_inband_control.py` (17/17) se actualizaron y volvieron a pasar. Las Fases 4+ (con hardware real:
 bladeRF/SDR Cliente) están en el plan pero requieren hardware que todavía
 no ha llegado — ver `claudedocs/arquitectura_transmision_datos.md` para la
 tabla completa.
@@ -68,7 +72,7 @@ para la motivación completa y la tabla de 9 sub-pruebas (4a-0 a 4a-8; 4a-0 agre
 
 | # | Prueba | Carpeta | Estado |
 |---|--------|---------|--------|
-| 4a-0 | Mediciones de la reformulación del 09/11/2026: T_retune del LO de RX, tasa compartida RX/TX, USB a 18.432 MSPS, emisión fuera de canal con tasa OFDM de 6.144 MSPS | — (por crear) | ⬜ Definida en el brief §5, sin diseñar ni correr |
+| 4a-0 | Mediciones de la reformulación del 09/11/2026: T_retune del LO de RX, tasa compartida RX/TX, USB a 18.432 MSPS, emisión fuera de canal con tasa OFDM de 6.144 MSPS | — (por crear) | ⬜ Procedimientos escritos en `claudedocs/protocolo_mediciones.md` (MT-01 a MT-15, que amplían 4a-0 más allá de (a)-(d)); sin correr |
 | 4a-1 | Aislamiento intra-chip TX1→RX1 (mismo bladeRF, sin cable cruzado) | [`fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip`](fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/) | 🟡 Diseñada y auto-validada en software (`--simular`, sin hardware) 13/09/2026 — pendiente de correr con bladeRF real |
 
 ## Nota operativa: `tun0` no sobrevive un reboot

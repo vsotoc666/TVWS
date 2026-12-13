@@ -15,7 +15,7 @@ y el diseño de fragmentación (decidido 21/08/2026, implementado en esta
 prueba). El campo `next_ch` de una versión anterior de esta prueba resultó
 vestigial — ningún test lo ligaba a lógica real de salto de canal, porque
 el salto de canal real lo maneja el canal de control in-band dedicado
-(subportadoras #254/256/257), no el header MAC — así que se **repurpuseó
+(subportadoras #254/255/257 desde el 10/12/2026), no el header MAC — así que se **repurpuseó
 ese byte como `frag_flags`** en vez de agregar overhead nuevo:
 
 | campo | bytes | rango/valores |

@@ -20,11 +20,14 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 from ofdm_symbol import (
+    AMPLITUD_CONTROL,
+    CAMPO_CONTROL,
     CONTROL_EVITADA,
     CONTROL_IDX,
     CP_LEN,
     DATOS_IDX,
     DATOS_IDX_POR_OFFSET,
+    DC_IDX,
     FFT_LEN,
     GUARDA_INF,
     GUARDA_SUP,
@@ -63,15 +66,30 @@ def test_guardas_en_cero(simbolos_freq):
 
 
 def test_control_en_indice_correcto(simbolos_freq):
-    b254, b256, b257 = BITS_CONTROL
-    esperado = {254: (1.0 if b254 else -1.0), 255: 0.0, 256: (1.0 if b256 else -1.0), 257: (1.0 if b257 else -1.0)}
+    esperado = {idx: (AMPLITUD_CONTROL if bit else -AMPLITUD_CONTROL) for idx, bit in zip(CONTROL_IDX, BITS_CONTROL)}
+    esperado[CONTROL_EVITADA] = 0.0
     ok = True
     for vec in simbolos_freq:
-        for idx in CONTROL_IDX:
+        for idx in CAMPO_CONTROL:
             ok = ok and vec[idx] == esperado[idx]
     return _check(
-        f"subportadoras de control (#254/#256/#257=BPSK del mensaje, #{CONTROL_EVITADA} evitada=0) en su indice",
+        f"subportadoras de control (#254/#255/#257=BPSK +3 dB del mensaje, DC #{CONTROL_EVITADA}=0) en su indice",
         ok,
+    )
+
+
+def test_dc_es_indice_256():
+    """El indice 256 del vector centrado es la frecuencia 0: un 1 ahi da una
+    senal constante en el tiempo; un 1 en el #255 no (hallazgo 10/12/2026)."""
+    v = np.zeros(FFT_LEN, dtype=complex)
+    v[DC_IDX] = 1.0
+    t = ifft_mas_cp(v)[CP_LEN:]
+    v2 = np.zeros(FFT_LEN, dtype=complex)
+    v2[255] = 1.0
+    t2 = ifft_mas_cp(v2)[CP_LEN:]
+    return _check(
+        "el DC del vector centrado es el indice 256 (y no el 255)",
+        np.allclose(t, t[0]) and abs(t2.mean()) < 1e-12 and DC_IDX == 256,
     )
 
 
@@ -188,6 +206,7 @@ def main():
     resultados = [
         test_guardas_en_cero(simbolos_freq),
         test_control_en_indice_correcto(simbolos_freq),
+        test_dc_es_indice_256(),
         test_datos_no_tocan_guardas_ni_control(simbolos_freq, simbolos_bpsk),
         test_longitud_simbolo_y_cp(simbolos_tiempo),
         test_cp_es_copia_de_la_cola(simbolos_tiempo),

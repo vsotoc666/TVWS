@@ -13,8 +13,8 @@
 Esta NO es una arquitectura nueva del enlace. Es el desarrollo detallado de
 la **Fase 4** que `claudedocs/arquitectura_transmision_datos.md` ya
 preveía y dejó abierta ("Con SDR real, en banco, cable/atenuador — requiere
-hardware", pruebas #16-18) — la fase intermedia entre el loopback 100%
-software ya aprobado (`TRANSMISION/pruebas/`, 15/15) y el enlace real de
+hardware", pruebas #17-19) — la fase intermedia entre el loopback 100%
+software ya aprobado (`TRANSMISION/pruebas/`, 16/16) y el enlace real de
 campo por antena a 4 km (Fase 5 del mismo doc). El kit de atenuadores SMA
 para esto **ya está comprado** (`PRESUPUESTO COMPLETO.xlsx` #2, citado en
 `claudedocs/requisitos_pa_lna.md` §3.4).
@@ -66,7 +66,7 @@ Preguntas concretas que este banco debe responder (no son todas del mismo
 peso — priorizar de arriba hacia abajo si el tiempo aprieta):
 
 1. ¿El control in-band bidireccional (Formatos A/B/C, subportadoras
-   #254/256/257) funciona igual de bien cuando DL y UL corren
+   #254/255/257) funciona igual de bien cuando DL y UL corren
    **simultáneos** (full-duplex) en vez de alternados por slot TDD? Esto
    nunca se probó — todo el trabajo de `SDR/inband_control.py` y
    `TRANSMISION/pruebas/` asume half-duplex por software.
@@ -287,18 +287,21 @@ pruebas — dejar marcado, no asumido, hasta decidir si es necesario.
 
 ## 5. Fases de prueba propuestas (Fase 4a — inserta antes de la Fase 4 original)
 
-Sigue la convención de `TRANSMISION/pruebas/` (carpeta por prueba, README +
+El procedimiento detallado de cada medición (conexión, configuración de la
+tarjeta, pasos, cálculo) vive en `claudedocs/protocolo_mediciones.md`
+(IDs `MT-xx`, con la sub-prueba de esta tabla en la que se ejecuta cada
+una). Sigue la convención de `TRANSMISION/pruebas/` (carpeta por prueba, README +
 código reusable). Sugerido: `TRANSMISION/pruebas/fase4a_banco_cableado_fd/`,
 con sub-carpetas `pruebaXX_nombre/` igual que las fases existentes.
 
 | # | Prueba | Qué confirma | Bloquea con |
 |---|---|---|---|
 | 4a-1 | Medir aislamiento TX1→RX1 intra-bladeRF (TX activo a potencia conocida, medir qué llega al RX1 del mismo equipo sin el cable cruzado conectado) | Verifica o refuta la hipótesis de §2 antes de construir nada más sobre ella | Nada — es la primera prueba, sin dependencias. **🟡 Diseñada y auto-validada en software 13/09/2026** — código + metodología completa en `TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/`, pendiente de correr con bladeRF real |
-| 4a-0 | Mediciones de la reformulación del 09/11/2026 (un bladeRF; agregado 09/11/2026): (a) T_retune del LO de RX y si RX1 y RX2 se mueven juntos; (b) si RX y TX comparten tasa de muestreo; (c) pérdidas de muestras por USB con 2 RX + TX a 18.432 MSPS; (d) emisión fuera de canal con la tasa OFDM de 6.144 MSPS interpolada ×3 con filtro de canal | Datos que bloquean la implementación de VS2 (`arquitectura_enlace_datos.md` §2.5) y la conformidad con el Art. 10 (§5.1 de `README.md`). Las cifras (a)-(c) se registran en `SPECS EQUIPOS/SDR_ENLACE` | Nada; se puede correr con un solo bladeRF y el kit de atenuadores |
-| 4a-2 | Loopback simple: un bladeRF, TX1→cable/ATT→RX1 propio (sin segundo nodo) | El hardware real (DAC/ADC) no rompe lo ya validado en software (Fase 3, `TRANSMISION/pruebas/fase3_loopback_completo/`) — equivale a la prueba #16 ya prevista, ahora con el atenuador calibrado de §4 | 4a-1 (saber cuánto aislamiento hay entre los dos puertos del mismo equipo antes de fiarse del loopback) |
-| 4a-3 | Dos bladeRF por cable, half-duplex (TDD software, como en el diseño de campo) — línea base de comparación | Confirma que el banco cableado reproduce el comportamiento ya conocido de TDD antes de complicar con full-duplex — equivale a la prueba #18 ya prevista | 4a-2 |
+| 4a-0 | Mediciones de la reformulación del 09/11/2026 (un bladeRF; agregado 09/11/2026): (a) T_retune del LO de RX y si RX1 y RX2 se mueven juntos; (b) si RX y TX comparten tasa de muestreo; (c) pérdidas de muestras por USB con 2 RX + TX a 18.432 MSPS; (d) emisión fuera de canal con la tasa OFDM de 6.144 MSPS interpolada ×3 con filtro de canal | Datos que bloquean la implementación de VS2 (`arquitectura_enlace_datos.md` §2.5) y la conformidad con el Art. 10 (§5.1 de `README.md`). Las cifras (a)-(c) se registran en `SPECS EQUIPOS/SDR_ENLACE`. Ampliada el 10/12/2026 con las demás mediciones de un solo bladeRF (MT-01 a MT-15 de `claudedocs/protocolo_mediciones.md`: USB/CPU, linealidad de ganancia, potencia absoluta, fuga DC, TX callado, latencia RX→TX, transitorio de ráfaga) | Nada; se puede correr con un solo bladeRF y el kit de atenuadores |
+| 4a-2 | Loopback simple: un bladeRF, TX1→cable/ATT→RX1 propio (sin segundo nodo) | El hardware real (DAC/ADC) no rompe lo ya validado en software (Fase 3, `TRANSMISION/pruebas/fase3_loopback_completo/`) — equivale a la prueba #17 de Fase 4 de `arquitectura_transmision_datos.md`, ahora con el atenuador calibrado de §4 | 4a-1 (saber cuánto aislamiento hay entre los dos puertos del mismo equipo antes de fiarse del loopback) |
+| 4a-3 | Dos bladeRF por cable, half-duplex (TDD software, como en el diseño de campo) — línea base de comparación | Confirma que el banco cableado reproduce el comportamiento ya conocido de TDD antes de complicar con full-duplex — equivale a la prueba #19 de Fase 4 | 4a-2 |
 | 4a-4 | Dos bladeRF por cable, **full-duplex real simultáneo** — DL y UL activos al mismo tiempo | Responde la pregunta central de este brief (§1.1-2): ¿el control in-band y la cadena OFDM sobreviven full-duplex real con este hardware? | 4a-1, 4a-3 (comparar contra la línea base half-duplex) |
-| 4a-5 | Full-duplex + salto de canal ordenado a mitad de transmisión (Formato A) | Pérdida de paquetes acotada, igual que la prueba #17 original pero en full-duplex | 4a-4 |
+| 4a-5 | Full-duplex + salto de canal ordenado a mitad de transmisión (Formato A) | Pérdida de paquetes acotada, igual que la prueba #18 de Fase 4 pero en full-duplex | 4a-4 |
 | 4a-6 | Full-duplex + degradación abrupta simulada (subir atenuación de golpe) → Targeted Rendezvous (§7.4 `README.md`) | El protocolo de contingencia funciona con canal simulado, no solo en el papel | 4a-4 |
 | 4a-7 | Enlace + sensado real con ventanas de silencio. RX2/discone activa; nivel 1 sobre el canal activo sin re-sintonía; niveles 2/3 en VS2 anunciadas con el Formato D. CNN corriendo y `CognitiveEngine` recibiendo el mapa real del sitio. Redefinida el 09/11/2026: el "sensado simultáneo" de la versión anterior no es posible con el LO compartido | Integración de las 5 capas completas, incluidos los disparadores D1-D4 | 4a-0, 4a-3 (puede hacerse en TDD sin esperar a 4a-4), IA/ (modelo rediseñado para capturas de 18.432 MHz) |
 | 4a-8 | Throughput sostenido en full-duplex, por modo de modulación/FEC | Comparar contra la tabla de §5.3 de `README.md` (que asume TDD 50/50) — full-duplex sin duty cycle debería, en teoría, duplicar el throughput por dirección si el aislamiento cierra | 4a-4 |

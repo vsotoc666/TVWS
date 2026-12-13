@@ -61,7 +61,7 @@ este documento — ver §3.
 Este banco cableado va a probar **2 esquemas de transmisión, con la misma
 estructura de subportadoras** ya cerrada para el enlace de campo real
 (FFT/CP, comb de pilotos escalonado stride 8, subportadoras de control
-#254/256/257 — `README.md` raíz, `claudedocs/arquitectura_enlace_datos.md`):
+#254/255/257, estructura de slot de `README.md` raíz §5.4 — `claudedocs/arquitectura_enlace_datos.md`):
 
 | Esquema | Prueba | Qué cambia respecto a la trama OFDM ya cerrada |
 |---|---|---|
@@ -72,14 +72,16 @@ estructura de subportadoras** ya cerrada para el enlace de campo real
 control, FFT/CP) es una propiedad de cómo cada nodo arma su propio
 símbolo — no depende de si el otro nodo transmite en simultáneo. El
 duplexado es una decisión de scheduling, no de formato. Por eso no hace
-falta rediseñar ni re-validar MAC/FEC/MOD/OFDM (Fases 1-3, ✅ 15/15) para
+falta rediseñar ni re-validar MAC/FEC/MOD/OFDM (Fases 1-3, ✅ 16/16) para
 el esquema full-duplex.
 
 **Riesgo específico del esquema full-duplex (no del half-duplex):** en
-full-duplex, cada nodo recibe su **propio control leakeado** (#254/256/257)
+full-duplex, cada nodo recibe su **propio control leakeado** (#254/255/257)
 superpuesto al control real del otro nodo, en los mismos bins — algo que
 el half-duplex evita estructuralmente (el TX propio está apagado durante
-el slot de RX). Esto nunca se probó — es la pregunta 1 del brief
+el slot de RX). Mitigación en el diseño (10/12/2026): preámbulo distinto
+para DL y UL, decodificación solo tras el preámbulo esperado y
+confirmación doble (`README.md` raíz §7.6). Esto nunca se probó — es la pregunta 1 del brief
 (`claudedocs/brief_pruebas_banco_cableado_fullduplex.md` §1) y depende del
 resultado de la **Prueba 4a-1** (aislamiento intra-chip TX1→RX1, diseñada,
 sin correr con hardware real — `prueba4a1_aislamiento_intrachip/`). Si el
@@ -128,7 +130,7 @@ debe dejar pasar un payload corrupto como válido (0 falsos positivos).
 |---|---|---|
 | 1 | Corrección de payload | Con la atenuación fija (§6) + `tx_gain` operativo elegido, el BER de canal resultante debe caer en la zona de corrección total de la curva FEC (≤3%) — payload recuperado bit-idéntico tras FEC+CRC, en las 2 direcciones (DL y UL) |
 | 2 | Exclusividad temporal del TX | Verificar (log/captura IQ con timestamp) que nunca hay 2 TX activos al mismo tiempo — es la propiedad que define "half-duplex" y la que distingue esta prueba de 4a-4 |
-| 3 | Control in-band | Los Formatos A/B/C en #254/256/257 se decodifican correctamente de punta a punta con hardware real — primera vez que se valida con SDR real en vez de canal sintético |
+| 3 | Control in-band | Los Formatos A/B/C/D en #254/255/257 se decodifican correctamente de punta a punta con hardware real — primera vez que se valida con SDR real en vez de canal sintético |
 | 4 | Throughput | BPSK R=1/2 (único modo cableado hoy, ver Prueba 15) — no debe ser sustancialmente menor a la línea base de software ya medida (0.67 Mbps); si lo es, es un hallazgo nuevo atribuible al hardware/RF, no al overhead ya conocido de `ccsds_fec.py`. No se exige alcanzar el objetivo de diseño de `README.md` §5.3 (1.9 Mbps) — esa brecha ya está diagnosticada y es de otra causa |
 
 **Criterios específicos — 4a-4 (full-duplex simultáneo):**
@@ -137,7 +139,7 @@ debe dejar pasar un payload corrupto como válido (0 falsos positivos).
 |---|---|---|
 | 0 | Gate de entrada | La Prueba 4a-1 debe reportar aislamiento intra-chip TX1→RX1 ≥ ~90-110 dB (o cota inferior en ese rango) antes de intentar 4a-4. Si no alcanza, 4a-4 se marca **bloqueada** con el hallazgo documentado como "Problema 1b" en `claudedocs/riesgos_arquitectura_transmision.md` (mismo criterio que ya prevé el brief §5) — no se fuerza la prueba igual |
 | 1 | Corrección de payload | Igual que 4a-3 criterio 1, pero con los 2 TX activos al mismo tiempo |
-| 2 | Control in-band bajo auto-fuga | El receptor decodifica el control **del nodo remoto** en #254/256/257 a pesar de recibir superpuesto su propio control leakeado en los mismos bins — es la pregunta central del brief (§1, pregunta 1), nunca antes probada |
+| 2 | Control in-band bajo auto-fuga | El receptor decodifica el control **del nodo remoto** en #254/255/257 a pesar de recibir superpuesto su propio control leakeado en los mismos bins — es la pregunta central del brief (§1, pregunta 1), nunca antes probada |
 | 3 | Degradación comparada contra 4a-3 | Medir BER/throughput de 4a-4 en el mismo punto de operación (misma atenuación, mismo `tx_gain`) que la corrida aprobada de 4a-3, y cuantificar la diferencia — el criterio de aprobación es que el BER resultante siga dentro de la zona de corrección total del FEC (≤3%), no que no haya ninguna degradación |
 
 **Qué significa "aprobado" para cada esquema:** todos los criterios
@@ -153,7 +155,7 @@ formato que el resto de `TRANSMISION/pruebas/`.
 | `claudedocs/brief_pruebas_banco_cableado_fullduplex.md` §5 | Define esta prueba como fila `4a-3` de la tabla de sub-pruebas (4a-0 a 4a-8) — este documento es su desarrollo operativo, no reemplaza el brief |
 | `TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/` | 🟡 Diseñada, sin correr con hardware — **no bloquea 4a-3** (solo bloquea full-duplex, 4a-4+) |
 | Prueba 4a-2 (loopback simple, un solo bladeRF) | **Prerequisito real según el brief, todavía no creada.** Antes de esta prueba (dos equipos) conviene correr 4a-2 primero — confirma que el DAC/ADC/calibración de un bladeRF real no rompe lo ya validado en software (Fases 1-3) antes de sumar la variable de un segundo equipo. **Pendiente decidir si se salta o se hace primero** — ver §9 |
-| `TRANSMISION/pruebas/fase3_loopback_completo/` (✅ 15/15 software) | La cadena MAC/FEC/MOD/OFDM ya está validada sin SDR — esta prueba solo agrega el hardware real (2x AD9361) y el canal físico (cable+atenuador), no vuelve a probar la lógica de protocolo |
+| `TRANSMISION/pruebas/fase3_loopback_completo/` (✅ 16/16 software) | La cadena MAC/FEC/MOD/OFDM ya está validada sin SDR — esta prueba solo agrega el hardware real (2x AD9361) y el canal físico (cable+atenuador), no vuelve a probar la lógica de protocolo |
 
 ## 3. Arquitectura física (común a los 2 esquemas)
 

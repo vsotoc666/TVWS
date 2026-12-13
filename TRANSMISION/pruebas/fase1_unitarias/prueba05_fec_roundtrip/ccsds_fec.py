@@ -10,7 +10,7 @@ y explicitamente NO adoptado, por tres razones (detalle completo en el doc
 de arquitectura, no se duplica aqui):
 
 1. LDPC es un codigo de bloque (n,k fijos por palabra) -- el umbral de
-   fragmentacion ya cerrado (arquitectura_enlace_datos.md S2.4, 505 bytes/18
+   fragmentacion ya cerrado (arquitectura_enlace_datos.md S2.4, 439 bytes/18
    simbolos) se derivo alrededor del modelo de streaming orientado a bytes,
    de longitud variable, del codigo convolucional. Migrar a LDPC exigiria
    rehacer ese umbral para framing alineado a bloque con relleno.

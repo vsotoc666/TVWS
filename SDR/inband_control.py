@@ -3,7 +3,9 @@ SDR/inband_control.py
 =====================
 Capa de Control In-Band para Radio Cognitiva TVWS.
 Implementa el empaquetado, inyección y extracción de bits de control
-en las subportadoras OFDM #254, #256 y #257.
+en las subportadoras OFDM #254, #255 y #257 (el #256 es el DC y queda nulo;
+corregido 10/12/2026), el decodificador alineado al slot, la confirmación
+doble y el planificador de mensajes del Gateway.
 
 Diseño basado en el README Punto 7: 4 Formatos de Control (A-D; D agregado
 09/11/2026) y Contingencia Rendezvous.
@@ -179,7 +181,9 @@ class InbandPacketBuilder:
 
     @staticmethod
     def word_to_bpsk_bits(word: int, n_bits: int = 32) -> List[int]:
-        """Desensambla la palabra de 32 bits en un array de 1s y 0s (MSB primero)."""
+        """Desensambla la palabra en bits, MSB primero (orden de transmisión,
+        README §7): bits 31-16 = CRC-16, bits 15-0 = payload; Flag_Type son
+        los bits 1-0 del payload, así que se transmiten al final."""
         return [(word >> i) & 1 for i in range(n_bits - 1, -1, -1)]
 
     @staticmethod
@@ -191,100 +195,320 @@ class InbandPacketBuilder:
         return word
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 3. BUFFER DESLIZANTE (La magia de la sincronización sin estado)
+# 3. DECODIFICADOR ALINEADO AL SLOT (reemplaza la ventana deslizante, 10/12/2026)
 # ─────────────────────────────────────────────────────────────────────────────
+#
+# Estructura del slot (README §5.4): el mensaje de 32 bits + 1 bit de relleno
+# viaja en los símbolos n = 1..11 del slot (3 bits por símbolo); el receptor
+# conoce n porque detectó el preámbulo (n = 0). Por eso se prueba el CRC una
+# sola vez por slot, en la posición correcta. La versión anterior probaba una
+# ventana desalineada por cada símbolo: con solo ruido aceptaba un mensaje
+# falso cada ~2^16 símbolos (~1 orden de salto falsa por minuto).
+
+N_SIMBOLOS_MENSAJE = 11
+N_BITS_MENSAJE = 33          # 32 de la palabra + 1 de relleno (0)
+
 
 class InbandSymbolBuffer:
-    """
-    Acumula símbolos OFDM de 3 en 3 y valida el paquete.
-    Como el mensaje de 32 bits se envía en 11 símbolos OFDM (11 * 3 = 33 bits),
-    este buffer descarta el bit de padding #33 y valida los primeros 32 con CRC-16.
+    """Acumula los 3 bits de control de los símbolos n = 1..11 de UN slot.
+
+    Uso por slot: reset() al detectar el preámbulo; push() en n = 1..11;
+    flush() una vez, después de n = 11. Si el slot se pierde a mitad (no hay
+    más símbolos), se llama reset() en el próximo preámbulo y lo parcial se
+    descarta.
     """
     def __init__(self):
         self.bits: List[int] = []
 
-    def push(self, bit_254: int, bit_256: int, bit_257: int):
-        """Añade los 3 bits extraídos de un símbolo OFDM al final de la cinta."""
-        self.bits.extend([bit_254, bit_256, bit_257])
-        # Solo necesitamos guardar los últimos 33 bits recibidos
-        if len(self.bits) > 33:
-            self.bits = self.bits[-33:]
+    def reset(self):
+        self.bits = []
+
+    def push(self, bit0: int, bit1: int, bit2: int):
+        """Añade los 3 bits (CONTROL_IDX #254, #255, #257) de un símbolo."""
+        if len(self.bits) >= N_BITS_MENSAJE:
+            raise ValueError("más de 11 símbolos de control en un slot: falta reset()")
+        self.bits.extend([int(bit0) & 1, int(bit1) & 1, int(bit2) & 1])
 
     def is_complete(self) -> bool:
-        """¿Tenemos suficientes bits para evaluar un paquete (11 símbolos = 33 bits)?"""
-        return len(self.bits) == 33
+        return len(self.bits) == N_BITS_MENSAJE
 
     def flush(self) -> Optional[int]:
-        """
-        Aplica la validación CRC-16 sobre los últimos 32 bits recibidos.
-        Si la ventana encajó a la perfección y no hay ruido, devuelve el Word y se limpia.
-        Si hay basura o está desalineado, devuelve None silenciosamente (falla el 90% del tiempo).
-        """
+        """Valida el CRC-16 una sola vez y vacía el buffer. Devuelve la palabra
+        de 32 bits si el CRC es válido; None si no (o si el slot quedó corto)."""
         if not self.is_complete():
+            self.bits = []
             return None
-
-        # Descartamos el bit de padding #33. Evaluamos solo los primeros 32.
-        payload_bits = self.bits[:32]
-        word = InbandPacketBuilder.bpsk_bits_to_word(payload_bits)
-        
-        # El Word es: [CRC (16)] | [Payload (16)]
+        word = InbandPacketBuilder.bpsk_bits_to_word(self.bits[:32])   # bit 33 = relleno
+        self.bits = []
         payload = word & 0xFFFF
-        received_crc = (word >> 16) & 0xFFFF
-        
-        calculated_crc = crc16(payload.to_bytes(2, 'big'))
-        
-        if received_crc == calculated_crc:
-            self.bits.clear() # ¡Paquete válido! Limpiamos el buffer
+        if (word >> 16) & 0xFFFF == crc16(payload.to_bytes(2, 'big')):
             return word
-            
         return None
 
+
 # ─────────────────────────────────────────────────────────────────────────────
-# 4. INYECTOR OFDM (TRANSMISOR)
+# 4. CONFIRMACIÓN DOBLE (10/12/2026, README §7.6)
 # ─────────────────────────────────────────────────────────────────────────────
+
+FLAG_A, FLAG_B, FLAG_C, FLAG_D = 0b00, 0b01, 0b10, 0b11
+
+
+def campos(word: int) -> dict:
+    """Decodifica los campos del payload según Flag_Type (README §7)."""
+    p = word & 0xFFFF
+    f = p & 0x3
+    if f == FLAG_A:
+        return {"fmt": "A", "next_ch": (p >> 2) & 0x3F, "t_hop": (p >> 8) & 0xFF}
+    if f == FLAG_B:
+        return {"fmt": "B", "rank": (p >> 2) & 0x3, "channel": (p >> 4) & 0x3F,
+                "mod": (p >> 10) & 0x3, "power": (p >> 12) & 1, "quiet": (p >> 13) & 1}
+    if f == FLAG_C:
+        return {"fmt": "C", "ack_type": (p >> 2) & 0x3, "rank_ack": (p >> 4) & 0x3,
+                "rssi_code": (p >> 6) & 0x1F, "snr_code": (p >> 11) & 0x1F}
+    sub = (p >> 2) & 0x3
+    if sub == 0b00:
+        return {"fmt": "D0", "inicio": (p >> 4) & 0x1F, "duracion": (p >> 9) & 0x7F}
+    if sub == 0b01:
+        return {"fmt": "D1", "mod": (p >> 4) & 0x3, "tasa_34": (p >> 6) & 1,
+                "atenuacion": (p >> 7) & 0x1F}
+    return {"fmt": "D?", "subtipo": sub}
+
+
+class ConfirmadorControl:
+    """Exige 2 decodificaciones válidas y coherentes antes de actuar sobre los
+    Formatos A, B y D (README §7.6). El Formato C (métricas) pasa directo.
+
+    Coherencia: para A y D0 se compara el ciclo ABSOLUTO del evento
+    (ciclo de recepción + t_hop / inicio), con tolerancia de ±1 ciclo, porque
+    cada repetición lleva el contador ya descontado. Para B y D1, el contenido
+    completo. Las 2 recepciones deben venir de ciclos distintos (una palabra
+    duplicada por el pipeline no confirma). Cada acción confirmada se entrega
+    una sola vez; un B nuevo de un rango reemplaza al anterior de ese rango y
+    un D1 nuevo al D1 anterior, así un cambio X → Y → X se entrega completo.
+    Si el contador de ciclos retrocede (reinicio), se descarta el estado.
+    """
+    TOLERANCIA_CICLOS = 1
+    VIDA_CICLOS = 64     # una observación no confirmada caduca a los ~276 ms
+
+    def __init__(self, n_confirmaciones: int = 2):
+        self.n = n_confirmaciones
+        self._vistos = []        # [clave, ciclo_ref, cuenta, ciclo_ultimo]
+        self._entregados = []    # [clave, ciclo_ref, ciclo_ultimo]
+        self._ultimo_ciclo = None
+
+    @staticmethod
+    def _grupo(clave):
+        """Entregas que se reemplazan entre sí: B por rango, D1 único."""
+        if clave[0] == "B":
+            return ("B", clave[1])
+        if clave[0] == "D1":
+            return ("D1",)
+        return None
+
+    @staticmethod
+    def _clave(c: dict, ciclo: int):
+        if c["fmt"] == "A":
+            return ("A", c["next_ch"]), ciclo + c["t_hop"]
+        if c["fmt"] == "D0":
+            return ("D0", c["duracion"]), ciclo + c["inicio"]
+        if c["fmt"] == "B":
+            return ("B", c["rank"], c["channel"], c["mod"], c["power"], c["quiet"]), None
+        if c["fmt"] == "D1":
+            return ("D1", c["mod"], c["tasa_34"], c["atenuacion"]), None
+        return None, None
+
+    def _coincide(self, k1, r1, k2, r2) -> bool:
+        if k1 != k2:
+            return False
+        return r1 is None or abs(r1 - r2) <= self.TOLERANCIA_CICLOS
+
+    def recibir(self, word: int, ciclo: int) -> Optional[dict]:
+        """word: palabra con CRC válido recibida en el ciclo TDD `ciclo`.
+        Devuelve los campos (más 'ciclo_evento' para A y D0) cuando la acción
+        queda confirmada; None mientras tanto."""
+        c = campos(word)
+        if c["fmt"] == "C":
+            return c
+        clave, ref = self._clave(c, ciclo)
+        if clave is None:
+            return None
+        if self._ultimo_ciclo is not None and ciclo < self._ultimo_ciclo:
+            self._vistos, self._entregados = [], []
+        self._ultimo_ciclo = ciclo
+        self._vistos = [v for v in self._vistos if ciclo - v[3] <= self.VIDA_CICLOS]
+        self._entregados = [e for e in self._entregados
+                            if (e[1] is not None and ciclo <= e[1] + self.TOLERANCIA_CICLOS)
+                            or (e[1] is None and ciclo - e[2] <= self.VIDA_CICLOS)]
+        for e in self._entregados:
+            if self._coincide(e[0], e[1], clave, ref):
+                e[2] = ciclo
+                return None
+        for v in self._vistos:
+            if self._coincide(v[0], v[1], clave, ref):
+                if ciclo == v[3]:
+                    return None          # duplicado en el mismo ciclo
+                v[2] += 1
+                v[3] = ciclo
+                if v[2] >= self.n:
+                    self._vistos.remove(v)
+                    g = self._grupo(clave)
+                    if g is not None:
+                        self._entregados = [e for e in self._entregados
+                                            if self._grupo(e[0]) != g]
+                        self._vistos = [w for w in self._vistos if self._grupo(w[0]) != g]
+                    self._entregados.append([clave, ref, ciclo])
+                    if ref is not None:
+                        c["ciclo_evento"] = ref
+                    return c
+                return None
+        self._vistos.append([clave, ref, 1, ciclo])
+        if self.n <= 1:
+            self._vistos.pop()
+            g = self._grupo(clave)
+            if g is not None:
+                self._entregados = [e for e in self._entregados if self._grupo(e[0]) != g]
+            self._entregados.append([clave, ref, ciclo])
+            if ref is not None:
+                c["ciclo_evento"] = ref
+            return c
+        return None
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. PLANIFICADOR DE CONTROL DEL GATEWAY (DL, 10/12/2026, README §7.5)
+# ─────────────────────────────────────────────────────────────────────────────
+
+class PlanificadorControl:
+    """Elige la palabra de control de cada slot DL. Se llama UNA vez por slot,
+    antes de n = 1, así que la palabra nunca cambia a mitad de un mensaje.
+
+    Prioridad: A (salto) > D0 (silencio programado) > D1 (ajuste UL) > B
+    (lista de respaldo, ronda por los rangos). Repeticiones: A hasta 20 o
+    hasta que falte 1 ciclo; D0 en cada slot hasta el inicio; D1 4 veces.
+
+    Exclusiones (nada se descarta en silencio):
+    - No se programa un silencio (D0) mientras hay un salto en curso: un
+      silencio en el canal que se abandona no sirve y el A lo taparía.
+      programar_silencio lanza ValueError; se reprograma tras el salto.
+      Un silencio nuevo reemplaza al pendiente y lo devuelve.
+    - Programar un salto con otro en curso lanza ValueError salvo
+      reemplazar=True. Un salto cancela un silencio pendiente y lo devuelve.
+    """
+    REPETICIONES_A = 20
+    REPETICIONES_D1 = 4
+
+    def __init__(self):
+        self._salto = None       # (canal, ciclo_objetivo, enviadas)
+        self._silencio = None    # (ciclo_inicio, duracion)
+        self._ajuste = None      # [word, restantes]
+        self._respaldo = {}      # rank -> word
+        self._ronda = 0
+
+    def salto_en_curso(self, ciclo_actual: int) -> bool:
+        return self._salto is not None and self._salto[1] > ciclo_actual
+
+    def programar_salto(self, canal: int, ciclo_actual: int, t_hop_ciclos: int = REPETICIONES_A + 1,
+                        reemplazar: bool = False):
+        """Devuelve el silencio pendiente que cancela (ciclo_inicio, duracion) o None."""
+        if t_hop_ciclos < 2 or t_hop_ciclos > 255:
+            raise ValueError("t_hop entre 2 y 255 ciclos")
+        InbandPacketBuilder.canal_a_id(canal)   # valida la banda
+        if self.salto_en_curso(ciclo_actual) and not reemplazar:
+            raise ValueError("ya hay un salto en curso (usar reemplazar=True)")
+        self._salto = [canal, ciclo_actual + t_hop_ciclos, 0]
+        cancelado, self._silencio = self._silencio, None
+        return cancelado
+
+    def programar_silencio(self, ciclo_actual: int, inicio_ciclos: int, duracion_ciclos: int):
+        """Devuelve el silencio pendiente que reemplaza (ciclo_inicio, duracion) o None."""
+        InbandPacketBuilder.build_format_d_silencio(inicio_ciclos, duracion_ciclos)   # valida
+        if self.salto_en_curso(ciclo_actual):
+            raise ValueError("salto en curso: programar el silencio después del salto")
+        reemplazado, self._silencio = self._silencio, (ciclo_actual + inicio_ciclos, duracion_ciclos)
+        return reemplazado
+
+    def programar_ajuste_ul(self, mod: int, tasa_34: int, atenuacion_db: int):
+        self._ajuste = [InbandPacketBuilder.build_format_d_ajuste_ul(mod, tasa_34, atenuacion_db),
+                        self.REPETICIONES_D1]
+
+    def actualizar_respaldo(self, rank: int, canal: int, mod: int, power: int, quiet: int):
+        if rank not in (0, 1, 2, 3) or mod not in (0, 1, 2) or power not in (0, 1) or quiet not in (0, 1):
+            raise ValueError("rank 0-3, mod 0-2, power y quiet 0/1")
+        b = InbandPacketBuilder
+        self._respaldo[rank] = b.build_format_b(rank, b.canal_a_id(canal), mod, power, quiet)
+
+    def siguiente_palabra(self, ciclo: int) -> Optional[int]:
+        b = InbandPacketBuilder
+        if self._salto is not None:
+            canal, objetivo, enviadas = self._salto
+            t_hop = objetivo - ciclo
+            if t_hop >= 1 and enviadas < self.REPETICIONES_A:
+                self._salto[2] += 1
+                return b.build_format_a_canal(canal, t_hop)
+            if t_hop < 1:
+                self._salto = None
+        if self._silencio is not None:
+            inicio, dur = self._silencio
+            faltan = inicio - ciclo
+            if 0 <= faltan <= 31:
+                return b.build_format_d_silencio(faltan, dur)
+            if faltan < 0:
+                self._silencio = None
+        if self._ajuste is not None and self._ajuste[1] > 0:
+            self._ajuste[1] -= 1
+            return self._ajuste[0]
+        if self._respaldo:
+            ranks = sorted(self._respaldo)
+            word = self._respaldo[ranks[self._ronda % len(ranks)]]
+            self._ronda += 1
+            return word
+        return None
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. INYECTOR OFDM (TRANSMISOR)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Deben coincidir con TRANSMISION/pruebas/fase2_integracion_por_pares/
+# prueba10_ofdm_tx/ofdm_symbol.py (CONTROL_IDX, AMPLITUD_CONTROL); lo verifica
+# SDR/test_inband_control.py. El #256 es el DC y no lleva control.
+
+CONTROL_IDX = (254, 255, 257)
+AMPLITUD_CONTROL = float(np.sqrt(2))
+
 
 class InbandControlTx:
     """Se ejecuta en el Transmisor, JUSTO ANTES del OFDM Carrier Allocator."""
-    
+
     @staticmethod
-    def inject(frame: np.ndarray, word: int, symbol_index: int) -> np.ndarray:
+    def inject(frame: np.ndarray, word: Optional[int], symbol_index: int) -> np.ndarray:
         """
-        Inyecta 3 bits de nuestro mensaje de 32 bits en el frame de 512 subportadoras.
-        
-        Args:
-            frame: Array NumPy complejo de tamaño 512 (las subportadoras OFDM).
-            word: El paquete de control de 32 bits (Generado por InbandPacketBuilder).
-            symbol_index: En qué símbolo OFDM del fragmento estamos (0 a 10).
+        Escribe los 3 bits que tocan en el símbolo `symbol_index` del mensaje
+        (0..10 = símbolos n = 1..11 del slot). Con word=None (sin mensaje) o
+        symbol_index 11..18 (n = 12..19) escribe la referencia conocida
+        (bits en 1).
         """
-        bits = InbandPacketBuilder.word_to_bpsk_bits(word, 32)
-        bits.append(0)  # Agregamos el bit de padding para completar 33 (11 símbolos x 3)
-        
-        idx = symbol_index * 3
-        b254, b256, b257 = bits[idx], bits[idx+1], bits[idx+2]
-        
-        # Modulación BPSK: bit 1 = +1+0j, bit 0 = -1+0j
-        frame[254] = complex(1 if b254 else -1, 0)
-        frame[256] = complex(1 if b256 else -1, 0)
-        frame[257] = complex(1 if b257 else -1, 0)
-        
+        if word is None or symbol_index >= N_SIMBOLOS_MENSAJE:
+            tri = (1, 1, 1)
+        else:
+            bits = InbandPacketBuilder.word_to_bpsk_bits(word, 32) + [0]
+            idx = symbol_index * 3
+            tri = tuple(bits[idx:idx + 3])
+        for k, bit in zip(CONTROL_IDX, tri):
+            frame[k] = complex(AMPLITUD_CONTROL if bit else -AMPLITUD_CONTROL, 0)
         return frame
 
+
 # ─────────────────────────────────────────────────────────────────────────────
-# 5. EXTRACTOR OFDM (RECEPTOR)
+# 7. EXTRACTOR OFDM (RECEPTOR)
 # ─────────────────────────────────────────────────────────────────────────────
 
 class InbandControlRx:
-    """Se ejecuta en el Receptor, JUSTO DESPUÉS de calcular la FFT del espectro."""
-    
+    """Se ejecuta en el Receptor, DESPUÉS de la FFT y de la ecualización."""
+
     @staticmethod
-    def extract(frame: np.ndarray) -> Tuple[int, int, int]:
-        """
-        Demaea (demodula) ciegamente las posiciones 254, 256 y 257.
-        Devuelve (bit_254, bit_256, bit_257) listos para meter al InbandSymbolBuffer.
-        """
-        # Demodulación BPSK dura: > 0 = 1, <= 0 = 0
-        b254 = 1 if frame[254].real > 0 else 0
-        b256 = 1 if frame[256].real > 0 else 0
-        b257 = 1 if frame[257].real > 0 else 0
-        
-        return b254, b256, b257
+    def extract(frame_ecualizado: np.ndarray) -> Tuple[int, int, int]:
+        """Decisión BPSK dura (> 0 → 1) en #254, #255 y #257 de un vector YA
+        ecualizado (fase corregida). Sin ecualizar, la rotación del canal y
+        el CFO residual invierten los bits."""
+        return tuple(1 if frame_ecualizado[k].real > 0 else 0 for k in CONTROL_IDX)

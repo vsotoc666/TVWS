@@ -11,7 +11,7 @@ No requiere `tun0` ni `sudo`. Requiere el venv `~/envs/SDR`.
 ## Historia de esta prueba
 
 La primera versión (21/08/2026) midió que un payload de 1400 bytes
-(tamaño típico de `ping -s 1400`) necesita **50 símbolos OFDM** a BPSK R=1/2
+(tamaño típico de `ping -s 1400`) necesitaba **50 símbolos OFDM** a BPSK R=1/2 (57 con el patrón de pilotos actual)
 como un único frame MAC monolítico, y concluyó que no hacía falta
 fragmentación — en ese momento no existía framing TDD, así que un frame
 podía extenderse a cuantos símbolos hiciera falta sin chocar con nada.
@@ -26,14 +26,14 @@ prueba se rehizo para validar el escenario real.
 ## Cuánto cabe realmente en un símbolo OFDM y en un slot
 
 ```
-capacidad de un simbolo OFDM: 457 bits codificados
-presupuesto de slot TDD: 20 simbolos (~2.08 ms a 6.144 MSPS)
-umbral de corte usado: 18 simbolos
-max bytes de payload IP por fragmento (a 18 simbolos, BPSK R=1/2): 505
+payload de prueba: 1400 bytes
+capacidad de un simbolo OFDM (peor caso, offset 0): 399 bits codificados
+presupuesto de slot TDD: 20 simbolos (~2.08 ms a 6.144 MSPS), umbral de corte usado: 18 simbolos
+max bytes de payload IP por fragmento (a 18 simbolos, BPSK R=1/2): 439
 ```
 
 El máximo de bytes por fragmento se **calcula exacto** a partir de las
-constantes reales de este codebase (`N_DATOS_POR_SIMBOLO` de
+constantes reales de este codebase (`N_DATOS_POR_SIMBOLO_POR_OFFSET` de
 `ofdm_symbol.py`, `PAD_BYTES` de `ccsds_fec.py`, y el overhead de 5 bytes
 del header MAC), no copiado de la tabla aproximada de
 `claudedocs/arquitectura_enlace_datos.md` §2.4 (esa tabla está "escalada
@@ -42,47 +42,49 @@ exacto):
 
 ```
 coded_bits = (payload_bytes + MAC_OVERHEAD_BYTES + PAD_BYTES) * 16   (FEC R=1/2)
-n_simbolos = ceil(coded_bits / N_DATOS_POR_SIMBOLO)
+n_simbolos = ceil(coded_bits / 399)    (offset de pilotos de peor caso)
 ```
 
-**Umbral de corte elegido: 18 símbolos, no 20.** El presupuesto completo
-del slot (20 símbolos) alcanzaría exactamente para 562 bytes de payload
-por fragmento, sin ningún margen — el propio diseño de arquitectura deja
-este umbral como "detalle de implementación a ajustar" (§2.4) y advierte
-explícitamente evitar quedar justo al límite. Se eligió 18/20 (10% de
-margen) para no depender de que ningún futuro ajuste (ej. un símbolo de
-control adicional) empuje un fragmento calculado al límite exacto fuera
-del slot.
+**Umbral de corte: 18 símbolos.** Es exactamente la zona de datos del
+slot: n = 0 es el preámbulo y n = 1 la cabecera PHY (`README.md` raíz
+§5.4, cerrado 10/12/2026). Hasta esa fecha se describía como "10 % de
+margen bajo los 20"; con la estructura del slot ya no hay margen, y el
+cálculo con el offset de peor caso (399 datos por símbolo) garantiza que
+el fragmento entra en los 7198 bits codificados de n = 2..19.
 
 ## El hallazgo
 
 ```
 [prueba14] payload de prueba: 1400 bytes
-[OK] [contraste] frame monolitico de 1400B sigue ocupando 50 simbolos (>1 slot, como antes)
+[prueba14] capacidad de un simbolo OFDM (peor caso, offset 0): 399 bits codificados
+[prueba14] presupuesto de slot TDD: 20 simbolos (~2.08 ms a 6.144 MSPS), umbral de corte usado: 18 simbolos
+[prueba14] max bytes de payload IP por fragmento (a 18 simbolos, BPSK R=1/2): 439
+[OK] [contraste] frame monolitico de 1400B sigue ocupando 57 simbolos (>1 slot, como antes)
 [OK] [contraste] frame monolitico sigue recuperando el payload bit-exacto (la capa OFDM no tiene limite propio)
-[prueba14] 3 fragmentos generados para 1400B
-[OK] se generó más de 1 fragmento (3)
-[prueba14]   fragmento 0: 510B de frame MAC -> 18 simbolos OFDM (cabe en 20)
-[prueba14]   fragmento 1: 510B de frame MAC -> 18 simbolos OFDM (cabe en 20)
-[prueba14]   fragmento 2: 395B de frame MAC -> 14 simbolos OFDM (cabe en 20)
-[OK] los 3 fragmentos caben cada uno en <= 20 simbolos (1 slot TDD)
+[prueba14] 4 fragmentos generados para 1400B
+[OK] se generó más de 1 fragmento (4)
+[prueba14]   fragmento 0: 444B de frame MAC -> 18 simbolos OFDM (cabe en 20)
+[prueba14]   fragmento 1: 444B de frame MAC -> 18 simbolos OFDM (cabe en 20)
+[prueba14]   fragmento 2: 444B de frame MAC -> 18 simbolos OFDM (cabe en 20)
+[prueba14]   fragmento 3: 88B de frame MAC -> 4 simbolos OFDM (cabe en 20)
+[OK] los 4 fragmentos caben cada uno en <= 20 simbolos (1 slot TDD)
 [OK] reensamblar() sobre los fragmentos recuperados por TX+RX == payload original, bit exacto
 
 5/5 casos aprobados
 ```
 
-El paquete de 1400 bytes se parte en 3 fragmentos vía
-`mac_frame.fragmentar()` (máximo 505 bytes de payload por fragmento),
+El paquete de 1400 bytes se parte en 4 fragmentos vía
+`mac_frame.fragmentar()` (máximo 439 bytes de payload por fragmento),
 cada fragmento pasa por la cadena TX completa (FEC → MOD BPSK → OFDM) y
 RX completa (OFDM → DEMOD → FEC → decapsulado) ya validada en las Pruebas
 9-11, y `mac_frame.reensamblar()` reconstruye el payload original
-**bit-exacto** a partir de los 3 fragmentos recuperados. Los 3 fragmentos
+**bit-exacto** a partir de los 4 fragmentos recuperados. Los 4 fragmentos
 comparten `seq_num=42` (el mismo ID de PDU) y llevan MF=1 en los primeros
-dos, MF=0 en el último.
+tres, MF=0 en el último.
 
 Se mantiene, como caso de contraste/regresión, el escenario del frame
 monolítico sin fragmentar: sigue siendo cierto que la capa OFDM en sí
-(`dividir_en_simbolos_ofdm`) no impone ningún límite de tamaño — 50
+(`dividir_en_simbolos_ofdm`) no impone ningún límite de tamaño — 57
 símbolos consecutivos siguen funcionando bit-exacto en loopback puro. Pero
 ese ya no es el criterio de éxito relevante: lo que importa ahora es que
 cada fragmento individual respete el presupuesto del slot TDD.

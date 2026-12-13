@@ -19,7 +19,7 @@ razones (detalle completo en `claudedocs/arquitectura_enlace_datos.md`
 §4.3 y `claudedocs/riesgos_arquitectura_transmision.md` Problema 3):
 
 1. LDPC es un código de bloque (n,k fijos) — el umbral de fragmentación ya
-   cerrado (§2.4, 505 bytes/18 símbolos) se derivó alrededor del modelo de
+   cerrado (§2.4, 439 bytes/18 símbolos) se derivó alrededor del modelo de
    streaming orientado a bytes del código convolucional; migrar exigiría
    rehacer ese umbral para framing alineado a bloque.
 2. **El enlace TDD es simétrico** — ambos nodos codifican y decodifican en

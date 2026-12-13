@@ -48,6 +48,12 @@ numéricas.
   transmisor — fenómeno relacionado pero distinto, en la cadena TX):
   −50 dBc con 0 dB de atenuación, −32 dBc con 40 dB de atenuación (banda
   de 800 MHz).
+* **Aislamiento entre cadenas** (misma Tabla 1, banda de 800 MHz): RX1↔RX2
+  **70 dB** típico en los puertos A y C, **55 dB** en los puertos B;
+  TX1↔TX2 **50 dB** típico. El datasheet **no publica aislamiento
+  TX→RX** (puerto TX a puerto RX del mismo chip): se mide en la Prueba 4a-1
+  (`claudedocs/protocolo_mediciones.md`, MT-11 y MT-12). Qué puertos del
+  AD9361 (A/B/C) usa el bladeRF no está verificado en este repo.
 * El datasheet da la **potencia total** del leakage, pero no su **ancho
   espectral** (cuántos bins de FFT/subportadoras OFDM adyacentes quedan
   por encima del piso de ruido) — ese dato solo se puede obtener con
