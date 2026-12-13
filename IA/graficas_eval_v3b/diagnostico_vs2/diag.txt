@@ -1,0 +1,115 @@
+
+=== val: geometría × offset (todos los slots etiquetados) ===
+  VS2 off  -9.0 fr 0.43: {'n_ocup': 360, 'libres_decl': 4, 'tasa': 0.0111, 'p_media_ocup': 0.9726, 'n_libres': 530, 'pfa': 0.017}
+  VS2 off  -3.0 fr 1.00: {'n_ocup': 324, 'libres_decl': 0, 'tasa': 0.0, 'p_media_ocup': 0.9834, 'n_libres': 566, 'pfa': 0.0194}
+  VS2 off  +3.0 fr 1.00: {'n_ocup': 350, 'libres_decl': 4, 'tasa': 0.0114, 'p_media_ocup': 0.9761, 'n_libres': 540, 'pfa': 0.0074}
+  VS2 off  +9.0 fr 0.43: {'n_ocup': 348, 'libres_decl': 6, 'tasa': 0.0172, 'p_media_ocup': 0.9736, 'n_libres': 542, 'pfa': 0.0332}
+  VS2 DECIDEN: {'n_ocup': 674, 'libres_decl': 4, 'tasa': 0.0059, 'p_media_ocup': 0.9796, 'n_libres': 1106, 'pfa': 0.0136}
+  VS1 off  -6.0 fr 0.96: {'n_ocup': 354, 'libres_decl': 0, 'tasa': 0.0, 'p_media_ocup': 0.9889, 'n_libres': 556, 'pfa': 0.009}
+  VS1 off  +0.0 fr 1.00: {'n_ocup': 359, 'libres_decl': 2, 'tasa': 0.0056, 'p_media_ocup': 0.9912, 'n_libres': 551, 'pfa': 0.0}
+  VS1 off  +6.0 fr 0.96: {'n_ocup': 395, 'libres_decl': 3, 'tasa': 0.0076, 'p_media_ocup': 0.9847, 'n_libres': 515, 'pfa': 0.0097}
+  VS1 DECIDEN: {'n_ocup': 1108, 'libres_decl': 5, 'tasa': 0.0045, 'p_media_ocup': 0.9881, 'n_libres': 1622, 'pfa': 0.0062}
+
+=== test: geometría × offset (todos los slots etiquetados) ===
+  VS2 off  -9.0 fr 0.43: {'n_ocup': 343, 'libres_decl': 3, 'tasa': 0.0087, 'p_media_ocup': 0.9752, 'n_libres': 550, 'pfa': 0.0309}
+  VS2 off  -3.0 fr 1.00: {'n_ocup': 357, 'libres_decl': 5, 'tasa': 0.014, 'p_media_ocup': 0.9755, 'n_libres': 536, 'pfa': 0.0205}
+  VS2 off  +3.0 fr 1.00: {'n_ocup': 351, 'libres_decl': 8, 'tasa': 0.0228, 'p_media_ocup': 0.9667, 'n_libres': 542, 'pfa': 0.0203}
+  VS2 off  +9.0 fr 0.43: {'n_ocup': 347, 'libres_decl': 6, 'tasa': 0.0173, 'p_media_ocup': 0.9745, 'n_libres': 546, 'pfa': 0.022}
+  VS2 DECIDEN: {'n_ocup': 708, 'libres_decl': 13, 'tasa': 0.0184, 'p_media_ocup': 0.9711, 'n_libres': 1078, 'pfa': 0.0204}
+  VS1 off  -6.0 fr 0.96: {'n_ocup': 341, 'libres_decl': 1, 'tasa': 0.0029, 'p_media_ocup': 0.9855, 'n_libres': 566, 'pfa': 0.0071}
+  VS1 off  +0.0 fr 1.00: {'n_ocup': 349, 'libres_decl': 1, 'tasa': 0.0029, 'p_media_ocup': 0.9874, 'n_libres': 558, 'pfa': 0.0}
+  VS1 off  +6.0 fr 0.96: {'n_ocup': 360, 'libres_decl': 3, 'tasa': 0.0083, 'p_media_ocup': 0.9779, 'n_libres': 547, 'pfa': 0.0091}
+  VS1 DECIDEN: {'n_ocup': 1050, 'libres_decl': 5, 'tasa': 0.0048, 'p_media_ocup': 0.9835, 'n_libres': 1671, 'pfa': 0.0054}
+
+=== val+test: geometría × offset (todos los slots etiquetados) ===
+  VS2 off  -9.0 fr 0.43: {'n_ocup': 703, 'libres_decl': 7, 'tasa': 0.01, 'p_media_ocup': 0.9739, 'n_libres': 1080, 'pfa': 0.0241}
+  VS2 off  -3.0 fr 1.00: {'n_ocup': 681, 'libres_decl': 5, 'tasa': 0.0073, 'p_media_ocup': 0.9792, 'n_libres': 1102, 'pfa': 0.02}
+  VS2 off  +3.0 fr 1.00: {'n_ocup': 701, 'libres_decl': 12, 'tasa': 0.0171, 'p_media_ocup': 0.9714, 'n_libres': 1082, 'pfa': 0.0139}
+  VS2 off  +9.0 fr 0.43: {'n_ocup': 695, 'libres_decl': 12, 'tasa': 0.0173, 'p_media_ocup': 0.9741, 'n_libres': 1088, 'pfa': 0.0276}
+  VS2 DECIDEN: {'n_ocup': 1382, 'libres_decl': 17, 'tasa': 0.0123, 'p_media_ocup': 0.9752, 'n_libres': 2184, 'pfa': 0.0169}
+  VS1 off  -6.0 fr 0.96: {'n_ocup': 695, 'libres_decl': 1, 'tasa': 0.0014, 'p_media_ocup': 0.9872, 'n_libres': 1122, 'pfa': 0.008}
+  VS1 off  +0.0 fr 1.00: {'n_ocup': 708, 'libres_decl': 3, 'tasa': 0.0042, 'p_media_ocup': 0.9893, 'n_libres': 1109, 'pfa': 0.0}
+  VS1 off  +6.0 fr 0.96: {'n_ocup': 755, 'libres_decl': 6, 'tasa': 0.0079, 'p_media_ocup': 0.9815, 'n_libres': 1062, 'pfa': 0.0094}
+  VS1 DECIDEN: {'n_ocup': 2158, 'libres_decl': 10, 'tasa': 0.0046, 'p_media_ocup': 0.9859, 'n_libres': 3293, 'pfa': 0.0058}
+
+=== val+test, slots que deciden: ocupados declarados libres por SNR × geometría (× offset) ===
+  SNR [ -8, -6): | VS2-3 3/38 p̄=0.77 | VS2+3 11/50 p̄=0.69 | VS1-6 1/45 p̄=0.84 | VS1+0 3/42 p̄=0.84 | VS1+6 6/44 p̄=0.76
+  SNR [ -6, -4): | VS2-3 2/51 p̄=0.92 | VS2+3 1/36 p̄=0.90 | VS1-6 0/34 p̄=0.96 | VS1+0 0/42 p̄=0.98 | VS1+6 0/38 p̄=0.93
+  SNR [ -4, -2): | VS2-3 0/32 p̄=0.97 | VS2+3 0/40 p̄=0.99 | VS1-6 0/36 p̄=0.99 | VS1+0 0/41 p̄=1.00 | VS1+6 0/36 p̄=0.99
+  SNR [ -2,  0): | VS2-3 0/43 p̄=1.00 | VS2+3 0/41 p̄=1.00 | VS1-6 0/35 p̄=1.00 | VS1+0 0/47 p̄=1.00 | VS1+6 0/38 p̄=1.00
+  SNR [  0,  3): | VS2-3 0/62 p̄=1.00 | VS2+3 0/55 p̄=1.00 | VS1-6 0/47 p̄=1.00 | VS1+0 0/70 p̄=1.00 | VS1+6 0/66 p̄=1.00
+  SNR [  3,  6): | VS2-3 0/50 p̄=1.00 | VS2+3 0/51 p̄=1.00 | VS1-6 0/63 p̄=1.00 | VS1+0 0/59 p̄=1.00 | VS1+6 0/61 p̄=1.00
+  SNR [  6, 51): | VS2-3 0/405 p̄=1.00 | VS2+3 0/428 p̄=1.00 | VS1-6 0/435 p̄=1.00 | VS1+0 0/407 p̄=1.00 | VS1+6 0/472 p̄=1.00
+
+=== tipo de señal (ocupados que deciden, val+test) ===
+  ISDB: {'n_ocup': 3540, 'libres_decl': 27, 'tasa': 0.0076, 'p_media_ocup': 0.9817, 'n_libres': 0, 'pfa': None}  (dataset_v3 no tiene NTSC)
+
+=== Escapes VS2 (deciden, ocupados, p<0.20): 17; VS1: 10; VS2 casi (0.2≤p<0.5): 11 ===
+  val#1089 s2 off+3 p=0.065 SNR=-6.38 amb=2.72 DC=0.6dB img=-60dB E=+3.81dB margen=-1.57 vec-6=(1, 1.4018368424114342) vec+6=(1, 48.78800319720147) ocup_sim=4/6
+  val#1099 s2 off+3 p=0.001 SNR=-7.29 amb=1.94 DC=4.6dB img=-50dB E=+2.29dB margen=-0.92 vec-6=(1, 36.54566711805069) vec+6=(1, 40.64929608751997) ocup_sim=5/6
+  val#1198 s2 off+3 p=0.001 SNR=-7.85 amb=0.00 DC=13.5dB img=-60dB E=+0.80dB margen=-0.81 vec-6=(1, 38.42998660013738) vec+6=(1, 0.34709765384425495) ocup_sim=4/6
+  val#1257 s2 off+3 p=0.020 SNR=-6.96 amb=0.56 DC=6.1dB img=-62dB E=+1.04dB margen=-0.79 vec-6=(1, 6.490998224841251) vec+6=(1, -7.021885287057529) ocup_sim=4/6
+  test#85 s2 off+3 p=0.071 SNR=-7.72 amb=0.83 DC=6.7dB img=-65dB E=+1.48dB margen=-0.66 vec-6=(0, None) vec+6=(0, None) ocup_sim=3/6
+  test#208 s2 off+3 p=0.011 SNR=-6.31 amb=2.84 DC=0.9dB img=-62dB E=+2.84dB margen=-0.89 vec-6=(1, -1.4289175323691738) vec+6=(1, -7.734673901167035) ocup_sim=6/6
+  test#340 s2 off+3 p=0.005 SNR=-7.38 amb=0.00 DC=3.3dB img=-61dB E=+0.98dB margen=-0.96 vec-6=(1, 37.99727426617317) vec+6=(1, 41.7649721628585) ocup_sim=5/6
+  test#429 s2 off+3 p=0.011 SNR=-6.50 amb=2.92 DC=2.6dB img=-64dB E=+3.73dB margen=-0.85 vec-6=(0, None) vec+6=(1, 3.235146824708515) ocup_sim=4/6
+  test#449 s2 off+3 p=0.003 SNR=-7.61 amb=0.22 DC=4.3dB img=-51dB E=+0.91dB margen=-0.69 vec-6=(1, 3.529077409113219) vec+6=(1, 39.75090977267021) ocup_sim=6/6
+  test#521 s1 off-3 p=0.006 SNR=-6.67 amb=1.25 DC=14.1dB img=-63dB E=+2.11dB margen=-1.17 vec-6=(1, 40.78599602900434) vec+6=(1, 26.909400055076475) ocup_sim=3/6
+  test#552 s1 off-3 p=0.074 SNR=-6.05 amb=2.89 DC=3.6dB img=-61dB E=+3.47dB margen=-1.34 vec-6=(1, 14.85338444896114) vec+6=(1, 44.78220232365543) ocup_sim=5/6
+  test#606 s1 off-3 p=0.016 SNR=-6.45 amb=0.00 DC=9.9dB img=-51dB E=+1.96dB margen=-2.09 vec-6=(1, 28.1044936945469) vec+6=(1, 46.6039246206347) ocup_sim=4/6
+  test#826 s1 off-3 p=0.045 SNR=-5.60 amb=0.00 DC=11.2dB img=-52dB E=+1.38dB margen=-1.03 vec-6=(1, -0.27954566058441) vec+6=(1, -0.9089068699831415) ocup_sim=6/6
+  test#1389 s1 off-3 p=0.007 SNR=-5.90 amb=0.00 DC=13.1dB img=-63dB E=+0.98dB margen=-0.97 vec-6=(1, -6.190907191952046) vec+6=(1, -0.5120587904442306) ocup_sim=6/6
+  test#1430 s2 off+3 p=0.192 SNR=-7.05 amb=0.00 DC=13.8dB img=-52dB E=+0.79dB margen=-1.08 vec-6=(0, None) vec+6=(1, 48.918120743401275) ocup_sim=4/6
+  test#1629 s2 off+3 p=0.001 SNR=-7.23 amb=1.39 DC=6.2dB img=-53dB E=+2.06dB margen=-0.74 vec-6=(1, 4.881793055444641) vec+6=(1, 35.45206997186079) ocup_sim=5/6
+  test#1780 s2 off+3 p=0.053 SNR=-4.38 amb=0.00 DC=5.9dB img=-60dB E=+1.16dB margen=-1.44 vec-6=(1, 40.28912863264457) vec+6=(1, 31.030617262957822) ocup_sim=5/6
+  ---
+  val#5 s1 off+0 p=0.065 SNR=-6.95 amb=0.00 DC=6.8dB img=-58dB E=+0.83dB margen=-1.21 vec-6=(1, 39.51976408574324) vec+6=(1, 29.204681657966884) ocup_sim=4/5
+  val#448 s2 off+6 p=0.120 SNR=-7.60 amb=0.38 DC=10.6dB img=-58dB E=+1.00dB margen=-0.68 vec-6=(1, -4.869354990169557) vec+6=(0, None) ocup_sim=4/5
+  val#469 s1 off+0 p=0.149 SNR=-7.65 amb=2.15 DC=1.0dB img=-61dB E=+2.59dB margen=-0.71 vec-6=(1, 0.18129822133895424) vec+6=(1, 42.43017072050535) ocup_sim=5/5
+  val#1058 s2 off+6 p=0.003 SNR=-7.83 amb=2.16 DC=3.6dB img=-58dB E=+2.07dB margen=-0.66 vec-6=(1, 22.606446120512853) vec+6=(1, 0.5705650320963187) ocup_sim=5/5
+  val#1295 s2 off+6 p=0.037 SNR=-7.98 amb=2.25 DC=4.6dB img=-63dB E=+2.40dB margen=-0.63 vec-6=(1, 24.2659184913515) vec+6=(0, None) ocup_sim=3/5
+  test#173 s0 off-6 p=0.041 SNR=-7.45 amb=1.93 DC=9.1dB img=-60dB E=+2.25dB margen=-0.72 vec-6=(0, None) vec+6=(0, None) ocup_sim=1/5
+  test#1152 s2 off+6 p=0.001 SNR=-7.29 amb=0.00 DC=6.9dB img=-52dB E=+1.19dB margen=-0.72 vec-6=(1, -7.911848922862857) vec+6=(0, None) ocup_sim=3/5
+  test#1179 s2 off+6 p=0.060 SNR=-7.34 amb=2.98 DC=3.1dB img=-59dB E=+3.44dB margen=-0.72 vec-6=(1, 1.6792120656318055) vec+6=(1, 15.675311558098395) ocup_sim=5/5
+  test#1434 s2 off+6 p=0.002 SNR=-7.53 amb=1.89 DC=1.0dB img=-51dB E=+2.25dB margen=-0.68 vec-6=(1, 1.495866264354225) vec+6=(0, None) ocup_sim=2/5
+  test#1742 s1 off+0 p=0.003 SNR=-7.77 amb=0.00 DC=3.8dB img=-59dB E=+0.77dB margen=-0.67 vec-6=(0, None) vec+6=(1, 48.30133176120829) ocup_sim=4/5
+  ---
+  val#70 s2 off+3 p=0.281 SNR=-4.50 amb=1.19 DC=2.9dB img=-57dB E=+1.69dB margen=-1.53 vec-6=(1, 42.85657774100609) vec+6=(1, 35.745049195862045) ocup_sim=4/6
+  val#198 s1 off-3 p=0.421 SNR=-5.94 amb=0.26 DC=4.1dB img=-53dB E=+1.53dB margen=-0.96 vec-6=(1, 16.879912700075465) vec+6=(1, -7.697021954873938) ocup_sim=3/6
+  val#1327 s2 off+3 p=0.291 SNR=-6.27 amb=2.82 DC=13.8dB img=-59dB E=+3.11dB margen=-0.89 vec-6=(0, None) vec+6=(1, -0.9510580330806429) ocup_sim=3/6
+  val#1656 s2 off+3 p=0.361 SNR=-6.65 amb=0.00 DC=0.3dB img=-59dB E=+0.63dB margen=-1.06 vec-6=(1, 40.440225985461964) vec+6=(1, 2.5717624630189224) ocup_sim=4/6
+  val#1674 s1 off-3 p=0.236 SNR=-6.78 amb=0.79 DC=10.8dB img=-59dB E=+1.12dB margen=-0.81 vec-6=(1, 29.38322572330422) vec+6=(1, 12.454010832967004) ocup_sim=6/6
+  test#263 s1 off-3 p=0.497 SNR=-6.77 amb=2.74 DC=13.7dB img=-57dB E=+4.07dB margen=-1.66 vec-6=(1, 33.61731661961376) vec+6=(1, 48.016046742830795) ocup_sim=5/6
+  test#364 s1 off-3 p=0.236 SNR=-6.84 amb=0.00 DC=6.4dB img=-64dB E=+1.09dB margen=-0.80 vec-6=(1, -5.957543458553807) vec+6=(0, None) ocup_sim=5/6
+  test#366 s2 off+3 p=0.381 SNR=-7.20 amb=1.58 DC=12.5dB img=-56dB E=+2.39dB margen=-1.03 vec-6=(1, 40.381795584056064) vec+6=(1, -3.0997791145495714) ocup_sim=6/6
+  test#1187 s1 off-3 p=0.202 SNR=-7.42 amb=0.00 DC=14.8dB img=-51dB E=+1.25dB margen=-0.70 vec-6=(0, None) vec+6=(0, None) ocup_sim=1/6
+  test#1403 s2 off+3 p=0.274 SNR=-5.76 amb=2.26 DC=13.2dB img=-60dB E=+3.03dB margen=-1.10 vec-6=(1, 40.12293678854529) vec+6=(1, 42.959887151793765) ocup_sim=5/6
+  test#1672 s2 off+3 p=0.323 SNR=-7.97 amb=0.00 DC=9.5dB img=-62dB E=+1.35dB margen=-1.04 vec-6=(1, 44.82770711121483) vec+6=(0, None) ocup_sim=3/6
+
+  VS2, ocupados con SNR en [-7.85,-4.38]: n=154, escapes=17
+    amb                        escapes 1.032 | detectados 0.699
+    dc                         escapes 7.091 | detectados 7.89
+    vecino adyacente ocupado   escapes 0.941 | detectados 0.73
+    ocup_sim/n                 escapes 0.775 | detectados 0.571
+    E_db                       escapes 1.872 | detectados 1.565
+
+  VS1, ocupados con SNR en [-7.85,-4.38]: n=217, escapes=9
+    amb                        escapes 1.276 | detectados 0.724
+    dc                         escapes 5.098 | detectados 7.157
+    vecino adyacente ocupado   escapes 0.889 | detectados 0.678
+    ocup_sim/n                 escapes 0.733 | detectados 0.577
+    E_db                       escapes 1.822 | detectados 1.584
+
+=== Logística sobre ocupados SNR<-4 (deciden): coef. estandarizados para P(escape) ===
+  snr            -1.070
+  amb            +0.365
+  dc             -0.259
+  esVS2          +0.558
+  vecino_ocup    +0.349
+  frac_ocup_sim  +0.601
+  VS2 SNR<-4, amb [0.0,0.0): n=89 escapes=7 p̄=0.853
+  VS2 SNR<-4, amb [0.0,1.5): n=42 escapes=5 p̄=0.788
+  VS2 SNR<-4, amb [1.5,3.0): n=44 escapes=5 p̄=0.766
+  VS1 SNR<-4, amb [0.0,0.0): n=125 escapes=3 p̄=0.929
+  VS1 SNR<-4, amb [0.0,1.5): n=63 escapes=1 p̄=0.886
+  VS1 SNR<-4, amb [1.5,3.0): n=57 escapes=6 p̄=0.765

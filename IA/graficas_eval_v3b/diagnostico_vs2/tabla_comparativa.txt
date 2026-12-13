@@ -1,0 +1,100 @@
+
+### Test de dataset_v3
+| métrica | v3 | rep_v3 | abl | v3b | rep_v3b |
+|---|---|---|---|---|---|
+| ocupados/canales test | 1758/4507 | 1758/4507 | 1758/4507 | 1758/4507 | 1758/4507 |
+| Pfa5%: Pd global CNN (Pfa test) | 0.995 (0.054) | 0.997 (0.061) | 0.995 (0.057) | 0.996 (0.056) | 0.995 (0.056) |
+| Pfa5%: Pd ISDB [-8,-4) | 0.961 (n=206) | 0.971 (n=206) | 0.956 (n=206) | 0.966 (n=206) | 0.956 (n=206) |
+| Pfa5%: Pd ISDB [-4,0) | 1.000 (n=199) | 1.000 (n=199) | 1.000 (n=199) | 1.000 (n=199) | 1.000 (n=199) |
+| Pfa5%: Pd ISDB [0,3) | 1.000 (n=136) | 1.000 (n=136) | 1.000 (n=136) | 1.000 (n=136) | 1.000 (n=136) |
+| Pfa5%: Pd ISDB [3,6) | 1.000 (n=141) | 1.000 (n=141) | 1.000 (n=141) | 1.000 (n=141) | 1.000 (n=141) |
+| Pfa5%: Pd energía calibr./local global | 0.834/0.945 | 0.834/0.945 | 0.834/0.945 | 0.834/0.945 | 0.834/0.945 |
+| Campo 0.20: Pd / Pfa | 0.990 / 0.011 | 0.986 / 0.010 | 0.987 / 0.016 | 0.989 / 0.016 | 0.991 / 0.024 |
+| Campo 0.20: Pfa VS2 / VS1 | 0.020 / 0.005 | 0.017 / 0.005 | 0.022 / 0.013 | 0.028 / 0.008 | 0.040 / 0.014 |
+| Campo 0.20: ocupados libres VS2 (cota CP95) | 13/708 (0.0290) | 13/708 (0.0290) | 12/708 (0.0273) | 10/708 (0.0238) | 7/708 (0.0185) |
+| Campo 0.20: ocupados libres VS1 (cota CP95) | 5/1050 (0.0100) | 11/1050 (0.0173) | 11/1050 (0.0173) | 10/1050 (0.0161) | 9/1050 (0.0149) |
+| Campo 0.20: ocupados libres global (cota CP95) | 18/1758 (0.0151) | 24/1758 (0.0191) | 23/1758 (0.0185) | 20/1758 (0.0165) | 16/1758 (0.0138) |
+| Campo 0.20: Pd ISDB [-8,-4) | 0.913 | 0.883 | 0.888 | 0.903 | 0.922 |
+| AUC CNN (referencia, no criterio) | 0.9992 | 0.9992 | 0.9989 | 0.9990 | 0.9990 |
+| Margen MAE dB / Spearman libres | 0.192 / 0.326 | 0.23 / 0.081 | 0.313 / 0.3892 | 0.241 / 0.2368 | 0.534 / 0.1915 |
+
+### Test de dataset_v3b
+| métrica | v3 | rep_v3 | abl | v3b | rep_v3b |
+|---|---|---|---|---|---|
+| ocupados/canales test | 1994/4513 | 1994/4513 | 1994/4513 | 1994/4513 | 1994/4513 |
+| Pfa5%: Pd global CNN (Pfa test) | 0.986 (0.050) | 0.988 (0.058) | 0.992 (0.055) | 0.994 (0.048) | 0.995 (0.058) |
+| Pfa5%: Pd ISDB [-8,-4) | 0.919 (n=236) | 0.936 (n=236) | 0.936 (n=236) | 0.945 (n=236) | 0.962 (n=236) |
+| Pfa5%: Pd ISDB [-4,0) | 0.993 (n=143) | 1.000 (n=143) | 0.993 (n=143) | 1.000 (n=143) | 0.993 (n=143) |
+| Pfa5%: Pd ISDB [0,3) | 1.000 (n=96) | 1.000 (n=96) | 1.000 (n=96) | 1.000 (n=96) | 1.000 (n=96) |
+| Pfa5%: Pd ISDB [3,6) | 1.000 (n=95) | 1.000 (n=95) | 1.000 (n=95) | 1.000 (n=95) | 1.000 (n=95) |
+| Pfa5%: Pd energía calibr./local global | 0.816/0.951 | 0.816/0.951 | 0.816/0.951 | 0.816/0.951 | 0.816/0.951 |
+| Pfa5%: Pd NTSC [-8,-4) / [-4,0) | 0.933 / 0.981 | 0.933 / 0.963 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Campo 0.20: Pd / Pfa | 0.956 / 0.019 | 0.966 / 0.016 | 0.981 / 0.019 | 0.986 / 0.023 | 0.993 / 0.046 |
+| Campo 0.20: Pfa VS2 / VS1 | 0.028 / 0.014 | 0.029 / 0.009 | 0.032 / 0.011 | 0.044 / 0.012 | 0.093 / 0.019 |
+| Campo 0.20: ocupados libres VS2 (cota CP95) | 60/865 (0.0853) | 45/865 (0.0662) | 23/865 (0.0375) | 19/865 (0.0321) | 9/865 (0.0181) |
+| Campo 0.20: ocupados libres VS1 (cota CP95) | 27/1129 (0.0328) | 22/1129 (0.0277) | 14/1129 (0.0193) | 10/1129 (0.0150) | 6/1129 (0.0105) |
+| Campo 0.20: ocupados libres global (cota CP95) | 87/1994 (0.0519) | 67/1994 (0.0410) | 37/1994 (0.0243) | 29/1994 (0.0198) | 15/1994 (0.0116) |
+| Campo 0.20: Pd ISDB [-8,-4) | 0.826 | 0.847 | 0.852 | 0.886 | 0.941 |
+| Campo 0.20: NTSC declarado libre | 44/486 (0.090) | 28/486 (0.058) | 0/486 (0.000) | 0/486 (0.000) | 0/486 (0.000) |
+| AUC CNN (referencia, no criterio) | 0.9965 | 0.9970 | 0.9985 | 0.9985 | 0.9986 |
+| Margen MAE dB / Spearman libres | 0.755 / 0.3786 | 0.745 / 0.2507 | 0.33 / 0.5574 | 0.27 / 0.3487 | 0.628 / 0.3038 |
+
+### Test de ntsc30_s7
+| métrica | v3 | rep_v3 | abl | v3b | rep_v3b |
+|---|---|---|---|---|---|
+| ocupados/canales test | 469/1123 | 469/1123 | 469/1123 | 469/1123 | 469/1123 |
+| Pfa5%: Pd global CNN (Pfa test) | 1.000 (0.061) | 0.998 (0.061) | 1.000 (0.060) | 1.000 (0.057) | 1.000 (0.049) |
+| Pfa5%: Pd ISDB [-8,-4) | 1.000 (n=43) | 1.000 (n=43) | 1.000 (n=43) | 1.000 (n=43) | 1.000 (n=43) |
+| Pfa5%: Pd ISDB [-4,0) | 1.000 (n=37) | 1.000 (n=37) | 1.000 (n=37) | 1.000 (n=37) | 1.000 (n=37) |
+| Pfa5%: Pd ISDB [0,3) | 1.000 (n=35) | 1.000 (n=35) | 1.000 (n=35) | 1.000 (n=35) | 1.000 (n=35) |
+| Pfa5%: Pd ISDB [3,6) | 1.000 (n=23) | 1.000 (n=23) | 1.000 (n=23) | 1.000 (n=23) | 1.000 (n=23) |
+| Pfa5%: Pd energía calibr./local global | 0.819/0.968 | 0.819/0.968 | 0.819/0.968 | 0.819/0.968 | 0.819/0.968 |
+| Pfa5%: Pd NTSC [-8,-4) / [-4,0) | 1.000 / 1.000 | 0.944 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| Campo 0.20: Pd / Pfa | 0.983 / 0.017 | 0.992 / 0.011 | 0.994 / 0.017 | 0.994 / 0.020 | 0.996 / 0.025 |
+| Campo 0.20: Pfa VS2 / VS1 | 0.030 / 0.008 | 0.015 / 0.008 | 0.019 / 0.015 | 0.034 / 0.010 | 0.049 / 0.008 |
+| Campo 0.20: ocupados libres VS2 (cota CP95) | 4/190 (0.0475) | 1/190 (0.0247) | 1/190 (0.0247) | 1/190 (0.0247) | 2/190 (0.0328) |
+| Campo 0.20: ocupados libres VS1 (cota CP95) | 4/279 (0.0325) | 3/279 (0.0276) | 2/279 (0.0224) | 2/279 (0.0224) | 0/279 (0.0107) |
+| Campo 0.20: ocupados libres global (cota CP95) | 8/469 (0.0306) | 4/469 (0.0194) | 3/469 (0.0164) | 3/469 (0.0164) | 2/469 (0.0134) |
+| Campo 0.20: Pd ISDB [-8,-4) | 0.977 | 0.953 | 0.930 | 0.930 | 0.977 |
+| Campo 0.20: NTSC declarado libre | 7/134 (0.052) | 2/134 (0.015) | 0/134 (0.000) | 0/134 (0.000) | 1/134 (0.007) |
+| AUC CNN (referencia, no criterio) | 0.9989 | 0.9994 | 0.9994 | 0.9995 | 0.9996 |
+| Margen MAE dB / Spearman libres | 0.78 / 0.1559 | 0.772 / 0.0336 | 0.296 / 0.2322 | 0.252 / 0.1165 | 0.562 / 0.0558 |
+
+### recalibrar_umbral, val de dataset_v3 (unidad slot)
+| ámbito | v3 | rep_v3 | abl | v3b | rep_v3b |
+|---|---|---|---|---|---|
+| VS2 | 0.20: 4/674 cota 0.0135 NO, Pfa 0.014; propuesto 0.0204 (Pfa 0.040) | 0.20: 9/674 cota 0.0232 NO, Pfa 0.018; propuesto 0.0184 (Pfa 0.043) | 0.20: 11/674 cota 0.0269 NO, Pfa 0.022; propuesto 0.0144 (Pfa 0.090) | 0.20: 14/674 cota 0.0323 NO, Pfa 0.026; propuesto 0.0028 (Pfa 0.142) | 0.20: 7/674 cota 0.0194 NO, Pfa 0.042; propuesto 0.0673 (Pfa 0.071) |
+| VS1 | 0.20: 5/1108 cota 0.0095 cumple, Pfa 0.006; propuesto 0.2117 (Pfa 0.006) | 0.20: 5/1108 cota 0.0095 cumple, Pfa 0.009; propuesto 0.3492 (Pfa 0.006) | 0.20: 4/1108 cota 0.0082 cumple, Pfa 0.014; propuesto 0.3197 (Pfa 0.011) | 0.20: 1/1108 cota 0.0043 cumple, Pfa 0.009; propuesto 0.3706 (Pfa 0.008) | 0.20: 1/1108 cota 0.0043 cumple, Pfa 0.011; propuesto 0.4209 (Pfa 0.009) |
+| global | 0.20: 9/1782 cota 0.0088 cumple, Pfa 0.009; propuesto 0.2303 (Pfa 0.009) | 0.20: 14/1782 cota 0.0123 NO, Pfa 0.012; propuesto 0.1054 (Pfa 0.015) | 0.20: 15/1782 cota 0.0129 NO, Pfa 0.017; propuesto 0.1131 (Pfa 0.022) | 0.20: 15/1782 cota 0.0129 NO, Pfa 0.016; propuesto 0.1025 (Pfa 0.020) | 0.20: 8/1782 cota 0.0081 cumple, Pfa 0.023; propuesto 0.2533 (Pfa 0.021) |
+
+### recalibrar_umbral, val de dataset_v3b (unidad slot)
+| ámbito | v3 | rep_v3 | abl | v3b | rep_v3b |
+|---|---|---|---|---|---|
+| VS2 | 0.20: 55/939 cota 0.0728 NO, Pfa 0.026; propuesto 0.0013 (Pfa 0.250) | 0.20: 48/939 cota 0.0646 NO, Pfa 0.022; propuesto 0.0044 (Pfa 0.131) | 0.20: 40/939 cota 0.0551 NO, Pfa 0.030; propuesto 0.0048 (Pfa 0.216) | 0.20: 18/939 cota 0.0283 NO, Pfa 0.044; propuesto 0.0086 (Pfa 0.157) | 0.20: 6/939 cota 0.0126 NO, Pfa 0.085; propuesto 0.0869 (Pfa 0.133) |
+| VS1 | 0.20: 19/1071 cota 0.0259 NO, Pfa 0.011; propuesto 0.0143 (Pfa 0.039) | 0.20: 22/1071 cota 0.0292 NO, Pfa 0.011; propuesto 0.0035 (Pfa 0.044) | 0.20: 12/1071 cota 0.0181 NO, Pfa 0.009; propuesto 0.0184 (Pfa 0.047) | 0.20: 11/1071 cota 0.0169 NO, Pfa 0.011; propuesto 0.0225 (Pfa 0.020) | 0.20: 7/1071 cota 0.0122 NO, Pfa 0.008; propuesto 0.0862 (Pfa 0.016) |
+| global | 0.20: 74/2010 cota 0.0445 NO, Pfa 0.017; propuesto 0.0041 (Pfa 0.104) | 0.20: 70/2010 cota 0.0423 NO, Pfa 0.016; propuesto 0.0051 (Pfa 0.069) | 0.20: 52/2010 cota 0.0325 NO, Pfa 0.017; propuesto 0.0079 (Pfa 0.102) | 0.20: 29/2010 cota 0.0196 NO, Pfa 0.024; propuesto 0.0225 (Pfa 0.059) | 0.20: 13/2010 cota 0.0103 NO, Pfa 0.038; propuesto 0.1486 (Pfa 0.043) |
+
+NTSC libre (v3):
+  s7 ['test']: NTSC {'n': 134, 'declarado_libre': 0.0522, 'bajo_0db': 0.1944, 'desde_0db': 0.0, 'VS2': 0.0784, 'VS1': 0.0361} | Pfa 0.0168
+  s7 ['train', 'val', 'test']: NTSC {'n': 899, 'declarado_libre': 0.0456, 'bajo_0db': 0.1775, 'desde_0db': 0.0, 'VS2': 0.0521, 'VS1': 0.0412} | Pfa 0.0117
+  s7_fc ['train', 'val', 'test']: NTSC {'n': 920, 'declarado_libre': 0.0413, 'bajo_0db': 0.1836, 'desde_0db': 0.0, 'VS2': 0.0393, 'VS1': 0.0428} | Pfa 0.0147
+
+NTSC libre (rep_v3):
+  s7 ['test']: NTSC {'n': 134, 'declarado_libre': 0.0149, 'bajo_0db': 0.0556, 'desde_0db': 0.0, 'VS2': 0.0196, 'VS1': 0.012} | Pfa 0.0107
+  s7 ['train', 'val', 'test']: NTSC {'n': 899, 'declarado_libre': 0.0278, 'bajo_0db': 0.0996, 'desde_0db': 0.003, 'VS2': 0.0329, 'VS1': 0.0243} | Pfa 0.0084
+  s7_fc ['train', 'val', 'test']: NTSC {'n': 920, 'declarado_libre': 0.0326, 'bajo_0db': 0.1449, 'desde_0db': 0.0, 'VS2': 0.0288, 'VS1': 0.0353} | Pfa 0.0105
+
+NTSC libre (abl):
+  s7 ['test']: NTSC {'n': 134, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0168
+  s7 ['train', 'val', 'test']: NTSC {'n': 899, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0106
+  s7_fc ['train', 'val', 'test']: NTSC {'n': 920, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0096
+
+NTSC libre (v3b):
+  s7 ['test']: NTSC {'n': 134, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0199
+  s7 ['train', 'val', 'test']: NTSC {'n': 899, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0148
+  s7_fc ['train', 'val', 'test']: NTSC {'n': 920, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0132
+
+NTSC libre (rep_v3b):
+  s7 ['test']: NTSC {'n': 134, 'declarado_libre': 0.0075, 'bajo_0db': 0.0278, 'desde_0db': 0.0, 'VS2': 0.0196, 'VS1': 0.0} | Pfa 0.0245
+  s7 ['train', 'val', 'test']: NTSC {'n': 899, 'declarado_libre': 0.0011, 'bajo_0db': 0.0043, 'desde_0db': 0.0, 'VS2': 0.0027, 'VS1': 0.0} | Pfa 0.028
+  s7_fc ['train', 'val', 'test']: NTSC {'n': 920, 'declarado_libre': 0.0, 'bajo_0db': 0.0, 'desde_0db': 0.0, 'VS2': 0.0, 'VS1': 0.0} | Pfa 0.0239

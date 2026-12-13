@@ -1,0 +1,461 @@
+val v3: 6000 canales, 2356 ocupados
+val v3b: 6000 canales, 2911 ocupados
+test v3: 6000 canales, 2349 ocupados
+test v3b: 6000 canales, 2935 ocupados
+
+===== s6 =====
+
+-- s6 val v3: líneas base
+   VS2 sola 0.0153                            5/2356  cp 0.0045  Pfa_ef 0.105  VS1/lib  1.838  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    16/2356  cp 0.0103  Pfa_ef 0.029  VS1/lib  1.687  cand 1.000
+   VS1 sola 0.0179                            2/2356  cp 0.0027  Pfa_ef 0.027  VS1/lib  1.691  cand 1.000
+   VS1 sola 0.20                              8/2356  cp 0.0061  Pfa_ef 0.004  VS1/lib   1.65  cand 1.000
+-- s6 val v3: combinada VS2<t2 Y VS1(centrada)<0.0179
+   t2=0.0153    0/2356  cp 0.0013  Pfa_ef 0.111  VS1/lib  1.007  cand 0.544
+   t2=0.02      0/2356  cp 0.0013  Pfa_ef 0.101  VS1/lib  1.008  cand 0.550
+   t2=0.03      0/2356  cp 0.0013  Pfa_ef 0.089  VS1/lib  1.009  cand 0.558
+   t2=0.05      0/2356  cp 0.0013  Pfa_ef 0.073  VS1/lib  1.012  cand 0.570
+   t2=0.1       0/2356  cp 0.0013  Pfa_ef 0.060  VS1/lib  1.017  cand 0.581
+   t2=0.2       0/2356  cp 0.0013  Pfa_ef 0.047  VS1/lib  1.024  cand 0.593
+   t2=0.35      1/2356  cp 0.0020  Pfa_ef 0.039  VS1/lib   1.03  cand 0.602
+   t2=0.5       1/2356  cp 0.0020  Pfa_ef 0.036  VS1/lib  1.034  cand 0.606
+   t2=0.65      1/2356  cp 0.0020  Pfa_ef 0.034  VS1/lib  1.039  cand 0.610
+   t2=1.01      2/2356  cp 0.0027  Pfa_ef 0.027  VS1/lib  1.691  cand 1.000
+-- s6 val v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    2/2356  cp 0.0027  Pfa_ef 0.106  VS1/lib  1.001  cand 0.544
+   t2=0.02      2/2356  cp 0.0027  Pfa_ef 0.096  VS1/lib  1.002  cand 0.550
+   t2=0.03      2/2356  cp 0.0027  Pfa_ef 0.083  VS1/lib  1.001  cand 0.558
+   t2=0.05      2/2356  cp 0.0027  Pfa_ef 0.064  VS1/lib  1.002  cand 0.570
+   t2=0.1       2/2356  cp 0.0027  Pfa_ef 0.047  VS1/lib  1.003  cand 0.581
+   t2=0.2       3/2356  cp 0.0033  Pfa_ef 0.030  VS1/lib  1.006  cand 0.593
+   t2=0.35      4/2356  cp 0.0039  Pfa_ef 0.018  VS1/lib  1.008  cand 0.602
+   t2=0.5       5/2356  cp 0.0045  Pfa_ef 0.015  VS1/lib   1.01  cand 0.606
+   t2=0.65      6/2356  cp 0.0050  Pfa_ef 0.011  VS1/lib  1.014  cand 0.610
+   t2=1.01      8/2356  cp 0.0061  Pfa_ef 0.004  VS1/lib   1.65  cand 1.000
+
+-- s6 val v3b: líneas base
+   VS2 sola 0.0153                            7/2911  cp 0.0045  Pfa_ef 0.180  VS1/lib  2.362  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    36/2911  cp 0.0163  Pfa_ef 0.054  VS1/lib  2.029  cand 1.000
+   VS1 sola 0.0179                            7/2911  cp 0.0045  Pfa_ef 0.085  VS1/lib  2.118  cand 1.000
+   VS1 sola 0.20                             31/2911  cp 0.0143  Pfa_ef 0.015  VS1/lib  1.951  cand 1.000
+-- s6 val v3b: combinada VS2<t2 Y VS1(centrada)<0.0179
+   t2=0.0153    0/2911  cp 0.0010  Pfa_ef 0.187  VS1/lib  1.012  cand 0.423
+   t2=0.02      0/2911  cp 0.0010  Pfa_ef 0.175  VS1/lib  1.015  cand 0.431
+   t2=0.03      0/2911  cp 0.0010  Pfa_ef 0.159  VS1/lib  1.021  cand 0.442
+   t2=0.05      0/2911  cp 0.0010  Pfa_ef 0.138  VS1/lib  1.029  cand 0.457
+   t2=0.1       0/2911  cp 0.0010  Pfa_ef 0.121  VS1/lib   1.05  cand 0.475
+   t2=0.2       2/2911  cp 0.0022  Pfa_ef 0.107  VS1/lib  1.072  cand 0.493
+   t2=0.35      2/2911  cp 0.0022  Pfa_ef 0.099  VS1/lib  1.095  cand 0.508
+   t2=0.5       4/2911  cp 0.0031  Pfa_ef 0.097  VS1/lib  1.114  cand 0.519
+   t2=0.65      4/2911  cp 0.0031  Pfa_ef 0.094  VS1/lib  1.131  cand 0.529
+   t2=1.01      7/2911  cp 0.0045  Pfa_ef 0.085  VS1/lib  2.118  cand 1.000
+-- s6 val v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    2/2911  cp 0.0022  Pfa_ef 0.180  VS1/lib  1.002  cand 0.423
+   t2=0.02      2/2911  cp 0.0022  Pfa_ef 0.165  VS1/lib  1.002  cand 0.431
+   t2=0.03      3/2911  cp 0.0027  Pfa_ef 0.145  VS1/lib  1.003  cand 0.442
+   t2=0.05      3/2911  cp 0.0027  Pfa_ef 0.118  VS1/lib  1.005  cand 0.457
+   t2=0.1       7/2911  cp 0.0045  Pfa_ef 0.087  VS1/lib  1.008  cand 0.475
+   t2=0.2      10/2911  cp 0.0058  Pfa_ef 0.059  VS1/lib  1.013  cand 0.493
+   t2=0.35     14/2911  cp 0.0075  Pfa_ef 0.041  VS1/lib  1.024  cand 0.508
+   t2=0.5      20/2911  cp 0.0100  Pfa_ef 0.033  VS1/lib  1.035  cand 0.519
+   t2=0.65     22/2911  cp 0.0108  Pfa_ef 0.027  VS1/lib  1.048  cand 0.529
+   t2=1.01     31/2911  cp 0.0143  Pfa_ef 0.015  VS1/lib  1.951  cand 1.000
+
+-- s6 test v3: líneas base
+   VS2 sola 0.0153                           12/2349  cp 0.0083  Pfa_ef 0.108  VS1/lib  1.837  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    34/2349  cp 0.0192  Pfa_ef 0.029  VS1/lib  1.676  cand 1.000
+   VS1 sola 0.0179                            4/2349  cp 0.0039  Pfa_ef 0.031  VS1/lib  1.694  cand 1.000
+   VS1 sola 0.20                             20/2349  cp 0.0123  Pfa_ef 0.005  VS1/lib  1.642  cand 1.000
+-- s6 test v3: combinada VS2<t2 Y VS1(centrada)<0.0179
+   t2=0.0153    1/2349  cp 0.0020  Pfa_ef 0.113  VS1/lib  1.009  cand 0.544
+   t2=0.02      2/2349  cp 0.0027  Pfa_ef 0.101  VS1/lib   1.01  cand 0.553
+   t2=0.03      3/2349  cp 0.0033  Pfa_ef 0.086  VS1/lib  1.012  cand 0.564
+   t2=0.05      3/2349  cp 0.0033  Pfa_ef 0.075  VS1/lib  1.016  cand 0.572
+   t2=0.1       3/2349  cp 0.0033  Pfa_ef 0.060  VS1/lib  1.024  cand 0.586
+   t2=0.2       3/2349  cp 0.0033  Pfa_ef 0.050  VS1/lib  1.032  cand 0.597
+   t2=0.35      3/2349  cp 0.0033  Pfa_ef 0.044  VS1/lib  1.041  cand 0.606
+   t2=0.5       3/2349  cp 0.0033  Pfa_ef 0.041  VS1/lib  1.046  cand 0.611
+   t2=0.65      3/2349  cp 0.0033  Pfa_ef 0.040  VS1/lib   1.05  cand 0.614
+   t2=1.01      4/2349  cp 0.0039  Pfa_ef 0.031  VS1/lib  1.694  cand 1.000
+-- s6 test v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    5/2349  cp 0.0045  Pfa_ef 0.109  VS1/lib  1.003  cand 0.544
+   t2=0.02      6/2349  cp 0.0050  Pfa_ef 0.096  VS1/lib  1.003  cand 0.553
+   t2=0.03      7/2349  cp 0.0056  Pfa_ef 0.079  VS1/lib  1.003  cand 0.564
+   t2=0.05      7/2349  cp 0.0056  Pfa_ef 0.066  VS1/lib  1.004  cand 0.572
+   t2=0.1       8/2349  cp 0.0061  Pfa_ef 0.046  VS1/lib  1.006  cand 0.586
+   t2=0.2      11/2349  cp 0.0077  Pfa_ef 0.032  VS1/lib  1.009  cand 0.597
+   t2=0.35     12/2349  cp 0.0083  Pfa_ef 0.021  VS1/lib  1.013  cand 0.606
+   t2=0.5      12/2349  cp 0.0083  Pfa_ef 0.016  VS1/lib  1.017  cand 0.611
+   t2=0.65     14/2349  cp 0.0093  Pfa_ef 0.014  VS1/lib   1.02  cand 0.614
+   t2=1.01     20/2349  cp 0.0123  Pfa_ef 0.005  VS1/lib  1.642  cand 1.000
+
+-- s6 test v3b: líneas base
+   VS2 sola 0.0153                            7/2935  cp 0.0045  Pfa_ef 0.171  VS1/lib  2.356  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    49/2935  cp 0.0211  Pfa_ef 0.051  VS1/lib  2.028  cand 1.000
+   VS1 sola 0.0179                            7/2935  cp 0.0045  Pfa_ef 0.080  VS1/lib  2.123  cand 1.000
+   VS1 sola 0.20                             36/2935  cp 0.0162  Pfa_ef 0.016  VS1/lib  1.965  cand 1.000
+-- s6 test v3b: combinada VS2<t2 Y VS1(centrada)<0.0179
+   t2=0.0153    2/2935  cp 0.0021  Pfa_ef 0.181  VS1/lib  1.014  cand 0.424
+   t2=0.02      2/2935  cp 0.0021  Pfa_ef 0.171  VS1/lib  1.016  cand 0.430
+   t2=0.03      2/2935  cp 0.0021  Pfa_ef 0.156  VS1/lib  1.022  cand 0.441
+   t2=0.05      2/2935  cp 0.0021  Pfa_ef 0.140  VS1/lib  1.033  cand 0.455
+   t2=0.1       4/2935  cp 0.0031  Pfa_ef 0.120  VS1/lib  1.055  cand 0.475
+   t2=0.2       4/2935  cp 0.0031  Pfa_ef 0.105  VS1/lib  1.077  cand 0.493
+   t2=0.35      4/2935  cp 0.0031  Pfa_ef 0.097  VS1/lib  1.096  cand 0.506
+   t2=0.5       4/2935  cp 0.0031  Pfa_ef 0.093  VS1/lib  1.109  cand 0.515
+   t2=0.65      5/2935  cp 0.0036  Pfa_ef 0.089  VS1/lib  1.124  cand 0.524
+   t2=1.01      7/2935  cp 0.0045  Pfa_ef 0.080  VS1/lib  2.123  cand 1.000
+-- s6 test v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    3/2935  cp 0.0026  Pfa_ef 0.172  VS1/lib  1.003  cand 0.424
+   t2=0.02      3/2935  cp 0.0026  Pfa_ef 0.161  VS1/lib  1.003  cand 0.430
+   t2=0.03      3/2935  cp 0.0026  Pfa_ef 0.141  VS1/lib  1.004  cand 0.441
+   t2=0.05      3/2935  cp 0.0026  Pfa_ef 0.118  VS1/lib  1.008  cand 0.455
+   t2=0.1       7/2935  cp 0.0045  Pfa_ef 0.084  VS1/lib  1.012  cand 0.475
+   t2=0.2      12/2935  cp 0.0066  Pfa_ef 0.057  VS1/lib  1.019  cand 0.493
+   t2=0.35     16/2935  cp 0.0083  Pfa_ef 0.040  VS1/lib  1.027  cand 0.506
+   t2=0.5      20/2935  cp 0.0099  Pfa_ef 0.033  VS1/lib  1.035  cand 0.515
+   t2=0.65     25/2935  cp 0.0119  Pfa_ef 0.026  VS1/lib  1.045  cand 0.524
+   t2=1.01     36/2935  cp 0.0162  Pfa_ef 0.016  VS1/lib  1.965  cand 1.000
+
+-- s6 calibración B en val (t1 máx. con CP95 ≤ 1 % en ambas val)
+   t2=0.0153  t1=1.01    v3:   5/2356  cp 0.0045  Pfa_ef 0.105  VS1/lib    1.0  cand 0.544 | v3b:   7/2911  cp 0.0045  Pfa_ef 0.180  VS1/lib    1.0  cand 0.423
+   t2=0.02    t1=1.01    v3:   6/2356  cp 0.0050  Pfa_ef 0.095  VS1/lib    1.0  cand 0.550 | v3b:   7/2911  cp 0.0045  Pfa_ef 0.165  VS1/lib    1.0  cand 0.431
+   t2=0.03    t1=1.01    v3:   6/2356  cp 0.0050  Pfa_ef 0.082  VS1/lib    1.0  cand 0.558 | v3b:   8/2911  cp 0.0050  Pfa_ef 0.144  VS1/lib    1.0  cand 0.442
+   t2=0.05    t1=1.01    v3:   7/2356  cp 0.0056  Pfa_ef 0.064  VS1/lib    1.0  cand 0.570 | v3b:  10/2911  cp 0.0058  Pfa_ef 0.116  VS1/lib    1.0  cand 0.457
+   t2=0.1     t1=0.9997  v3:   8/2356  cp 0.0061  Pfa_ef 0.046  VS1/lib    1.0  cand 0.581 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.084  VS1/lib    1.0  cand 0.475
+   t2=0.2     t1=0.8057  v3:   9/2356  cp 0.0067  Pfa_ef 0.029  VS1/lib  1.002  cand 0.593 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.054  VS1/lib  1.005  cand 0.493
+   t2=0.35    t1=0.312   v3:   4/2356  cp 0.0039  Pfa_ef 0.017  VS1/lib  1.006  cand 0.602 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.036  VS1/lib  1.017  cand 0.508
+   t2=0.5     t1=0.2139  v3:   5/2356  cp 0.0045  Pfa_ef 0.015  VS1/lib   1.01  cand 0.606 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.032  VS1/lib  1.034  cand 0.519
+   t2=0.65    t1=0.1845  v3:   6/2356  cp 0.0050  Pfa_ef 0.013  VS1/lib  1.015  cand 0.610 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.027  VS1/lib  1.049  cand 0.529
+   t2=1.01    t1=0.1096  v3:   7/2356  cp 0.0056  Pfa_ef 0.009  VS1/lib  1.657  cand 1.000 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.028  VS1/lib  1.984  cand 1.000
+
+-- s6 propuestas: {'A': {'t2': 1.01, 't1': 0.0179}, 'B': {'t2': 0.65, 't1': 0.1845}}
+   TEST A v3:   4/2349  cp 0.0039  Pfa_ef 0.031  VS1/lib  1.694  cand 1.000
+   TEST A v3b:   7/2935  cp 0.0045  Pfa_ef 0.080  VS1/lib  2.123  cand 1.000
+   TEST B v3:  13/2349  cp 0.0088  Pfa_ef 0.015  VS1/lib  1.021  cand 0.614
+   TEST B v3b:  23/2935  cp 0.0111  Pfa_ef 0.027  VS1/lib  1.047  cand 0.524
+
+-- s6 correlación (t2 0.20, t1 0.0179): {"val_v3": {"spearman_logit_ocupados": 0.958, "spearman_logit_libres": 0.55, "ocupados": {"P_vs2_libre": 0.0068, "P_vs1_libre": 0.0008, "P_vs1_libre_dado_vs2_libre": 0.0, "ambos_observado": 0, "ambos_si_independientes": 0.01}, "libres": {"P_vs2_ocupado": 0.0285, "P_vs1_ocupado": 0.0269, "P_vs1_ocupado_dado_vs2_ocupado": 0.2885, "P_vs1_ocupado_dado_vs2_libre": 0.0192}, "lift_cola5pct_ocupados": 12.73}, "val_v3b": {"spearman_logit_ocupados": 0.966, "spearman_logit_libres": 0.656, "ocupados": {"P_vs2_libre": 0.0124, "P_vs1_libre": 0.0024, "P_vs1_libre_dado_vs2_libre": 0.0556, "ambos_observado": 2, "ambos_si_independientes": 0.09}, "libres": {"P_vs2_ocupado": 0.0544, "P_vs1_ocupado": 0.0851, "P_vs1_ocupado_dado_vs2_ocupado": 0.5893, "P_vs1_ocupado_dado_vs2_libre": 0.0561}, "lift_cola5pct_ocupados": 11.54}, "test_v3": {"spearman_logit_ocupados": 0.958, "spearman_logit_libres": 0.542, "ocupados": {"P_vs2_libre": 0.0145, "P_vs1_libre": 0.0017, "P_vs1_libre_dado_vs2_libre": 0.0882, "ambos_observado": 3, "ambos_si_independientes": 0.06}, "libres": {"P_vs2_ocupado": 0.0288, "P_vs1_ocupado": 0.031, "P_vs1_ocupado_dado_vs2_ocupado": 0.3238, "P_vs1_ocupado_dado_vs2_libre": 0.0223}, "lift_cola5pct_ocupados": 12.26}, "test_v3b": {"spearman_logit_ocupados": 0.963, "spearman_logit_libres": 0.642, "ocupados": {"P_vs2_libre": 0.0167, "P_vs1_libre": 0.0024, "P_vs1_libre_dado_vs2_libre": 0.0816, "ambos_observado": 4, "ambos_si_independientes": 0.12}, "libres": {"P_vs2_ocupado": 0.0509, "P_vs1_ocupado": 0.0803, "P_vs1_ocupado_dado_vs2_ocupado": 0.5064, "P_vs1_ocupado_dado_vs2_libre": 0.0574}, "lift_cola5pct_ocupados": 12.95}}
+-- s6 correlación (t2 1.01, t1 0.0179): {"val_v3": {"spearman_logit_ocupados": 0.958, "spearman_logit_libres": 0.55, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0008, "P_vs1_libre_dado_vs2_libre": 0.0008, "ambos_observado": 2, "ambos_si_independientes": 2.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0269, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0269}, "lift_cola5pct_ocupados": 12.73}, "val_v3b": {"spearman_logit_ocupados": 0.966, "spearman_logit_libres": 0.656, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0024, "P_vs1_libre_dado_vs2_libre": 0.0024, "ambos_observado": 7, "ambos_si_independientes": 7.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0851, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0851}, "lift_cola5pct_ocupados": 11.54}, "test_v3": {"spearman_logit_ocupados": 0.958, "spearman_logit_libres": 0.542, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0017, "P_vs1_libre_dado_vs2_libre": 0.0017, "ambos_observado": 4, "ambos_si_independientes": 4.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.031, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.031}, "lift_cola5pct_ocupados": 12.26}, "test_v3b": {"spearman_logit_ocupados": 0.963, "spearman_logit_libres": 0.642, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0024, "P_vs1_libre_dado_vs2_libre": 0.0024, "ambos_observado": 7, "ambos_si_independientes": 7.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0803, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0803}, "lift_cola5pct_ocupados": 12.95}}
+
+-- s6 Pd ISDB vs SNR a Pfa 5 % (test v3)
+   CNN VS2+VS1 (OR)                   Pfa 0.053 Pd 0.999 | 0.993 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.051 Pd 0.828 | 0.159 0.387 0.990 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.041 Pd 0.975 | 0.852 0.965 0.985 0.995 1.000 0.986 1.000
+   CNN VS2 sola                       Pfa 0.047 Pd 0.990 | 0.924 0.996 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.052 Pd 1.000 | 0.997 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.050 Pd 0.828 | 0.159 0.379 0.995 1.000 1.000 1.000 1.000
+
+-- s6 Pd ISDB vs SNR a Pfa 5 % (test v3b)
+   CNN VS2+VS1 (OR)                   Pfa 0.049 Pd 0.997 | 0.975 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.045 Pd 0.787 | 0.161 0.388 0.979 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.050 Pd 0.943 | 0.651 0.924 0.989 0.991 0.989 0.995 0.999
+   CNN VS2 sola                       Pfa 0.046 Pd 0.982 | 0.879 0.987 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.047 Pd 0.995 | 0.965 0.996 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.048 Pd 0.787 | 0.153 0.406 0.979 1.000 1.000 1.000 1.000
+   tramos: [-8,-4) [-4,0) [0,3) [3,6) [6,10) [10,20) [20,51)
+   escapes test v3 (A): snr -7.7 tipo 1 vec_fuerte True amb 0.0 p2 0.0277 p1 0.0065; snr -7.0 tipo 1 vec_fuerte False amb 0.0 p2 0.0146 p1 0.0129; snr -7.5 tipo 1 vec_fuerte True amb 0.4 p2 0.9729 p1 0.0019; snr -7.9 tipo 1 vec_fuerte True amb 2.8 p2 0.0155 p1 0.0160
+   escapes test v3b (A): snr -7.6 tipo 1 vec_fuerte True amb 0.8 p2 0.0712 p1 0.0002; snr -7.3 tipo 1 vec_fuerte True amb 0.0 p2 0.9840 p1 0.0022; snr -4.4 tipo 1 vec_fuerte True amb 0.8 p2 0.8377 p1 0.0041; snr -6.7 tipo 1 vec_fuerte True amb 0.4 p2 0.6140 p1 0.0003; snr -5.2 tipo 1 vec_fuerte True amb 0.0 p2 0.0508 p1 0.0159; snr -7.6 tipo 1 vec_fuerte False amb 1.5 p2 0.0144 p1 0.0072; snr -7.9 tipo 1 vec_fuerte True amb 0.0 p2 0.0016 p1 0.0017
+
+===== ens =====
+
+-- ens val v3: líneas base
+   VS2 sola 0.0163                            4/2356  cp 0.0039  Pfa_ef 0.099  VS1/lib  1.825  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    53/2356  cp 0.0282  Pfa_ef 0.007  VS1/lib  1.634  cand 1.000
+   VS1 sola 0.0412                            3/2356  cp 0.0033  Pfa_ef 0.014  VS1/lib  1.668  cand 1.000
+   VS1 sola 0.20                             52/2356  cp 0.0277  Pfa_ef 0.000  VS1/lib  1.624  cand 1.000
+-- ens val v3: combinada VS2<t2 Y VS1(centrada)<0.0412
+   t2=0.0153    1/2356  cp 0.0020  Pfa_ef 0.103  VS1/lib  1.001  cand 0.545
+   t2=0.02      2/2356  cp 0.0027  Pfa_ef 0.081  VS1/lib  1.001  cand 0.559
+   t2=0.03      2/2356  cp 0.0027  Pfa_ef 0.059  VS1/lib  1.002  cand 0.573
+   t2=0.05      2/2356  cp 0.0027  Pfa_ef 0.038  VS1/lib  1.005  cand 0.587
+   t2=0.1       2/2356  cp 0.0027  Pfa_ef 0.026  VS1/lib  1.013  cand 0.600
+   t2=0.2       3/2356  cp 0.0033  Pfa_ef 0.019  VS1/lib  1.026  cand 0.612
+   t2=0.35      3/2356  cp 0.0033  Pfa_ef 0.018  VS1/lib  1.047  cand 0.625
+   t2=0.5       3/2356  cp 0.0033  Pfa_ef 0.017  VS1/lib  1.064  cand 0.636
+   t2=0.65      3/2356  cp 0.0033  Pfa_ef 0.016  VS1/lib  1.086  cand 0.650
+   t2=1.01      3/2356  cp 0.0033  Pfa_ef 0.014  VS1/lib  1.668  cand 1.000
+-- ens val v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    3/2356  cp 0.0033  Pfa_ef 0.103  VS1/lib    1.0  cand 0.545
+   t2=0.02      4/2356  cp 0.0039  Pfa_ef 0.080  VS1/lib    1.0  cand 0.559
+   t2=0.03      5/2356  cp 0.0045  Pfa_ef 0.058  VS1/lib    1.0  cand 0.573
+   t2=0.05      9/2356  cp 0.0067  Pfa_ef 0.036  VS1/lib    1.0  cand 0.587
+   t2=0.1      18/2356  cp 0.0113  Pfa_ef 0.018  VS1/lib    1.0  cand 0.600
+   t2=0.2      39/2356  cp 0.0216  Pfa_ef 0.007  VS1/lib  1.004  cand 0.612
+   t2=0.35     45/2356  cp 0.0244  Pfa_ef 0.004  VS1/lib  1.021  cand 0.625
+   t2=0.5      45/2356  cp 0.0244  Pfa_ef 0.003  VS1/lib  1.037  cand 0.636
+   t2=0.65     49/2356  cp 0.0263  Pfa_ef 0.003  VS1/lib  1.058  cand 0.650
+   t2=1.01     52/2356  cp 0.0277  Pfa_ef 0.000  VS1/lib  1.624  cand 1.000
+
+-- ens val v3b: líneas base
+   VS2 sola 0.0163                            3/2911  cp 0.0027  Pfa_ef 0.173  VS1/lib  2.346  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)   125/2911  cp 0.0496  Pfa_ef 0.014  VS1/lib  1.892  cand 1.000
+   VS1 sola 0.0412                           10/2911  cp 0.0058  Pfa_ef 0.048  VS1/lib  2.034  cand 1.000
+   VS1 sola 0.20                            165/2911  cp 0.0642  Pfa_ef 0.001  VS1/lib  1.846  cand 1.000
+-- ens val v3b: combinada VS2<t2 Y VS1(centrada)<0.0412
+   t2=0.0153    1/2911  cp 0.0016  Pfa_ef 0.182  VS1/lib  1.001  cand 0.422
+   t2=0.02      1/2911  cp 0.0016  Pfa_ef 0.157  VS1/lib  1.002  cand 0.435
+   t2=0.03      1/2911  cp 0.0016  Pfa_ef 0.129  VS1/lib  1.004  cand 0.451
+   t2=0.05      2/2911  cp 0.0022  Pfa_ef 0.095  VS1/lib  1.011  cand 0.471
+   t2=0.1       7/2911  cp 0.0045  Pfa_ef 0.070  VS1/lib  1.037  cand 0.498
+   t2=0.2       7/2911  cp 0.0045  Pfa_ef 0.055  VS1/lib  1.084  cand 0.529
+   t2=0.35      7/2911  cp 0.0045  Pfa_ef 0.052  VS1/lib  1.147  cand 0.561
+   t2=0.5       7/2911  cp 0.0045  Pfa_ef 0.051  VS1/lib  1.182  cand 0.579
+   t2=0.65      7/2911  cp 0.0045  Pfa_ef 0.051  VS1/lib  1.206  cand 0.591
+   t2=1.01     10/2911  cp 0.0058  Pfa_ef 0.048  VS1/lib  2.034  cand 1.000
+-- ens val v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    2/2911  cp 0.0022  Pfa_ef 0.181  VS1/lib    1.0  cand 0.422
+   t2=0.02      3/2911  cp 0.0027  Pfa_ef 0.156  VS1/lib    1.0  cand 0.435
+   t2=0.03      4/2911  cp 0.0031  Pfa_ef 0.127  VS1/lib  1.001  cand 0.451
+   t2=0.05     11/2911  cp 0.0062  Pfa_ef 0.088  VS1/lib  1.001  cand 0.471
+   t2=0.1      34/2911  cp 0.0155  Pfa_ef 0.045  VS1/lib  1.002  cand 0.498
+   t2=0.2      97/2911  cp 0.0393  Pfa_ef 0.014  VS1/lib  1.009  cand 0.529
+   t2=0.35    149/2911  cp 0.0584  Pfa_ef 0.005  VS1/lib  1.044  cand 0.561
+   t2=0.5     158/2911  cp 0.0617  Pfa_ef 0.004  VS1/lib  1.074  cand 0.579
+   t2=0.65    160/2911  cp 0.0624  Pfa_ef 0.004  VS1/lib  1.095  cand 0.591
+   t2=1.01    165/2911  cp 0.0642  Pfa_ef 0.001  VS1/lib  1.846  cand 1.000
+
+-- ens test v3: líneas base
+   VS2 sola 0.0163                            5/2349  cp 0.0045  Pfa_ef 0.095  VS1/lib  1.814  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    81/2349  cp 0.0413  Pfa_ef 0.009  VS1/lib  1.621  cand 1.000
+   VS1 sola 0.0412                            7/2349  cp 0.0056  Pfa_ef 0.014  VS1/lib  1.664  cand 1.000
+   VS1 sola 0.20                             83/2349  cp 0.0423  Pfa_ef 0.000  VS1/lib  1.607  cand 1.000
+-- ens test v3: combinada VS2<t2 Y VS1(centrada)<0.0412
+   t2=0.0153    0/2349  cp 0.0013  Pfa_ef 0.099  VS1/lib  1.002  cand 0.549
+   t2=0.02      1/2349  cp 0.0020  Pfa_ef 0.085  VS1/lib  1.002  cand 0.558
+   t2=0.03      2/2349  cp 0.0027  Pfa_ef 0.063  VS1/lib  1.004  cand 0.573
+   t2=0.05      2/2349  cp 0.0027  Pfa_ef 0.042  VS1/lib  1.007  cand 0.587
+   t2=0.1       4/2349  cp 0.0039  Pfa_ef 0.027  VS1/lib  1.017  cand 0.603
+   t2=0.2       4/2349  cp 0.0039  Pfa_ef 0.021  VS1/lib  1.035  cand 0.617
+   t2=0.35      5/2349  cp 0.0045  Pfa_ef 0.020  VS1/lib  1.053  cand 0.629
+   t2=0.5       5/2349  cp 0.0045  Pfa_ef 0.018  VS1/lib  1.067  cand 0.638
+   t2=0.65      6/2349  cp 0.0050  Pfa_ef 0.016  VS1/lib  1.088  cand 0.653
+   t2=1.01      7/2349  cp 0.0056  Pfa_ef 0.014  VS1/lib  1.664  cand 1.000
+-- ens test v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    3/2349  cp 0.0033  Pfa_ef 0.099  VS1/lib    1.0  cand 0.549
+   t2=0.02      5/2349  cp 0.0045  Pfa_ef 0.084  VS1/lib  1.001  cand 0.558
+   t2=0.03     12/2349  cp 0.0083  Pfa_ef 0.063  VS1/lib  1.001  cand 0.573
+   t2=0.05     16/2349  cp 0.0103  Pfa_ef 0.040  VS1/lib  1.001  cand 0.587
+   t2=0.1      31/2349  cp 0.0178  Pfa_ef 0.021  VS1/lib  1.002  cand 0.603
+   t2=0.2      62/2349  cp 0.0325  Pfa_ef 0.009  VS1/lib  1.005  cand 0.617
+   t2=0.35     75/2349  cp 0.0386  Pfa_ef 0.006  VS1/lib  1.019  cand 0.629
+   t2=0.5      77/2349  cp 0.0395  Pfa_ef 0.004  VS1/lib  1.032  cand 0.638
+   t2=0.65     80/2349  cp 0.0409  Pfa_ef 0.002  VS1/lib  1.052  cand 0.653
+   t2=1.01     83/2349  cp 0.0423  Pfa_ef 0.000  VS1/lib  1.607  cand 1.000
+
+-- ens test v3b: líneas base
+   VS2 sola 0.0163                            3/2935  cp 0.0026  Pfa_ef 0.163  VS1/lib  2.336  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)   119/2935  cp 0.0471  Pfa_ef 0.014  VS1/lib   1.91  cand 1.000
+   VS1 sola 0.0412                           11/2935  cp 0.0062  Pfa_ef 0.045  VS1/lib  2.042  cand 1.000
+   VS1 sola 0.20                            167/2935  cp 0.0644  Pfa_ef 0.000  VS1/lib  1.857  cand 1.000
+-- ens test v3b: combinada VS2<t2 Y VS1(centrada)<0.0412
+   t2=0.0153    1/2935  cp 0.0016  Pfa_ef 0.171  VS1/lib  1.002  cand 0.425
+   t2=0.02      2/2935  cp 0.0021  Pfa_ef 0.148  VS1/lib  1.004  cand 0.437
+   t2=0.03      2/2935  cp 0.0021  Pfa_ef 0.117  VS1/lib  1.006  cand 0.454
+   t2=0.05      3/2935  cp 0.0026  Pfa_ef 0.084  VS1/lib   1.01  cand 0.473
+   t2=0.1       6/2935  cp 0.0040  Pfa_ef 0.061  VS1/lib  1.033  cand 0.496
+   t2=0.2       8/2935  cp 0.0049  Pfa_ef 0.051  VS1/lib  1.078  cand 0.524
+   t2=0.35      8/2935  cp 0.0049  Pfa_ef 0.048  VS1/lib   1.14  cand 0.556
+   t2=0.5       9/2935  cp 0.0053  Pfa_ef 0.048  VS1/lib  1.174  cand 0.573
+   t2=0.65      9/2935  cp 0.0053  Pfa_ef 0.047  VS1/lib  1.193  cand 0.583
+   t2=1.01     11/2935  cp 0.0062  Pfa_ef 0.045  VS1/lib  2.042  cand 1.000
+-- ens test v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    3/2935  cp 0.0026  Pfa_ef 0.169  VS1/lib    1.0  cand 0.425
+   t2=0.02      6/2935  cp 0.0040  Pfa_ef 0.146  VS1/lib    1.0  cand 0.437
+   t2=0.03      7/2935  cp 0.0045  Pfa_ef 0.114  VS1/lib    1.0  cand 0.454
+   t2=0.05     13/2935  cp 0.0070  Pfa_ef 0.078  VS1/lib    1.0  cand 0.473
+   t2=0.1      39/2935  cp 0.0173  Pfa_ef 0.042  VS1/lib  1.001  cand 0.496
+   t2=0.2     105/2935  cp 0.0419  Pfa_ef 0.014  VS1/lib  1.004  cand 0.524
+   t2=0.35    152/2935  cp 0.0590  Pfa_ef 0.003  VS1/lib  1.041  cand 0.556
+   t2=0.5     161/2935  cp 0.0623  Pfa_ef 0.003  VS1/lib  1.068  cand 0.573
+   t2=0.65    162/2935  cp 0.0626  Pfa_ef 0.002  VS1/lib  1.085  cand 0.583
+   t2=1.01    167/2935  cp 0.0644  Pfa_ef 0.000  VS1/lib  1.857  cand 1.000
+
+-- ens calibración B en val (t1 máx. con CP95 ≤ 1 % en ambas val)
+   t2=0.0153  t1=1.01    v3:   3/2356  cp 0.0033  Pfa_ef 0.103  VS1/lib    1.0  cand 0.545 | v3b:   2/2911  cp 0.0022  Pfa_ef 0.181  VS1/lib    1.0  cand 0.422
+   t2=0.02    t1=1.01    v3:   4/2356  cp 0.0039  Pfa_ef 0.080  VS1/lib    1.0  cand 0.559 | v3b:   4/2911  cp 0.0031  Pfa_ef 0.156  VS1/lib    1.0  cand 0.435
+   t2=0.03    t1=1.01    v3:   5/2356  cp 0.0045  Pfa_ef 0.058  VS1/lib    1.0  cand 0.573 | v3b:   6/2911  cp 0.0041  Pfa_ef 0.127  VS1/lib    1.0  cand 0.451
+   t2=0.05    t1=1.01    v3:   9/2356  cp 0.0067  Pfa_ef 0.036  VS1/lib    1.0  cand 0.587 | v3b:  13/2911  cp 0.0071  Pfa_ef 0.088  VS1/lib    1.0  cand 0.471
+   t2=0.1     t1=0.1146  v3:  11/2356  cp 0.0077  Pfa_ef 0.018  VS1/lib  1.002  cand 0.600 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.046  VS1/lib  1.008  cand 0.498
+   t2=0.2     t1=0.0889  v3:   7/2356  cp 0.0056  Pfa_ef 0.010  VS1/lib  1.015  cand 0.612 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.023  VS1/lib  1.044  cand 0.529
+   t2=0.35    t1=0.0812  v3:   8/2356  cp 0.0061  Pfa_ef 0.009  VS1/lib  1.036  cand 0.625 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.021  VS1/lib  1.105  cand 0.561
+   t2=0.5     t1=0.0776  v3:   8/2356  cp 0.0061  Pfa_ef 0.008  VS1/lib  1.053  cand 0.636 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.023  VS1/lib  1.143  cand 0.579
+   t2=0.65    t1=0.0776  v3:   9/2356  cp 0.0067  Pfa_ef 0.007  VS1/lib  1.075  cand 0.650 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.022  VS1/lib  1.166  cand 0.591
+   t2=1.01    t1=0.0628  v3:   5/2356  cp 0.0045  Pfa_ef 0.007  VS1/lib  1.656  cand 1.000 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.027  VS1/lib  1.983  cand 1.000
+
+-- ens propuestas: {'A': {'t2': 1.01, 't1': 0.0412}, 'B': {'t2': 0.35, 't1': 0.0812}}
+   TEST A v3:   7/2349  cp 0.0056  Pfa_ef 0.014  VS1/lib  1.664  cand 1.000
+   TEST A v3b:  11/2935  cp 0.0062  Pfa_ef 0.045  VS1/lib  2.042  cand 1.000
+   TEST B v3:  14/2349  cp 0.0093  Pfa_ef 0.011  VS1/lib  1.041  cand 0.629
+   TEST B v3b:  16/2935  cp 0.0083  Pfa_ef 0.022  VS1/lib  1.108  cand 0.556
+
+-- ens correlación (t2 0.20, t1 0.0412): {"val_v3": {"spearman_logit_ocupados": 0.979, "spearman_logit_libres": 0.641, "ocupados": {"P_vs2_libre": 0.0225, "P_vs1_libre": 0.0013, "P_vs1_libre_dado_vs2_libre": 0.0566, "ambos_observado": 3, "ambos_si_independientes": 0.07}, "libres": {"P_vs2_ocupado": 0.0069, "P_vs1_ocupado": 0.0137, "P_vs1_ocupado_dado_vs2_ocupado": 0.28, "P_vs1_ocupado_dado_vs2_libre": 0.0119}, "lift_cola5pct_ocupados": 16.13}, "val_v3b": {"spearman_logit_ocupados": 0.976, "spearman_logit_libres": 0.736, "ocupados": {"P_vs2_libre": 0.0429, "P_vs1_libre": 0.0034, "P_vs1_libre_dado_vs2_libre": 0.056, "ambos_observado": 7, "ambos_si_independientes": 0.43}, "libres": {"P_vs2_ocupado": 0.0136, "P_vs1_ocupado": 0.0482, "P_vs1_ocupado_dado_vs2_ocupado": 0.5238, "P_vs1_ocupado_dado_vs2_libre": 0.0417}, "lift_cola5pct_ocupados": 13.33}, "test_v3": {"spearman_logit_ocupados": 0.98, "spearman_logit_libres": 0.637, "ocupados": {"P_vs2_libre": 0.0345, "P_vs1_libre": 0.003, "P_vs1_libre_dado_vs2_libre": 0.0494, "ambos_observado": 4, "ambos_si_independientes": 0.24}, "libres": {"P_vs2_ocupado": 0.0085, "P_vs1_ocupado": 0.0142, "P_vs1_ocupado_dado_vs2_ocupado": 0.1613, "P_vs1_ocupado_dado_vs2_libre": 0.013}, "lift_cola5pct_ocupados": 15.5}, "test_v3b": {"spearman_logit_ocupados": 0.977, "spearman_logit_libres": 0.716, "ocupados": {"P_vs2_libre": 0.0405, "P_vs1_libre": 0.0037, "P_vs1_libre_dado_vs2_libre": 0.0672, "ambos_observado": 8, "ambos_si_independientes": 0.45}, "libres": {"P_vs2_ocupado": 0.0137, "P_vs1_ocupado": 0.045, "P_vs1_ocupado_dado_vs2_ocupado": 0.5238, "P_vs1_ocupado_dado_vs2_libre": 0.0384}, "lift_cola5pct_ocupados": 14.45}}
+-- ens correlación (t2 1.01, t1 0.0412): {"val_v3": {"spearman_logit_ocupados": 0.979, "spearman_logit_libres": 0.641, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0013, "P_vs1_libre_dado_vs2_libre": 0.0013, "ambos_observado": 3, "ambos_si_independientes": 3.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0137, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0137}, "lift_cola5pct_ocupados": 16.13}, "val_v3b": {"spearman_logit_ocupados": 0.976, "spearman_logit_libres": 0.736, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0034, "P_vs1_libre_dado_vs2_libre": 0.0034, "ambos_observado": 10, "ambos_si_independientes": 10.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0482, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0482}, "lift_cola5pct_ocupados": 13.33}, "test_v3": {"spearman_logit_ocupados": 0.98, "spearman_logit_libres": 0.637, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.003, "P_vs1_libre_dado_vs2_libre": 0.003, "ambos_observado": 7, "ambos_si_independientes": 7.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.0142, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.0142}, "lift_cola5pct_ocupados": 15.5}, "test_v3b": {"spearman_logit_ocupados": 0.977, "spearman_logit_libres": 0.716, "ocupados": {"P_vs2_libre": 1.0, "P_vs1_libre": 0.0037, "P_vs1_libre_dado_vs2_libre": 0.0037, "ambos_observado": 11, "ambos_si_independientes": 11.0}, "libres": {"P_vs2_ocupado": 0.0, "P_vs1_ocupado": 0.045, "P_vs1_ocupado_dado_vs2_ocupado": null, "P_vs1_ocupado_dado_vs2_libre": 0.045}, "lift_cola5pct_ocupados": 14.45}}
+
+-- ens Pd ISDB vs SNR a Pfa 5 % (test v3)
+   CNN VS2+VS1 (OR)                   Pfa 0.057 Pd 1.000 | 0.997 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.051 Pd 0.828 | 0.159 0.387 0.990 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.041 Pd 0.975 | 0.852 0.965 0.985 0.995 1.000 0.986 1.000
+   CNN VS2 sola                       Pfa 0.053 Pd 0.993 | 0.945 1.000 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.051 Pd 1.000 | 0.997 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.050 Pd 0.828 | 0.159 0.379 0.995 1.000 1.000 1.000 1.000
+
+-- ens Pd ISDB vs SNR a Pfa 5 % (test v3b)
+   CNN VS2+VS1 (OR)                   Pfa 0.046 Pd 0.996 | 0.972 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.045 Pd 0.787 | 0.161 0.388 0.979 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.050 Pd 0.943 | 0.651 0.924 0.989 0.991 0.989 0.995 0.999
+   CNN VS2 sola                       Pfa 0.045 Pd 0.987 | 0.905 0.996 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.048 Pd 0.996 | 0.972 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.048 Pd 0.787 | 0.153 0.406 0.979 1.000 1.000 1.000 1.000
+   tramos: [-8,-4) [-4,0) [0,3) [3,6) [6,10) [10,20) [20,51)
+   escapes test v3 (A): snr -7.1 tipo 1 vec_fuerte True amb 0.0 p2 0.0651 p1 0.0352; snr -7.7 tipo 1 vec_fuerte True amb 0.0 p2 0.0184 p1 0.0045; snr -6.4 tipo 1 vec_fuerte True amb 1.4 p2 0.2757 p1 0.0232; snr -7.7 tipo 1 vec_fuerte True amb 0.0 p2 0.8002 p1 0.0350; snr -7.0 tipo 1 vec_fuerte False amb 0.0 p2 0.0298 p1 0.0408; snr -7.4 tipo 1 vec_fuerte True amb 0.0 p2 0.0843 p1 0.0377; snr -7.5 tipo 1 vec_fuerte True amb 0.4 p2 0.5319 p1 0.0081
+   escapes test v3b (A): snr -7.6 tipo 1 vec_fuerte True amb 0.8 p2 0.0735 p1 0.0078; snr -7.3 tipo 1 vec_fuerte True amb 0.0 p2 0.8484 p1 0.0084; snr -6.4 tipo 1 vec_fuerte True amb 0.0 p2 0.1649 p1 0.0285; snr -7.7 tipo 1 vec_fuerte True amb 0.0 p2 0.0684 p1 0.0157; snr -4.4 tipo 1 vec_fuerte True amb 0.8 p2 0.1743 p1 0.0145; snr -6.7 tipo 1 vec_fuerte True amb 0.4 p2 0.3856 p1 0.0227; snr -6.8 tipo 1 vec_fuerte True amb 0.0 p2 0.6829 p1 0.0315; snr -7.5 tipo 1 vec_fuerte True amb 0.0 p2 0.0501 p1 0.0133; snr -7.8 tipo 1 vec_fuerte True amb 0.0 p2 0.0174 p1 0.0188; snr -7.9 tipo 1 vec_fuerte True amb 0.0 p2 0.0094 p1 0.0064; snr -6.2 tipo 1 vec_fuerte True amb 0.0 p2 0.0371 p1 0.0326
+
+===== v3 =====
+
+-- v3 val v3: líneas base
+   VS2 sola 0.02                              5/2356  cp 0.0045  Pfa_ef 0.053  VS1/lib  1.736  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    15/2356  cp 0.0098  Pfa_ef 0.019  VS1/lib  1.672  cand 1.000
+   VS1 sola 0.2                               5/2356  cp 0.0045  Pfa_ef 0.001  VS1/lib  1.646  cand 1.000
+   VS1 sola 0.20                              5/2356  cp 0.0045  Pfa_ef 0.001  VS1/lib  1.646  cand 1.000
+-- v3 val v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    1/2356  cp 0.0020  Pfa_ef 0.061  VS1/lib  1.001  cand 0.571
+   t2=0.02      1/2356  cp 0.0020  Pfa_ef 0.053  VS1/lib  1.001  cand 0.576
+   t2=0.03      1/2356  cp 0.0020  Pfa_ef 0.043  VS1/lib  1.002  cand 0.582
+   t2=0.05      1/2356  cp 0.0020  Pfa_ef 0.035  VS1/lib  1.002  cand 0.588
+   t2=0.1       1/2356  cp 0.0020  Pfa_ef 0.025  VS1/lib  1.003  cand 0.594
+   t2=0.2       2/2356  cp 0.0027  Pfa_ef 0.020  VS1/lib  1.004  cand 0.598
+   t2=0.35      3/2356  cp 0.0033  Pfa_ef 0.015  VS1/lib  1.005  cand 0.602
+   t2=0.5       3/2356  cp 0.0033  Pfa_ef 0.011  VS1/lib  1.006  cand 0.605
+   t2=0.65      3/2356  cp 0.0033  Pfa_ef 0.007  VS1/lib  1.008  cand 0.608
+   t2=1.01      5/2356  cp 0.0045  Pfa_ef 0.001  VS1/lib  1.646  cand 1.000
+-- v3 val v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    1/2356  cp 0.0020  Pfa_ef 0.061  VS1/lib  1.001  cand 0.571
+   t2=0.02      1/2356  cp 0.0020  Pfa_ef 0.053  VS1/lib  1.001  cand 0.576
+   t2=0.03      1/2356  cp 0.0020  Pfa_ef 0.043  VS1/lib  1.002  cand 0.582
+   t2=0.05      1/2356  cp 0.0020  Pfa_ef 0.035  VS1/lib  1.002  cand 0.588
+   t2=0.1       1/2356  cp 0.0020  Pfa_ef 0.025  VS1/lib  1.003  cand 0.594
+   t2=0.2       2/2356  cp 0.0027  Pfa_ef 0.020  VS1/lib  1.004  cand 0.598
+   t2=0.35      3/2356  cp 0.0033  Pfa_ef 0.015  VS1/lib  1.005  cand 0.602
+   t2=0.5       3/2356  cp 0.0033  Pfa_ef 0.011  VS1/lib  1.006  cand 0.605
+   t2=0.65      3/2356  cp 0.0033  Pfa_ef 0.007  VS1/lib  1.008  cand 0.608
+   t2=1.01      5/2356  cp 0.0045  Pfa_ef 0.001  VS1/lib  1.646  cand 1.000
+
+-- v3 val v3b: líneas base
+   VS2 sola 0.02                             65/2911  cp 0.0274  Pfa_ef 0.082  VS1/lib  2.069  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)   162/2911  cp 0.0632  Pfa_ef 0.020  VS1/lib  1.882  cand 1.000
+   VS1 sola 0.2                             115/2911  cp 0.0460  Pfa_ef 0.005  VS1/lib  1.882  cand 1.000
+   VS1 sola 0.20                            115/2911  cp 0.0460  Pfa_ef 0.005  VS1/lib  1.882  cand 1.000
+-- v3 val v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153   33/2911  cp 0.0151  Pfa_ef 0.094  VS1/lib  1.009  cand 0.476
+   t2=0.02     38/2911  cp 0.0171  Pfa_ef 0.084  VS1/lib  1.011  cand 0.483
+   t2=0.03     45/2911  cp 0.0198  Pfa_ef 0.067  VS1/lib  1.013  cand 0.494
+   t2=0.05     53/2911  cp 0.0228  Pfa_ef 0.052  VS1/lib  1.016  cand 0.504
+   t2=0.1      63/2911  cp 0.0266  Pfa_ef 0.035  VS1/lib  1.024  cand 0.519
+   t2=0.2      77/2911  cp 0.0319  Pfa_ef 0.024  VS1/lib  1.031  cand 0.531
+   t2=0.35     93/2911  cp 0.0378  Pfa_ef 0.018  VS1/lib  1.041  cand 0.542
+   t2=0.5      97/2911  cp 0.0393  Pfa_ef 0.014  VS1/lib  1.053  cand 0.551
+   t2=0.65    100/2911  cp 0.0404  Pfa_ef 0.010  VS1/lib  1.065  cand 0.560
+   t2=1.01    115/2911  cp 0.0460  Pfa_ef 0.005  VS1/lib  1.882  cand 1.000
+-- v3 val v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153   33/2911  cp 0.0151  Pfa_ef 0.094  VS1/lib  1.009  cand 0.476
+   t2=0.02     38/2911  cp 0.0171  Pfa_ef 0.084  VS1/lib  1.011  cand 0.483
+   t2=0.03     45/2911  cp 0.0198  Pfa_ef 0.067  VS1/lib  1.013  cand 0.494
+   t2=0.05     53/2911  cp 0.0228  Pfa_ef 0.052  VS1/lib  1.016  cand 0.504
+   t2=0.1      63/2911  cp 0.0266  Pfa_ef 0.035  VS1/lib  1.024  cand 0.519
+   t2=0.2      77/2911  cp 0.0319  Pfa_ef 0.024  VS1/lib  1.031  cand 0.531
+   t2=0.35     93/2911  cp 0.0378  Pfa_ef 0.018  VS1/lib  1.041  cand 0.542
+   t2=0.5      97/2911  cp 0.0393  Pfa_ef 0.014  VS1/lib  1.053  cand 0.551
+   t2=0.65    100/2911  cp 0.0404  Pfa_ef 0.010  VS1/lib  1.065  cand 0.560
+   t2=1.01    115/2911  cp 0.0460  Pfa_ef 0.005  VS1/lib  1.882  cand 1.000
+
+-- v3 test v3: líneas base
+   VS2 sola 0.02                             10/2349  cp 0.0072  Pfa_ef 0.056  VS1/lib  1.736  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)    27/2349  cp 0.0158  Pfa_ef 0.018  VS1/lib  1.661  cand 1.000
+   VS1 sola 0.2                               8/2349  cp 0.0061  Pfa_ef 0.001  VS1/lib  1.641  cand 1.000
+   VS1 sola 0.20                              8/2349  cp 0.0061  Pfa_ef 0.001  VS1/lib  1.641  cand 1.000
+-- v3 test v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    0/2349  cp 0.0013  Pfa_ef 0.063  VS1/lib  1.003  cand 0.572
+   t2=0.02      0/2349  cp 0.0013  Pfa_ef 0.056  VS1/lib  1.003  cand 0.576
+   t2=0.03      0/2349  cp 0.0013  Pfa_ef 0.047  VS1/lib  1.004  cand 0.582
+   t2=0.05      0/2349  cp 0.0013  Pfa_ef 0.036  VS1/lib  1.004  cand 0.589
+   t2=0.1       0/2349  cp 0.0013  Pfa_ef 0.027  VS1/lib  1.006  cand 0.596
+   t2=0.2       1/2349  cp 0.0020  Pfa_ef 0.018  VS1/lib  1.008  cand 0.602
+   t2=0.35      1/2349  cp 0.0020  Pfa_ef 0.013  VS1/lib   1.01  cand 0.607
+   t2=0.5       3/2349  cp 0.0033  Pfa_ef 0.008  VS1/lib  1.012  cand 0.612
+   t2=0.65      4/2349  cp 0.0039  Pfa_ef 0.006  VS1/lib  1.015  cand 0.615
+   t2=1.01      8/2349  cp 0.0061  Pfa_ef 0.001  VS1/lib  1.641  cand 1.000
+-- v3 test v3: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153    0/2349  cp 0.0013  Pfa_ef 0.063  VS1/lib  1.003  cand 0.572
+   t2=0.02      0/2349  cp 0.0013  Pfa_ef 0.056  VS1/lib  1.003  cand 0.576
+   t2=0.03      0/2349  cp 0.0013  Pfa_ef 0.047  VS1/lib  1.004  cand 0.582
+   t2=0.05      0/2349  cp 0.0013  Pfa_ef 0.036  VS1/lib  1.004  cand 0.589
+   t2=0.1       0/2349  cp 0.0013  Pfa_ef 0.027  VS1/lib  1.006  cand 0.596
+   t2=0.2       1/2349  cp 0.0020  Pfa_ef 0.018  VS1/lib  1.008  cand 0.602
+   t2=0.35      1/2349  cp 0.0020  Pfa_ef 0.013  VS1/lib   1.01  cand 0.607
+   t2=0.5       3/2349  cp 0.0033  Pfa_ef 0.008  VS1/lib  1.012  cand 0.612
+   t2=0.65      4/2349  cp 0.0039  Pfa_ef 0.006  VS1/lib  1.015  cand 0.615
+   t2=1.01      8/2349  cp 0.0061  Pfa_ef 0.001  VS1/lib  1.641  cand 1.000
+
+-- v3 test v3b: líneas base
+   VS2 sola 0.02                             65/2935  cp 0.0272  Pfa_ef 0.074  VS1/lib  2.067  cand 1.000
+   VS2 sola 0.20 (regla anterior, nucleo)   171/2935  cp 0.0659  Pfa_ef 0.020  VS1/lib  1.889  cand 1.000
+   VS1 sola 0.2                             141/2935  cp 0.0550  Pfa_ef 0.005  VS1/lib   1.88  cand 1.000
+   VS1 sola 0.20                            141/2935  cp 0.0550  Pfa_ef 0.005  VS1/lib   1.88  cand 1.000
+-- v3 test v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153   45/2935  cp 0.0196  Pfa_ef 0.087  VS1/lib  1.007  cand 0.477
+   t2=0.02     52/2935  cp 0.0223  Pfa_ef 0.076  VS1/lib  1.007  cand 0.484
+   t2=0.03     59/2935  cp 0.0249  Pfa_ef 0.061  VS1/lib   1.01  cand 0.494
+   t2=0.05     69/2935  cp 0.0286  Pfa_ef 0.049  VS1/lib  1.014  cand 0.504
+   t2=0.1      84/2935  cp 0.0342  Pfa_ef 0.036  VS1/lib  1.019  cand 0.516
+   t2=0.2      97/2935  cp 0.0390  Pfa_ef 0.024  VS1/lib  1.028  cand 0.529
+   t2=0.35    108/2935  cp 0.0430  Pfa_ef 0.019  VS1/lib  1.039  cand 0.539
+   t2=0.5     117/2935  cp 0.0463  Pfa_ef 0.016  VS1/lib  1.049  cand 0.548
+   t2=0.65    122/2935  cp 0.0481  Pfa_ef 0.013  VS1/lib  1.058  cand 0.555
+   t2=1.01    141/2935  cp 0.0550  Pfa_ef 0.005  VS1/lib   1.88  cand 1.000
+-- v3 test v3b: combinada VS2<t2 Y VS1(centrada)<0.2
+   t2=0.0153   45/2935  cp 0.0196  Pfa_ef 0.087  VS1/lib  1.007  cand 0.477
+   t2=0.02     52/2935  cp 0.0223  Pfa_ef 0.076  VS1/lib  1.007  cand 0.484
+   t2=0.03     59/2935  cp 0.0249  Pfa_ef 0.061  VS1/lib   1.01  cand 0.494
+   t2=0.05     69/2935  cp 0.0286  Pfa_ef 0.049  VS1/lib  1.014  cand 0.504
+   t2=0.1      84/2935  cp 0.0342  Pfa_ef 0.036  VS1/lib  1.019  cand 0.516
+   t2=0.2      97/2935  cp 0.0390  Pfa_ef 0.024  VS1/lib  1.028  cand 0.529
+   t2=0.35    108/2935  cp 0.0430  Pfa_ef 0.019  VS1/lib  1.039  cand 0.539
+   t2=0.5     117/2935  cp 0.0463  Pfa_ef 0.016  VS1/lib  1.049  cand 0.548
+   t2=0.65    122/2935  cp 0.0481  Pfa_ef 0.013  VS1/lib  1.058  cand 0.555
+   t2=1.01    141/2935  cp 0.0550  Pfa_ef 0.005  VS1/lib   1.88  cand 1.000
+
+-- v3 calibración B en val (t1 máx. con CP95 ≤ 1 % en ambas val)
+   t2=0.0153  t1=0.0303  v3:   0/2356  cp 0.0013  Pfa_ef 0.064  VS1/lib  1.004  cand 0.571 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.102  VS1/lib  1.023  cand 0.476
+   t2=0.02    t1=0.029   v3:   0/2356  cp 0.0013  Pfa_ef 0.055  VS1/lib  1.004  cand 0.576 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.094  VS1/lib  1.028  cand 0.483
+   t2=0.03    t1=0.0144  v3:   0/2356  cp 0.0013  Pfa_ef 0.048  VS1/lib  1.007  cand 0.582 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.086  VS1/lib  1.043  cand 0.494
+   t2=0.05    t1=0.0109  v3:   0/2356  cp 0.0013  Pfa_ef 0.041  VS1/lib  1.009  cand 0.588 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.079  VS1/lib  1.057  cand 0.504
+   t2=0.1     t1=0.0099  v3:   0/2356  cp 0.0013  Pfa_ef 0.033  VS1/lib  1.011  cand 0.594 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.069  VS1/lib  1.076  cand 0.519
+   t2=0.2     t1=0.0094  v3:   0/2356  cp 0.0013  Pfa_ef 0.029  VS1/lib  1.014  cand 0.598 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.062  VS1/lib  1.093  cand 0.531
+   t2=0.35    t1=0.0092  v3:   0/2356  cp 0.0013  Pfa_ef 0.024  VS1/lib  1.016  cand 0.602 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.058  VS1/lib   1.11  cand 0.542
+   t2=0.5     t1=0.0091  v3:   0/2356  cp 0.0013  Pfa_ef 0.021  VS1/lib  1.017  cand 0.605 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.055  VS1/lib  1.126  cand 0.551
+   t2=0.65    t1=0.0091  v3:   0/2356  cp 0.0013  Pfa_ef 0.017  VS1/lib  1.019  cand 0.608 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.051  VS1/lib  1.139  cand 0.560
+   t2=1.01    t1=0.0089  v3:   1/2356  cp 0.0020  Pfa_ef 0.011  VS1/lib  1.665  cand 1.000 | v3b:  20/2911  cp 0.0100  Pfa_ef 0.048  VS1/lib  2.027  cand 1.000
+
+-- v3 propuestas: {'A': {'t2': None, 't1': 0.2}, 'B': {'t2': 1.01, 't1': 0.0089}}
+   TEST B v3:   3/2349  cp 0.0033  Pfa_ef 0.015  VS1/lib  1.668  cand 1.000
+   TEST B v3b:  31/2935  cp 0.0142  Pfa_ef 0.049  VS1/lib  2.037  cand 1.000
+
+-- v3 correlación (t2 0.20, t1 0.2): {"val_v3": {"spearman_logit_ocupados": 0.947, "spearman_logit_libres": 0.56, "ocupados": {"P_vs2_libre": 0.0064, "P_vs1_libre": 0.0021, "P_vs1_libre_dado_vs2_libre": 0.1333, "ambos_observado": 2, "ambos_si_independientes": 0.03}, "libres": {"P_vs2_ocupado": 0.0192, "P_vs1_ocupado": 0.0011, "P_vs1_ocupado_dado_vs2_ocupado": 0.0286, "P_vs1_ocupado_dado_vs2_libre": 0.0006}, "lift_cola5pct_ocupados": 12.56}, "val_v3b": {"spearman_logit_ocupados": 0.972, "spearman_logit_libres": 0.63, "ocupados": {"P_vs2_libre": 0.0557, "P_vs1_libre": 0.0395, "P_vs1_libre_dado_vs2_libre": 0.4753, "ambos_observado": 77, "ambos_si_independientes": 6.4}, "libres": {"P_vs2_ocupado": 0.0204, "P_vs1_ocupado": 0.0052, "P_vs1_ocupado_dado_vs2_ocupado": 0.0635, "P_vs1_ocupado_dado_vs2_libre": 0.004}, "lift_cola5pct_ocupados": 10.99}, "test_v3": {"spearman_logit_ocupados": 0.956, "spearman_logit_libres": 0.549, "ocupados": {"P_vs2_libre": 0.0115, "P_vs1_libre": 0.0034, "P_vs1_libre_dado_vs2_libre": 0.037, "ambos_observado": 1, "ambos_si_independientes": 0.09}, "libres": {"P_vs2_ocupado": 0.0181, "P_vs1_ocupado": 0.0005, "P_vs1_ocupado_dado_vs2_ocupado": 0.0152, "P_vs1_ocupado_dado_vs2_libre": 0.0003}, "lift_cola5pct_ocupados": 11.58}, "test_v3b": {"spearman_logit_ocupados": 0.973, "spearman_logit_libres": 0.623, "ocupados": {"P_vs2_libre": 0.0583, "P_vs1_libre": 0.048, "P_vs1_libre_dado_vs2_libre": 0.5673, "ambos_observado": 97, "ambos_si_independientes": 8.21}, "libres": {"P_vs2_ocupado": 0.0196, "P_vs1_ocupado": 0.0046, "P_vs1_ocupado_dado_vs2_ocupado": 0.0333, "P_vs1_ocupado_dado_vs2_libre": 0.004}, "lift_cola5pct_ocupados": 12.54}}
+
+-- v3 Pd ISDB vs SNR a Pfa 5 % (test v3)
+   CNN VS2+VS1 (OR)                   Pfa 0.056 Pd 1.000 | 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.051 Pd 0.828 | 0.159 0.387 0.990 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.041 Pd 0.975 | 0.852 0.965 0.985 0.995 1.000 0.986 1.000
+   CNN VS2 sola                       Pfa 0.054 Pd 0.996 | 0.966 1.000 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.048 Pd 1.000 | 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.050 Pd 0.828 | 0.159 0.379 0.995 1.000 1.000 1.000 1.000
+
+-- v3 Pd ISDB vs SNR a Pfa 5 % (test v3b)
+   CNN VS2+VS1 (OR)                   Pfa 0.049 Pd 0.985 | 0.930 0.987 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS2+VS1 (OR)     Pfa 0.045 Pd 0.787 | 0.161 0.388 0.979 1.000 1.000 1.000 1.000
+   Energía piso local VS2+VS1 (OR)    Pfa 0.050 Pd 0.943 | 0.651 0.924 0.989 0.991 0.989 0.995 0.999
+   CNN VS2 sola                       Pfa 0.047 Pd 0.965 | 0.812 0.973 1.000 1.000 1.000 1.000 1.000
+   CNN VS1 sola                       Pfa 0.054 Pd 0.991 | 0.952 0.987 1.000 1.000 1.000 1.000 1.000
+   Energía calibrada VS1 sola         Pfa 0.048 Pd 0.787 | 0.153 0.406 0.979 1.000 1.000 1.000 1.000
+   tramos: [-8,-4) [-4,0) [0,3) [3,6) [6,10) [10,20) [20,51)

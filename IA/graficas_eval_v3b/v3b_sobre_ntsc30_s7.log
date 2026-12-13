@@ -1,0 +1,21 @@
+
+Canales de test que deciden: 1123 (469 ocupados)
+SNR usado en Pd vs SNR: real
+AUC  CNN 0.9995 | Energía, piso calibrado 0.9544 | Energía, piso estimado en la captura 0.9853
+Pfa objetivo 5 %: cnn Pd 1.000 (Pfa test 0.057) | energia Pd 0.819 (Pfa test 0.060) | energia_local Pd 0.968 (Pfa test 0.043)
+  Pd ISDB-Tb por SNR      CNN    E.calib  E.local
+    [-8,-4) dB (n=  43)  1.000  0.140    0.814
+     [-4,0) dB (n=  37)  1.000  0.486    0.946
+      [0,3) dB (n=  35)  1.000  1.000    0.914
+      [3,6) dB (n=  23)  1.000  1.000    1.000
+     [6,10) dB (n=  20)  1.000  1.000    0.950
+    [10,20) dB (n=  43)  1.000  1.000    1.000
+    [20,51) dB (n= 134)  1.000  1.000    1.000
+Umbral de campo (VS2 p ≥ 0.2, VS1 p ≥ 0.2): Pd 0.994, Pfa 0.020 (VS2 0.034, VS1 0.010)
+  ocupados declarados libres VS2: 1/190 (tasa 0.0053, cota CP95 0.0247)
+  ocupados declarados libres VS1: 2/279 (tasa 0.0072, cota CP95 0.0224)
+  ocupados declarados libres global: 3/469 (tasa 0.0064, cota CP95 0.0164)
+  NTSC-M declarado libre: 0/134 (0.000)
+Margen: MAE 0.252 dB, Spearman en libres 0.1165
+Latencia ONNX CPU: {'media_ms': 0.479, 'p99_ms': 12.305}
+Resultados en /home/victors/Desktop/VRI/TVWS/IA/graficas_eval_v3b/v3b_sobre_ntsc30_s7/

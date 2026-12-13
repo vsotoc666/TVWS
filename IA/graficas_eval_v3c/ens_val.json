@@ -1,0 +1,699 @@
+{
+  "regla_elegida": "probs",
+  "umbrales_propuestos": {
+    "VS2": 0.0163,
+    "VS1": 0.0412
+  },
+  "filas": {
+    "s1": {
+      "peor": 0.160036,
+      "libres020": 37,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0095,
+          "pfa_umbral_cp": 0.160036,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 10,
+          "cota_cp_umbral_actual": 0.025037,
+          "pfa_umbral_actual": 0.039783
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.2494,
+          "pfa_umbral_cp": 0.015413,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 5,
+          "cota_cp_umbral_actual": 0.009465,
+          "pfa_umbral_actual": 0.017879
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.116,
+          "pfa_umbral_cp": 0.096944,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 13,
+          "cota_cp_umbral_actual": 0.021921,
+          "pfa_umbral_actual": 0.072708
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0675,
+          "pfa_umbral_cp": 0.032732,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 9,
+          "cota_cp_umbral_actual": 0.014618,
+          "pfa_umbral_actual": 0.019372
+        }
+      }
+    },
+    "s2": {
+      "peor": 0.135624,
+      "libres020": 43,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0032,
+          "pfa_umbral_cp": 0.135624,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 13,
+          "cota_cp_umbral_actual": 0.030491,
+          "pfa_umbral_actual": 0.027125
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.4144,
+          "pfa_umbral_cp": 0.006165,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 1,
+          "cota_cp_umbral_actual": 0.004274,
+          "pfa_umbral_actual": 0.009248
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0745,
+          "pfa_umbral_cp": 0.068493,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 15,
+          "cota_cp_umbral_actual": 0.024491,
+          "pfa_umbral_actual": 0.043203
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0253,
+          "pfa_umbral_cp": 0.021376,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 14,
+          "cota_cp_umbral_actual": 0.02036,
+          "pfa_umbral_actual": 0.008016
+        }
+      }
+    },
+    "s3": {
+      "peor": 0.12387,
+      "libres020": 31,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0213,
+          "pfa_umbral_cp": 0.12387,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 7,
+          "cota_cp_umbral_actual": 0.019419,
+          "pfa_umbral_actual": 0.036166
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.2386,
+          "pfa_umbral_cp": 0.009864,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 4,
+          "cota_cp_umbral_actual": 0.008242,
+          "pfa_umbral_actual": 0.011097
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.1575,
+          "pfa_umbral_cp": 0.068493,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 11,
+          "cota_cp_umbral_actual": 0.019316,
+          "pfa_umbral_actual": 0.052687
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.116,
+          "pfa_umbral_cp": 0.012692,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 9,
+          "cota_cp_umbral_actual": 0.014618,
+          "pfa_umbral_actual": 0.010688
+        }
+      }
+    },
+    "s4": {
+      "peor": 0.153707,
+      "libres020": 56,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0013,
+          "pfa_umbral_cp": 0.153707,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 14,
+          "cota_cp_umbral_actual": 0.032282,
+          "pfa_umbral_actual": 0.018987
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.1472,
+          "pfa_umbral_cp": 0.009864,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 7,
+          "cota_cp_umbral_actual": 0.011834,
+          "pfa_umbral_actual": 0.009248
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0418,
+          "pfa_umbral_cp": 0.070601,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 22,
+          "cota_cp_umbral_actual": 0.033288,
+          "pfa_umbral_actual": 0.03372
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0065,
+          "pfa_umbral_cp": 0.029392,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 13,
+          "cota_cp_umbral_actual": 0.019229,
+          "pfa_umbral_actual": 0.006012
+        }
+      }
+    },
+    "s5": {
+      "peor": 0.15009,
+      "libres020": 37,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0044,
+          "pfa_umbral_cp": 0.15009,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 10,
+          "cota_cp_umbral_actual": 0.025037,
+          "pfa_umbral_actual": 0.024412
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.5082,
+          "pfa_umbral_cp": 0.008015,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 2,
+          "cota_cp_umbral_actual": 0.005671,
+          "pfa_umbral_actual": 0.010481
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0871,
+          "pfa_umbral_cp": 0.101159,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 15,
+          "cota_cp_umbral_actual": 0.024491,
+          "pfa_umbral_actual": 0.062171
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0282,
+          "pfa_umbral_cp": 0.028056,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 10,
+          "cota_cp_umbral_actual": 0.015786,
+          "pfa_umbral_actual": 0.01002
+        }
+      }
+    },
+    "s6": {
+      "peor": 0.114858,
+      "libres020": 45,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0153,
+          "pfa_umbral_cp": 0.096745,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 9,
+          "cota_cp_umbral_actual": 0.023186,
+          "pfa_umbral_actual": 0.024412
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.2197,
+          "pfa_umbral_cp": 0.008631,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 5,
+          "cota_cp_umbral_actual": 0.009465,
+          "pfa_umbral_actual": 0.009864
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0651,
+          "pfa_umbral_cp": 0.114858,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 19,
+          "cota_cp_umbral_actual": 0.02955,
+          "pfa_umbral_actual": 0.056902
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0179,
+          "pfa_umbral_cp": 0.032732,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 12,
+          "cota_cp_umbral_actual": 0.018091,
+          "pfa_umbral_actual": 0.01002
+        }
+      }
+    },
+    "ens6_logits": {
+      "peor": 0.206148,
+      "libres020": 192,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0002,
+          "pfa_umbral_cp": 0.206148,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 31,
+          "cota_cp_umbral_actual": 0.061572,
+          "pfa_umbral_actual": 0.007233
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.0003,
+          "pfa_umbral_cp": 0.049938,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 46,
+          "cota_cp_umbral_actual": 0.052774,
+          "pfa_umbral_actual": 0.005549
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0051,
+          "pfa_umbral_cp": 0.124341,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 60,
+          "cota_cp_umbral_actual": 0.078609,
+          "pfa_umbral_actual": 0.013699
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0003,
+          "pfa_umbral_cp": 0.061456,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 55,
+          "cota_cp_umbral_actual": 0.063867,
+          "pfa_umbral_actual": 0.004008
+        }
+      }
+    },
+    "ens6_probs": {
+      "peor": 0.089512,
+      "libres020": 170,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0163,
+          "pfa_umbral_cp": 0.089512,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 29,
+          "cota_cp_umbral_actual": 0.058205,
+          "pfa_umbral_actual": 0.006329
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.0767,
+          "pfa_umbral_cp": 0.010481,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 41,
+          "cota_cp_umbral_actual": 0.047746,
+          "pfa_umbral_actual": 0.005549
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0664,
+          "pfa_umbral_cp": 0.074816,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 49,
+          "cota_cp_umbral_actual": 0.065742,
+          "pfa_umbral_actual": 0.014752
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0412,
+          "pfa_umbral_cp": 0.015364,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 51,
+          "cota_cp_umbral_actual": 0.059754,
+          "pfa_umbral_actual": 0.004008
+        }
+      }
+    },
+    "ens6_probs_post": {
+      "peor": 0.097649,
+      "libres020": 31,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0261,
+          "pfa_umbral_cp": 0.097649,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 7,
+          "cota_cp_umbral_actual": 0.019419,
+          "pfa_umbral_actual": 0.028933
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.4144,
+          "pfa_umbral_cp": 0.008015,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 1,
+          "cota_cp_umbral_actual": 0.004274,
+          "pfa_umbral_actual": 0.009864
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.1325,
+          "pfa_umbral_cp": 0.070601,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 11,
+          "cota_cp_umbral_actual": 0.019316,
+          "pfa_umbral_actual": 0.053741
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0885,
+          "pfa_umbral_cp": 0.017368,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 12,
+          "cota_cp_umbral_actual": 0.018091,
+          "pfa_umbral_actual": 0.01002
+        }
+      }
+    },
+    "greedy_6": {
+      "peor": 0.114858,
+      "libres020": 45,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0153,
+          "pfa_umbral_cp": 0.096745,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 9,
+          "cota_cp_umbral_actual": 0.023186,
+          "pfa_umbral_actual": 0.024412
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.2197,
+          "pfa_umbral_cp": 0.008631,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 5,
+          "cota_cp_umbral_actual": 0.009465,
+          "pfa_umbral_actual": 0.009864
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0651,
+          "pfa_umbral_cp": 0.114858,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 19,
+          "cota_cp_umbral_actual": 0.02955,
+          "pfa_umbral_actual": 0.056902
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0179,
+          "pfa_umbral_cp": 0.032732,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 12,
+          "cota_cp_umbral_actual": 0.018091,
+          "pfa_umbral_actual": 0.01002
+        }
+      }
+    },
+    "greedy_63": {
+      "peor": 0.081138,
+      "libres020": 72,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.034,
+          "pfa_umbral_cp": 0.05877,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 16,
+          "cota_cp_umbral_actual": 0.035833,
+          "pfa_umbral_actual": 0.018987
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.1032,
+          "pfa_umbral_cp": 0.009248,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 13,
+          "cota_cp_umbral_actual": 0.018589,
+          "pfa_umbral_actual": 0.008015
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0786,
+          "pfa_umbral_cp": 0.081138,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 24,
+          "cota_cp_umbral_actual": 0.035758,
+          "pfa_umbral_actual": 0.032666
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.064,
+          "pfa_umbral_cp": 0.014028,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 19,
+          "cota_cp_umbral_actual": 0.025923,
+          "pfa_umbral_actual": 0.005344
+        }
+      }
+    },
+    "greedy_634": {
+      "peor": 0.066908,
+      "libres020": 135,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0224,
+          "pfa_umbral_cp": 0.066908,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 26,
+          "cota_cp_umbral_actual": 0.053124,
+          "pfa_umbral_actual": 0.008137
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.0823,
+          "pfa_umbral_cp": 0.009248,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 33,
+          "cota_cp_umbral_actual": 0.039623,
+          "pfa_umbral_actual": 0.006165
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0696,
+          "pfa_umbral_cp": 0.062171,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 39,
+          "cota_cp_umbral_actual": 0.053902,
+          "pfa_umbral_actual": 0.020021
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0408,
+          "pfa_umbral_cp": 0.016032,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 37,
+          "cota_cp_umbral_actual": 0.0452,
+          "pfa_umbral_actual": 0.004676
+        }
+      }
+    },
+    "greedy_6342": {
+      "peor": 0.076854,
+      "libres020": 152,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0169,
+          "pfa_umbral_cp": 0.076854,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 27,
+          "cota_cp_umbral_actual": 0.054822,
+          "pfa_umbral_actual": 0.008137
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.079,
+          "pfa_umbral_cp": 0.009248,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 35,
+          "cota_cp_umbral_actual": 0.041665,
+          "pfa_umbral_actual": 0.005549
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0661,
+          "pfa_umbral_cp": 0.061117,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 47,
+          "cota_cp_umbral_actual": 0.063386,
+          "pfa_umbral_actual": 0.015806
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0373,
+          "pfa_umbral_cp": 0.01336,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 43,
+          "cota_cp_umbral_actual": 0.05147,
+          "pfa_umbral_actual": 0.004676
+        }
+      }
+    },
+    "greedy_63421": {
+      "peor": 0.081374,
+      "libres020": 148,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0194,
+          "pfa_umbral_cp": 0.081374,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 28,
+          "cota_cp_umbral_actual": 0.056516,
+          "pfa_umbral_actual": 0.006329
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.0837,
+          "pfa_umbral_cp": 0.009864,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 36,
+          "cota_cp_umbral_actual": 0.042682,
+          "pfa_umbral_actual": 0.005549
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0666,
+          "pfa_umbral_cp": 0.068493,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 43,
+          "cota_cp_umbral_actual": 0.058657,
+          "pfa_umbral_actual": 0.014752
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0453,
+          "pfa_umbral_cp": 0.01336,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 41,
+          "cota_cp_umbral_actual": 0.049386,
+          "pfa_umbral_actual": 0.004676
+        }
+      }
+    },
+    "greedy_634215": {
+      "peor": 0.089512,
+      "libres020": 170,
+      "celdas": {
+        "v3_VS2": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "umbral_cp": 0.0163,
+          "pfa_umbral_cp": 0.089512,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 29,
+          "cota_cp_umbral_actual": 0.058205,
+          "pfa_umbral_actual": 0.006329
+        },
+        "v3_VS1": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "umbral_cp": 0.0767,
+          "pfa_umbral_cp": 0.010481,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 41,
+          "cota_cp_umbral_actual": 0.047746,
+          "pfa_umbral_actual": 0.005549
+        },
+        "v3b_VS2": {
+          "n_ocupados": 939,
+          "n_libres": 949,
+          "umbral_cp": 0.0664,
+          "pfa_umbral_cp": 0.074816,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 49,
+          "cota_cp_umbral_actual": 0.065742,
+          "pfa_umbral_actual": 0.014752
+        },
+        "v3b_VS1": {
+          "n_ocupados": 1071,
+          "n_libres": 1497,
+          "umbral_cp": 0.0412,
+          "pfa_umbral_cp": 0.015364,
+          "umbral_actual": 0.2,
+          "ocupados_libres_umbral_actual": 51,
+          "cota_cp_umbral_actual": 0.059754,
+          "pfa_umbral_actual": 0.004008
+        }
+      }
+    }
+  }
+}

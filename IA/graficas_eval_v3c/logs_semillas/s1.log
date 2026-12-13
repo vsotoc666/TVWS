@@ -1,0 +1,81 @@
+Entrenando en: cpu | criterio de selección: seguridad | semilla: 1
+Train: 8400 capturas | Val: 1800 capturas
+Parámetros entrenables: 142,850
+pos_weight calculado: 1.21
+Época   1/60 | Train loss: 0.4203 | Val loss: 0.2327 | AUC: 0.9843 | F1(b=2): 0.8794 | VS2: t_cp 0.0099 Pfa 0.423, libres@0.2 90/939 | VS1: t_cp 0.0056 Pfa 0.355, libres@0.2 74/1071 | 61.0s
+  Mejor modelo guardado (seguridad: AUC=0.9843, Pfa CP peor geometría=0.4225)
+Época   2/60 | Train loss: 0.1990 | Val loss: 0.1951 | AUC: 0.9894 | F1(b=2): 0.8951 | VS2: t_cp 0.0175 Pfa 0.370, libres@0.2 47/939 | VS1: t_cp 0.0084 Pfa 0.269, libres@0.2 68/1071 | 40.6s
+  Mejor modelo guardado (seguridad: AUC=0.9894, Pfa CP peor geometría=0.3699)
+Época   3/60 | Train loss: 0.1790 | Val loss: 0.1721 | AUC: 0.9885 | F1(b=2): 0.9185 | VS2: t_cp 0.0046 Pfa 0.404, libres@0.2 54/939 | VS1: t_cp 0.0035 Pfa 0.305, libres@0.2 55/1071 | 34.0s
+Época   4/60 | Train loss: 0.1754 | Val loss: 0.1485 | AUC: 0.9918 | F1(b=2): 0.9175 | VS2: t_cp 0.0344 Pfa 0.299, libres@0.2 33/939 | VS1: t_cp 0.0082 Pfa 0.251, libres@0.2 38/1071 | 30.6s
+  Mejor modelo guardado (seguridad: AUC=0.9918, Pfa CP peor geometría=0.2993)
+Época   5/60 | Train loss: 0.1606 | Val loss: 0.1430 | AUC: 0.9921 | F1(b=2): 0.9117 | VS2: t_cp 0.0305 Pfa 0.364, libres@0.2 16/939 | VS1: t_cp 0.0070 Pfa 0.285, libres@0.2 27/1071 | 27.6s
+Época   6/60 | Train loss: 0.1584 | Val loss: 0.1332 | AUC: 0.9929 | F1(b=2): 0.9305 | VS2: t_cp 0.0295 Pfa 0.361, libres@0.2 19/939 | VS1: t_cp 0.0158 Pfa 0.188, libres@0.2 24/1071 | 26.7s
+Época   7/60 | Train loss: 0.1485 | Val loss: 0.1382 | AUC: 0.9928 | F1(b=2): 0.9411 | VS2: t_cp 0.0463 Pfa 0.357, libres@0.2 12/939 | VS1: t_cp 0.0383 Pfa 0.156, libres@0.2 19/1071 | 26.8s
+Época   8/60 | Train loss: 0.1407 | Val loss: 0.1318 | AUC: 0.9936 | F1(b=2): 0.9415 | VS2: t_cp 0.0511 Pfa 0.354, libres@0.2 18/939 | VS1: t_cp 0.0371 Pfa 0.130, libres@0.2 18/1071 | 26.3s
+Época   9/60 | Train loss: 0.1376 | Val loss: 0.1523 | AUC: 0.9922 | F1(b=2): 0.9316 | VS2: t_cp 0.0430 Pfa 0.346, libres@0.2 19/939 | VS1: t_cp 0.0129 Pfa 0.230, libres@0.2 27/1071 | 26.8s
+Época  10/60 | Train loss: 0.1315 | Val loss: 0.1152 | AUC: 0.9947 | F1(b=2): 0.9443 | VS2: t_cp 0.0669 Pfa 0.180, libres@0.2 24/939 | VS1: t_cp 0.0124 Pfa 0.172, libres@0.2 22/1071 | 26.9s
+  Mejor modelo guardado (seguridad: AUC=0.9947, Pfa CP peor geometría=0.1802)
+Época  11/60 | Train loss: 0.1264 | Val loss: 0.1221 | AUC: 0.9956 | F1(b=2): 0.9492 | VS2: t_cp 0.0481 Pfa 0.275, libres@0.2 13/939 | VS1: t_cp 0.0238 Pfa 0.128, libres@0.2 19/1071 | 25.8s
+Época  12/60 | Train loss: 0.1180 | Val loss: 0.1018 | AUC: 0.9964 | F1(b=2): 0.9513 | VS2: t_cp 0.0666 Pfa 0.163, libres@0.2 19/939 | VS1: t_cp 0.0130 Pfa 0.138, libres@0.2 24/1071 | 26.8s
+  Mejor modelo guardado (seguridad: AUC=0.9964, Pfa CP peor geometría=0.1633)
+Época  13/60 | Train loss: 0.1151 | Val loss: 0.0824 | AUC: 0.9969 | F1(b=2): 0.9656 | VS2: t_cp 0.0819 Pfa 0.151, libres@0.2 13/939 | VS1: t_cp 0.0267 Pfa 0.090, libres@0.2 16/1071 | 26.4s
+  Mejor modelo guardado (seguridad: AUC=0.9969, Pfa CP peor geometría=0.1507)
+Época  14/60 | Train loss: 0.1041 | Val loss: 0.0908 | AUC: 0.9961 | F1(b=2): 0.9599 | VS2: t_cp 0.0290 Pfa 0.217, libres@0.2 15/939 | VS1: t_cp 0.0072 Pfa 0.156, libres@0.2 23/1071 | 27.3s
+Época  15/60 | Train loss: 0.0988 | Val loss: 0.0864 | AUC: 0.9971 | F1(b=2): 0.9584 | VS2: t_cp 0.0730 Pfa 0.178, libres@0.2 15/939 | VS1: t_cp 0.0388 Pfa 0.088, libres@0.2 15/1071 | 26.8s
+Época  16/60 | Train loss: 0.0962 | Val loss: 0.0941 | AUC: 0.9977 | F1(b=2): 0.9641 | VS2: t_cp 0.0774 Pfa 0.130, libres@0.2 19/939 | VS1: t_cp 0.0215 Pfa 0.081, libres@0.2 16/1071 | 28.0s
+  Mejor modelo guardado (seguridad: AUC=0.9977, Pfa CP peor geometría=0.1296)
+Época  17/60 | Train loss: 0.0917 | Val loss: 0.0844 | AUC: 0.9975 | F1(b=2): 0.9726 | VS2: t_cp 0.1489 Pfa 0.136, libres@0.2 8/939 | VS1: t_cp 0.0394 Pfa 0.079, libres@0.2 12/1071 | 26.6s
+Época  18/60 | Train loss: 0.0884 | Val loss: 0.0816 | AUC: 0.9974 | F1(b=2): 0.9553 | VS2: t_cp 0.0729 Pfa 0.148, libres@0.2 17/939 | VS1: t_cp 0.0309 Pfa 0.069, libres@0.2 20/1071 | 24.8s
+Época  19/60 | Train loss: 0.0889 | Val loss: 0.0696 | AUC: 0.9980 | F1(b=2): 0.9710 | VS2: t_cp 0.1056 Pfa 0.135, libres@0.2 13/939 | VS1: t_cp 0.0405 Pfa 0.055, libres@0.2 16/1071 | 27.2s
+Época  20/60 | Train loss: 0.0818 | Val loss: 0.0876 | AUC: 0.9975 | F1(b=2): 0.9679 | VS2: t_cp 0.1330 Pfa 0.165, libres@0.2 9/939 | VS1: t_cp 0.1558 Pfa 0.041, libres@0.2 7/1071 | 25.1s
+Época  21/60 | Train loss: 0.0847 | Val loss: 0.0878 | AUC: 0.9976 | F1(b=2): 0.9615 | VS2: t_cp 0.0290 Pfa 0.208, libres@0.2 28/939 | VS1: t_cp 0.0503 Pfa 0.029, libres@0.2 21/1071 | 23.3s
+Época  22/60 | Train loss: 0.0799 | Val loss: 0.0897 | AUC: 0.9978 | F1(b=2): 0.9678 | VS2: t_cp 0.0948 Pfa 0.135, libres@0.2 14/939 | VS1: t_cp 0.0603 Pfa 0.044, libres@0.2 15/1071 | 26.8s
+Época  23/60 | Train loss: 0.0791 | Val loss: 0.0766 | AUC: 0.9982 | F1(b=2): 0.9747 | VS2: t_cp 0.0772 Pfa 0.150, libres@0.2 12/939 | VS1: t_cp 0.1297 Pfa 0.027, libres@0.2 11/1071 | 25.1s
+Época  24/60 | Train loss: 0.0788 | Val loss: 0.0711 | AUC: 0.9983 | F1(b=2): 0.9648 | VS2: t_cp 0.0722 Pfa 0.132, libres@0.2 22/939 | VS1: t_cp 0.0545 Pfa 0.037, libres@0.2 13/1071 | 26.0s
+Época  25/60 | Train loss: 0.0742 | Val loss: 0.0649 | AUC: 0.9983 | F1(b=2): 0.9776 | VS2: t_cp 0.1158 Pfa 0.128, libres@0.2 9/939 | VS1: t_cp 0.0935 Pfa 0.034, libres@0.2 8/1071 | 27.1s
+  Mejor modelo guardado (seguridad: AUC=0.9983, Pfa CP peor geometría=0.1275)
+Época  26/60 | Train loss: 0.0721 | Val loss: 0.0780 | AUC: 0.9980 | F1(b=2): 0.9592 | VS2: t_cp 0.0653 Pfa 0.104, libres@0.2 29/939 | VS1: t_cp 0.0328 Pfa 0.027, libres@0.2 20/1071 | 27.9s
+  Mejor modelo guardado (seguridad: AUC=0.9980, Pfa CP peor geometría=0.1043)
+Época  27/60 | Train loss: 0.0735 | Val loss: 0.0694 | AUC: 0.9982 | F1(b=2): 0.9735 | VS2: t_cp 0.0762 Pfa 0.133, libres@0.2 13/939 | VS1: t_cp 0.0467 Pfa 0.036, libres@0.2 12/1071 | 24.9s
+Época  28/60 | Train loss: 0.0706 | Val loss: 0.0698 | AUC: 0.9983 | F1(b=2): 0.9727 | VS2: t_cp 0.0423 Pfa 0.135, libres@0.2 15/939 | VS1: t_cp 0.0317 Pfa 0.042, libres@0.2 15/1071 | 27.9s
+Época  29/60 | Train loss: 0.0690 | Val loss: 0.0698 | AUC: 0.9981 | F1(b=2): 0.9767 | VS2: t_cp 0.1004 Pfa 0.149, libres@0.2 9/939 | VS1: t_cp 0.0452 Pfa 0.043, libres@0.2 9/1071 | 29.0s
+Época  30/60 | Train loss: 0.0675 | Val loss: 0.0684 | AUC: 0.9981 | F1(b=2): 0.9702 | VS2: t_cp 0.0440 Pfa 0.114, libres@0.2 20/939 | VS1: t_cp 0.0288 Pfa 0.029, libres@0.2 15/1071 | 27.5s
+Época  31/60 | Train loss: 0.0680 | Val loss: 0.0662 | AUC: 0.9984 | F1(b=2): 0.9736 | VS2: t_cp 0.0470 Pfa 0.135, libres@0.2 18/939 | VS1: t_cp 0.0323 Pfa 0.035, libres@0.2 14/1071 | 25.5s
+Época  32/60 | Train loss: 0.0625 | Val loss: 0.0665 | AUC: 0.9983 | F1(b=2): 0.9738 | VS2: t_cp 0.0575 Pfa 0.164, libres@0.2 17/939 | VS1: t_cp 0.0698 Pfa 0.025, libres@0.2 14/1071 | 27.4s
+Época  33/60 | Train loss: 0.0624 | Val loss: 0.0670 | AUC: 0.9983 | F1(b=2): 0.9737 | VS2: t_cp 0.0534 Pfa 0.141, libres@0.2 23/939 | VS1: t_cp 0.0406 Pfa 0.034, libres@0.2 10/1071 | 27.6s
+Época  34/60 | Train loss: 0.0626 | Val loss: 0.0654 | AUC: 0.9983 | F1(b=2): 0.9717 | VS2: t_cp 0.0478 Pfa 0.121, libres@0.2 19/939 | VS1: t_cp 0.0285 Pfa 0.037, libres@0.2 12/1071 | 26.0s
+Época  35/60 | Train loss: 0.0598 | Val loss: 0.0661 | AUC: 0.9984 | F1(b=2): 0.9775 | VS2: t_cp 0.1013 Pfa 0.126, libres@0.2 12/939 | VS1: t_cp 0.0658 Pfa 0.027, libres@0.2 12/1071 | 26.0s
+Época  36/60 | Train loss: 0.0572 | Val loss: 0.0668 | AUC: 0.9985 | F1(b=2): 0.9779 | VS2: t_cp 0.1160 Pfa 0.097, libres@0.2 13/939 | VS1: t_cp 0.0675 Pfa 0.033, libres@0.2 9/1071 | 25.5s
+  Mejor modelo guardado (seguridad: AUC=0.9985, Pfa CP peor geometría=0.0969)
+Época  37/60 | Train loss: 0.0565 | Val loss: 0.0640 | AUC: 0.9985 | F1(b=2): 0.9737 | VS2: t_cp 0.0624 Pfa 0.109, libres@0.2 18/939 | VS1: t_cp 0.0179 Pfa 0.033, libres@0.2 13/1071 | 26.6s
+Época  38/60 | Train loss: 0.0571 | Val loss: 0.0622 | AUC: 0.9986 | F1(b=2): 0.9692 | VS2: t_cp 0.0478 Pfa 0.118, libres@0.2 20/939 | VS1: t_cp 0.0470 Pfa 0.023, libres@0.2 13/1071 | 26.8s
+Época  39/60 | Train loss: 0.0541 | Val loss: 0.0603 | AUC: 0.9985 | F1(b=2): 0.9731 | VS2: t_cp 0.0791 Pfa 0.116, libres@0.2 12/939 | VS1: t_cp 0.0798 Pfa 0.024, libres@0.2 12/1071 | 26.5s
+Época  40/60 | Train loss: 0.0521 | Val loss: 0.0583 | AUC: 0.9986 | F1(b=2): 0.9745 | VS2: t_cp 0.0387 Pfa 0.144, libres@0.2 14/939 | VS1: t_cp 0.0527 Pfa 0.023, libres@0.2 12/1071 | 26.4s
+Época  41/60 | Train loss: 0.0508 | Val loss: 0.0615 | AUC: 0.9986 | F1(b=2): 0.9761 | VS2: t_cp 0.0215 Pfa 0.152, libres@0.2 16/939 | VS1: t_cp 0.0256 Pfa 0.028, libres@0.2 14/1071 | 25.7s
+Época  42/60 | Train loss: 0.0511 | Val loss: 0.0613 | AUC: 0.9987 | F1(b=2): 0.9729 | VS2: t_cp 0.0259 Pfa 0.131, libres@0.2 19/939 | VS1: t_cp 0.0462 Pfa 0.027, libres@0.2 13/1071 | 26.2s
+Época  43/60 | Train loss: 0.0506 | Val loss: 0.0613 | AUC: 0.9986 | F1(b=2): 0.9706 | VS2: t_cp 0.0470 Pfa 0.119, libres@0.2 20/939 | VS1: t_cp 0.0183 Pfa 0.037, libres@0.2 13/1071 | 27.2s
+Época  44/60 | Train loss: 0.0489 | Val loss: 0.0593 | AUC: 0.9988 | F1(b=2): 0.9770 | VS2: t_cp 0.0469 Pfa 0.117, libres@0.2 18/939 | VS1: t_cp 0.0483 Pfa 0.024, libres@0.2 12/1071 | 26.4s
+Época  45/60 | Train loss: 0.0460 | Val loss: 0.0576 | AUC: 0.9987 | F1(b=2): 0.9775 | VS2: t_cp 0.0338 Pfa 0.131, libres@0.2 15/939 | VS1: t_cp 0.0764 Pfa 0.018, libres@0.2 11/1071 | 28.0s
+Época  46/60 | Train loss: 0.0449 | Val loss: 0.0597 | AUC: 0.9985 | F1(b=2): 0.9737 | VS2: t_cp 0.0319 Pfa 0.126, libres@0.2 17/939 | VS1: t_cp 0.0202 Pfa 0.030, libres@0.2 13/1071 | 26.5s
+Época  47/60 | Train loss: 0.0462 | Val loss: 0.0582 | AUC: 0.9987 | F1(b=2): 0.9750 | VS2: t_cp 0.0282 Pfa 0.120, libres@0.2 19/939 | VS1: t_cp 0.0396 Pfa 0.021, libres@0.2 12/1071 | 27.7s
+Época  48/60 | Train loss: 0.0446 | Val loss: 0.0613 | AUC: 0.9986 | F1(b=2): 0.9758 | VS2: t_cp 0.0334 Pfa 0.122, libres@0.2 20/939 | VS1: t_cp 0.0260 Pfa 0.024, libres@0.2 14/1071 | 28.8s
+Época  49/60 | Train loss: 0.0440 | Val loss: 0.0633 | AUC: 0.9987 | F1(b=2): 0.9721 | VS2: t_cp 0.0234 Pfa 0.120, libres@0.2 21/939 | VS1: t_cp 0.0265 Pfa 0.018, libres@0.2 14/1071 | 29.4s
+Época  50/60 | Train loss: 0.0422 | Val loss: 0.0638 | AUC: 0.9986 | F1(b=2): 0.9755 | VS2: t_cp 0.0235 Pfa 0.120, libres@0.2 20/939 | VS1: t_cp 0.0219 Pfa 0.027, libres@0.2 13/1071 | 26.0s
+Época  51/60 | Train loss: 0.0427 | Val loss: 0.0606 | AUC: 0.9986 | F1(b=2): 0.9790 | VS2: t_cp 0.0317 Pfa 0.120, libres@0.2 17/939 | VS1: t_cp 0.0359 Pfa 0.027, libres@0.2 12/1071 | 24.9s
+Época  52/60 | Train loss: 0.0421 | Val loss: 0.0597 | AUC: 0.9987 | F1(b=2): 0.9750 | VS2: t_cp 0.0299 Pfa 0.106, libres@0.2 20/939 | VS1: t_cp 0.0442 Pfa 0.017, libres@0.2 14/1071 | 23.6s
+Época  53/60 | Train loss: 0.0418 | Val loss: 0.0593 | AUC: 0.9986 | F1(b=2): 0.9784 | VS2: t_cp 0.0238 Pfa 0.141, libres@0.2 15/939 | VS1: t_cp 0.0543 Pfa 0.018, libres@0.2 13/1071 | 23.7s
+Época  54/60 | Train loss: 0.0417 | Val loss: 0.0591 | AUC: 0.9987 | F1(b=2): 0.9780 | VS2: t_cp 0.0306 Pfa 0.126, libres@0.2 15/939 | VS1: t_cp 0.0590 Pfa 0.017, libres@0.2 13/1071 | 23.2s
+Época  55/60 | Train loss: 0.0412 | Val loss: 0.0610 | AUC: 0.9986 | F1(b=2): 0.9742 | VS2: t_cp 0.0271 Pfa 0.122, libres@0.2 20/939 | VS1: t_cp 0.0391 Pfa 0.016, libres@0.2 14/1071 | 22.5s
+Época  56/60 | Train loss: 0.0410 | Val loss: 0.0598 | AUC: 0.9986 | F1(b=2): 0.9786 | VS2: t_cp 0.0349 Pfa 0.126, libres@0.2 16/939 | VS1: t_cp 0.0522 Pfa 0.018, libres@0.2 13/1071 | 24.5s
+Early stopping en época 56 (sin mejora en 20 épocas)
+
+Entrenamiento completado. Mejor época 36 (seguridad): AUC (val) 0.9985, Pfa CP peor geometría 0.0969
+[torch.onnx] Obtain model graph for `SpectralSenseCNN([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `SpectralSenseCNN([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decomposition...
+[torch.onnx] Run decomposition... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+Modelo exportado: ./modelos_v3b_s1/spectral_sense.onnx (28.5 KB)
+Verificación ONNX OK — shapes: (1, 96), (1, 96)

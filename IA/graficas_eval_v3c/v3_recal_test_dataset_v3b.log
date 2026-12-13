@@ -1,0 +1,21 @@
+
+Canales de test que deciden: 4513 (1994 ocupados)
+SNR usado en Pd vs SNR: real
+AUC  CNN 0.9965 | Energía, piso calibrado 0.9496 | Energía, piso estimado en la captura 0.9777
+Pfa objetivo 5 %: cnn Pd 0.986 (Pfa test 0.050) | energia Pd 0.816 (Pfa test 0.066) | energia_local Pd 0.951 (Pfa test 0.042)
+  Pd ISDB-Tb por SNR      CNN    E.calib  E.local
+    [-8,-4) dB (n= 236)  0.919  0.246    0.699
+     [-4,0) dB (n= 143)  0.993  0.517    0.944
+      [0,3) dB (n=  96)  1.000  1.000    0.979
+      [3,6) dB (n=  95)  1.000  1.000    0.968
+     [6,10) dB (n=  62)  1.000  1.000    0.952
+    [10,20) dB (n= 165)  1.000  1.000    0.994
+    [20,51) dB (n= 711)  1.000  1.000    0.999
+Umbral de campo (VS2 p ≥ 0.0013, VS1 p ≥ 0.0143): Pd 0.995, Pfa 0.109 (VS2 0.219, VS1 0.047)
+  ocupados declarados libres VS2: 5/865 (tasa 0.0058, cota CP95 0.0121)
+  ocupados declarados libres VS1: 5/1129 (tasa 0.0044, cota CP95 0.0093)
+  ocupados declarados libres global: 10/1994 (tasa 0.0050, cota CP95 0.0085)
+  NTSC-M declarado libre: 2/486 (0.004)
+Margen: MAE 0.755 dB, Spearman en libres 0.3786
+Latencia ONNX CPU: {'media_ms': 0.5, 'p99_ms': 3.682}
+Resultados en graficas_eval_v3c/v3_recal_test_dataset_v3b/

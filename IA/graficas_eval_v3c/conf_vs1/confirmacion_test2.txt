@@ -1,0 +1,33 @@
+
+Confirmación en un test pareado NUEVO (semillas 401/402) de la propuesta
+elegida DESPUÉS de leer la grilla de evaluar_conf_vs1.py (09/12/2026):
+VS2 queda en 0.20 (valor actual de nucleo) y solo cambia el umbral VS1 al
+calibrado del modelo (s6 0.0179, ensamble 0.0412). Como la grilla de test
+201/202 ya se había leído, ese test deja de ser "una sola vez" para esta
+celda; este archivo la evalúa una vez sobre datos no vistos. Se reportan
+también, sin elegir nada, VS2 sola (umbral calibrado) y VS1 sola.
+
+Uso (desde IA/): python graficas_eval_v3c/conf_vs1/confirmar_test2.py --datos <dir con test2_v3*.npz>
+
+test2 v3: 6000 canales, 2309 ocupados
+  s6   PROPUESTA VS2<0.2 y VS1<0.0179           6/2309  cp 0.0051  Pfa_ef 0.054  VS1/lib 1.031
+  s6   VS2 sola 0.0153                          5/2309  cp 0.0045  Pfa_ef 0.102  VS1/lib 1.807
+  s6   VS2 sola 0.20                           28/2309  cp 0.0166  Pfa_ef 0.031  VS1/lib 1.664
+  s6   VS1 sola 0.0179                          9/2309  cp 0.0068  Pfa_ef 0.033  VS1/lib 1.676
+  s6   combinada nucleo actual 0.20/0.20       10/2309  cp 0.0073  Pfa_ef 0.033  VS1/lib 1.008
+  ens  PROPUESTA VS2<0.2 y VS1<0.0412           6/2309  cp 0.0051  Pfa_ef 0.020  VS1/lib 1.03
+  ens  VS2 sola 0.0163                          5/2309  cp 0.0045  Pfa_ef 0.097  VS1/lib 1.796
+  ens  VS2 sola 0.20                           70/2309  cp 0.0369  Pfa_ef 0.008  VS1/lib 1.608
+  ens  VS1 sola 0.0412                          9/2309  cp 0.0068  Pfa_ef 0.013  VS1/lib 1.642
+  ens  combinada nucleo actual 0.20/0.20       56/2309  cp 0.0302  Pfa_ef 0.008  VS1/lib 1.004
+test2 v3b: 6000 canales, 2890 ocupados
+  s6   PROPUESTA VS2<0.2 y VS1<0.0179           1/2890  cp 0.0016  Pfa_ef 0.106  VS1/lib 1.072
+  s6   VS2 sola 0.0153                          8/2890  cp 0.0050  Pfa_ef 0.172  VS1/lib 2.322
+  s6   VS2 sola 0.20                           42/2890  cp 0.0188  Pfa_ef 0.055  VS1/lib 2.013
+  s6   VS1 sola 0.0179                          4/2890  cp 0.0032  Pfa_ef 0.081  VS1/lib 2.097
+  s6   combinada nucleo actual 0.20/0.20       12/2890  cp 0.0067  Pfa_ef 0.060  VS1/lib 1.016
+  ens  PROPUESTA VS2<0.2 y VS1<0.0412           3/2890  cp 0.0027  Pfa_ef 0.053  VS1/lib 1.082
+  ens  VS2 sola 0.0163                          3/2890  cp 0.0027  Pfa_ef 0.156  VS1/lib 2.284
+  ens  VS2 sola 0.20                          129/2890  cp 0.0515  Pfa_ef 0.016  VS1/lib 1.881
+  ens  VS1 sola 0.0412                          5/2890  cp 0.0036  Pfa_ef 0.045  VS1/lib 2.016
+  ens  combinada nucleo actual 0.20/0.20       96/2890  cp 0.0392  Pfa_ef 0.016  VS1/lib 1.01

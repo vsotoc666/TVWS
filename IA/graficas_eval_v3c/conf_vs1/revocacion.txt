@@ -1,0 +1,40 @@
+
+v3 (semilla 301): 1500 escenas, canal c ocupado 605, 5 VS2 por escena
+  s6 (t1 0.0179): libres confirmados 867, ocupados que escapan a VS1 3
+    t2=0.0153  revoca por lectura 0.089 | ≥1 en 5 0.271 | escenas 0/5 0.729 parcial 0.251 5/5 0.020 | escapes VS1 revocados luego: 1.00 de 3
+    t2=0.02    revoca por lectura 0.081 | ≥1 en 5 0.249 | escenas 0/5 0.751 parcial 0.230 5/5 0.020 | escapes VS1 revocados luego: 1.00 de 3
+    t2=0.05    revoca por lectura 0.054 | ≥1 en 5 0.159 | escenas 0/5 0.841 parcial 0.143 5/5 0.016 | escapes VS1 revocados luego: 1.00 de 3
+    t2=0.1     revoca por lectura 0.039 | ≥1 en 5 0.107 | escenas 0/5 0.893 parcial 0.091 5/5 0.016 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.2     revoca por lectura 0.030 | ≥1 en 5 0.076 | escenas 0/5 0.924 parcial 0.062 5/5 0.014 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.35    revoca por lectura 0.024 | ≥1 en 5 0.055 | escenas 0/5 0.945 parcial 0.042 5/5 0.014 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.5     revoca por lectura 0.021 | ≥1 en 5 0.043 | escenas 0/5 0.957 parcial 0.029 5/5 0.014 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.65    revoca por lectura 0.019 | ≥1 en 5 0.035 | escenas 0/5 0.965 parcial 0.021 5/5 0.014 | escapes VS1 revocados luego: 0.67 de 3
+  ens (t1 0.0412): libres confirmados 882, ocupados que escapan a VS1 3
+    t2=0.0153  revoca por lectura 0.100 | ≥1 en 5 0.263 | escenas 0/5 0.737 parcial 0.236 5/5 0.027 | escapes VS1 revocados luego: 1.00 de 3
+    t2=0.02    revoca por lectura 0.079 | ≥1 en 5 0.210 | escenas 0/5 0.790 parcial 0.185 5/5 0.025 | escapes VS1 revocados luego: 1.00 de 3
+    t2=0.05    revoca por lectura 0.040 | ≥1 en 5 0.091 | escenas 0/5 0.909 parcial 0.070 5/5 0.020 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.1     revoca por lectura 0.023 | ≥1 en 5 0.045 | escenas 0/5 0.955 parcial 0.032 5/5 0.014 | escapes VS1 revocados luego: 0.67 de 3
+    t2=0.2     revoca por lectura 0.014 | ≥1 en 5 0.018 | escenas 0/5 0.982 parcial 0.006 5/5 0.012 | escapes VS1 revocados luego: 0.33 de 3
+    t2=0.35    revoca por lectura 0.013 | ≥1 en 5 0.016 | escenas 0/5 0.984 parcial 0.005 5/5 0.011 | escapes VS1 revocados luego: 0.33 de 3
+    t2=0.5     revoca por lectura 0.013 | ≥1 en 5 0.016 | escenas 0/5 0.984 parcial 0.006 5/5 0.010 | escapes VS1 revocados luego: 0.33 de 3
+    t2=0.65    revoca por lectura 0.011 | ≥1 en 5 0.014 | escenas 0/5 0.986 parcial 0.007 5/5 0.007 | escapes VS1 revocados luego: 0.33 de 3
+
+v3b (semilla 302): 1500 escenas, canal c ocupado 754, 5 VS2 por escena
+  s6 (t1 0.0179): libres confirmados 682, ocupados que escapan a VS1 2
+    t2=0.0153  revoca por lectura 0.094 | ≥1 en 5 0.293 | escenas 0/5 0.707 parcial 0.284 5/5 0.009 | escapes VS1 revocados luego: 1.00 de 2
+    t2=0.02    revoca por lectura 0.082 | ≥1 en 5 0.271 | escenas 0/5 0.729 parcial 0.264 5/5 0.007 | escapes VS1 revocados luego: 1.00 de 2
+    t2=0.05    revoca por lectura 0.044 | ≥1 en 5 0.163 | escenas 0/5 0.837 parcial 0.160 5/5 0.003 | escapes VS1 revocados luego: 1.00 de 2
+    t2=0.1     revoca por lectura 0.026 | ≥1 en 5 0.091 | escenas 0/5 0.909 parcial 0.088 5/5 0.003 | escapes VS1 revocados luego: 0.50 de 2
+    t2=0.2     revoca por lectura 0.014 | ≥1 en 5 0.051 | escenas 0/5 0.949 parcial 0.048 5/5 0.003 | escapes VS1 revocados luego: 0.50 de 2
+    t2=0.35    revoca por lectura 0.009 | ≥1 en 5 0.031 | escenas 0/5 0.969 parcial 0.028 5/5 0.003 | escapes VS1 revocados luego: 0.50 de 2
+    t2=0.5     revoca por lectura 0.007 | ≥1 en 5 0.023 | escenas 0/5 0.977 parcial 0.021 5/5 0.003 | escapes VS1 revocados luego: 0.00 de 2
+    t2=0.65    revoca por lectura 0.005 | ≥1 en 5 0.015 | escenas 0/5 0.985 parcial 0.013 5/5 0.001 | escapes VS1 revocados luego: 0.00 de 2
+  ens (t1 0.0412): libres confirmados 709, ocupados que escapan a VS1 2
+    t2=0.0153  revoca por lectura 0.114 | ≥1 en 5 0.285 | escenas 0/5 0.715 parcial 0.245 5/5 0.039 | escapes VS1 revocados luego: 1.00 de 2
+    t2=0.02    revoca por lectura 0.090 | ≥1 en 5 0.223 | escenas 0/5 0.777 parcial 0.190 5/5 0.032 | escapes VS1 revocados luego: 1.00 de 2
+    t2=0.05    revoca por lectura 0.036 | ≥1 en 5 0.087 | escenas 0/5 0.913 parcial 0.078 5/5 0.010 | escapes VS1 revocados luego: 0.50 de 2
+    t2=0.1     revoca por lectura 0.013 | ≥1 en 5 0.031 | escenas 0/5 0.969 parcial 0.027 5/5 0.004 | escapes VS1 revocados luego: 0.50 de 2
+    t2=0.2     revoca por lectura 0.004 | ≥1 en 5 0.007 | escenas 0/5 0.993 parcial 0.004 5/5 0.003 | escapes VS1 revocados luego: 0.00 de 2
+    t2=0.35    revoca por lectura 0.002 | ≥1 en 5 0.003 | escenas 0/5 0.997 parcial 0.001 5/5 0.001 | escapes VS1 revocados luego: 0.00 de 2
+    t2=0.5     revoca por lectura 0.002 | ≥1 en 5 0.003 | escenas 0/5 0.997 parcial 0.001 5/5 0.001 | escapes VS1 revocados luego: 0.00 de 2
+    t2=0.65    revoca por lectura 0.000 | ≥1 en 5 0.000 | escenas 0/5 1.000 parcial 0.000 5/5 0.000 | escapes VS1 revocados luego: 0.00 de 2

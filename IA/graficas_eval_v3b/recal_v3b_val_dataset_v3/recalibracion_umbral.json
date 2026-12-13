@@ -1,0 +1,253 @@
+{
+  "herramienta": "recalibrar_umbral.py",
+  "fecha": "2026-12-09T15:34:48",
+  "config": {
+    "dataset": "/home/victors/Desktop/VRI/TVWS/IA/dataset_v3",
+    "split": "val",
+    "objetivo": 0.01,
+    "confianza": 0.95,
+    "cota": "Clopper-Pearson unilateral superior",
+    "unidad": "slot",
+    "umbral_actual": 0.2,
+    "umbral_actual_por_geometria": {
+      "VS2": 0.2,
+      "VS1": 0.2
+    },
+    "tiene_qa": false,
+    "fraccion_decision": 0.9,
+    "fuente_probabilidades": "onnx /home/victors/Desktop/VRI/TVWS/IA/modelos_v3b/spectral_sense.onnx (ChannelClassifier.classify + agrupar_por_canal_np); verificado contra checkpoint, max |dp| = 3e-06",
+    "metadata_dataset": {
+      "version": "v3",
+      "creado": null,
+      "excluir_qa": null,
+      "hay_sesiones_simuladas": null,
+      "split_modo": null
+    }
+  },
+  "avisos": [
+    "los .npz no tienen el campo qa (construidos antes del 09/12/2026): no se pueden excluir los slots con qa != ok; hay un único resultado (incluye_qa)",
+    "metadata.json version='v3': no es un dataset real v3"
+  ],
+  "modo_principal": "incluye_qa",
+  "n_capturas": 1800,
+  "resultados": {
+    "incluye_qa": {
+      "global": {
+        "slot": {
+          "n_ocupados": 1782,
+          "n_libres": 2728,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 15,
+            "tasa_ocupados_libres": 0.008418,
+            "cota_cp_superior": 0.012932,
+            "cumple_objetivo": false,
+            "pfa": 0.016129
+          },
+          "factible": true,
+          "umbral_propuesto": 0.1025,
+          "k_maximo_permitido": 10,
+          "en_umbral_propuesto": {
+            "umbral": 0.1025,
+            "ocupados_declarados_libres": 10,
+            "tasa_ocupados_libres": 0.005612,
+            "cota_cp_superior": 0.0095,
+            "cumple_objetivo": true,
+            "pfa": 0.020161
+          }
+        },
+        "canal_sesion": {
+          "n_ocupados": 1782,
+          "n_libres": 2728,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 15,
+            "tasa_ocupados_libres": 0.008418,
+            "cota_cp_superior": 0.012932,
+            "cumple_objetivo": false,
+            "pfa": 0.016129
+          },
+          "factible": true,
+          "umbral_propuesto": 0.1025,
+          "k_maximo_permitido": 10,
+          "en_umbral_propuesto": {
+            "umbral": 0.1025,
+            "ocupados_declarados_libres": 10,
+            "tasa_ocupados_libres": 0.005612,
+            "cota_cp_superior": 0.0095,
+            "cumple_objetivo": true,
+            "pfa": 0.020161
+          },
+          "unidades_con_etiqueta_mixta": 0
+        },
+        "n_slots": 4510,
+        "umbral_actual": 0.2,
+        "n_slots_qa_no_ok": null,
+        "slot_con_umbrales_por_geometria": {
+          "ocupados_declarados_libres": 15,
+          "n_ocupados": 1782,
+          "cota_cp_superior": 0.012932,
+          "pfa": 0.016129
+        }
+      },
+      "VS2": {
+        "slot": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 14,
+            "tasa_ocupados_libres": 0.020772,
+            "cota_cp_superior": 0.032282,
+            "cumple_objetivo": false,
+            "pfa": 0.026221
+          },
+          "factible": true,
+          "umbral_propuesto": 0.0028,
+          "k_maximo_permitido": 2,
+          "en_umbral_propuesto": {
+            "umbral": 0.0028,
+            "ocupados_declarados_libres": 2,
+            "tasa_ocupados_libres": 0.002967,
+            "cota_cp_superior": 0.009311,
+            "cumple_objetivo": true,
+            "pfa": 0.141953
+          }
+        },
+        "canal_sesion": {
+          "n_ocupados": 674,
+          "n_libres": 1106,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 14,
+            "tasa_ocupados_libres": 0.020772,
+            "cota_cp_superior": 0.032282,
+            "cumple_objetivo": false,
+            "pfa": 0.026221
+          },
+          "factible": true,
+          "umbral_propuesto": 0.0028,
+          "k_maximo_permitido": 2,
+          "en_umbral_propuesto": {
+            "umbral": 0.0028,
+            "ocupados_declarados_libres": 2,
+            "tasa_ocupados_libres": 0.002967,
+            "cota_cp_superior": 0.009311,
+            "cumple_objetivo": true,
+            "pfa": 0.141953
+          },
+          "unidades_con_etiqueta_mixta": 0
+        },
+        "n_slots": 1780,
+        "umbral_actual": 0.2,
+        "n_slots_qa_no_ok": null
+      },
+      "VS1": {
+        "slot": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 1,
+            "tasa_ocupados_libres": 0.000903,
+            "cota_cp_superior": 0.004274,
+            "cumple_objetivo": true,
+            "pfa": 0.009248
+          },
+          "factible": true,
+          "umbral_propuesto": 0.3706,
+          "k_maximo_permitido": 5,
+          "en_umbral_propuesto": {
+            "umbral": 0.3706,
+            "ocupados_declarados_libres": 5,
+            "tasa_ocupados_libres": 0.004513,
+            "cota_cp_superior": 0.009465,
+            "cumple_objetivo": true,
+            "pfa": 0.008015
+          }
+        },
+        "canal_sesion": {
+          "n_ocupados": 1108,
+          "n_libres": 1622,
+          "objetivo": 0.01,
+          "confianza": 0.95,
+          "n_minimo_ocupados": 299,
+          "con_umbral_actual": {
+            "umbral": 0.2,
+            "ocupados_declarados_libres": 1,
+            "tasa_ocupados_libres": 0.000903,
+            "cota_cp_superior": 0.004274,
+            "cumple_objetivo": true,
+            "pfa": 0.009248
+          },
+          "factible": true,
+          "umbral_propuesto": 0.3706,
+          "k_maximo_permitido": 5,
+          "en_umbral_propuesto": {
+            "umbral": 0.3706,
+            "ocupados_declarados_libres": 5,
+            "tasa_ocupados_libres": 0.004513,
+            "cota_cp_superior": 0.009465,
+            "cumple_objetivo": true,
+            "pfa": 0.008015
+          },
+          "unidades_con_etiqueta_mixta": 0
+        },
+        "n_slots": 2730,
+        "umbral_actual": 0.2,
+        "n_slots_qa_no_ok": null
+      }
+    }
+  },
+  "propuesta": {
+    "unidad": "slot",
+    "modo_qa": "incluye_qa",
+    "por_ambito": {
+      "global": 0.1025,
+      "VS2": 0.0028,
+      "VS1": 0.3706
+    },
+    "umbral_unico_conservador": 0.0028,
+    "ambitos_factibles": [
+      "global",
+      "VS2",
+      "VS1"
+    ],
+    "ambitos_no_factibles": [],
+    "n_minimo_ocupados": 299,
+    "umbral_actual": 0.2,
+    "constantes": [
+      {
+        "geometria": "VS2",
+        "constante": "nucleo.UMBRAL_LIBRE_POR_GEOMETRIA[GEOMETRIA_VS2]",
+        "actual": 0.2,
+        "propuesto": 0.0028,
+        "cambia": true
+      },
+      {
+        "geometria": "VS1",
+        "constante": "nucleo.UMBRAL_LIBRE_POR_GEOMETRIA[GEOMETRIA_VS1]",
+        "actual": 0.2,
+        "propuesto": 0.3706,
+        "cambia": true
+      }
+    ],
+    "umbral_actual_cumple_global": false
+  },
+  "aviso_decision_humana": "PROPUESTA, NO APLICADA: cambiar nucleo.UMBRAL_LIBRE_POR_GEOMETRIA (hoy {'VS2': 0.2, 'VS1': 0.2}) es una decisión humana; esta herramienta no modifica nucleo.py."
+}

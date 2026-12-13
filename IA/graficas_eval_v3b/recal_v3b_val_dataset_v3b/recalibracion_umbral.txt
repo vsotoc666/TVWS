@@ -1,0 +1,27 @@
+Recalibración de UMBRAL_LIBRE — /home/victors/Desktop/VRI/TVWS/IA/dataset_v3b [val] — onnx /home/victors/Desktop/VRI/TVWS/IA/modelos_v3b/spectral_sense.onnx (ChannelClassifier.classify + agrupar_por_canal_np); verificado contra checkpoint, max |dp| = 2.9e-06
+Criterio: mayor t con cota CP unilateral 95% de (ocupados con p < t)/n <= 1.00%. Unidad principal: slot. Umbral actual por geometría: {'VS2': 0.2, 'VS1': 0.2} (global: el más conservador, 0.2)
+AVISO: los .npz no tienen el campo qa (construidos antes del 09/12/2026): no se pueden excluir los slots con qa != ok; hay un único resultado (incluye_qa)
+AVISO: metadata.json version='v3': no es un dataset real v3
+
+== Sin campo qa en los .npz (principal) ==
+*global slot         n_ocup= 2010 n_libres= 2446 | con 0.2: 29 libres-ocup (tasa 0.0144, cota 0.0196, NO cumple), Pfa 0.0241
+                     -> PROPUESTO t = 0.0225: 12 libres-ocup (cota 0.0097), Pfa 0.0589
+ global canal_sesion n_ocup= 2010 n_libres= 2446 | con 0.2: 29 libres-ocup (tasa 0.0144, cota 0.0196, NO cumple), Pfa 0.0241
+                     -> PROPUESTO t = 0.0225: 12 libres-ocup (cota 0.0097), Pfa 0.0589
+                        (4456 slots que deciden)
+*VS2    slot         n_ocup=  939 n_libres=  949 | con 0.2: 18 libres-ocup (tasa 0.0192, cota 0.0283, NO cumple), Pfa 0.0443
+                     -> PROPUESTO t = 0.0086: 4 libres-ocup (cota 0.0097), Pfa 0.1570
+ VS2    canal_sesion n_ocup=  939 n_libres=  949 | con 0.2: 18 libres-ocup (tasa 0.0192, cota 0.0283, NO cumple), Pfa 0.0443
+                     -> PROPUESTO t = 0.0086: 4 libres-ocup (cota 0.0097), Pfa 0.1570
+                        (1888 slots que deciden)
+*VS1    slot         n_ocup= 1071 n_libres= 1497 | con 0.2: 11 libres-ocup (tasa 0.0103, cota 0.0169, NO cumple), Pfa 0.0114
+                     -> PROPUESTO t = 0.0225: 5 libres-ocup (cota 0.0098), Pfa 0.0200
+ VS1    canal_sesion n_ocup= 1071 n_libres= 1497 | con 0.2: 11 libres-ocup (tasa 0.0103, cota 0.0169, NO cumple), Pfa 0.0114
+                     -> PROPUESTO t = 0.0225: 5 libres-ocup (cota 0.0098), Pfa 0.0200
+                        (2568 slots que deciden)
+
+CONSTANTES A CAMBIAR (slot, incluye_qa) — en IA/nucleo.py, a mano:
+  nucleo.UMBRAL_LIBRE_POR_GEOMETRIA[GEOMETRIA_VS2] = 0.0086   (hoy 0.2; más conservador)
+  nucleo.UMBRAL_LIBRE_POR_GEOMETRIA[GEOMETRIA_VS1] = 0.0225   (hoy 0.2; más conservador)
+PROPUESTA (slot, incluye_qa): umbral único conservador = 0.0086 (mínimo entre global, VS2, VS1)
+PROPUESTA, NO APLICADA: cambiar nucleo.UMBRAL_LIBRE_POR_GEOMETRIA (hoy {'VS2': 0.2, 'VS1': 0.2}) es una decisión humana; esta herramienta no modifica nucleo.py.
