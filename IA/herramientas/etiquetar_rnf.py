@@ -47,8 +47,35 @@ calibrada todavía de derivar un margen en dB confiable de esta antena
 genérica, así que no se inventa esa etiqueta).
 
 Esto NO arma train/val/test ni hace el split por sesión -- eso es trabajo
-de un `construir_dataset.py` todavía no implementado (ver
-protocolo_dataset_real.md). Este script sólo etiqueta capturas individuales.
+de `IA/construir_dataset.py` (ver protocolo_dataset_real.md). Este script
+sólo etiqueta capturas individuales.
+
+MODO bladeRF (dataset real v3): `--sesion-bladerf DIR [DIR ...] [--piso P]`
+etiqueta una sesión con la estructura de `herramientas/formato_bladerf.py`
+(sesion.json, rnf.csv, capturas.csv, iq/*.sc16) y escribe DIR/etiquetas.csv,
+una fila por captura × slot:
+
+    archivo,slot,canal,offset_mhz,fraccion,etiqueta_rnf,energia_db,
+    snr_est_db,qa,etiqueta_revisada
+
+  - etiqueta_rnf: 1/0/-1 desde DIR/rnf.csv (mismo parseo que el modo v2).
+    Canal fuera de 14-51 o fracción visible < FRACCION_MIN_ETIQUETA -> -1.
+  - energia_db: nucleo.energia_canal_db sobre psd_rel_db (dB sobre el piso
+    de la sesión, mismo camino iq_a_psd_rel_db que la inferencia). SOLO QA.
+  - snr_est_db: 10·log10(max(10^(E/10) - 1, EPS_SNR_EST)) para todo slot
+    con energía medida (también los que quedan bajo el umbral de QA: en
+    evaluación, un ocupado sin energía visible tiene que contar como SNR
+    bajo, no desaparecer del Pd vs SNR).
+  - qa: ok | autorizado_sin_energia | energia_sin_autorizacion | sin_rnf |
+    fuera_de_banda | fraccion_insuficiente. Umbral de "hay energía":
+    nucleo.UMBRAL_ENERGIA_QA_DB (--umbral-energia-db). Los desacuerdos se
+    marcan, nunca se resuelven solos: la etiqueta sigue siendo la del RNF.
+  - etiqueta_revisada: vacía; si se completa a mano (1/0/-1) gana sobre
+    etiqueta_rnf en construir_dataset.py. Se CONSERVA al regenerar.
+El piso sale de sesion.json; `--piso` solo sirve si el archivo se movió (su
+sha256 tiene que coincidir con el de sesion.json). Junto a etiquetas.csv se
+escribe etiquetas_meta.json con el sha256 de rnf.csv y del piso usados:
+construir_dataset.py se niega a usar etiquetas de un rnf.csv editado después.
 """
 
 import argparse
@@ -61,7 +88,13 @@ import unicodedata
 import numpy as np
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 from nucleo import POSICIONES_BARRIDO_V2, N_CANALES_MAX_V2, PSD_LENGTH_V2, iq_a_psd_normalizado  # noqa: E402
+from nucleo import (  # noqa: E402
+    iq_a_psd_rel_db, energia_canal_db, slots_captura, snr_estimado_db, FRACCION_MIN_ETIQUETA,
+    CANAL_MIN as CANAL_MIN_V3, CANAL_MAX as CANAL_MAX_V3, UMBRAL_ENERGIA_QA_DB,
+)
+import formato_bladerf as fb  # noqa: E402
 
 CANAL_MIN = 14
 CANAL_MAX = 52
@@ -106,9 +139,15 @@ def cargar_rnf(ruta: str) -> dict:
     etiquetas = {}
     with open(ruta, newline="") as f:
         lector = csv.DictReader(f)
-        for fila in lector:
-            canal = int(fila["canal"])
-            estado = _normalizar_texto(fila.get("estado", ""))
+        if "canal" not in (lector.fieldnames or []):
+            raise ValueError(f"{ruta}: el RNF no tiene columna 'canal' (cabecera: "
+                             f"{lector.fieldnames}); formato esperado canal,estado[,razon_social]")
+        for n_linea, fila in enumerate(lector, start=2):
+            try:
+                canal = int(str(fila["canal"]).strip())
+            except (TypeError, ValueError):
+                raise ValueError(f"{ruta}:{n_linea}: canal no entero {fila['canal']!r}") from None
+            estado = _normalizar_texto(fila.get("estado") or "")
             if estado in ESTADOS_OCUPADO:
                 etiquetas[canal] = 1
             elif estado in ESTADOS_LIBRE:
@@ -168,6 +207,105 @@ def leer_iq_uint8(ruta: str) -> np.ndarray:
     return i + 1j * q
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# MODO bladeRF (dataset real v3)
+# ─────────────────────────────────────────────────────────────────────────────
+
+COLUMNAS_ETIQUETAS = ["archivo", "slot", "canal", "offset_mhz", "fraccion", "etiqueta_rnf",
+                      "energia_db", "snr_est_db", "qa", "etiqueta_revisada"]
+QA_DESACUERDO = ("autorizado_sin_energia", "energia_sin_autorizacion")
+
+
+def qa_slot(etiqueta_rnf: int, energia_db: float, umbral_db: float) -> str:
+    """Cruce RNF vs energía para un slot etiquetable. Nunca cambia la etiqueta."""
+    if etiqueta_rnf < 0:
+        return "sin_rnf"
+    hay_energia = np.isfinite(energia_db) and energia_db >= umbral_db
+    if etiqueta_rnf == 1 and not hay_energia:
+        return "autorizado_sin_energia"
+    if etiqueta_rnf == 0 and hay_energia:
+        return "energia_sin_autorizacion"
+    return "ok"
+
+
+def _leer_revisadas(ruta: str) -> dict:
+    """{(archivo, slot): etiqueta_revisada} de un etiquetas.csv previo (solo no vacías)."""
+    if not os.path.isfile(ruta):
+        return {}
+    rev = {}
+    with open(ruta, newline="") as f:
+        for fila in csv.DictReader(f):
+            v = fb.validar_etiqueta(fila.get("etiqueta_revisada"),
+                                    f"{ruta}: {fila['archivo']} slot {fila['slot']} etiqueta_revisada",
+                                    permitir_vacia=True)
+            if v is not None:
+                rev[(fila["archivo"], int(fila["slot"]))] = str(v)
+    return rev
+
+
+def etiquetar_sesion_bladerf(dir_sesion: str, ruta_piso: str = None,
+                             asumir_disponible: bool = False,
+                             umbral_energia_db: float = UMBRAL_ENERGIA_QA_DB) -> dict:
+    """Escribe dir_sesion/etiquetas.csv y etiquetas_meta.json. Devuelve el conteo de QA."""
+    sesion = fb.cargar_sesion(dir_sesion)
+    piso = fb.resolver_piso_sesion(dir_sesion, sesion, ruta_piso)
+    capturas = fb.cargar_capturas(dir_sesion, sesion)
+    ruta_rnf = os.path.join(dir_sesion, "rnf.csv")
+    if not os.path.isfile(ruta_rnf):
+        raise fb.ErrorSesion(f"{dir_sesion}: falta rnf.csv (copia del RNF de ese día)")
+    etiquetas_rnf = cargar_rnf(ruta_rnf)
+    if not etiquetas_rnf:
+        print(f"ADVERTENCIA: {ruta_rnf} no tiene ningún canal con estado reconocido (¿solo "
+              "cabecera?): todos los slots quedan sin etiqueta (-1, qa=sin_rnf)")
+    ruta_salida = os.path.join(dir_sesion, "etiquetas.csv")
+    revisadas = _leer_revisadas(ruta_salida)
+
+    filas, conteo, usadas = [], {}, set()
+    for cap in capturas:
+        psd_rel = iq_a_psd_rel_db(fb.leer_captura(cap, sesion), piso["piso_db"])
+        for s, sl in enumerate(slots_captura(cap["f_lo_hz"] / 1e6, cap["geometria"])):
+            if not np.isfinite(sl["offset_mhz"]):
+                continue                       # slot que la geometría no usa
+            canal = sl["canal"]
+            energia = energia_canal_db(psd_rel, sl["offset_mhz"])
+            if not (CANAL_MIN_V3 <= canal <= CANAL_MAX_V3):
+                etiq, qa = -1, "fuera_de_banda"
+            elif sl["fraccion"] < FRACCION_MIN_ETIQUETA:
+                etiq, qa = -1, "fraccion_insuficiente"
+            else:
+                etiq = etiquetas_rnf.get(canal, 0 if asumir_disponible else -1)
+                qa = qa_slot(etiq, energia, umbral_energia_db)
+            clave = (cap["archivo"], s)
+            usadas.add(clave)
+            filas.append({
+                "archivo": cap["archivo"], "slot": s, "canal": canal,
+                "offset_mhz": f"{sl['offset_mhz']:.3f}", "fraccion": f"{sl['fraccion']:.4f}",
+                "etiqueta_rnf": etiq,
+                "energia_db": f"{energia:.4f}" if np.isfinite(energia) else "",
+                "snr_est_db": f"{snr_estimado_db(energia):.4f}" if np.isfinite(energia) else "",
+                "qa": qa, "etiqueta_revisada": revisadas.get(clave, ""),
+            })
+            conteo[qa] = conteo.get(qa, 0) + 1
+            if qa in QA_DESACUERDO:
+                print(f"QA {dir_sesion}: {cap['archivo']} slot {s} canal {canal}: {qa} "
+                      f"(E={energia:.2f} dB) -- la etiqueta RNF ({etiq}) se mantiene")
+
+    perdidas = set(revisadas) - usadas
+    if perdidas:
+        raise RuntimeError(f"{ruta_salida}: {len(perdidas)} etiquetas revisadas a mano no "
+                           f"corresponden a ninguna captura/slot actual (p. ej. {sorted(perdidas)[0]}); "
+                           "no se sobrescribe el archivo")
+    tmp = ruta_salida + ".tmp"
+    with open(tmp, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNAS_ETIQUETAS)
+        w.writeheader()
+        w.writerows(filas)
+    os.replace(tmp, ruta_salida)
+    fb.escribir_meta_etiquetas(dir_sesion, piso, umbral_energia_db)
+    print(f"{ruta_salida}: {len(filas)} filas, {len(revisadas)} revisadas conservadas, QA {conteo}")
+    return conteo
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--capturas", help="Directorio con archivos .iq a etiquetar")
@@ -181,7 +319,23 @@ def main():
                          help="Igual escribir el .npz para capturas en zona gris/sin señal RNF (queda totalmente enmascarado, sin señal de entrenamiento -- sólo para inventario/auditoría)")
     parser.add_argument("--generar-plantilla-rnf", metavar="RUTA",
                          help="No etiqueta nada: crea una plantilla RNF vacía (canal,estado) en RUTA y termina")
+    parser.add_argument("--sesion-bladerf", nargs="+", metavar="DIR",
+                        help="Modo v3: etiqueta sesiones del bladeRF y escribe DIR/etiquetas.csv")
+    parser.add_argument("--piso", help="Modo v3: ruta al archivo de piso si se movió (sha256 igual al de sesion.json)")
+    parser.add_argument("--umbral-energia-db", type=float, default=UMBRAL_ENERGIA_QA_DB,
+                        help=f"Modo v3: energía sobre el piso desde la que el QA considera que hay señal (default {UMBRAL_ENERGIA_QA_DB})")
     args = parser.parse_args()
+
+    if args.sesion_bladerf:
+        if args.piso and len(args.sesion_bladerf) > 1:
+            parser.error("--piso solo con una sesión")
+        try:
+            for d in args.sesion_bladerf:
+                etiquetar_sesion_bladerf(d, args.piso, args.asumir_disponible_si_ausente,
+                                         args.umbral_energia_db)
+        except (ValueError, RuntimeError, OSError) as e:   # ErrorSesion es ValueError
+            sys.exit(f"ERROR: {e}")
+        return
 
     if args.generar_plantilla_rnf:
         generar_plantilla_rnf(args.generar_plantilla_rnf)

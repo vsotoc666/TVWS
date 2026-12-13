@@ -18,7 +18,8 @@ de enlace viven en `LINK_BUDGET/` y el análisis legal en
 - Un canal digital ocupado es una meseta OFDM casi plana de 5.57 MHz, sin piloto
   fuerte y con flancos muy abruptos, corrida +1/7 MHz dentro del canal de 6 MHz.
 - Un canal analógico NTSC-M son tres portadoras angostas. El modelo v3, entrenado
-  solo con ISDB-Tb, declara libre el 5.2 % de los NTSC sintéticos (§8.2).
+  solo con ISDB-Tb, declara libre una fracción pequeña de los NTSC sintéticos,
+  que varía entre corridas (§8.2).
 - La banda legal de TVWS es 470-698 MHz, es decir, canales 14-51 (§7.1).
 - Hay antecedentes de TVWS en países con ISDB-T, pero no encontramos ninguno con
   resultados medidos en el Perú. El más útil es el de Brasil (§6.2).
@@ -368,9 +369,16 @@ NTSC-M con probabilidad P. Las posiciones de las portadoras son del
 estándar; **los niveles relativos y las bandas laterales son rangos
 elegidos por nosotros**, sin captura real detrás. El modelo v2, entrenado
 solo con ISDB-Tb, declaraba libre el 100 % de los canales NTSC sintéticos;
-el v3, también sin NTSC en el entrenamiento, declara libre el 5.2 %
-(`IA/README.md`, §Métricas). Ninguna de las dos cifras predice el campo,
-porque no hay NTSC real detrás.
+el v3, también sin NTSC en el entrenamiento, declara libre una fracción
+pequeña que varía entre corridas, y entrenar con NTSC la lleva a cero dentro
+de distribución (cifras en `IA/README.md`, §Métricas). Ninguna de esas
+cifras predice el campo, porque no hay NTSC real detrás.
+
+`--ntsc_fuera_canal` (09/12/2026) agrega otro supuesto: un NTSC deja hombros
+en sus canales vecinos, que arrancan 38-55 dB bajo el pico de luminancia y
+caen 6-10 dB/MHz. Son rangos elegidos por analogía con los hombros del
+ISDB-Tb del generador; no encontramos una máscara de emisión del MTC para
+NTSC-M en UHF. Un vecino sin primario sigue etiquetado libre.
 
 ## 9. Pendientes
 

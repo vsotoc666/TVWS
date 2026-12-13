@@ -12,8 +12,10 @@ cubre el protocolo de campo.
 | bladeRF RX2 a 18.432 MSPS, ganancia fija, piso medido con carga de 50 Ω | v3 | Entrenar y evaluar el modelo |
 | RTL-SDR (NESDR SMArt v5, 2.4 MHz) con `IA/herramientas/` | v2 de legado (PSD de 512 puntos normalizada por percentiles) | QA de ocupación contra el RNF y caracterizar el entorno. No sirve para entrenar el v3 |
 
-La adaptación de `recolector_app.py` al bladeRF está pendiente
-(`IA/README.md`, Roadmap).
+Las herramientas del bladeRF (`recolector_app.py` en modo bladeRF,
+`calibrar_piso.py`, `construir_dataset.py`) están listas y probadas solo
+con sesiones simuladas; el formato de sesión y los comandos están en
+`IA/README.md`, uso rápido §5.
 
 ---
 
@@ -41,9 +43,14 @@ guarda la hora exacta (HH:MM), no solo la franja:
 | Prime time | 19:00-22:00 | Máxima: la franja más importante para la clase "ocupado" |
 | Noche | 23:00-01:00 | Mínima |
 
-**Por sesión, guardar siempre:** la PSD en dB sin normalizar, algunos `.iq`
-crudos (para poder reprocesar si cambia el preprocesamiento) y un
-`_sesion.json` con zona, distrito, hora exacta, ganancia, LNA sí/no y equipo.
+**Antes de la primera sesión con una ganancia:** calibrar el piso de RX2
+con la carga de 50 Ω (`calibrar_piso.py`). El recolector no deja capturar
+sin un piso de la misma serie, ganancia, ancho de banda RF, LNA y bias-tee.
+
+**Por sesión se guarda todo el I/Q crudo** (pesa poco: ~2 MB por barrido
+de 19 VS2, incluido el descarte inicial), para poder reprocesar si cambia
+el preprocesamiento, más la copia del RNF de ese día. El recolector arma
+la carpeta sola (contenido en `IA/README.md` §5).
 
 ---
 
@@ -56,6 +63,9 @@ crudos (para poder reprocesar si cambia el preprocesamiento) y un
 - Las capturas reales etiquetadas solo contra el RNF no tienen margen
   medido: se guardan con `margen_valido = 0`.
 - Revisar a mano al menos el 10 % de las etiquetas, graficando la PSD.
+  La corrección se escribe en la columna `etiqueta_revisada` de
+  `etiquetas.csv` (1, 0 o −1), nunca en `etiqueta_rnf`: la revisión gana
+  sobre el RNF y se conserva si se vuelve a etiquetar.
 
 | Caso | Etiqueta |
 |---|---|
@@ -74,8 +84,11 @@ crudos (para poder reprocesar si cambia el preprocesamiento) y un
   condiciones de esa sesión y no la generalización.
 - Proporción orientativa: 70/15/15. El test no se toca hasta la evaluación
   final.
-- `construir_dataset.py` (que arma el split y un `metadata.json` con el
-  balance de clases) está sin implementar.
+- `construir_dataset.py` arma el split y un `metadata.json` con el
+  balance de clases y el avance contra las metas de §4 (las franjas
+  cuentan como ≥3 en ≥2 ubicaciones). `--dejar_fuera_localidad ZONA`
+  manda una ubicación entera a test, para medir la generalización a un
+  lugar no visto.
 - No compensar la falta de canales ocupados con augmentation: si el balance
   queda bajo el mínimo, capturar más sesiones en prime time.
 

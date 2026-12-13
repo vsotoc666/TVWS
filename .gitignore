@@ -8,3 +8,10 @@ __pycache__/
 IA/modelos_test/
 # Dataset sintético v3, regenerable con generar_dataset_sintetico.py (semilla 42)
 IA/dataset_v3/
+# Dataset sintético v3b (NTSC + refuerzo de vecinos), regenerable con los flags de IA/README.md
+IA/dataset_v3b/
+# Corridas por semilla de la receta v3b (entrenamiento.py --semilla N --criterio_seleccion seguridad);
+# (candidatas, sin promover: ver IA/README.md §Métricas)
+IA/modelos_v3b_s*/
+# Ensamble de las semillas v3b (entrenamiento.py --modo ensamblar), regenerable desde IA/modelos_v3b_s*/
+IA/modelos_v3b_ens/
