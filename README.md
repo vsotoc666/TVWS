@@ -133,12 +133,12 @@ Implementa la política de selección de canal y el protocolo de salto. Genera y
 **Parámetros configurables:** política de selección (`lowest_free` | `max_margin` | `least_used`), tamaño de la lista de respaldo (1–4), tiempo de pre-anuncio, número de confirmaciones CRC, umbrales de SNR y de histéresis, períodos de las ventanas de silencio, timeout de rendezvous.
 
 #### Capa 5 — Control in-band (`InbandControlLayer`)
-Implementa la señalización bidireccional in-band (DL y UL, cada uno dentro de su propio slot TDD — ver §3.1) mediante 4 formatos de mensaje de 32 bits sobre las subportadoras OFDM #254–257 (BPSK, 3 bits/símbolo, ~1.15 ms por mensaje). **Formato A** (DL): Salto Inmediato. **Formato B** (DL): Actualización de Respaldo Proactiva con canal, modulación recomendada, flag de potencia y flag de silencio. **Formato C** (UL): ACK del Cliente con métricas RSSI/SNR. **Formato D** (DL): silencio programado para sensar, o ajuste de modulación y potencia del UL. Ver §7 para la especificación completa y el protocolo de contingencia Targeted Rendezvous.
+Implementa la señalización bidireccional in-band (DL y UL, cada uno dentro de su propio slot TDD — ver §3.1) mediante 4 formatos de mensaje de 32 bits sobre las subportadoras OFDM #254, #255 y #257 (BPSK, 3 bits/símbolo, un mensaje por slot en los símbolos n = 1..11). **Formato A** (DL): Salto Inmediato. **Formato B** (DL): Actualización de Respaldo Proactiva con canal, modulación recomendada, flag de potencia y flag de silencio. **Formato C** (UL): ACK del Cliente con métricas RSSI/SNR. **Formato D** (DL): silencio programado para sensar, o ajuste de modulación y potencia del UL. Ver §7 para la especificación completa y el protocolo de contingencia Targeted Rendezvous.
 
 Separa explícitamente la ruta de decisión (asíncrona, por mensajes) de la ruta de inyección/extracción de bits (síncrona, por símbolo OFDM, con el deadline real de ~104 µs):
 
-- **TX (`InbandControlTX`)**: bloque de flujo con puerto de mensajes de entrada `orden_salto`. `CognitiveEngine` publica ahí el paquete de control ya armado (el formato correspondiente, A, B o D, con su CRC-16) cuando decide un salto o una actualización; el handler solo actualiza una palabra de 32 bits en el estado interno del bloque. En cada símbolo OFDM, `work()` únicamente lee esa palabra ya calculada y escribe el bit correspondiente en las subportadoras #254/#256/#257 — el cómputo de CRC/empaquetado nunca ocurre dentro de `work()`. Implementación real: `SDR/inband_control.py`.
-- **RX (`InbandControlRX`)**: bloque de flujo con puerto de entrada por streaming (salida del FFT del receptor) y puerto de mensajes de salida `control_recibido`. En `work()` solo extrae y acumula los 3 bits de control por símbolo; al completar los 11 símbolos del mensaje, valida CRC-16, identifica el formato por `Flag_Type` y publica el paquete decodificado por el puerto de mensajes (o lo descarta si falla el CRC) — sin bloquear el flujo de datos.
+- **TX (`InbandControlTX`)**: existe en **ambos nodos** (Gateway: A, B y D; Cliente: C). Bloque de flujo con puerto de mensajes de entrada `orden_control`, por el que el `CognitiveEngine` (Gateway) o la lógica de métricas (Cliente) publica la orden con sus campos. El handler la entrega a `PlanificadorControl`, que elige la palabra de cada slot por prioridad (A > D0 > D1 > B; §7.5). La palabra solo cambia en el borde de slot, nunca a mitad de un mensaje. En cada símbolo, `work()` únicamente escribe los 3 bits que tocan en #254/#255/#257 — el CRC y el empaquetado nunca ocurren dentro de `work()`. Implementación: `SDR/inband_control.py`.
+- **RX (`InbandControlRX`)**: existe en **ambos nodos** (el Cliente decodifica A, B y D; el Gateway, C). Recibe por streaming los vectores ya ecualizados y el índice de símbolo dentro del slot (lo da la detección del preámbulo). Acumula los bits de n = 1..11 y prueba el CRC-16 **una sola vez por slot**; publica por el puerto `control_recibido` la palabra completa con sus campos decodificados. `ConfirmadorControl` exige 2 decodificaciones coherentes antes de actuar sobre A, B y D (§7.6).
 
 El **ejecutor del salto** (retuning real de `RadioInterfaceDatos` al llegar `t_hop`, o la actualización de la lista de respaldo del Formato B) se suscribe al puerto `control_recibido` y programa la reconfiguración por temporizador — es un componente explícito de esta capa, no queda implícito entre la decisión (Capa 4) y la radio (Capa 1).
 
@@ -301,9 +301,9 @@ Discone Tram 1411 (SO-239)
 | Subportadoras totales (FFT) | 512 puntos | Resolución frecuencial adecuada |
 | Subportadoras de datos | 399 (offset 0, peor caso) / 400 (offsets 1-7) | Resto son guardas y pilotos — ver §5.2 |
 | Subportadoras piloto | 57-58 según offset (comb escalonado, stride 8) | Estimación de canal + corrección CFO — ver §5.2 |
-| Subportadoras de guarda | ~52 (26 por extremo) | Separación espectral con canales vecinos |
-| Subportadoras de control | 3 útiles (#254, #256, #257) | Campo de control in-band (Formatos A-D, §7) |
-| Prefijo cíclico (CP) | 1/4 de la parte útil: 128 muestras = **20.83 µs** | Protección contra multipath; holgado para un enlace LOS de 4 km |
+| Subportadoras de guarda | 51 (26 abajo, índices 0–25; 25 arriba, 487–511) | Ocupado simétrico: ±230 subportadoras alrededor del DC (#256) |
+| Subportadoras de control | 3 útiles (#254, #255, #257) a +3 dB; #256 = DC, nulo | Campo de control in-band (Formatos A-D, §7) |
+| Prefijo cíclico (CP) | 1/4 de la parte útil: 128 muestras = **20.83 µs** | Protección contra multipath; holgado para un enlace LOS de 4 km. Se mantiene: un CP de 1/8 ganaría ~11 % de tasa, pero cambia el símbolo y el slot (oportunidad a evaluar con el retardo medido en campo) |
 | Duración símbolo OFDM | **104.17 µs** (CP + FFT) | 640 muestras a 6.144 MSPS |
 | Modulaciones soportadas | BPSK / QPSK / 16-QAM | Selección adaptativa por el SNR medido del enlace (`claudedocs/arquitectura_enlace_datos.md` §4.1) |
 | Tasa de código FEC | Convolucional CCSDS K=7, 1/2 o 3/4 por perforado | LDPC descartado (`claudedocs/riesgos_arquitectura_transmision.md`, Problema 3) |
@@ -313,14 +313,23 @@ Discone Tram 1411 (SO-239)
 ```
 Índice   0–25:   Banda de guarda inferior (26 sub → 0+0j)
 Índice  26–253:  Datos + pilotos dispersos (~228 sub)
-Índice 254–257:  Campo de control in-band (ver §7)
-                   #254 → bit 0 del mensaje de control (BPSK)
-                   #255 → EVITADA (DC offset / LO leakage del RFIC AD9361 — aplica a ambos nodos, mismo bladeRF)
-                   #256 → bit 1 del mensaje de control (BPSK)
-                   #257 → bit 2 del mensaje de control (BPSK)
+Índice 254–257:  Campo de control in-band (ver §7), BPSK a ±√2 (+3 dB)
+                   #254 → bit 0 del símbolo de control (−24 kHz)
+                   #255 → bit 1 del símbolo de control (−12 kHz)
+                   #256 → DC (0 Hz): NULO (fuga del LO del AD9361, ambos nodos)
+                   #257 → bit 2 del símbolo de control (+12 kHz)
 Índice 258–486:  Datos + pilotos dispersos (~229 sub)
 Índice 487–511:  Banda de guarda superior (25 sub → 0+0j)
 ```
+
+**Convención de índices (corregida 10/12/2026):** el vector se arma
+centrado y se pasa por `np.fft.ifftshift`, así que el índice **256** es
+el DC. Hasta esa fecha los docs decían que el DC era el #255 y el bit 1
+viajaba sobre la fuga del LO (`claudedocs/riesgos_arquitectura_transmision.md`,
+Problema 2). La imagen IQ del transmisor y del receptor refleja cada
+subportadora alrededor del DC: #255↔#257 y #254↔#258. El bit 1 y el bit 2
+se interfieren entre sí a través de la imagen (por eso el +3 dB, y la
+referencia de n = 12..19 de §5.4).
 
 **Patrón de subportadoras piloto:** comb-type
 escalonado (staggered), stride 8, igual que LTE — el subconjunto de
@@ -329,9 +338,10 @@ en un ciclo de 8 símbolos sin overhead adicional de pilotos fijos.
 
 - **Pool lógico** (todo lo que no es guarda ni control, índices FFT
   `26–253` ∪ `258–486`): 457 posiciones.
-- **Fórmula:** `offset = indice_simbolo % 8`; las posiciones piloto de
-  ese símbolo son `pool[offset::8]` (el resto del pool, ese símbolo, son
-  datos).
+- **Fórmula:** `offset = (n − 1) % 8` para el símbolo n = 1..19 del slot
+  (se reinicia en cada slot; el preámbulo n = 0 no lleva pilotos de
+  peine). Las posiciones piloto de ese símbolo son `pool[offset::8]` (el
+  resto del pool, ese símbolo, son datos).
 - **Ejemplo concreto — offset 0** (58 pilotos, el peor caso): primeros
   cinco índices FFT `26, 34, 42, 50, 58`; últimos tres `470, 478, 486`.
   Datos ese símbolo: 399. Offsets 1-7 dan 57 pilotos / 400 datos cada
@@ -366,12 +376,34 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
 | BPSK | 3/4 | 2.88 Mbps | 1.39 Mbps | **~1.21 Mbps** |
 | QPSK | 1/2 | 3.84 Mbps | 1.86 Mbps | **~1.61 Mbps** |
 | QPSK | 3/4 | 5.76 Mbps | 2.79 Mbps | **~2.42 Mbps** |
+| 16-QAM | 1/2 | 7.68 Mbps | 3.72 Mbps | **~3.23 Mbps** |
 | 16-QAM | 3/4 | 11.52 Mbps | 5.57 Mbps | **~4.84 Mbps** |
 
 > Neto = 399.875 subportadoras de datos × bits por símbolo × tasa FEC /
 > 104.17 µs. Columna TDD = neto × 0.484 (slot / ciclo, con guarda pesimista
 > de 70 µs). Con el margen de §9.1, 16-QAM es viable en ambas direcciones;
 > el límite es el duty cycle, no el margen de enlace.
+
+### 5.4 Estructura del slot (cerrada 10/12/2026)
+
+Cada slot (DL o UL) tiene 20 símbolos, n = 0..19. Implementación de
+referencia y pruebas: `TRANSMISION/pruebas/fase3_loopback_completo/prueba16_trama_slot/`.
+
+| n | Contenido |
+|---|---|
+| 0 | **Preámbulo Schmidl-Cox:** BPSK pseudoaleatorio (PRBS-9) en las subportadoras pares de 26..486 (sin el DC), ×√2; impares en 0. Da dos mitades idénticas en el tiempo: detección, temporización y CFO fraccional (el RX resta la media del buffer y prueba varios máximos de la métrica, así un preámbulo propio más fuerte no tapa al esperado). **Secuencia distinta para DL y UL**, para que un nodo no se sincronice con su propio preámbulo (importa en el banco full-duplex) |
+| 1 | **Cabecera PHY**, BPSK 1/2: `Mod` 2 b, `Tasa` 1 b, `N_frames` 3 b (0-4 frames MAC; 0 = slot solo de control, para que el Gateway envíe A/D sin tráfico), 4 largos de 12 b (bytes; 0 si no se usa), 2 b reservados = 56 b + CRC-16 = 9 bytes. Codificada con el CCSDS K=7 (208 bits) y repetida cíclicamente sobre las 399 subportadoras de datos (191 bits con 2 copias, 17 con 1); el RX promedia las copias. El RX descarta una cabecera con CRC válido pero incoherente (Mod 3, largo 0 en un frame usado, frames que no caben) |
+| 2..19 | **Datos:** frames MAC enteros, cada uno con su FEC, en la modulación y tasa que declara la cabecera (18 símbolos: 7198 bits codificados por slot) |
+| 1..11 | **Control in-band** (en #254/#255/#257, a la par de lo anterior): mensaje de 32 bits + 1 de relleno |
+| 12..19 | **Referencia de control:** bits conocidos (1, 1, 1), para ecualizar las subportadoras de control |
+
+- **Pilotos:** peine de §5.2 en n = 1..19, offset (n − 1) % 8.
+- **Ecualización:** LS en los pilotos de cada símbolo, interpolación
+  lineal en frecuencia (parte real e imaginaria). En n = 12..19 se suman
+  como pilotos las 3 subportadoras de control. El CFO fraccional se
+  corrige con el preámbulo antes de la FFT.
+- **Umbral de fragmentación:** 18 símbolos es exactamente la zona de
+  datos, no un margen (`claudedocs/arquitectura_enlace_datos.md` §2.4).
 
 ---
 
@@ -382,13 +414,15 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
 ```
 [Internet / datos usuario]
     ↓
-[MAC] Empaquetado: seq_num | next_ch | mod_scheme | CRC
+[MAC] Empaquetado: seq_num | frag_flags | mod_scheme | CRC (fragmenta si no cabe en n = 2..19)
     ↓
 [FEC] Convolucional CCSDS K=7 (tasa 1/2, o 3/4 por perforado)
     ↓
 [MOD] Mapeador: bits → símbolos I+jQ según BPSK/QPSK/16-QAM
     ↓
-[OFDM] Carrier Allocator 512 sub → IFFT → CP 128 muestras
+[PHY] Slot de 20 símbolos: preámbulo DL + cabecera PHY + datos (§5.4)
+    ↓
+[OFDM] Carrier Allocator 512 sub (pilotos + control #254/#255/#257) → IFFT → CP 128 muestras
     ↓
 [SDR] bladeRF DAC 12 bits → up-convert canal TVWS activo
     ↓
@@ -403,7 +437,7 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
 ```
 [LPDA RX → LNA → LMR-400 → bladeRF Cliente ADC 12 bits]
     ↓
-[SYNC] Schmidl-Cox: detecta inicio de símbolo, estima CFO
+[SYNC] Schmidl-Cox sobre el preámbulo DL: detecta el inicio del slot, estima el CFO
     ↓
 [CORR] DC offset (herramienta de calibración del fabricante) + IQ Corrector (GNU Radio)
     ↓
@@ -411,7 +445,9 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
     ↓
 [EQ]   Ecualización por canal usando pilotos como referencia
     ↓
-[CTRL] Extrae sub #254, #256, #257 → decodifica next_ch + t_hop → verifica CRC-16
+[PHY] Cabecera PHY (n = 1): modulación, tasa y largos de los frames
+    ↓
+[CTRL] Extrae #254, #255, #257 en n = 1..11 → CRC-16 una vez por slot → Formatos A, B o D → confirmación doble (§7.6)
     ↓
 [DEMOD] Demapeo constelación → Viterbi → paquetes IP
     ↓
@@ -425,7 +461,7 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
     ↓
 [MAC + FEC + modulación adaptativa BPSK/QPSK/16-QAM]
     ↓
-[OFDM] IFFT 512 + CP 128 (incluye campo de control in-band Formato C: ACK + RSSI + SNR)
+[OFDM] Slot con preámbulo UL + cabecera PHY → IFFT 512 + CP 128 (incluye campo de control in-band Formato C: ACK + RSSI + SNR)
     ↓
 [SDR] bladeRF 2.0 micro xA4 Cliente, ganancia TX reducida → PA 2W (backoff 7.5 dB)
     ↓
@@ -450,9 +486,9 @@ cabecera PHY y ventanas de silencio descontados) y sus supuestos viven en
 
 ## 7. Canal de Control In-Band
 
-El sistema opera control bidireccional **íntegramente in-band**, embebido en las subportadoras OFDM #254, #256 y #257 (BPSK, evadiendo la fuga DC en #255). No requiere hardware adicional ni canal fuera de banda. Capacidad: **3 bits por símbolo OFDM**.
+El sistema opera control bidireccional **íntegramente in-band**, embebido en las subportadoras OFDM #254, #255 y #257 (BPSK a +3 dB; el #256 es el DC y queda nulo, §5.2). No requiere hardware adicional ni canal fuera de banda. Capacidad: **3 bits por símbolo OFDM**.
 
-Los mensajes de control son de **32 bits (4 bytes)**, fragmentados a lo largo de **11 símbolos OFDM** consecutivos (~1.15 ms a 6.144 MSPS). Se definen cuatro formatos según el tipo de instrucción, identificados por los 2 bits de `Flag_Type`: 00 = A, 01 = B, 10 = C, 11 = D.
+Los mensajes de control son de **32 bits (4 bytes)**: **un mensaje por slot**, en los símbolos n = 1..11 (33 bits, el último es relleno 0), con referencia conocida en n = 12..19 (§5.4). El receptor sabe dónde empieza el mensaje porque detectó el preámbulo; no hay búsqueda deslizante. **Orden de bits:** MSB primero. Se transmite primero el CRC-16 (bits 31-16) y después el payload (bits 15-0); `Flag_Type` son los bits 1-0 del payload, así que llegan al final. Los campos de las tablas siguientes se listan desde el bit 0 del payload. Se definen cuatro formatos según el tipo de instrucción, identificados por los 2 bits de `Flag_Type`: 00 = A, 01 = B, 10 = C, 11 = D.
 
 ### 7.1 Formato A — Salto Inmediato (Gateway → Cliente)
 
@@ -504,9 +540,13 @@ El Cliente usa sus subportadoras in-band en el uplink para confirmar comandos y 
 >
 > - Los códigos 0 y 31 son valores censurados (≤ o ≥), no lecturas
 >   exactas.
-> - **SNR:** se mide sobre los pilotos ecualizados del slot como
->   SNR = 1 / mean(|ŷ_p − p|²), con p = ±1 conocido y ~1150 pilotos por
->   slot. El Gateway mide el SNR del UL localmente.
+> - **SNR:** sobre los pilotos del slot, dejando uno afuera: cada piloto
+>   se ecualiza con el canal interpolado de sus 4 vecinos (sin usar su
+>   propio valor) y SNR = 1.944 / mean(|ŷ_p − p|²), donde 1.944 corrige
+>   el ruido de la interpolación. Con la ecualización LS, que pasa por los
+>   pilotos, el error en el propio piloto sería 0. Usa ~930 de los ~1090
+>   pilotos del slot. Implementación: `snr_pilotos_db` en la Prueba 16.
+>   El Gateway mide el SNR del UL localmente.
 > - **RSSI:** necesita calibrar la ganancia RX en banco con una señal de
 >   nivel conocido.
 
@@ -576,11 +616,27 @@ Los subtipos 10 y 11 quedan reservados.
 
 ### 7.5 Bloques GNU Radio y construcción de paquetes
 
-Implementación: `SDR/inband_control.py` (constructores de los Formatos A-D, CRC-16, buffer de 11 símbolos e inserción/extracción de bits por símbolo), con pruebas en `SDR/test_inband_control.py`. Los bloques GNU Radio que envuelven estas piezas no están implementados. El patrón de wiring está descrito en §2.2, Capa 5: el armado del paquete y el CRC ocurren en el handler del mensaje (asíncrono), y `work()` solo inserta o extrae los 3 bits por símbolo OFDM.
+Implementación: `SDR/inband_control.py` (constructores de los Formatos A-D, CRC-16, decodificador alineado al slot, `ConfirmadorControl`, `PlanificadorControl` e inserción/extracción de bits por símbolo), con pruebas en `SDR/test_inband_control.py`. Los bloques GNU Radio que envuelven estas piezas no están implementados. El patrón de wiring está descrito en §2.2, Capa 5: el armado del paquete y el CRC ocurren en el handler del mensaje (asíncrono), y `work()` solo inserta o extrae los 3 bits por símbolo OFDM.
+
+**Planificador del Gateway (DL).** Elige la palabra de cada slot antes de n = 1:
+
+- Prioridad: **A** (salto) > **D0** (silencio programado) > **D1** (ajuste UL) > **B** (respaldo).
+- **A** se repite en 20 slots seguidos, con `t_hop` descontado en cada uno (21 ciclos por defecto).
+- **D0** se repite en cada slot hasta el inicio de la ventana; **D1**, 4 veces.
+- **B** se envía cuando no hay otra cosa, rotando los rangos 0-3.
+- **Exclusiones:** no se programa un D0 con un salto en curso (se rechaza, no se descarta en silencio); un salto nuevo cancela el D0 pendiente y lo devuelve, y no pisa otro salto en curso salvo que se pida explícitamente.
+- El Cliente envía **C** en cada slot UL.
 
 ### 7.6 Robustez del campo de control
 
-Con PER del 10% y pre-anuncio de 20 repeticiones: P(fallo total) = 0.1²⁰ ≈ 10⁻²⁰. El campo de control es prácticamente irrompible mientras el canal de datos sea demodulable. El CRC-16 detecta el 100% de ráfagas de error ≤16 bits y el 99.998% de ráfagas mayores.
+- **Pérdida:** con PER del 10 % y 20 repeticiones, P(no recibir ninguna) = 0.1²⁰ ≈ 10⁻²⁰. Con la confirmación doble, falla si llegan menos de 2: ≈ 2·10⁻¹⁸.
+- **Falsos positivos:** el CRC-16 deja pasar ~2⁻¹⁶ de las palabras aleatorias. Con la ventana deslizante anterior eso daba una aceptación falsa cada ~65 000 símbolos de ruido (~7 s). Ahora:
+  - se prueba una sola vez por slot y solo tras detectar el preámbulo de la dirección esperada;
+  - A, B y D necesitan **2 decodificaciones coherentes en ciclos distintos**: mismo contenido y, para A y D0, el mismo ciclo absoluto del evento (ciclo de recepción + `t_hop`/`Inicio`, tolerancia ±1). Un B nuevo de un rango reemplaza al anterior y un D1 al D1 anterior, así un cambio X → Y → X se aplica completo;
+  - C pasa directo, porque solo informa métricas.
+- Una orden de salto falsa necesita dos aceptaciones falsas coherentes dentro de la vida de una observación (64 ciclos).
+- Costo: el pre-anuncio ocupa 20 slots DL; la evacuación queda dentro del objetivo de <300 ms (`claudedocs/arquitectura_enlace_datos.md` §2.5).
+- **Full-duplex de banco:** el preámbulo distinto por dirección y la confirmación evitan que un nodo decodifique su propio control fugado. Se mide en MT-21 (`claudedocs/protocolo_mediciones.md`).
 
 ---
 
@@ -628,7 +684,7 @@ El dataset de entrenamiento real debe capturarse con el bladeRF a 18.432 MSPS, c
 | Umbral operativo de campo | 0.20 (no 0.5) | Mismo razonamiento de costo asimétrico; 0.5 se usa solo para evaluar calidad del modelo en entrenamiento |
 | Tiempo de inferencia por captura | <2 ms | Core Ultra 5 225, ONNX Runtime CPU — deja amplio margen sobre la VS1 de cada 150 ms |
 | Tamaño ONNX | <500 KB | El modelo v3 ocupa ~28 KB |
-| Tiempo de evacuación de canal E2E | <300 ms | Campo real (sensado + CNN + control in-band + guarda). Estimado con la reformulación: ~212 ms (VS1 cada 150 ms + pre-anuncio + guarda, `claudedocs/arquitectura_enlace_datos.md` §2.5) |
+| Tiempo de evacuación de canal E2E | <300 ms | Campo real (sensado + CNN + control in-band + guarda). Estimado: ~250 ms (VS1 cada 150 ms + pre-anuncio de 20 slots + guarda, `claudedocs/arquitectura_enlace_datos.md` §2.5) |
 
 ### 8.5 Resultados de validación
 
@@ -659,7 +715,8 @@ Las cifras vigentes (Pd vs SNR contra dos detectores de energía, punto de opera
 > Un paquete espera en promedio
 > medio ciclo de trama (~2.15 ms) y, en el peor caso, un ciclo completo
 > (~4.31 ms, con guarda pesimista de 70 µs) hasta su slot. La señalización
-> in-band viaja solo en el slot DL, así que hereda esa espera. Detalle en
+> in-band viaja dentro del slot de cada dirección (A, B y D en el DL; C en
+> el UL), así que hereda esa espera. Detalle en
 > `claudedocs/arquitectura_enlace_datos.md` §7.2.
 
 | Componente | Valor | Origen |
@@ -669,12 +726,12 @@ Las cifras vigentes (Pd vs SNR contra dos detectores de energía, punto de opera
 | Slot TDD (20 símbolos) | ~2.08 ms | §3.1 |
 | Ventana de guarda TDD (DL↔UL) | 25–70 µs | Settling bias PA + propagación 4 km — rango de diseño, no medido en banco (§3.1) |
 | Inferencia CNN (ONNX) | <1 ms por captura | Medido en CPU de desarrollo (`IA/README.md`) |
-| Señalización control in-band | ~1.15 ms de transmisión + hasta ~4.31 ms de espera de slot | Subportadoras #254–257 |
+| Señalización control in-band | 1 mensaje por slot (~1.25 ms: preámbulo + 11 símbolos) + hasta ~4.31 ms de espera de slot | Subportadoras #254, #255, #257 |
 | Sensado del canal activo (VS1) | Cada ≤150 ms, ~4.3 ms de silencio | §2.2, Capa 2 |
 | Sensado de la banda completa (VS2) | Cada ~10-30 s, repartido en varias ventanas | §2.2, Capa 2; depende de T_retune (sin medir) |
 | Ventana de guarda en salto de canal | 10 ms | PLL lock + margen (retuning de frecuencia — distinto de la guarda TDD DL/UL) |
 | **Latencia E2E datos** | **~2.2–4.3 ms (espera de slot TDD) + propagación + GNU Radio** | §3.1 |
-| **Evacuación de canal** | **~212 ms estimado (objetivo <300 ms)** | VS1 + CNN + pre-anuncio del Formato A + guarda |
+| **Evacuación de canal** | **~250 ms estimado (objetivo <300 ms)** | VS1 + CNN + pre-anuncio del Formato A + guarda |
 
 ---
 
@@ -745,13 +802,13 @@ El estado detallado por módulo se mantiene en la tabla de `CLAUDE.md` ("Estado 
 - Especificación de hardware de ambos nodos con hojas técnicas reales (`SPECS EQUIPOS/`)
 - Enlace TDD por software: framing, canal, modulación/FEC y punto de operación del PA (`claudedocs/arquitectura_enlace_datos.md`)
 - Reformulación del 09/11/2026 por el LO compartido del AD9361: tasa OFDM de 6.144 MSPS, sensado en ventanas de silencio, Formato C remapeado, Formato D y disparadores explícitos
-- Cadena MAC/FEC/MOD/OFDM validada en software, 15/15 pruebas (`TRANSMISION/pruebas/`)
+- Cadena MAC/FEC/MOD/OFDM validada en software, 16/16 pruebas, con la trama de slot completa (`TRANSMISION/pruebas/`)
 - Modelo de IA v3 entrenado y evaluado sobre datos sintéticos (§8.5)
 
 ### 🔄 Pendiente inmediato
 
 - Mediciones de banco con un bladeRF (Prueba 4a-0): T_retune, tasa compartida RX/TX, USB a ~55 Msps, emisión fuera de canal, y el piso de RX2 para la IA
-- Cabecera PHY para señalizar modulación y longitud
+- Llevar la trama de slot (preámbulo, cabecera PHY, control alineado; Prueba 16) a GNU Radio y a la cadena de las Pruebas 11-15
 - Dataset real v3 con el bladeRF y validación del modelo sobre él
 - Antes de conectar antenas con PA: medir el acoplamiento TX→RX (≥ ~52 dB)
 - Consulta al MTC sobre la base de datos de geolocalización y la autorización experimental (`claudedocs/cumplimiento_normativo_tvws.md`)
