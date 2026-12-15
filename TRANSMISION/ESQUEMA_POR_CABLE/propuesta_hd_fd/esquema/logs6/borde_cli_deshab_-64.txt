@@ -1,0 +1,1 @@
+cli deshab ce=-64: control 315/320 fallos_f [30, 34, 34, 30, 34] SINR_datos 12.79; SINR_ctl por trama 28..36 [14.5, 14.2, 11.0, 36.5, 36.5, 36.2, 10.7, 14.0, 14.4] lejanas 14.30; SINR_datos por trama 28..36 [12.4, 12.3, 15.4, 34.3, 34.4, 34.4, 15.1, 12.3, 12.2] lejanas 12.34

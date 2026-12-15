@@ -1,0 +1,1 @@
+gw dc_tono2 SIR -30 CFO 0.12: control 119/120 SINR_ctl 11.3 datos 9.3

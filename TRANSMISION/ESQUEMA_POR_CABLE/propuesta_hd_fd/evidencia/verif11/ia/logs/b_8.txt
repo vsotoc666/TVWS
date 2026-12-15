@@ -1,0 +1,7 @@
+modelo modelos_v3b_ens geo vs2 senal ul 25.0 dB en A, adyacente 60.0 dB en el otro lado; X = canal 29 (offset -3 MHz)
+  primario en X None: decide True | sin: libres 10/60 p_med 0.379 | con: libres 8/60 p_med 0.397 | ocupado->libre 0
+  primario en X -8: decide True | sin: libres 7/60 p_med 0.411 | con: libres 7/60 p_med 0.450 | ocupado->libre 0
+  primario en X -6: decide True | sin: libres 3/60 p_med 0.429 | con: libres 3/60 p_med 0.428 | ocupado->libre 0
+  primario en X -4: decide True | sin: libres 0/60 p_med 0.409 | con: libres 3/60 p_med 0.410 | ocupado->libre 3
+  primario en X -2: decide True | sin: libres 0/60 p_med 0.406 | con: libres 1/60 p_med 0.411 | ocupado->libre 1
+  primario en X 0: decide True | sin: libres 0/60 p_med 0.442 | con: libres 1/60 p_med 0.380 | ocupado->libre 1

@@ -1,0 +1,1 @@
+gw con SIC adapt Delta +4 CFO 0.12 SIR_in -33: control OK 306/308  SINR_ctl 8.3 dB

@@ -1,0 +1,1 @@
+V12 gw SIR -27 cfo 1000.0 eps 0.25 F 60 INI 19 {'wcpe': '1', 'dcrx': 'None'} modo_sic ['cpe_simbolo']: control 960/960 falsas 0 SINR_ctl 35.7 min_realizacion 33.8 p1 34.3 fallos_f []

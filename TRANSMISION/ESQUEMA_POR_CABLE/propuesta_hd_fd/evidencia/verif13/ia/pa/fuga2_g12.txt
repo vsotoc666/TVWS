@@ -1,0 +1,5 @@
+fuga g12    PN blanco    x dBc/Hz, nivel 45 dB: v3: libre 1.00 >=0.95 0.00 med 0.00  v3b_ens: libre 0.98 >=0.95 0.00 med 0.00
+fuga g12    PN blanco    x dBc/Hz, nivel 50 dB: v3: libre 1.00 >=0.95 0.00 med 0.01  v3b_ens: libre 0.39 >=0.95 0.08 med 0.38
+fuga g12    PN blanco    x dBc/Hz, nivel 55 dB: v3: libre 0.88 >=0.95 0.01 med 0.06  v3b_ens: libre 0.34 >=0.95 0.04 med 0.29
+fuga g12    PN blanco    x dBc/Hz, nivel 60 dB: v3: libre 0.00 >=0.95 0.72 med 0.98  v3b_ens: libre 0.70 >=0.95 0.01 med 0.15
+fuga g12    PN blanco    x dBc/Hz, nivel 70 dB: v3: libre 0.00 >=0.95 1.00 med 1.00  v3b_ens: libre 0.01 >=0.95 0.07 med 0.79

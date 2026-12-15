@@ -1,0 +1,64 @@
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ul [-3.0]: marcadas 0/200 M med 0.246 max 0.270 min 0.221
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ul [10.0]: marcadas 200/200 M med 0.715 max 0.744 min 0.697
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ul [0.0]: marcadas 200/200 M med 0.374 max 0.400 min 0.350
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ul [5.0]: marcadas 200/200 M med 0.586 max 0.612 min 0.562
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ul [25.0]: marcadas 200/200 M med 0.790 max 0.821 min 0.765
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ulfuga [25.0, 70.0]: marcadas 200/200 M med 0.621 max 0.645 min 0.594
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.772 max 0.792 min 0.752
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ul [-3.0]: marcadas 0/200 M med 0.207 max 0.273 min 0.151
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ul [0.0]: marcadas 180/200 M med 0.326 max 0.404 min 0.274
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ul [25.0]: marcadas 200/200 M med 0.791 max 0.850 min 0.742
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ul [5.0]: marcadas 200/200 M med 0.542 max 0.596 min 0.485
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ul [10.0]: marcadas 200/200 M med 0.696 max 0.739 min 0.645
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.698 max 0.758 min 0.652
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ulfuga [25.0, 70.0]: marcadas 198/200 M med 0.343 max 0.442 min 0.271
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ul [-3.0]: marcadas 0/200 M med 0.206 max 0.262 min 0.151
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ul [5.0]: marcadas 200/200 M med 0.545 max 0.596 min 0.498
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ul [0.0]: marcadas 187/200 M med 0.326 max 0.382 min 0.276
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ul [10.0]: marcadas 200/200 M med 0.693 max 0.747 min 0.638
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.756 max 0.828 min 0.603
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ul [25.0]: marcadas 200/200 M med 0.793 max 0.870 min 0.735
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.758 max 0.796 min 0.683
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.699 max 0.760 min 0.646
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ulfuga [25.0, 70.0]: marcadas 198/200 M med 0.345 max 0.411 min 0.264
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ul [-3.0]: marcadas 0/200 M med 0.207 max 0.277 min 0.149
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ul [0.0]: marcadas 180/200 M med 0.323 max 0.370 min 0.274
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.754 max 0.825 min 0.612
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ul [10.0]: marcadas 200/200 M med 0.693 max 0.749 min 0.649
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ul [5.0]: marcadas 200/200 M med 0.545 max 0.590 min 0.498
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.700 max 0.764 min 0.634
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ulfuga [25.0, 70.0]: marcadas 199/200 M med 0.346 max 0.421 min 0.288
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ul [25.0]: marcadas 200/200 M med 0.793 max 0.853 min 0.747
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ul [-3.0]: marcadas 0/200 M med 0.207 max 0.277 min 0.156
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ul [5.0]: marcadas 200/200 M med 0.545 max 0.613 min 0.483
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ul [0.0]: marcadas 184/200 M med 0.323 max 0.391 min 0.255
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ul [10.0]: marcadas 200/200 M med 0.696 max 0.764 min 0.628
+V12 det NDC 16 esim 1 D +9.0 1.0 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.750 max 0.839 min 0.591
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ul [25.0]: marcadas 200/200 M med 0.792 max 0.854 min 0.717
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ulfuga [25.0, 70.0]: marcadas 199/200 M med 0.346 max 0.441 min 0.295
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ul [-3.0]: marcadas 0/200 M med 0.208 max 0.249 min 0.137
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.757 max 0.831 min 0.591
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.701 max 0.751 min 0.651
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ul [0.0]: marcadas 182/200 M med 0.325 max 0.372 min 0.282
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ul [5.0]: marcadas 200/200 M med 0.545 max 0.626 min 0.495
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ul [10.0]: marcadas 200/200 M med 0.695 max 0.759 min 0.631
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ul [25.0]: marcadas 200/200 M med 0.791 max 0.858 min 0.739
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ulfuga [25.0, 60.0]: marcadas 200/200 M med 0.701 max 0.757 min 0.649
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ulfuga [25.0, 70.0]: marcadas 200/200 M med 0.345 max 0.412 min 0.303
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ulady [25.0, 60.0, 6.0]: marcadas 200/200 M med 0.755 max 0.824 min 0.633
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 500.0]: marcadas 0/200 M med 0.007 max 0.020 min 0.003
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 0.0]: marcadas 0/200 M med 0.027 max 0.045 min 0.015
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 1000.0]: marcadas 0/200 M med 0.003 max 0.005 min 0.001
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 1500.0]: marcadas 0/200 M med 0.002 max 0.003 min 0.001
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 2000.0]: marcadas 0/200 M med 0.046 max 0.184 min 0.014
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 2500.0]: marcadas 80/200 M med 0.220 max 1.315 min 0.073
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 0.0]: marcadas 0/200 M med 0.055 max 0.106 min 0.029
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 500.0]: marcadas 0/200 M med 0.054 max 0.110 min 0.028
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 1000.0]: marcadas 0/200 M med 0.053 max 0.114 min 0.029
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 1500.0]: marcadas 0/200 M med 0.055 max 0.150 min 0.033
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 3000.0]: marcadas 108/200 M med 0.354 max 1.001 min 0.082
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 2000.0]: marcadas 0/200 M med 0.003 max 0.006 min 0.001
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 2500.0]: marcadas 0/200 M med 0.002 max 0.003 min 0.001
+V12 det NDC 16 esim 1 D +0.0 4.17 ms dlborde [50.0, 4000.0]: marcadas 200/200 M med 0.560 max 0.802 min 0.416
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 3000.0]: marcadas 0/200 M med 0.001 max 0.002 min 0.001
+V12 det NDC 16 esim 1 D +3.0 1.0 ms dlborde [50.0, 4000.0]: marcadas 116/200 M med 0.445 max 1.078 min 0.095

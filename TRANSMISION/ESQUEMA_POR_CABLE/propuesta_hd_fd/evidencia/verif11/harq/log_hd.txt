@@ -1,0 +1,10 @@
+V11 vida HD D0 d=1 datos DL: peor 13 ciclos (VS1 en -6, s1=-11, extra=(('DL', -11),)); VIDA 19 -> combina
+V11 vida HD D0 d=1 datos UL: peor 13 ciclos (VS1 en -6, s1=-11, extra=(('DL', -9),)); VIDA 19 -> combina
+V11 vida HD D0 d=2 datos DL: peor 14 ciclos (VS1 en -6, s1=-11, extra=(('DL', -11),)); VIDA 19 -> combina
+V11 vida HD D0 d=2 datos UL: peor 14 ciclos (VS1 en -6, s1=-11, extra=(('DL', -9),)); VIDA 19 -> combina
+V11 vida HD D0 d=4 datos DL: peor 16 ciclos (VS1 en -6, s1=-11, extra=(('DL', -11),)); VIDA 19 -> combina
+V11 vida HD D0 d=4 datos UL: peor 16 ciclos (VS1 en -6, s1=-11, extra=(('DL', -9),)); VIDA 19 -> combina
+V11 vida HD D0 d=8 datos DL: peor 20 ciclos (VS1 en -6, s1=-11, extra=(('DL', -11),)); VIDA 19 -> sale como nueva
+V11 vida HD D0 d=8 datos UL: peor 20 ciclos (VS1 en -6, s1=-11, extra=(('DL', -9),)); VIDA 19 -> sale como nueva
+V11 vida HD D0 d=16 datos DL: peor 28 ciclos (VS1 en -6, s1=-11, extra=(('DL', -11),)); VIDA 19 -> sale como nueva
+V11 vida HD D0 d=16 datos UL: peor 28 ciclos (VS1 en -6, s1=-11, extra=(('DL', -9),)); VIDA 19 -> sale como nueva

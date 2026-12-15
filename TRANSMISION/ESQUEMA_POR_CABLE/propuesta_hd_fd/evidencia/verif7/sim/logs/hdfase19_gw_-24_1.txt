@@ -1,0 +1,1 @@
+gw fase HD (propio en ceros, fuga -32 dBc) SIR_in -24 tono restado: control 160/160 SINR_ctl 12.4 SINR_dat 26.9 fallos_f [] ctl 20..24 [32.8, 29.8, 27.2, 25.6, 23.9] ctl 40..44 [13.0, 12.6, 12.3, 11.9, 11.7]

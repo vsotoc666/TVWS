@@ -1,0 +1,1 @@
+V11 gw SIR +40 cfo 3.0 eps 0.25 F 60 INI 19 {'modo': 'off', 'dcoff': '0', 'dcrx': '-20'} modo_sic ['off']: control 640/640 falsas 0 SINR_ctl 19.3 min_realizacion 19.1 p1 19.2 fallos_f []

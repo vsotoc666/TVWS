@@ -1,0 +1,1 @@
+V10P det Delta +0.0 MHz 4.17 ms esc ul+isdb [25.0, 30.0]: marcada 0/200 (ETA 0.25; M mediana 0.134 p99 0.199 max 0.210 min 0.052)

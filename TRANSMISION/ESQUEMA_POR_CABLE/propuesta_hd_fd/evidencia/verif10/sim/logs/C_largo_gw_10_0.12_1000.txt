@@ -1,0 +1,1 @@
+V10 gw largo SIR +10 cfo 1000.0 eps 0.12 F 200 INI 19 {} modo_sic ['cpe_simbolo']: control 540/540 falsas 0 SINR_ctl 42.4 min_media_trama 41.1 min_trama_corrida 40.5 p1 41.0 w_est 999.941+-0.028Hz fallos_f []

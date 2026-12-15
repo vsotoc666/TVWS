@@ -1,0 +1,1 @@
+| **(v15, R15-4)** Extensión de R8-4 (cualquier variante) con una VS1 válida y A no libre: D1 sin extras. El silencio de la extensión termina en el DL j+8 / j+10 / j+12 | DL j+10 / j+12 / j+14 | **268.4 / 272.7 / 277.0 ms** (con las extras dentro de la extensión, como en la v14, llegaba a 302.9 ms) |

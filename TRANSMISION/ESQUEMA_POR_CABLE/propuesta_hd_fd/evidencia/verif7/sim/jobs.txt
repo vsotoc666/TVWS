@@ -1,0 +1,72 @@
+ctl7.py gw -120 0.0 -27 1 600 gap_comun 1 > logs/ctl_gw_-120_0.0_-27.txt
+ctl7.py gw -120 0.0 -24 1 600 gap_comun 1 > logs/ctl_gw_-120_0.0_-24.txt
+ctl7.py gw -120 0.12 -27 1 600 gap_comun 1 > logs/ctl_gw_-120_0.12_-27.txt
+ctl7.py gw -120 0.12 -24 1 600 gap_comun 1 > logs/ctl_gw_-120_0.12_-24.txt
+ctl7.py gw 0 0.0 -27 1 600 gap_comun 1 > logs/ctl_gw_0_0.0_-27.txt
+ctl7.py gw 0 0.0 -24 1 600 gap_comun 1 > logs/ctl_gw_0_0.0_-24.txt
+ctl7.py gw 0 0.12 -27 1 600 gap_comun 1 > logs/ctl_gw_0_0.12_-27.txt
+ctl7.py gw 0 0.12 -24 1 600 gap_comun 1 > logs/ctl_gw_0_0.12_-24.txt
+ctl7.py gw 4 0.0 -27 1 600 gap_comun 1 > logs/ctl_gw_4_0.0_-27.txt
+ctl7.py gw 4 0.0 -24 1 600 gap_comun 1 > logs/ctl_gw_4_0.0_-24.txt
+ctl7.py gw 4 0.12 -27 1 600 gap_comun 1 > logs/ctl_gw_4_0.12_-27.txt
+ctl7.py gw 4 0.12 -24 1 600 gap_comun 1 > logs/ctl_gw_4_0.12_-24.txt
+ctl7.py gw -120 0.12 -30 1 600 gap_comun 1 > logs/ctl_gw_-120_0.12_-30.txt
+ctl7.py gw 0 0.12 -30 1 600 gap_comun 1 > logs/ctl_gw_0_0.12_-30.txt
+ctl7.py gw 4 0.12 -30 1 600 gap_comun 1 > logs/ctl_gw_4_0.12_-30.txt
+ctl7.py gw -120 0.0 -5 0 320 gap_comun 1 > logs/nosic_gw_-120_0.0_-5.txt
+ctl7.py gw -120 0.12 -5 0 320 gap_comun 1 > logs/nosic_gw_-120_0.12_-5.txt
+ctl7.py gw 4 0.0 -5 0 320 gap_comun 1 > logs/nosic_gw_4_0.0_-5.txt
+ctl7.py gw 4 0.12 -5 0 320 gap_comun 1 > logs/nosic_gw_4_0.12_-5.txt
+ctl7.py gw 0 0.12 -5 0 320 gap_comun 1 > logs/nosic_gw_0_0.12_-5.txt
+ctl7.py gw 0 0.12 -4 0 320 gap_comun 1 > logs/nosic_gw_0_0.12_-4.txt
+ctl7.py gw -128 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_gw_-128_0.0_-5.txt
+ctl7.py gw -124 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_gw_-124_0.0_-5.txt
+ctl7.py gw 8 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_gw_8_0.0_-5.txt
+ctl7.py gw 12 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_gw_12_0.0_-5.txt
+ctl7.py gw 0 0.12 -5 0 320 contigua 1 > logs/contigua_gw_0_0.12_-5.txt
+ctl7.py gw 0 0.0 -5 0 320 contigua 1 > logs/contigua_gw_0_0.0_-5.txt
+borde7.py gw no 8 > logs/borde_gw_no_8.txt
+borde7.py gw ceros 8 > logs/borde_gw_ceros_8.txt
+borde7.py gw deshab 8 0 > logs/borde_gw_deshab_8_0.txt
+borde7.py gw deshab 8 -64 > logs/borde_gw_deshab_8_-64.txt
+borde7.py gw deshab_sincorte 8 > logs/borde_gw_deshab_sincorte_8.txt
+pre7.py gw 1 > logs/pre_gw_hoy.txt
+pre7.py gw 0 > logs/pre_gw_v6.txt
+prof7.py gw -120 0 4 > logs/prof_gw.txt
+sirhi8.py gw 39 40 32 30 28 12 10 8 0 > logs/sirhi_gw_39.txt
+ctl7.py cli -120 0.0 -27 1 600 gap_comun 1 > logs/ctl_cli_-120_0.0_-27.txt
+ctl7.py cli -120 0.0 -24 1 600 gap_comun 1 > logs/ctl_cli_-120_0.0_-24.txt
+ctl7.py cli -120 0.12 -27 1 600 gap_comun 1 > logs/ctl_cli_-120_0.12_-27.txt
+ctl7.py cli -120 0.12 -24 1 600 gap_comun 1 > logs/ctl_cli_-120_0.12_-24.txt
+ctl7.py cli 0 0.0 -27 1 600 gap_comun 1 > logs/ctl_cli_0_0.0_-27.txt
+ctl7.py cli 0 0.0 -24 1 600 gap_comun 1 > logs/ctl_cli_0_0.0_-24.txt
+ctl7.py cli 0 0.12 -27 1 600 gap_comun 1 > logs/ctl_cli_0_0.12_-27.txt
+ctl7.py cli 0 0.12 -24 1 600 gap_comun 1 > logs/ctl_cli_0_0.12_-24.txt
+ctl7.py cli 4 0.0 -27 1 600 gap_comun 1 > logs/ctl_cli_4_0.0_-27.txt
+ctl7.py cli 4 0.0 -24 1 600 gap_comun 1 > logs/ctl_cli_4_0.0_-24.txt
+ctl7.py cli 4 0.12 -27 1 600 gap_comun 1 > logs/ctl_cli_4_0.12_-27.txt
+ctl7.py cli 4 0.12 -24 1 600 gap_comun 1 > logs/ctl_cli_4_0.12_-24.txt
+ctl7.py cli -120 0.12 -30 1 600 gap_comun 1 > logs/ctl_cli_-120_0.12_-30.txt
+ctl7.py cli 0 0.12 -30 1 600 gap_comun 1 > logs/ctl_cli_0_0.12_-30.txt
+ctl7.py cli 4 0.12 -30 1 600 gap_comun 1 > logs/ctl_cli_4_0.12_-30.txt
+ctl7.py cli -120 0.0 -5 0 320 gap_comun 1 > logs/nosic_cli_-120_0.0_-5.txt
+ctl7.py cli -120 0.12 -5 0 320 gap_comun 1 > logs/nosic_cli_-120_0.12_-5.txt
+ctl7.py cli 4 0.0 -5 0 320 gap_comun 1 > logs/nosic_cli_4_0.0_-5.txt
+ctl7.py cli 4 0.12 -5 0 320 gap_comun 1 > logs/nosic_cli_4_0.12_-5.txt
+ctl7.py cli 0 0.12 -5 0 320 gap_comun 1 > logs/nosic_cli_0_0.12_-5.txt
+ctl7.py cli 0 0.12 -4 0 320 gap_comun 1 > logs/nosic_cli_0_0.12_-4.txt
+ctl7.py cli -128 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_cli_-128_0.0_-5.txt
+ctl7.py cli -124 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_cli_-124_0.0_-5.txt
+ctl7.py cli 8 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_cli_8_0.0_-5.txt
+ctl7.py cli 12 0.0 -5 0 320 gap_comun 1 > logs/nosic_borde_cli_12_0.0_-5.txt
+ctl7.py cli 0 0.12 -5 0 320 contigua 1 > logs/contigua_cli_0_0.12_-5.txt
+ctl7.py cli 0 0.0 -5 0 320 contigua 1 > logs/contigua_cli_0_0.0_-5.txt
+borde7.py cli no 8 > logs/borde_cli_no_8.txt
+borde7.py cli ceros 8 > logs/borde_cli_ceros_8.txt
+borde7.py cli deshab 8 0 > logs/borde_cli_deshab_8_0.txt
+borde7.py cli deshab 8 -64 > logs/borde_cli_deshab_8_-64.txt
+borde7.py cli deshab_sincorte 8 > logs/borde_cli_deshab_sincorte_8.txt
+pre7.py cli 1 > logs/pre_cli_hoy.txt
+pre7.py cli 0 > logs/pre_cli_v6.txt
+prof7.py cli -120 0 4 > logs/prof_cli.txt
+sirhi8.py cli 39 40 32 30 28 12 10 8 0 > logs/sirhi_cli_39.txt

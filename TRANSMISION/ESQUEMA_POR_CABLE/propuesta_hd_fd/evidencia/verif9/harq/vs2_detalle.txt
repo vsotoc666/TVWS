@@ -1,0 +1,9 @@
+V9 VS2 c2=160 (VS1 en J=100) d=1 delta=0: UL callados [0, 101, 102, 103, 104, 157, 158, 159, 160, 161, 162, 163] -> entradas de ACK vencidas (RTX redundantes) 3, ACK_ref max emitido 4
+V9 VS2 c2=160 (VS1 en J=100) d=1 delta=-1: UL callados [0, 101, 102, 103, 104, 155, 156, 157, 158, 159, 160, 161] -> entradas de ACK vencidas (RTX redundantes) 3, ACK_ref max emitido 4
+V9 VS2 c2=160 (VS1 en J=100) d=1 delta=1: UL callados [0, 101, 102, 103, 104, 159, 160, 161, 162, 163, 164, 165] -> entradas de ACK vencidas (RTX redundantes) 3, ACK_ref max emitido 4
+V9 VS2 c2=160 (VS1 en J=100) d=2 delta=0: UL callados [0, 101, 102, 103, 104, 157, 158, 159, 160, 161, 162, 163, 164, 165] -> entradas de ACK vencidas (RTX redundantes) 5, ACK_ref max emitido 4
+V9 VS2 c2=160 (VS1 en J=100) d=2 delta=1: UL callados [0, 101, 102, 103, 104, 159, 160, 161, 162, 163, 164, 165, 166, 167] -> entradas de ACK vencidas (RTX redundantes) 3, ACK_ref max emitido 4
+V9 VS2 c2=160 (VS1 en J=100) d=3 delta=0: UL callados [0, 101, 102, 103, 104, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167] -> entradas de ACK vencidas (RTX redundantes) 5, ACK_ref max emitido 4
+V9 VS2 c2=104 (VS1 en J=100) d=1 delta=0: UL callados [0, 101, 102, 103, 104, 105, 106, 107] -> entradas de ACK vencidas (RTX redundantes) 3, ACK_ref max emitido 4
+V9 VS2 c2=104 (VS1 en J=100) d=2 delta=1: UL callados [0, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111] -> entradas de ACK vencidas (RTX redundantes) 5, ACK_ref max emitido 2
+V9 [VS2 a >= 8 tramas de la VS1] regla r8 D_max 4 extra<=1 2a_perdida True vs2 True: ACK_ref pedido max 4 (entradas vencidas max por escenario 5) | datos DL: 26 tramas (56.0 ms) perdidas (('UL', 93),) vs2 (112, 2, -1) 1a 91 2a 104 3a 116 | datos UL: 32 tramas (68.9 ms) perdidas (('DL', 95),) vs2 (108, 2, 0) 1a 92 2a 114 3a 123

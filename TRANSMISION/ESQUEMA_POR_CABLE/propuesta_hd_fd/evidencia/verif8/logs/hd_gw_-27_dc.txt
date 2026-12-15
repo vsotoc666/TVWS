@@ -1,0 +1,1 @@
+dcrx None gw hd SIR -27 modo dc F 60 cfo 0.12 pn 0.13 si_cfo 3.0 kdc 20: control 319/320 falsas 0 SINR_ctl 16.1 min_trama_hueco 15.5 max 17.3 primeras [17.3, 16.8, 16.1, 16.5, 17.0, 15.7] ultimas [16.9, 16.5, 16.6, 16.2, 15.9, 16.2] fallos_f [51]

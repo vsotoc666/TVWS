@@ -1,0 +1,6 @@
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ady [40.0, -6.0]: marcadas 2/2000 M med 0.058 max 0.324 min 0.027
+V12 det NDC 16 esim 1 D +21.0 1.0 ms ady [30.0, -6.0]: marcadas 0/2000 M med 0.055 max 0.123 min 0.026
+V12 det NDC 16 esim 1 D -15.0 1.0 ms ady [50.0, -6.0]: marcadas 1/2000 M med 0.059 max 0.313 min 0.028
+V12 det NDC 16 esim 1 D -3.0 1.0 ms ady [50.0, 6.0]: marcadas 0/2000 M med 0.061 max 0.241 min 0.034
+V12 det NDC 16 esim 1 D +3.0 1.0 ms ady [60.0, 6.0]: marcadas 0/2000 M med 0.063 max 0.196 min 0.030
+V12 det NDC 16 esim 1 D +0.0 4.17 ms ady [50.0, 6.0]: marcadas 0/2000 M med 0.028 max 0.050 min 0.015

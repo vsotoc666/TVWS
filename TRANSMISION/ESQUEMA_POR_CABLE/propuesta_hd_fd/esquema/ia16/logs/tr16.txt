@@ -1,0 +1,7 @@
+ok                          : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 129 ms, p99 129 ms, mediana 105 ms
+no_oye_X                    : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 383 ms, p99 383 ms, mediana 363 ms
+top4_viejo                  : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 383 ms, p99 383 ms, mediana 363 ms
+arranque_ocupado            : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 129 ms, p99 129 ms, mediana 105 ms
+no_oye_X+arranque_ocupado   : sin canal comun audible y libre 748/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 2763 ms, p99 2763 ms, mediana 2283 ms
+top4_viejo+arranque_ocupado : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 1083 ms, p99 1083 ms, mediana 973 ms
+solo_uno_libre              : sin canal comun audible y libre 0/3000 (nadie emite en vano); sin encuentro con canal factible 0; TTR max 129 ms, p99 129 ms, mediana 127 ms

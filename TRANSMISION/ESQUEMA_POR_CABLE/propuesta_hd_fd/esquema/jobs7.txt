@@ -1,0 +1,32 @@
+hueco7.py gw largo -24 dc 15 1 > logs7/largo_gw_-24_dc.txt
+hueco7.py gw largo -24 hold 8 > logs7/largo_gw_-24_hold.txt
+hueco7.py gw largo -24 sin 8 > logs7/largo_gw_-24_sin.txt
+hueco7.py gw hd -24 dc 8 1 > logs7/hd_gw_-24_dc.txt
+hueco7.py gw hd -24 hold 8 > logs7/hd_gw_-24_hold.txt
+hueco7.py gw hd -24 sin 8 > logs7/hd_gw_-24_sin.txt
+hueco7.py gw largo -27 dc 15 1 > logs7/largo_gw_-27_dc.txt
+hueco7.py gw largo -27 hold 8 > logs7/largo_gw_-27_hold.txt
+hueco7.py gw largo -27 sin 8 > logs7/largo_gw_-27_sin.txt
+hueco7.py gw hd -27 dc 8 1 > logs7/hd_gw_-27_dc.txt
+hueco7.py gw hd -27 hold 8 > logs7/hd_gw_-27_hold.txt
+hueco7.py gw hd -27 sin 8 > logs7/hd_gw_-27_sin.txt
+borde6.py gw ceros_dc 8 > logs7/borde_gw_ceros_dc.txt
+hueco7.py cli largo -24 dc 15 1 > logs7/largo_cli_-24_dc.txt
+hueco7.py cli largo -24 hold 8 > logs7/largo_cli_-24_hold.txt
+hueco7.py cli largo -24 sin 8 > logs7/largo_cli_-24_sin.txt
+hueco7.py cli hd -24 dc 8 1 > logs7/hd_cli_-24_dc.txt
+hueco7.py cli hd -24 hold 8 > logs7/hd_cli_-24_hold.txt
+hueco7.py cli hd -24 sin 8 > logs7/hd_cli_-24_sin.txt
+hueco7.py cli largo -27 dc 15 1 > logs7/largo_cli_-27_dc.txt
+hueco7.py cli largo -27 hold 8 > logs7/largo_cli_-27_hold.txt
+hueco7.py cli largo -27 sin 8 > logs7/largo_cli_-27_sin.txt
+hueco7.py cli hd -27 dc 8 1 > logs7/hd_cli_-27_dc.txt
+hueco7.py cli hd -27 hold 8 > logs7/hd_cli_-27_hold.txt
+hueco7.py cli hd -27 sin 8 > logs7/hd_cli_-27_sin.txt
+borde6.py cli ceros_dc 8 > logs7/borde_cli_ceros_dc.txt
+hueco7.py gw largo -24 dc 8 2 > logs7/largo_gw_-24_dc_act2.txt
+hueco7.py cli largo -24 dc 8 2 > logs7/largo_cli_-24_dc_act2.txt
+hueco7.py gw largo -24 dc 8 3 > logs7/largo_gw_-24_dc_act3.txt
+hueco7.py cli largo -24 dc 8 3 > logs7/largo_cli_-24_dc_act3.txt
+hueco7.py gw largo -24 dc 8 5 > logs7/largo_gw_-24_dc_act5.txt
+hueco7.py cli largo -24 dc 8 5 > logs7/largo_cli_-24_dc_act5.txt

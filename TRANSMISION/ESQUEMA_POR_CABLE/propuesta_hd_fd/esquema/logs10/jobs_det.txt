@@ -1,0 +1,129 @@
+400 0 4.17 ruido|det_0_ruido
+200 0 4.17 isdb -8|det_0_isdb_-8
+200 0 4.17 isdbofdm -8|det_0_isdbofdm_-8
+200 0 4.17 ntsc -8|det_0_ntsc_-8
+200 0 4.17 isdb -5|det_0_isdb_-5
+200 0 4.17 isdbofdm -5|det_0_isdbofdm_-5
+200 0 4.17 ntsc -5|det_0_ntsc_-5
+200 0 4.17 isdb -3|det_0_isdb_-3
+200 0 4.17 isdbofdm -3|det_0_isdbofdm_-3
+200 0 4.17 ntsc -3|det_0_ntsc_-3
+200 0 4.17 isdb 0|det_0_isdb_0
+200 0 4.17 isdbofdm 0|det_0_isdbofdm_0
+200 0 4.17 ntsc 0|det_0_ntsc_0
+200 0 4.17 isdb 10|det_0_isdb_10
+200 0 4.17 isdbofdm 10|det_0_isdbofdm_10
+200 0 4.17 ntsc 10|det_0_ntsc_10
+200 0 4.17 isdb 20|det_0_isdb_20
+200 0 4.17 isdbofdm 20|det_0_isdbofdm_20
+200 0 4.17 ntsc 20|det_0_ntsc_20
+200 0 4.17 isdb 30|det_0_isdb_30
+200 0 4.17 isdbofdm 30|det_0_isdbofdm_30
+200 0 4.17 ntsc 30|det_0_ntsc_30
+200 0 4.17 ady 30 6|det_0_ady_30_6
+200 0 4.17 ady 30 -6|det_0_ady_30_-6
+200 0 4.17 ady 40 6|det_0_ady_40_6
+200 0 4.17 ady 40 -6|det_0_ady_40_-6
+200 0 4.17 ady 50 6|det_0_ady_50_6
+200 0 4.17 ady 50 -6|det_0_ady_50_-6
+200 0 4.17 ady 60 6|det_0_ady_60_6
+200 0 4.17 ady 60 -6|det_0_ady_60_-6
+200 0 4.17 ambiente 1|det_0_amb_1
+200 0 4.17 ambiente 2|det_0_amb_2
+200 0 4.17 ambiente 3|det_0_amb_3
+200 0 4.17 fuga 45 0.5|det_0_fuga_45_0.5
+200 0 4.17 fuga 60 0.5|det_0_fuga_60_0.5
+200 0 4.17 fuga 70 0.5|det_0_fuga_70_0.5
+200 0 4.17 fuga 60 2|det_0_fuga_60_2
+200 0 4.17 imagen 60|det_0_imagen_60
+200 0 4.17 ul 0|det_0_ul_0
+200 0 4.17 ul 10|det_0_ul_10
+200 0 4.17 ul 25|det_0_ul_25
+200 0 4.17 ul+isdb 25 30|det_0_ulisdb_25_30
+200 0 4.17 ul+ady 25 60 6|det_0_ulady_25_60
+400 3 1 ruido|det_3_ruido
+200 3 1 isdb -8|det_3_isdb_-8
+200 3 1 isdbofdm -8|det_3_isdbofdm_-8
+200 3 1 ntsc -8|det_3_ntsc_-8
+200 3 1 isdb -5|det_3_isdb_-5
+200 3 1 isdbofdm -5|det_3_isdbofdm_-5
+200 3 1 ntsc -5|det_3_ntsc_-5
+200 3 1 isdb -3|det_3_isdb_-3
+200 3 1 isdbofdm -3|det_3_isdbofdm_-3
+200 3 1 ntsc -3|det_3_ntsc_-3
+200 3 1 isdb 0|det_3_isdb_0
+200 3 1 isdbofdm 0|det_3_isdbofdm_0
+200 3 1 ntsc 0|det_3_ntsc_0
+200 3 1 isdb 10|det_3_isdb_10
+200 3 1 isdbofdm 10|det_3_isdbofdm_10
+200 3 1 ntsc 10|det_3_ntsc_10
+200 3 1 isdb 20|det_3_isdb_20
+200 3 1 isdbofdm 20|det_3_isdbofdm_20
+200 3 1 ntsc 20|det_3_ntsc_20
+200 3 1 isdb 30|det_3_isdb_30
+200 3 1 isdbofdm 30|det_3_isdbofdm_30
+200 3 1 ntsc 30|det_3_ntsc_30
+200 3 1 ady 30 6|det_3_ady_30_6
+200 3 1 ady 30 -6|det_3_ady_30_-6
+200 3 1 ady 40 6|det_3_ady_40_6
+200 3 1 ady 40 -6|det_3_ady_40_-6
+200 3 1 ady 50 6|det_3_ady_50_6
+200 3 1 ady 50 -6|det_3_ady_50_-6
+200 3 1 ady 60 6|det_3_ady_60_6
+200 3 1 ady 60 -6|det_3_ady_60_-6
+200 3 1 ambiente 1|det_3_amb_1
+200 3 1 ambiente 2|det_3_amb_2
+200 3 1 ambiente 3|det_3_amb_3
+200 3 1 fuga 45 0.5|det_3_fuga_45_0.5
+200 3 1 fuga 60 0.5|det_3_fuga_60_0.5
+200 3 1 fuga 70 0.5|det_3_fuga_70_0.5
+200 3 1 fuga 60 2|det_3_fuga_60_2
+200 3 1 imagen 60|det_3_imagen_60
+200 3 1 ul 0|det_3_ul_0
+200 3 1 ul 10|det_3_ul_10
+200 3 1 ul 25|det_3_ul_25
+200 3 1 ul+isdb 25 30|det_3_ulisdb_25_30
+200 3 1 ul+ady 25 60 6|det_3_ulady_25_60
+400 -6 1 ruido|det_-6_ruido
+200 -6 1 isdb -8|det_-6_isdb_-8
+200 -6 1 isdbofdm -8|det_-6_isdbofdm_-8
+200 -6 1 ntsc -8|det_-6_ntsc_-8
+200 -6 1 isdb -5|det_-6_isdb_-5
+200 -6 1 isdbofdm -5|det_-6_isdbofdm_-5
+200 -6 1 ntsc -5|det_-6_ntsc_-5
+200 -6 1 isdb -3|det_-6_isdb_-3
+200 -6 1 isdbofdm -3|det_-6_isdbofdm_-3
+200 -6 1 ntsc -3|det_-6_ntsc_-3
+200 -6 1 isdb 0|det_-6_isdb_0
+200 -6 1 isdbofdm 0|det_-6_isdbofdm_0
+200 -6 1 ntsc 0|det_-6_ntsc_0
+200 -6 1 isdb 10|det_-6_isdb_10
+200 -6 1 isdbofdm 10|det_-6_isdbofdm_10
+200 -6 1 ntsc 10|det_-6_ntsc_10
+200 -6 1 isdb 20|det_-6_isdb_20
+200 -6 1 isdbofdm 20|det_-6_isdbofdm_20
+200 -6 1 ntsc 20|det_-6_ntsc_20
+200 -6 1 isdb 30|det_-6_isdb_30
+200 -6 1 isdbofdm 30|det_-6_isdbofdm_30
+200 -6 1 ntsc 30|det_-6_ntsc_30
+200 -6 1 ady 30 6|det_-6_ady_30_6
+200 -6 1 ady 30 -6|det_-6_ady_30_-6
+200 -6 1 ady 40 6|det_-6_ady_40_6
+200 -6 1 ady 40 -6|det_-6_ady_40_-6
+200 -6 1 ady 50 6|det_-6_ady_50_6
+200 -6 1 ady 50 -6|det_-6_ady_50_-6
+200 -6 1 ady 60 6|det_-6_ady_60_6
+200 -6 1 ady 60 -6|det_-6_ady_60_-6
+200 -6 1 ambiente 1|det_-6_amb_1
+200 -6 1 ambiente 2|det_-6_amb_2
+200 -6 1 ambiente 3|det_-6_amb_3
+200 -6 1 fuga 45 0.5|det_-6_fuga_45_0.5
+200 -6 1 fuga 60 0.5|det_-6_fuga_60_0.5
+200 -6 1 fuga 70 0.5|det_-6_fuga_70_0.5
+200 -6 1 fuga 60 2|det_-6_fuga_60_2
+200 -6 1 imagen 60|det_-6_imagen_60
+200 -6 1 ul 0|det_-6_ul_0
+200 -6 1 ul 10|det_-6_ul_10
+200 -6 1 ul 25|det_-6_ul_25
+200 -6 1 ul+isdb 25 30|det_-6_ulisdb_25_30
+200 -6 1 ul+ady 25 60 6|det_-6_ulady_25_60

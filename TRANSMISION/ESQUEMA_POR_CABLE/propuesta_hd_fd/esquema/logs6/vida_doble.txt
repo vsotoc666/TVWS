@@ -1,0 +1,6 @@
+FD D_max 5 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 22 tramas (47.4 ms); preambulo(s) DL extra perdido(s), codigo -605 (j+q, o 100*q1+q2 con dos)  (1.a 93, 2.a 104, 3.a 114; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 26 tramas (56.0 ms); preambulo(s) DL extra perdido(s), codigo -586 (j+q, o 100*q1+q2 con dos)  (1.a 91, 2.a 105, 3.a 116; VS1 en 100)
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 12 ciclos (51.7 ms); preambulo(s) DL extra perdido(s), codigo -403 (j+q, o 100*q1+q2 con dos)  (1.a 95, 2.a 101, 3.a 106; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 13 ciclos (56.0 ms); preambulo(s) DL extra perdido(s), codigo -294 (j+q, o 100*q1+q2 con dos)  (1.a 95, 2.a 101, 3.a 107; VS1 en 100)

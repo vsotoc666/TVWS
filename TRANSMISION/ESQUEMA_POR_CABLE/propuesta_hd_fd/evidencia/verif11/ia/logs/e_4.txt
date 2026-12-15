@@ -1,0 +1,1 @@
+modelos_v3 VS1: primario en A 30.0 dB + UL 25 dB; primario en X -8.0 dB; 60 capturas: {'miss_mio': 60, 'miss_prop': 60, 'flipX': 50, 'flip_y_miss': 50, 'libreX_sin': 0, 'libreX_con': 50, 'A_libre_con': 0}

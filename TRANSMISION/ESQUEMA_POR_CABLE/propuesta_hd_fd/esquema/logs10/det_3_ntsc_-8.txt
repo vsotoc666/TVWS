@@ -1,0 +1,1 @@
+V10P det Delta +3.0 MHz 1.0 ms esc ntsc [-8.0]: marcada 0/200 (ETA 0.25; M mediana 0.049 p99 0.084 max 0.092 min 0.025)

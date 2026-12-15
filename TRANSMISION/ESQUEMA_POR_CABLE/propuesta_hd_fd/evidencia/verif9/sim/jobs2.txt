@@ -1,0 +1,18 @@
+cli largo -27 dc 15 3 pend 60 0.25|eps3_cli_-27_0.25_pend
+cli largo -27 dc 15 3 media 60 0.25|eps3_cli_-27_0.25_media
+cli largo -27 dc 15 3 pend 60 0.5|eps3_cli_-27_0.5_pend
+cli largo -27 dc 15 3 media 60 0.5|eps3_cli_-27_0.5_media
+cli largo -10 dc 8 3 pend|debil3_cli_-10_pend
+cli largo -10 dc 8 3 media|debil3_cli_-10_media
+cli largo 0 dc 8 3 pend|debil3_cli_0_pend
+cli largo 0 dc 8 3 media|debil3_cli_0_media
+gw largo -27 dc 15 3 pend 60 0.25|eps3_gw_-27_0.25_pend
+gw largo -27 dc 15 3 media 60 0.25|eps3_gw_-27_0.25_media
+gw largo -27 dc 15 3 pend 60 0.5|eps3_gw_-27_0.5_pend
+gw largo -27 dc 15 3 media 60 0.5|eps3_gw_-27_0.5_media
+gw largo -10 dc 8 3 pend|debil3_gw_-10_pend
+gw largo -10 dc 8 3 media|debil3_gw_-10_media
+gw largo 0 dc 8 3 pend|debil3_gw_0_pend
+gw largo 0 dc 8 3 media|debil3_gw_0_media
+cli largo -10 dc 15 30 pend 60 0.25|debilcfo_cli_-10_0.25_pend
+cli largo -10 dc 15 30 media 60 0.25|debilcfo_cli_-10_0.25_media

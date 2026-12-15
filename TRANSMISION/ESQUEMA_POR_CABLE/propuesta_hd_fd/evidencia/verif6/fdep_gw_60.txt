@@ -1,0 +1,1 @@
+gw F60 SIR-27 D+0: SINR_ctl medio 14.55 (por semilla [14.4, 14.4, 14.7, 14.7]); ultima trama 17.88, resto 14.54, min trama 14.03; fallos (f-F) []; 16s

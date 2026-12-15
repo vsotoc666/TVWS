@@ -1,0 +1,4 @@
+modelos_v3 VS1 primario A 30.0 dB, X -4.0 dB, 60 capturas: {'libre_raw_sinUL': 0, 'libre_raw_conUL': 0, 'libre_mask_sinUL': 0, 'libre_mask_conUL': 0}
+modelos_v3 VS1 primario A 30.0 dB, X -8.0 dB, 60 capturas: {'libre_raw_sinUL': 0, 'libre_raw_conUL': 48, 'libre_mask_sinUL': 0, 'libre_mask_conUL': 0}
+modelos_v3 VS1 primario A 20.0 dB, X -8.0 dB, 60 capturas: {'libre_raw_sinUL': 0, 'libre_raw_conUL': 31, 'libre_mask_sinUL': 0, 'libre_mask_conUL': 0}
+modelos_v3b_ens VS1 primario A 30.0 dB, X -8.0 dB, 60 capturas: {'libre_raw_sinUL': 56, 'libre_raw_conUL': 60, 'libre_mask_sinUL': 1, 'libre_mask_conUL': 10}

@@ -1,0 +1,1 @@
+SNR 120 M 20 est datos modo simbolo eps 0.12 pn 0.0 SIR  -40: conSIC   1.0 sinSIC -38.9 rho  76.9 modo simbolo

@@ -1,0 +1,2 @@
+Delta  -56: profundidad SIC datos  39.4 dB, control  25.7 dB
+Delta  -32: profundidad SIC datos  39.4 dB, control  26.6 dB

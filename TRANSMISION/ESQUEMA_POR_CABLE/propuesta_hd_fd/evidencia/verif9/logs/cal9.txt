@@ -1,0 +1,10 @@
+V9 parte B semilla 1: 2006 VS1, 381 VS2, 9322 cabeceras perdidas, 46 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 74; UL decididos en respaldo 676
+V9 parte B semilla 2: 2006 VS1, 377 VS2, 9376 cabeceras perdidas, 46 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 70; UL decididos en respaldo 734
+V9 parte B semilla 3: 2006 VS1, 383 VS2, 9382 cabeceras perdidas, 46 falsas; VS1 contaminadas 2 (tramas [2680, 132530]), VS2 contaminadas 0; fase_incoherente 86; UL decididos en respaldo 683
+V9 parte B semilla 4: 2006 VS1, 368 VS2, 9253 cabeceras perdidas, 46 falsas; VS1 contaminadas 1 (tramas [77440]), VS2 contaminadas 0; fase_incoherente 82; UL decididos en respaldo 692
+V9 parte A: casos sin captura dentro de j..j+11 (vuelta a HD): 0 []
+V9 parte A: peor extension necesaria 5 tramas (max permitido 8); caso (e, L-j..., perdidas previas, UL del Cliente en j+x) (-2, 137, 0, [3, 4, 5])
+SIN FALSAS: V9 parte B semilla 1: 2006 VS1, 381 VS2, 9322 cabeceras perdidas, 0 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 0; UL decididos en respaldo 676
+SIN FALSAS: V9 parte B semilla 2: 2006 VS1, 377 VS2, 9376 cabeceras perdidas, 0 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 0; UL decididos en respaldo 734
+SIN FALSAS: V9 parte B semilla 3: 2006 VS1, 383 VS2, 9382 cabeceras perdidas, 0 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 0; UL decididos en respaldo 680
+SIN FALSAS: V9 parte B semilla 4: 2006 VS1, 368 VS2, 9253 cabeceras perdidas, 0 falsas; VS1 contaminadas 0 (tramas []), VS2 contaminadas 0; fase_incoherente 0; UL decididos en respaldo 691

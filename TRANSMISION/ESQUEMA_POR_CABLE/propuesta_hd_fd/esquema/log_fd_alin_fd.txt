@@ -1,0 +1,15 @@
+fd Delta    0 muestras: prof. SIC  38.9 dB
+fd Delta   -8 muestras: prof. SIC  39.0 dB
+fd Delta  -16 muestras: prof. SIC  39.8 dB
+fd Delta  -32 muestras: prof. SIC  39.0 dB
+fd Delta  -40 muestras: prof. SIC  39.6 dB
+fd Delta  -48 muestras: prof. SIC  38.7 dB
+fd Delta  -52 muestras: prof. SIC  39.3 dB
+fd Delta  -56 muestras: prof. SIC  39.8 dB
+fd Delta  -60 muestras: prof. SIC  30.2 dB
+fd Delta  -62 muestras: prof. SIC  21.8 dB
+fd Delta    2 muestras: prof. SIC  39.7 dB
+fd Delta    4 muestras: prof. SIC  39.6 dB
+fd Delta    8 muestras: prof. SIC  19.3 dB
+fd Delta   16 muestras: prof. SIC  14.0 dB
+fd Delta   32 muestras: prof. SIC  10.3 dB

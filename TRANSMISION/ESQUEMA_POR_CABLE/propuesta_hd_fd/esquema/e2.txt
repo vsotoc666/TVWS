@@ -1,0 +1,8 @@
+[
+("""El requisito pasa a ser I ≥ A + max(piso de datos del MCS, piso de control con SIC, −4 dB del control sin SIC). Con A = 20 dB y MCS0, I ≥ 16 dB. Además debe cumplirse que el RX no sature (MT-05) |""",
+"""El requisito pasa a ser I ≥ A + max(piso de datos del MCS, piso del control con SIC) (§9.6), e I ≥ A − 4 dB si se quiere el control sin SIC como canal de rescate. Con A = 20 dB: I ≥ A + piso de control con SIC (§9.6) en cualquier MCS, e I ≥ 16 dB para el rescate. Además, el RX no debe saturar (MT-05) |"""),
+("""- En FD, el preámbulo propio cae sobre un símbolo de referencia del deseado: n=12 para el UL en el Gateway, n=11 para el DL en el Cliente.""",
+"""- En FD, el preámbulo propio cae sobre un símbolo del deseado: en el Gateway sobre n=12 del UL (un símbolo de **referencia** de control); en el Cliente sobre n=11 del DL (el último símbolo de **mensaje** de control, que lleva bits de la palabra)."""),
+("""- **MCS9 de campo tiene 2.0-2.5 dB de margen.** La EVM con PA (MT-25 mide ganancia y compresión, MT-27 el ACLR) no está medida: ninguna MT actual mide EVM. La propuesta MT-31 (§14) mide el piso de EVM del banco [S].""",
+"""- **MCS9 de campo tiene 2.0-2.5 dB de margen.** MT-21 y MT-22 miden EVM, pero relativa (degradación FD y TX durante el re-sintonizado). Lo que falta es el **piso absoluto de EVM** del bladeRF (TX→RX, sin otra interferencia) y la **EVM con PA** (MT-25 mide ganancia y compresión, MT-27 el ACLR; ninguna mide EVM). La propuesta MT-31 (§14) cubre el piso absoluto; la EVM con PA queda sin MT [S]."""),
+]

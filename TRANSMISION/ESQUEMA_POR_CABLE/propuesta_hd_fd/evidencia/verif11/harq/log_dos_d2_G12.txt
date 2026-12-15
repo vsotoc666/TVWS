@@ -1,0 +1,2 @@
+V11 vida FD nvs2=2 d=2 G=12 datos DL 1a=nack extras<=1: peor 27 tramas (j=-4 deltas=(-1, -1) s1=-22 extra=(('UL', -20),))
+V11 vida FD nvs2=2 d=2 G=12 datos UL 1a=nack extras<=1: peor 32 tramas (j=-10 deltas=(-1, -1) s1=-27 extra=(('DL', -24),))

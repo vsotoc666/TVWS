@@ -1,0 +1,13 @@
+modelos_v3 60 vs1 ul 25 none
+modelos_v3 60 vs1 ul 25 60
+modelos_v3 60 vs1 ul 39 60
+modelos_v3b_ens 60 vs1 ul 25 none
+modelos_v3b_ens 60 vs1 ul 25 60
+modelos_v3 60 vs2 ul 25 none
+modelos_v3 60 vs2 ul 25 60
+modelos_v3b_ens 60 vs2 ul 25 60
+modelos_v3 60 vs2 fuga 45 none
+modelos_v3 60 vs2 fuga 60 none
+modelos_v3 60 vs2 fuga 70 none
+modelos_v3b_ens 60 vs2 fuga 60 none
+modelos_v3 60 vs1 fuga 60 none

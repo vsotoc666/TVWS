@@ -1,0 +1,6 @@
+[
+("""Las referencias son `ESQ/sim_fd.py` (Gateway) y `ESQ/sim_fd_cli.py` (Cliente), con `solo_datos`, `adapt`, `TONO_CON_CPE` e `IDX_PRE` sin los bins de control.""",
+"""Las referencias son `ESQ/sim_fd.py` (Gateway) y `ESQ/sim_fd_cli.py` (Cliente, generado por `ESQ/gen_cli.py`), con `adapt=True`, `tono2=True`, `TONO_CON_CPE`, todos los bins propios (`solo_datos=False`) e `IDX_PRE` sin los bins de control. El simulador todavía no implementa la histéresis ni el periodo de decisión de §9.3: la Prueba 17 debe implementarlos y verificarlos."""),
+("""5. **Control con SIC**, en las dos direcciones: 0 fallos en ≥ 299 palabras en SIR_in = −27 dB [C: extrapolación de 307-308/308 en −30]; en −30 dB se exige ≥ 99 % puntual.""",
+"""5. **Control con SIC**, en las dos direcciones: 0 fallos en ≥ 600 palabras por punto en SIR_in = **−24 dB** (piso de §9.6), para cada esquina de Δ ∈ {−56, 0, +4} × CFO ∈ {0, 0.12}, con M = 20 [V: 600/600 en todas]. En −27 dB se reporta, sin exigirlo: Gateway 600/600; Cliente con CFO 0.12, 595-596/600."""),
+]

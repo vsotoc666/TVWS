@@ -1,0 +1,116 @@
+gw -27 8 3 real 6 cpe_simbolo rh=1 cpet=0
+gw -27 8 3 real 6 cpe_simbolo rh=1 cpet=1
+gw -27 8 30 real 6 cpe_simbolo rh=1 cpet=0
+gw -27 8 30 real 6 cpe_simbolo rh=1 cpet=1
+gw -27 8 100 real 6 cpe_simbolo rh=1 cpet=0
+gw -27 8 100 real 6 cpe_simbolo rh=1 cpet=1
+gw -27 8 300 real 6 cpe_simbolo rh=1 cpet=0
+gw -27 8 300 real 6 cpe_simbolo rh=1 cpet=1
+gw -27 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+gw -27 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+gw -10 8 3 real 6 cpe_simbolo rh=1 cpet=0
+gw -10 8 3 real 6 cpe_simbolo rh=1 cpet=1
+gw -10 8 30 real 6 cpe_simbolo rh=1 cpet=0
+gw -10 8 30 real 6 cpe_simbolo rh=1 cpet=1
+gw -10 8 100 real 6 cpe_simbolo rh=1 cpet=0
+gw -10 8 100 real 6 cpe_simbolo rh=1 cpet=1
+gw -10 8 300 real 6 cpe_simbolo rh=1 cpet=0
+gw -10 8 300 real 6 cpe_simbolo rh=1 cpet=1
+gw -10 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+gw -10 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+gw 10 8 3 real 6 cpe_simbolo rh=1 cpet=0
+gw 10 8 3 real 6 cpe_simbolo rh=1 cpet=1
+gw 10 8 30 real 6 cpe_simbolo rh=1 cpet=0
+gw 10 8 30 real 6 cpe_simbolo rh=1 cpet=1
+gw 10 8 100 real 6 cpe_simbolo rh=1 cpet=0
+gw 10 8 100 real 6 cpe_simbolo rh=1 cpet=1
+gw 10 8 300 real 6 cpe_simbolo rh=1 cpet=0
+gw 10 8 300 real 6 cpe_simbolo rh=1 cpet=1
+gw 10 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+gw 10 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+cli -27 8 3 real 6 cpe_simbolo rh=1 cpet=0
+cli -27 8 3 real 6 cpe_simbolo rh=1 cpet=1
+cli -27 8 30 real 6 cpe_simbolo rh=1 cpet=0
+cli -27 8 30 real 6 cpe_simbolo rh=1 cpet=1
+cli -27 8 100 real 6 cpe_simbolo rh=1 cpet=0
+cli -27 8 100 real 6 cpe_simbolo rh=1 cpet=1
+cli -27 8 300 real 6 cpe_simbolo rh=1 cpet=0
+cli -27 8 300 real 6 cpe_simbolo rh=1 cpet=1
+cli -27 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+cli -27 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+cli -10 8 3 real 6 cpe_simbolo rh=1 cpet=0
+cli -10 8 3 real 6 cpe_simbolo rh=1 cpet=1
+cli -10 8 30 real 6 cpe_simbolo rh=1 cpet=0
+cli -10 8 30 real 6 cpe_simbolo rh=1 cpet=1
+cli -10 8 100 real 6 cpe_simbolo rh=1 cpet=0
+cli -10 8 100 real 6 cpe_simbolo rh=1 cpet=1
+cli -10 8 300 real 6 cpe_simbolo rh=1 cpet=0
+cli -10 8 300 real 6 cpe_simbolo rh=1 cpet=1
+cli -10 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+cli -10 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+cli 10 8 3 real 6 cpe_simbolo rh=1 cpet=0
+cli 10 8 3 real 6 cpe_simbolo rh=1 cpet=1
+cli 10 8 30 real 6 cpe_simbolo rh=1 cpet=0
+cli 10 8 30 real 6 cpe_simbolo rh=1 cpet=1
+cli 10 8 100 real 6 cpe_simbolo rh=1 cpet=0
+cli 10 8 100 real 6 cpe_simbolo rh=1 cpet=1
+cli 10 8 300 real 6 cpe_simbolo rh=1 cpet=0
+cli 10 8 300 real 6 cpe_simbolo rh=1 cpet=1
+cli 10 8 1000 real 6 cpe_simbolo rh=1 cpet=0
+cli 10 8 1000 real 6 cpe_simbolo rh=1 cpet=1
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=1
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=3
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=6
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=-6
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=1
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=2
+gw -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=3
+gw -27 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=0
+gw -27 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=0
+gw -27 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=3
+gw -27 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=3
+gw -27 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=0.5
+gw -27 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=1
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=1
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=3
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=6
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=-6
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=1
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=2
+gw -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=3
+gw -10 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=0
+gw -10 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=0
+gw -10 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=3
+gw -10 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=3
+gw -10 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=0.5
+gw -10 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=1
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=1
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=3
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=6
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=-6
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=1
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=2
+cli -27 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=3
+cli -27 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=0
+cli -27 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=0
+cli -27 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=3
+cli -27 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=3
+cli -27 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=0.5
+cli -27 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=1
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=1
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=3
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=6
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hg=-6
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=1
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=2
+cli -10 8 3 real 0 cpe_simbolo rh=1 cpet=1 hd=3
+cli -10 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=0
+cli -10 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=0
+cli -10 8 3 real 0 cpe_simbolo rh=2 cpet=1 hg=3
+cli -10 8 100 real 6 cpe_simbolo rh=2 cpet=1 hg=3
+cli -10 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=0.5
+cli -10 8 3 real 0 cpe_simbolo rh=0 cpet=1 hg=1
+gw -27 8 3 real 6 cpe_simbolo rh=1 cpet=1 solo_on=0
+gw -27 8 3 real 6 cpe_simbolo rh=1 cpet=1 reest=0
+cli -27 8 3 real 6 cpe_simbolo rh=1 cpet=1 solo_on=0
+cli -27 8 3 real 6 cpe_simbolo rh=1 cpet=1 reest=0

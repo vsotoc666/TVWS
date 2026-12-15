@@ -1,0 +1,3 @@
+V10 HD FAM una d 1 G 0 ciclos (84 configuraciones; perdidas extra en j-30..j+20, 1.a desde 70): ACK_ref max 3; ACK vencidos sin perdidas max 0
+   datos DL: peor 1.a->3.a = 15 ciclos; perdidas (('UL', -12),) (1.a 87, 2.a 94, 3.a 101; VS1 en 100; VS2 [(86, 1, -1)])
+   datos UL: peor 1.a->3.a = 15 ciclos; perdidas (('UL', -13),) (1.a 87, 2.a 94, 3.a 101; VS1 en 100; VS2 [(86, 1, -1)])

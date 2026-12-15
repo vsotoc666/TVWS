@@ -1,0 +1,153 @@
+rt:-12:0:4.17,f70                  
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 40/40/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 52/52/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 51/51/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 38/38/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f30                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 50/50/60/60   NTSC-6: 19/19/55/55   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f60                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8:  1/ 1/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 58/58/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8:  2/ 2/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 29/29/ 0/ 0   NTSC-6:  2/ 2/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f60,pw130             
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 47/47/ 0/ 0   ISDB-6:  6/ 6/ 0/ 0   NTSC-8: 55/55/ 0/ 0   NTSC-6: 35/35/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 46/46/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 53/53/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f64                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8:  5/ 5/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 59/59/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 23/23/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 53/53/ 0/ 0   NTSC-6: 24/24/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f66                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 19/19/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 59/59/ 0/ 0   NTSC-6: 58/58/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 43/43/ 0/ 0   ISDB-6:  1/ 1/ 0/ 0   NTSC-8: 58/58/ 0/ 0   NTSC-6: 41/41/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f70                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 57/57/ 0/ 0   ISDB-6: 29/29/ 0/ 0   NTSC-8: 59/59/ 0/ 0   NTSC-6: 59/59/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 58/58/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 60/60/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f70,irr25             
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 59/59/ 0/ 0   ISDB-6: 28/28/ 0/ 0   NTSC-8: 58/58/ 0/ 0   NTSC-6: 52/52/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 34/34/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 58/58/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f70,irr40             
+   v3        crudo/v11/R12sinExcl/R12  sin: 59/59/ 0/ 0   ISDB-8: 58/58/ 0/ 0   ISDB-6: 26/26/ 0/ 0   NTSC-8: 58/58/ 0/ 0   NTSC-6: 58/58/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 36/36/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 60/60/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f70,pw0               
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  3/ 3/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 57/57/49/49   NTSC-6: 51/51/25/25   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/58/58   ISDB-8:  5/ 5/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 59/59/ 0/ 0   marc 0 Anl 0
+rt:12:0:4.17,f70,ul25              
+   v3        crudo/v11/R12sinExcl/R12  sin: 59/15/ 0/ 0   ISDB-8: 46/14/ 0/ 0   ISDB-6: 12/ 7/ 0/ 0   NTSC-8: 59/16/ 0/ 0   NTSC-6: 55/14/ 0/ 0   marc 45 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/15/ 0/ 0   ISDB-8: 60/20/ 0/ 0   ISDB-6: 55/21/ 0/ 0   NTSC-8: 60/17/ 0/ 0   NTSC-6: 60/14/ 0/ 0   marc 45 Anl 0
+rt:24:0:4.17,f60                   EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 5/ 0   ISDB-8:  4/ 4/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 6/ 0   NTSC-6: 50/50/ 8/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 11/11/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:24:0:4.17,f70                   EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 29/29/ 0/ 0   ISDB-6:  5/ 5/ 0/ 0   NTSC-8: 57/57/ 0/ 0   NTSC-6: 50/50/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 58/58/ 0/ 0   ISDB-6: 55/55/ 0/ 0   NTSC-8: 59/59/ 0/ 0   NTSC-6: 34/34/ 0/ 0   marc 0 Anl 0
+rt:30:0:4.17,f60                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8:  2/ 2/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 2/ 2   NTSC-6: 53/53/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8:  8/ 8/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  5/ 5/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:30:0:4.17,f66                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 16/16/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 59/59/ 0/ 0   NTSC-6: 55/55/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 40/40/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 47/47/ 0/ 0   NTSC-6: 12/12/ 0/ 0   marc 0 Anl 0
+rt:30:0:4.17,f70                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 56/56/ 0/ 0   ISDB-6: 19/19/ 0/ 0   NTSC-8: 59/59/ 0/ 0   NTSC-6: 57/57/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 53/53/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 58/58/ 0/ 0   marc 0 Anl 0
+rt:30:0:4.17,f70,ul25              
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/21/ 0/ 0   ISDB-8: 43/12/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 54/10/ 0/ 0   NTSC-6: 33/ 9/ 0/ 0   marc 39 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/21/ 0/ 0   ISDB-8: 60/18/ 0/ 0   ISDB-6: 56/24/ 0/ 0   NTSC-8: 60/14/ 0/ 0   NTSC-6: 60/19/ 0/ 0   marc 39 Anl 0
+rt:48:0:4.17,f60                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 1/ 1   ISDB-8:  1/ 1/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 60/60/ 4/ 4   NTSC-6: 53/53/ 1/ 1   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 6/ 6   ISDB-8:  1/ 1/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  1/ 1/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:48:0:4.17,f70                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 53/53/ 0/ 0   ISDB-6: 21/21/ 0/ 0   NTSC-8: 58/58/ 0/ 0   NTSC-6: 57/57/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 50/50/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 54/54/ 0/ 0   marc 0 Anl 0
+rt:66:0:4.17,f70                   
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 50/50/ 0/ 0   ISDB-6: 15/15/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 53/53/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 0/ 0   ISDB-8: 60/60/ 0/ 0   ISDB-6: 55/55/ 0/ 0   NTSC-8: 60/60/ 0/ 0   NTSC-6: 46/46/ 0/ 0   marc 0 Anl 0
+rt:66:0:4.17,f70,ul25              
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/15/ 0/ 0   ISDB-8: 42/10/ 0/ 0   ISDB-6:  8/ 4/ 0/ 0   NTSC-8: 58/21/ 0/ 0   NTSC-6: 52/22/ 0/ 0   marc 45 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/15/ 0/ 0   ISDB-8: 60/14/ 0/ 0   ISDB-6: 56/14/ 0/ 0   NTSC-8: 60/22/ 0/ 0   NTSC-6: 60/26/ 0/ 0   marc 45 Anl 0
+rt:6:0:4.17,f60,irr25              EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 8/ 8/ 0   ISDB-8:  8/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 56/ 0/ 0/ 0   NTSC-6: 43/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 23/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:6:0:4.17,f70                    EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 38/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 59/ 0/ 0/ 0   NTSC-6: 52/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 50/ 0/ 0/ 0   NTSC-8: 59/ 0/ 0/ 0   NTSC-6: 33/ 0/ 0/ 0   marc 0 Anl 0
+rt:6:0:4.17,f70,irr25              EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 59/ 0/ 0/ 0   ISDB-8: 24/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 58/ 0/ 0/ 0   NTSC-6: 47/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 48/ 0/ 0/ 0   NTSC-8: 60/ 0/ 0/ 0   NTSC-6: 12/ 0/ 0/ 0   marc 0 Anl 0
+rt:6:0:4.17,f70,irr25,pw0          EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/56/56/ 0   ISDB-8:  7/ 0/ 0/ 0   ISDB-6:  2/ 0/ 0/ 0   NTSC-8: 60/47/47/ 0   NTSC-6: 50/32/32/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/56/56/ 0   ISDB-8: 13/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8:  4/ 1/ 1/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+rt:6:0:4.17,f70,irr40              EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 58/ 0/ 0/ 0   ISDB-8: 13/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 51/ 0/ 0/ 0   NTSC-6: 43/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 47/ 0/ 0/ 0   NTSC-8: 59/ 0/ 0/ 0   NTSC-6: 24/ 0/ 0/ 0   marc 0 Anl 0
+vs1:0:-6:4.17,f30                  
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  1/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 16/16/16/16   NTSC-6:  2/ 2/ 2/ 2   marc 0 Anl 0
+vs1:0:-6:4.17,f66                  
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 19/ 0/ 0/ 0   NTSC-8: 50/ 0/ 0/ 0   NTSC-6: 40/ 0/ 0/ 0   marc 0 Anl 60
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 59/ 0/ 0/ 0   NTSC-8: 60/ 0/ 0/ 0   NTSC-6: 17/ 0/ 0/ 0   marc 0 Anl 52
+vs1:0:-6:4.17,f70                  
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 34/ 0/ 0/ 0   ISDB-6:  5/ 0/ 0/ 0   NTSC-8: 57/ 0/ 0/ 0   NTSC-6: 47/ 0/ 0/ 0   marc 0 Anl 60
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 60/ 0/ 0/ 0   NTSC-8: 60/ 0/ 0/ 0   NTSC-6: 51/ 0/ 0/ 0   marc 0 Anl 60
+vs1:0:-6:4.17,ul25                 
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 22/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 13/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 60 Anl 60
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 14/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 60 Anl 60
+vs1:0:-6:4.17,ul25,isdbA30         
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 35/ 0/ 0/ 0   ISDB-6:  2/ 0/ 0/ 0   NTSC-8: 31/ 0/ 0/ 0   NTSC-6:  3/ 0/ 0/ 0   marc 0 Anl 60
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 60/ 0/ 0/ 0   ISDB-6: 14/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 60
+vs2:-3:3:1,f70                     EXCL(tramo)
+   v3        crudo/v11/R12sinExcl/R12  sin: 58/ 0/ 0/ 0   ISDB-8: 43/ 0/ 0/ 0   ISDB-6: 29/ 0/ 0/ 0   NTSC-8: 50/ 0/ 0/ 0   NTSC-6: 41/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 59/ 0/ 0/ 0   ISDB-8: 52/ 0/ 0/ 0   ISDB-6: 32/ 0/ 0/ 0   NTSC-8: 40/ 0/ 0/ 0   NTSC-6: 29/ 0/ 0/ 0   marc 0 Anl 0
+vs2:-9:-3:1,f60                    
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 2/ 2/ 2   ISDB-8: 23/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 57/ 1/ 1/ 1   NTSC-6: 52/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 29/ 0/ 0/ 0   ISDB-6:  2/ 0/ 0/ 0   NTSC-8: 60/ 0/ 0/ 0   NTSC-6: 59/ 0/ 0/ 0   marc 0 Anl 0
+vs2:-9:-3:1,f70,ul25               
+   v3        crudo/v11/R12sinExcl/R12  sin: 58/ 0/ 0/ 0   ISDB-8: 40/ 0/ 0/ 0   ISDB-6: 20/ 0/ 0/ 0   NTSC-8: 54/ 0/ 0/ 0   NTSC-6: 52/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 53/ 0/ 0/ 0   ISDB-6: 42/ 0/ 0/ 0   NTSC-8: 50/ 0/ 0/ 0   NTSC-6: 21/ 0/ 0/ 0   marc 0 Anl 0
+vs2:21:-3:1,f60                    EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/ 8/ 0   ISDB-8: 21/21/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 51/51/ 5/ 0   NTSC-6: 32/32/ 2/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/ 5/ 0   ISDB-8: 34/34/ 0/ 0   ISDB-6:  1/ 1/ 0/ 0   NTSC-8: 11/11/ 1/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:21:-3:1,f70                    EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 41/41/ 0/ 0   ISDB-8: 18/18/ 0/ 0   ISDB-6:  5/ 5/ 0/ 0   NTSC-8: 19/19/ 0/ 0   NTSC-6: 11/11/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 57/57/ 0/ 0   ISDB-8: 47/47/ 0/ 0   ISDB-6: 28/28/ 0/ 0   NTSC-8: 33/33/ 0/ 0   NTSC-6:  7/ 7/ 0/ 0   marc 0 Anl 0
+vs2:21:-3:1,f70,pw0                EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 56/56/24/ 0   ISDB-8: 12/12/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 34/34/17/ 0   NTSC-6: 15/15/10/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/22/ 0   ISDB-8: 18/18/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 15/15/ 5/ 0   NTSC-6:  1/ 1/ 0/ 0   marc 0 Anl 0
+vs2:21:-3:1,f70,ul25               EXCL(bin)
+   v3        crudo/v11/R12sinExcl/R12  sin: 52/52/ 0/ 0   ISDB-8: 28/28/ 0/ 0   ISDB-6:  8/ 8/ 0/ 0   NTSC-8: 33/33/ 0/ 0   NTSC-6: 21/21/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 58/58/ 0/ 0   ISDB-8: 47/47/ 0/ 0   ISDB-6: 25/25/ 0/ 0   NTSC-8:  9/ 9/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f30                     
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8:  5/ 1/ 1/ 1   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 44/52/52/52   NTSC-6: 26/39/39/39   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/60/60/60   ISDB-8: 12/ 2/ 2/ 2   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 10/11/11/11   NTSC-6:  2/ 2/ 2/ 2   marc 0 Anl 0
+vs2:3:-3:1,f60,irr25               
+   v3        crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin:  7/12/12/12   ISDB-8:  3/ 1/ 1/ 1   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f60,ul25                
+   v3        crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 44/ 0/ 0/ 0   ISDB-6:  6/ 0/ 0/ 0   NTSC-8: 57/ 0/ 0/ 0   NTSC-6: 52/ 0/ 0/ 0   marc 60 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 22/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8:  1/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 60 Anl 0
+vs2:3:-3:1,f64                     
+   v3        crudo/v11/R12sinExcl/R12  sin: 59/ 0/ 0/ 0   ISDB-8: 21/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 50/ 0/ 0/ 0   NTSC-6: 27/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 33/ 0/ 0/ 0   ISDB-6:  5/ 0/ 0/ 0   NTSC-8: 21/ 0/ 0/ 0   NTSC-6:  2/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f66                     
+   v3        crudo/v11/R12sinExcl/R12  sin: 57/ 0/ 0/ 0   ISDB-8: 32/ 0/ 0/ 0   ISDB-6:  4/ 0/ 0/ 0   NTSC-8: 46/ 0/ 0/ 0   NTSC-6: 35/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 43/ 0/ 0/ 0   ISDB-6: 12/ 0/ 0/ 0   NTSC-8: 23/ 0/ 0/ 0   NTSC-6:  2/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f70                     
+   v3        crudo/v11/R12sinExcl/R12  sin: 37/ 0/ 0/ 0   ISDB-8: 17/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 20/ 0/ 0/ 0   NTSC-6:  8/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 54/ 0/ 0/ 0   ISDB-8: 48/ 0/ 0/ 0   ISDB-6: 23/ 0/ 0/ 0   NTSC-8: 38/ 0/ 0/ 0   NTSC-6: 11/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f70,irr25               
+   v3        crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f70,irr25,pw0           
+   v3        crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin:  0/ 1/ 1/ 1   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f70,irr40               
+   v3        crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin:  0/ 0/ 0/ 0   ISDB-8:  0/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8:  0/ 0/ 0/ 0   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:3:-3:1,f70,pw0                 
+   v3        crudo/v11/R12sinExcl/R12  sin: 57/25/25/25   ISDB-8: 10/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 44/11/11/11   NTSC-6: 36/ 3/ 3/ 3   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/26/26/26   ISDB-8: 15/ 0/ 0/ 0   ISDB-6:  0/ 0/ 0/ 0   NTSC-8: 17/ 5/ 5/ 5   NTSC-6:  0/ 0/ 0/ 0   marc 0 Anl 0
+vs2:9:3:1,f60                      
+   v3        crudo/v11/R12sinExcl/R12  sin: 59/ 9/ 9/ 9   ISDB-8: 17/ 0/ 0/ 0   ISDB-6:  1/ 0/ 0/ 0   NTSC-8: 37/ 1/ 1/ 1   NTSC-6: 20/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 60/ 0/ 0/ 0   ISDB-8: 38/ 0/ 0/ 0   ISDB-6:  4/ 0/ 0/ 0   NTSC-8: 12/ 0/ 0/ 0   NTSC-6:  3/ 0/ 0/ 0   marc 0 Anl 0
+vs2:9:3:1,f70,irr25                
+   v3        crudo/v11/R12sinExcl/R12  sin: 25/ 0/ 0/ 0   ISDB-8:  9/ 0/ 0/ 0   ISDB-6:  2/ 0/ 0/ 0   NTSC-8: 12/ 0/ 0/ 0   NTSC-6: 13/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 58/ 0/ 0/ 0   ISDB-8: 52/ 0/ 0/ 0   ISDB-6: 34/ 0/ 0/ 0   NTSC-8: 40/ 0/ 0/ 0   NTSC-6: 12/ 0/ 0/ 0   marc 0 Anl 0
+vs2:9:3:1,f70,ul25                 
+   v3        crudo/v11/R12sinExcl/R12  sin: 51/ 0/ 0/ 0   ISDB-8: 32/ 0/ 0/ 0   ISDB-6: 11/ 0/ 0/ 0   NTSC-8: 35/ 0/ 0/ 0   NTSC-6: 20/ 0/ 0/ 0   marc 0 Anl 0
+   v3b_ens   crudo/v11/R12sinExcl/R12  sin: 59/ 0/ 0/ 0   ISDB-8: 49/ 0/ 0/ 0   ISDB-6: 34/ 0/ 0/ 0   NTSC-8: 15/ 0/ 0/ 0   NTSC-6:  1/ 0/ 0/ 0   marc 0 Anl 0

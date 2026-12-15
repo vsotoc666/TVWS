@@ -1,0 +1,51 @@
+=== L_p = 4.4 ms
+R15-4 N=4: silencio de la extension hasta DL j+8 -> Formato A en DL j+10 -> 268.4 ms 
+R15-4 N=4: silencio de la extension hasta DL j+10 -> Formato A en DL j+12 -> 272.7 ms 
+R15-4 N=4: silencio de la extension hasta DL j+12 -> Formato A en DL j+14 -> 277.0 ms 
+R15-4 N=6: silencio de la extension hasta DL j+10 -> Formato A en DL j+12 -> 272.7 ms 
+R15-4 N=6: silencio de la extension hasta DL j+12 -> Formato A en DL j+14 -> 277.0 ms 
+R15-4 N=6: silencio de la extension hasta DL j+14 -> Formato A en DL j+16 -> 281.3 ms 
+confirmacion FD N=4, D1 con la extra 1: DL omitidos j+6..j+15 = 10 -> 281.3 ms
+confirmacion FD N=4, D1 con la extra 2: DL omitidos j+6..j+17 = 12 -> 285.6 ms
+confirmacion FD N=6, D1 con la extra 1: DL omitidos j+8..j+19 = 12 -> 289.9 ms
+confirmacion FD N=6, D1 con la extra 2: DL omitidos j+8..j+21 = 14 -> 294.2 ms
+=== L_p = 4.41 ms
+R15-4 N=4: silencio de la extension hasta DL j+8 -> Formato A en DL j+12 -> 272.7 ms 
+R15-4 N=4: silencio de la extension hasta DL j+10 -> Formato A en DL j+14 -> 277.0 ms 
+R15-4 N=4: silencio de la extension hasta DL j+12 -> Formato A en DL j+16 -> 281.3 ms 
+R15-4 N=6: silencio de la extension hasta DL j+10 -> Formato A en DL j+14 -> 277.0 ms 
+R15-4 N=6: silencio de la extension hasta DL j+12 -> Formato A en DL j+16 -> 281.3 ms 
+R15-4 N=6: silencio de la extension hasta DL j+14 -> Formato A en DL j+18 -> 285.6 ms 
+confirmacion FD N=4, D1 con la extra 1: DL omitidos j+8..j+17 = 10 -> 285.6 ms
+confirmacion FD N=4, D1 con la extra 2: DL omitidos j+8..j+19 = 12 -> 289.9 ms
+confirmacion FD N=6, D1 con la extra 1: DL omitidos j+10..j+21 = 12 -> 294.2 ms
+confirmacion FD N=6, D1 con la extra 2: DL omitidos j+10..j+23 = 14 -> 298.5 ms
+=== R15-5 (HD): paridad de tramas
+  trama j+4: DL (Gateway transmite)
+  trama j+5: UL (Gateway recibe)
+  trama j+6: DL (Gateway transmite)
+  -> 'el Gateway transmite los DL j+4 y j+5' es inconsistente: j+5 es un UL en HD
+=== T_on del Gateway: regla R15-5 vs presupuesto
+  FD N=4: 1.er DL propio tras el silencio en 8.613 ms; 1.er UL recibido en 11.808 ms -> la redaccion de R15-5 deja 3.195 ms de T_on solapando el DL propio j+4
+  FD N=6: 1.er DL propio tras el silencio en 12.920 ms; 1.er UL recibido en 16.115 ms -> la redaccion de R15-5 deja 3.195 ms de T_on solapando el DL propio j+6
+  HD 2 ciclos: 1.er DL propio j+4 en 8.613 ms; 1.er UL recibido j+5 en 10.767 ms -> 2.153 ms
+=== Exclusion de R15-1 (t_DL + 60 ms) contra el timeout del Cliente
+  FD, sin VS1 en la ventana: timeout a t_DL + 51.7 ms; TX silenciado a <= t_DL + 52.7 ms 
+  FD N=4, VS1 del calendario dentro del timeout: timeout a t_DL + 60.3 ms; TX silenciado a <= t_DL + 61.3 ms <-- > 60 ms
+  FD N=6, VS1 dentro: timeout a t_DL + 64.6 ms; TX silenciado a <= t_DL + 70.0 ms <-- > 60 ms
+  FD N=4, VS1 + VS2 (D0 d=2) dentro: timeout a t_DL + 68.9 ms; TX silenciado a <= t_DL + 70.0 ms <-- > 60 ms
+  HD, VS1 HD (2 ciclos) no contada: timeout a t_DL + 60.3 ms; TX silenciado a <= t_DL + 64.6 ms <-- > 60 ms
+  HD, VS1 HD + D0 R11-4 de 8 ciclos no contados: timeout a t_DL + 94.7 ms; TX silenciado a <= t_DL + 99.1 ms <-- > 60 ms
+=== Tiempo de emision tras una sola confirmacion (comparar con el presupuesto de evacuacion ~300 ms)
+  fase 1 (X): 300 ms 
+  fase 2 (arranque): 600 ms <-- > 300 ms
+  fase 3 (rafaga): 20 ms 
+=== Fase 3: C_G y condicion D_C >= 2 C_G + 20 (y la necesaria, D_C - T_ret_C >= C_G + 20)
+  T_retune  1.0 ms, T_on+T_off 0.000: C_G =  266.1 ms; 2 C_G + 20 =  552.3 OK; 1 pasada: C_G + 20 + T_ret =  287.1 OK
+  T_retune  1.0 ms, T_on+T_off 4.313: C_G =  304.9 ms; 2 C_G + 20 =  629.9 NO; 1 pasada: C_G + 20 + T_ret =  325.9 OK
+  T_retune  3.6 ms, T_on+T_off 0.000: C_G =  289.5 ms; 2 C_G + 20 =  599.1 OK; 1 pasada: C_G + 20 + T_ret =  313.1 OK
+  T_retune  3.6 ms, T_on+T_off 4.313: C_G =  328.3 ms; 2 C_G + 20 =  676.7 NO; 1 pasada: C_G + 20 + T_ret =  351.9 OK
+  T_retune 10.0 ms, T_on+T_off 0.000: C_G =  347.1 ms; 2 C_G + 20 =  714.3 NO; 1 pasada: C_G + 20 + T_ret =  377.1 OK
+  T_retune 10.0 ms, T_on+T_off 4.313: C_G =  385.9 ms; 2 C_G + 20 =  791.9 NO; 1 pasada: C_G + 20 + T_ret =  415.9 OK
+  T_retune 28.0 ms, T_on+T_off 0.000: C_G =  509.1 ms; 2 C_G + 20 = 1038.3 NO; 1 pasada: C_G + 20 + T_ret =  557.1 OK
+  T_retune 28.0 ms, T_on+T_off 4.313: C_G =  547.9 ms; 2 C_G + 20 = 1115.9 NO; 1 pasada: C_G + 20 + T_ret =  595.9 OK

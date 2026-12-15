@@ -1,0 +1,6 @@
+fuga pll     5 dB: L_DC   5.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga pll    10 dB: L_DC  10.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga pll    15 dB: L_DC  15.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga pll    20 dB: L_DC  20.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga pll    25 dB: L_DC  25.0; no libre v3/ens 0.000/0.473  emergencia 0.000/0.000
+fuga pll    30 dB: L_DC  30.0; no libre v3/ens 0.080/0.393  emergencia 0.000/0.000

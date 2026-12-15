@@ -1,0 +1,69 @@
+E=34.5 G=39.3 ctl=-24
+  SNR 39.0 techo 33.18
+    MCS0: piso -34.99 gate -24.00 I>=-4.00
+    MCS1: piso -31.99 gate -24.00 I>=-4.00
+    MCS2: piso -29.38 gate -24.00 I>=-4.00
+    MCS3: piso -26.36 gate -24.00 I>=-4.00
+    MCS4: piso -23.01 gate -23.01 I>=-3.01
+    MCS5: piso -18.66 gate -18.66 I>=+1.34
+    MCS6: piso -17.17 gate -17.17 I>=+2.83
+    MCS7: piso -15.75 gate -15.75 I>=+4.25
+    MCS8: piso -11.10 gate -11.10 I>=+8.90
+    MCS9: piso -8.84 gate -8.84 I>=+11.16
+  SNR 28.07 techo 27.18
+    MCS0: piso -34.98 gate -34.98 I>=-14.98
+    MCS1: piso -31.96 gate -31.96 I>=-11.96
+    MCS2: piso -29.32 gate -29.32 I>=-9.32
+    MCS3: piso -26.23 gate -26.23 I>=-6.23
+    MCS4: piso -22.74 gate -22.74 I>=-2.74
+    MCS5: piso -17.88 gate -17.88 I>=+2.12
+    MCS6: piso -16.01 gate -16.01 I>=+3.99
+    MCS7: piso -14.05 gate -14.05 I>=+5.95
+    MCS8: piso 1.62 gate 1.62 I>=+21.62
+    MCS9: inalcanzable
+E=34.5 G=39.3 ctl=-27
+  SNR 39.0 techo 33.18
+    MCS0: piso -34.99 gate -27.00 I>=-7.00
+    MCS1: piso -31.99 gate -27.00 I>=-7.00
+    MCS2: piso -29.38 gate -27.00 I>=-7.00
+    MCS3: piso -26.36 gate -26.36 I>=-6.36
+    MCS4: piso -23.01 gate -23.01 I>=-3.01
+    MCS5: piso -18.66 gate -18.66 I>=+1.34
+    MCS6: piso -17.17 gate -17.17 I>=+2.83
+    MCS7: piso -15.75 gate -15.75 I>=+4.25
+    MCS8: piso -11.10 gate -11.10 I>=+8.90
+    MCS9: piso -8.84 gate -8.84 I>=+11.16
+  SNR 28.07 techo 27.18
+    MCS0: piso -34.98 gate -34.98 I>=-14.98
+    MCS1: piso -31.96 gate -31.96 I>=-11.96
+    MCS2: piso -29.32 gate -29.32 I>=-9.32
+    MCS3: piso -26.23 gate -26.23 I>=-6.23
+    MCS4: piso -22.74 gate -22.74 I>=-2.74
+    MCS5: piso -17.88 gate -17.88 I>=+2.12
+    MCS6: piso -16.01 gate -16.01 I>=+3.99
+    MCS7: piso -14.05 gate -14.05 I>=+5.95
+    MCS8: piso 1.62 gate 1.62 I>=+21.62
+    MCS9: inalcanzable
+E=34.5 G=39.7 ctl=-24
+  SNR 39.0 techo 33.18
+    MCS0: piso -35.39 gate -24.00 I>=-4.00
+    MCS1: piso -32.39 gate -24.00 I>=-4.00
+    MCS2: piso -29.78 gate -24.00 I>=-4.00
+    MCS3: piso -26.76 gate -24.00 I>=-4.00
+    MCS4: piso -23.41 gate -23.41 I>=-3.41
+    MCS5: piso -19.06 gate -19.06 I>=+0.94
+    MCS6: piso -17.57 gate -17.57 I>=+2.43
+    MCS7: piso -16.15 gate -16.15 I>=+3.85
+    MCS8: piso -11.50 gate -11.50 I>=+8.50
+    MCS9: piso -9.24 gate -9.24 I>=+10.76
+  SNR 28.07 techo 27.18
+    MCS0: piso -35.38 gate -35.38 I>=-15.38
+    MCS1: piso -32.36 gate -32.36 I>=-12.36
+    MCS2: piso -29.72 gate -29.72 I>=-9.72
+    MCS3: piso -26.63 gate -26.63 I>=-6.63
+    MCS4: piso -23.14 gate -23.14 I>=-3.14
+    MCS5: piso -18.28 gate -18.28 I>=+1.72
+    MCS6: piso -16.41 gate -16.41 I>=+3.59
+    MCS7: piso -14.45 gate -14.45 I>=+5.55
+    MCS8: piso 1.22 gate 1.22 I>=+21.22
+    MCS9: inalcanzable

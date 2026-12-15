@@ -1,0 +1,6 @@
+modelo modelos_v3 geo vs1: UL 25 dB en A (offset +0), X canal 29 (offset -6), 60 pares
+  primario X None: sin mascara libres sin/con UL 60/60 flips 0 | con A enmascarado libres sin/con UL 60/60 flips 0
+  primario X -8: sin mascara libres sin/con UL 0/31 flips 31 | con A enmascarado libres sin/con UL 0/0 flips 0
+  primario X -6: sin mascara libres sin/con UL 0/1 flips 1 | con A enmascarado libres sin/con UL 0/0 flips 0
+  primario X -4: sin mascara libres sin/con UL 0/0 flips 0 | con A enmascarado libres sin/con UL 0/0 flips 0
+  primario X -2: sin mascara libres sin/con UL 0/0 flips 0 | con A enmascarado libres sin/con UL 0/0 flips 0

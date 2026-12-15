@@ -1,0 +1,10 @@
+PA14 fuga w05 45 dB remota 30.0: piso TX en ceros sobre 50 ohm: max 69.1 dB, en 1-2.8 MHz 0.03 dB; zona tapada |f| <= 0.192 MHz
+  nada     no libre (p>=0.20) v3/ens -> crudo: 0.00/0.11  dc0.3: 0.00/0.00  dc0.4: 0.00/0.00  dc0.5: 0.00/0.00  dc0.6: 0.00/0.00
+  isdb-8   no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 0.68/0.92  dc0.4: 0.28/0.57  dc0.5: 0.07/0.22  dc0.6: 0.02/0.03
+  isdb-6   no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 1.00/1.00  dc0.4: 1.00/1.00  dc0.5: 1.00/1.00  dc0.6: 0.87/1.00
+  isdb-4   no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 1.00/1.00  dc0.4: 1.00/1.00  dc0.5: 1.00/1.00  dc0.6: 1.00/1.00
+  isdb+10  no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 1.00/1.00  dc0.4: 1.00/1.00  dc0.5: 1.00/1.00  dc0.6: 1.00/1.00
+  ntsc-8   no libre (p>=0.20) v3/ens -> crudo: 0.67/1.00  dc0.3: 0.00/1.00  dc0.4: 0.00/1.00  dc0.5: 0.00/1.00  dc0.6: 0.00/1.00
+  ntsc-4   no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 0.97/1.00  dc0.4: 0.92/1.00  dc0.5: 0.85/1.00  dc0.6: 0.77/1.00
+  ntsc+0   no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 1.00/1.00  dc0.4: 1.00/1.00  dc0.5: 1.00/1.00  dc0.6: 1.00/1.00
+  ntsc+10  no libre (p>=0.20) v3/ens -> crudo: 1.00/1.00  dc0.3: 1.00/1.00  dc0.4: 1.00/1.00  dc0.5: 1.00/1.00  dc0.6: 1.00/1.00

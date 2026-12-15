@@ -1,0 +1,15 @@
+f30
+piso1
+piso2
+piso3
+adyI50
+adyI60
+adyI70
+ul-3
+isdb-8
+isdb-6
+isdb-4
+ntsc0
+ntsc-4
+ntsc-6
+ntsc-8

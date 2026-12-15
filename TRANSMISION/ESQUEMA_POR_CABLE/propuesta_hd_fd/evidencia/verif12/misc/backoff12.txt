@@ -1,0 +1,35 @@
+periodica 1/1                    caidas/60s: 16-16
+periodica 1/2                    caidas/60s: 15-15
+periodica 1/3                    caidas/60s: 15-15
+periodica 1/5                    caidas/60s: 14-14
+periodica 1/10                   caidas/60s: 12-12
+periodica 1/11                   caidas/60s: 12-12
+periodica 1/15                   caidas/60s: 11-11
+periodica 1/20                   caidas/60s: 10-10
+periodica 1/25                   caidas/60s: 9-9
+periodica 1/29                   caidas/60s: 8-8
+periodica 1/30                   caidas/60s: 8-8
+periodica 1/31                   caidas/60s: 12-12
+periodica 1/32                   caidas/60s: 12-12
+periodica 1/40                   caidas/60s: 9-9
+periodica 1/60                   caidas/60s: 6-6
+aleatoria p=0.02                 caidas/60s: 5-9
+aleatoria p=0.03                 caidas/60s: 6-11
+aleatoria p=0.05                 caidas/60s: 9-12
+aleatoria p=0.1                  caidas/60s: 11-14
+aleatoria p=0.2                  caidas/60s: 13-15
+aleatoria p=0.5                  caidas/60s: 15-16
+umbral n<=0                      caidas/60s: 13-13
+umbral n<=1                      caidas/60s: 13-13
+umbral n<=2                      caidas/60s: 13-13
+umbral n<=3                      caidas/60s: 12-12
+umbral n<=4                      caidas/60s: 16-16
+1a tras vuelta y luego 1/1       caidas/60s: 16-16
+1a tras vuelta y luego 1/2       caidas/60s: 16-16
+1a tras vuelta y luego 1/5       caidas/60s: 16-16
+1a tras vuelta y luego 1/10      caidas/60s: 16-16
+1a tras vuelta y luego 1/30      caidas/60s: 16-16
+1a tras vuelta y luego 1/31      caidas/60s: 16-16
+PEOR (RACHA=30): 16
+v10 1/11: 32  v10 siempre: 16
+max sobre patrones periodicos de periodo <=12: (16, (1,))

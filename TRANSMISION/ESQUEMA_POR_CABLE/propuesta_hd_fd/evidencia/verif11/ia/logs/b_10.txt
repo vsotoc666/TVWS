@@ -1,0 +1,7 @@
+modelo modelos_v3 geo vs2 senal fuga 60.0 dB en A, adyacente None dB en el otro lado; X = canal 29 (offset -3 MHz)
+  primario en X None: decide True | sin: libres 60/60 p_med 0.000 | con: libres 60/60 p_med 0.000 | ocupado->libre 0
+  primario en X -8: decide True | sin: libres 8/60 p_med 0.787 | con: libres 10/60 p_med 0.732 | ocupado->libre 3
+  primario en X -6: decide True | sin: libres 0/60 p_med 0.957 | con: libres 0/60 p_med 0.945 | ocupado->libre 0
+  primario en X -4: decide True | sin: libres 0/60 p_med 0.984 | con: libres 0/60 p_med 0.981 | ocupado->libre 0
+  primario en X -2: decide True | sin: libres 0/60 p_med 0.993 | con: libres 0/60 p_med 0.993 | ocupado->libre 0
+  primario en X 0: decide True | sin: libres 0/60 p_med 0.998 | con: libres 0/60 p_med 0.998 | ocupado->libre 0

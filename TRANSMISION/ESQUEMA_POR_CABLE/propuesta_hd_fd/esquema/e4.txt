@@ -1,0 +1,32 @@
+[
+("""- **No es compatible con un RX viejo:** `mcs_ini` = 3 cae en el valor reservado de hoy, y `actualizar_respaldo` (`:434-435`) lo rechaza (valida mod en 0-2). Los valores 0-2 conservan la modulación pero fijan la tasa en 1/2, que hoy no estaba definida.""",
+"""- **No es compatible, y el mecanismo es semántico, no un rechazo:**
+  - El RX viejo (Cliente: `campos()` y `ConfirmadorControl`) **no rechaza** `mod` = 3: lo decodifica, lo confirma y lo entrega a la capa superior como un valor fuera de su tabla (0 BPSK, 1 QPSK, 2 16QAM). Qué hace con él no está definido.
+  - Los valores 0-2 llegan como la modulación de hoy, pero sin la tasa 1/2 que ahora implican.
+  - `actualizar_respaldo` (`:434-435`, valida mod en 0-2) está en el `PlanificadorControl`, del lado **TX (Gateway)**: un Gateway viejo no puede **emitir** `mcs_ini` = 3, pero eso no protege al Cliente.
+  - Conclusión: la migración es conjunta (§12, encabezado)."""),
+("""- `prueba11_rx_completo/rx_chain.py`: líneas 34-43 (`CONTROL_IDX` por dirección) y su README.""",
+"""- `prueba11_rx_completo/rx_chain.py`: líneas 34-43 (`CONTROL_IDX` por dirección) y su README.
+- `prueba11_rx_completo/test_rx_completo.py`: línea 61 (control por dirección).
+- `prueba13_canal_sintetico/canal_sintetico.py`: líneas 25, 39 y 51 (uso de la cadena MAC/FEC/MOD y de `mod_scheme`/patrón) y `test_canal_sintetico.py`: línea 43."""),
+("""- `prueba08_tun0_tuntap_mac/verificar_frames.py` (líneas 54-55) y `flowgraph_prueba08.py` (líneas 25-29).
+- `prueba09_mac_fec_mod_stream/cadena.py` (línea 8).""",
+"""- `prueba08_tun0_tuntap_mac/verificar_frames.py` (líneas 54-55), `flowgraph_prueba08.py` (líneas 25-29) y `mac_encap_block.py` (líneas 23-38, parámetros `frag_flags`/`mod_scheme` del bloque).
+- `prueba09_mac_fec_mod_stream/cadena.py`: líneas 8, 22 y 27-33."""),
+("""  - MT-09: medir el ancho de la fuga DC sobre **los seis** bins de control, #252, #253, #254, #255, #257 y #259.""",
+"""  - MT-02: el procedimiento usa `ccsds_fec.py` y el criterio es ≥ 11.5 Mbit/s en FD. Cambiar a `fec.cc_decoder` (§2.2) y a **≥ 24.6 Mbit/s por dirección** (MCS9 FD, §9.1), o el máximo MCS que se habilite en el Orange Pi 5.
+  - MT-09: medir el ancho de la fuga DC sobre **los seis** bins de control (#252, #253, #254, #255, #257, #259), registrando el estado del seguimiento de DC del AD9361 (RF/BB DC tracking activo o no) y la componente estática b del lado RX (§9.3, paso 3).
+  - MT-17: hoy recorre BPSK/QPSK/16-QAM × 1/2 y 3/4 y valida el SNR por pilotos. Pasar a MCS 0-9 (§2.1) y al SNR por residuo (§3)."""),
+("""  - MT-21: agregar #252/#253/#259 y la medición de ρ y de la profundidad de SIC.""",
+"""  - MT-21: agregar #252/#253/#259; medir ρ, la profundidad de SIC (G) y E; registrar el estado del seguimiento de DC del AD9361 (el mismo que en MT-09)."""),
+("""8. **VS1 FD**: 4 tramas DL omitidas desde una trama par. El Cliente no transmite durante el silencio, y el silencio común es ≥ 59 símbolos (≥ 76800 muestras a 18.432 MSPS).""",
+"""8. **VS1 FD**: 4 tramas DL omitidas desde una trama par. El Cliente no transmite durante el silencio. El silencio común dura 59 símbolos = 33 984 muestras a 6.144 MSPS = 101 952 muestras a 18.432 MSPS (5.53 ms), y debe ser ≥ 76 800 muestras a 18.432 MSPS (los 4.17 ms que requiere la captura VS1)."""),
+("""| MT-02 | CPU del Orange Pi 5: falta medir `cc_decoder` a ≥ 24.6 Mbit/s por dirección (MCS9 FD). Los 102 Mbit/s son del i7 de desarrollo |""",
+"""| MT-02 | CPU del Orange Pi 5: falta medir `cc_decoder` a ≥ 24.6 Mbit/s por dirección (MCS9 FD). Los 102 Mbit/s son del i7 de desarrollo. Hoy el procedimiento usa `ccsds_fec.py` con criterio ≥ 11.5 Mbit/s FD: actualizar (§12.3) |"""),
+("""| MT-09 | Ancho de la fuga DC: si afecta a alguno de los seis bins de control (#252, #253, #254, #255, #257, #259) |""",
+"""| MT-09 | Ancho de la fuga DC: si afecta a alguno de los seis bins de control (#252, #253, #254, #255, #257, #259). Fija el estado del seguimiento de DC del AD9361 |"""),
+("""| MT-17 | Curvas PER vs SNR (umbrales de §2.1 en hardware) y validación del SNR por residuo |""",
+"""| MT-17 | Curvas PER vs SNR (umbrales de §2.1 en hardware, MCS 0-9) y validación del SNR por residuo. Hoy cubre solo BPSK/QPSK/16-QAM y SNR por pilotos: actualizar |"""),
+("""| MT-21 | Degradación FD: SIR_in tolerable, profundidad de SIC (G), ρ, y control en #252/#253/#259 y #254/#255/#257 |""",
+"""| MT-21 | Degradación FD: SIR_in tolerable, G, E y ρ, control en #252/#253/#259 y #254/#255/#257, estado del seguimiento de DC. Mide EVM relativa (degradación), no el piso absoluto |"""),
+]

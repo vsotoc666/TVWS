@@ -1,0 +1,102 @@
+off_cli_20_0.12_dcoff1|cli 20 16 3 0.12 60 19 modo=off dcoff=1 dcrx=-20
+off_cli_20_0.12_dcoff0|cli 20 16 3 0.12 60 19 modo=off dcoff=0 dcrx=-20
+off_cli_20_0.25_dcoff1|cli 20 16 3 0.25 60 19 modo=off dcoff=1 dcrx=-20
+off_cli_20_0.25_dcoff0|cli 20 16 3 0.25 60 19 modo=off dcoff=0 dcrx=-20
+off_cli_40_0.12_dcoff1|cli 40 16 3 0.12 60 19 modo=off dcoff=1 dcrx=-20
+off_cli_40_0.12_dcoff0|cli 40 16 3 0.12 60 19 modo=off dcoff=0 dcrx=-20
+off_cli_40_0.25_dcoff1|cli 40 16 3 0.25 60 19 modo=off dcoff=1 dcrx=-20
+off_cli_40_0.25_dcoff0|cli 40 16 3 0.25 60 19 modo=off dcoff=0 dcrx=-20
+w1_cli_-27_3_0.12_None|cli -27 16 3 0.12 60 19 wcpe=1 dcrx=None
+w0_cli_-27_3_0.12_None|cli -27 16 3 0.12 60 19 sincpe=1 dcrx=None
+w1_cli_-27_3_0.12_-20|cli -27 16 3 0.12 60 19 wcpe=1 dcrx=-20
+w0_cli_-27_3_0.12_-20|cli -27 16 3 0.12 60 19 sincpe=1 dcrx=-20
+w1_cli_-27_3_0.25_None|cli -27 16 3 0.25 60 19 wcpe=1 dcrx=None
+w0_cli_-27_3_0.25_None|cli -27 16 3 0.25 60 19 sincpe=1 dcrx=None
+w1_cli_-27_3_0.25_-20|cli -27 16 3 0.25 60 19 wcpe=1 dcrx=-20
+w0_cli_-27_3_0.25_-20|cli -27 16 3 0.25 60 19 sincpe=1 dcrx=-20
+w1_cli_-27_100_0.12_None|cli -27 16 100 0.12 60 19 wcpe=1 dcrx=None
+w0_cli_-27_100_0.12_None|cli -27 16 100 0.12 60 19 sincpe=1 dcrx=None
+w1_cli_-27_100_0.12_-20|cli -27 16 100 0.12 60 19 wcpe=1 dcrx=-20
+w0_cli_-27_100_0.12_-20|cli -27 16 100 0.12 60 19 sincpe=1 dcrx=-20
+w1_cli_-27_100_0.25_None|cli -27 16 100 0.25 60 19 wcpe=1 dcrx=None
+w0_cli_-27_100_0.25_None|cli -27 16 100 0.25 60 19 sincpe=1 dcrx=None
+w1_cli_-27_100_0.25_-20|cli -27 16 100 0.25 60 19 wcpe=1 dcrx=-20
+w0_cli_-27_100_0.25_-20|cli -27 16 100 0.25 60 19 sincpe=1 dcrx=-20
+w1_cli_-10_3_0.12_None|cli -10 16 3 0.12 60 19 wcpe=1 dcrx=None
+w0_cli_-10_3_0.12_None|cli -10 16 3 0.12 60 19 sincpe=1 dcrx=None
+w1_cli_-10_3_0.12_-20|cli -10 16 3 0.12 60 19 wcpe=1 dcrx=-20
+w0_cli_-10_3_0.12_-20|cli -10 16 3 0.12 60 19 sincpe=1 dcrx=-20
+w1_cli_-10_3_0.25_None|cli -10 16 3 0.25 60 19 wcpe=1 dcrx=None
+w0_cli_-10_3_0.25_None|cli -10 16 3 0.25 60 19 sincpe=1 dcrx=None
+w1_cli_-10_3_0.25_-20|cli -10 16 3 0.25 60 19 wcpe=1 dcrx=-20
+w0_cli_-10_3_0.25_-20|cli -10 16 3 0.25 60 19 sincpe=1 dcrx=-20
+w1_cli_-10_100_0.12_None|cli -10 16 100 0.12 60 19 wcpe=1 dcrx=None
+w0_cli_-10_100_0.12_None|cli -10 16 100 0.12 60 19 sincpe=1 dcrx=None
+w1_cli_-10_100_0.12_-20|cli -10 16 100 0.12 60 19 wcpe=1 dcrx=-20
+w0_cli_-10_100_0.12_-20|cli -10 16 100 0.12 60 19 sincpe=1 dcrx=-20
+w1_cli_-10_100_0.25_None|cli -10 16 100 0.25 60 19 wcpe=1 dcrx=None
+w0_cli_-10_100_0.25_None|cli -10 16 100 0.25 60 19 sincpe=1 dcrx=None
+w1_cli_-10_100_0.25_-20|cli -10 16 100 0.25 60 19 wcpe=1 dcrx=-20
+w0_cli_-10_100_0.25_-20|cli -10 16 100 0.25 60 19 sincpe=1 dcrx=-20
+w1_cli_10_1000_0.12_None|cli 10 16 1000 0.12 60 19 wcpe=1 dcrx=None
+w0_cli_10_1000_0.12_None|cli 10 16 1000 0.12 60 19 sincpe=1 dcrx=None
+w1_cli_10_1000_0.12_-20|cli 10 16 1000 0.12 60 19 wcpe=1 dcrx=-20
+w0_cli_10_1000_0.12_-20|cli 10 16 1000 0.12 60 19 sincpe=1 dcrx=-20
+w1_cli_10_1000_0.25_None|cli 10 16 1000 0.25 60 19 wcpe=1 dcrx=None
+w0_cli_10_1000_0.25_None|cli 10 16 1000 0.25 60 19 sincpe=1 dcrx=None
+w1_cli_10_1000_0.25_-20|cli 10 16 1000 0.25 60 19 wcpe=1 dcrx=-20
+w0_cli_10_1000_0.25_-20|cli 10 16 1000 0.25 60 19 sincpe=1 dcrx=-20
+w20_cli_-27_1000_0.25_-20|cli -27 16 1000 0.25 60 19 dcrx=-20
+w20_cli_0_1000_0.25_-20|cli 0 16 1000 0.25 60 19 dcrx=-20
+w20_cli_10_1000_0.25_-20|cli 10 16 1000 0.25 60 19 dcrx=-20
+off_gw_20_0.12_dcoff1|gw 20 16 3 0.12 60 19 modo=off dcoff=1 dcrx=-20
+off_gw_20_0.12_dcoff0|gw 20 16 3 0.12 60 19 modo=off dcoff=0 dcrx=-20
+off_gw_20_0.25_dcoff1|gw 20 16 3 0.25 60 19 modo=off dcoff=1 dcrx=-20
+off_gw_20_0.25_dcoff0|gw 20 16 3 0.25 60 19 modo=off dcoff=0 dcrx=-20
+off_gw_40_0.12_dcoff1|gw 40 16 3 0.12 60 19 modo=off dcoff=1 dcrx=-20
+off_gw_40_0.12_dcoff0|gw 40 16 3 0.12 60 19 modo=off dcoff=0 dcrx=-20
+off_gw_40_0.25_dcoff1|gw 40 16 3 0.25 60 19 modo=off dcoff=1 dcrx=-20
+off_gw_40_0.25_dcoff0|gw 40 16 3 0.25 60 19 modo=off dcoff=0 dcrx=-20
+w1_gw_-27_3_0.12_None|gw -27 16 3 0.12 60 19 wcpe=1 dcrx=None
+w0_gw_-27_3_0.12_None|gw -27 16 3 0.12 60 19 sincpe=1 dcrx=None
+w1_gw_-27_3_0.12_-20|gw -27 16 3 0.12 60 19 wcpe=1 dcrx=-20
+w0_gw_-27_3_0.12_-20|gw -27 16 3 0.12 60 19 sincpe=1 dcrx=-20
+w1_gw_-27_3_0.25_None|gw -27 16 3 0.25 60 19 wcpe=1 dcrx=None
+w0_gw_-27_3_0.25_None|gw -27 16 3 0.25 60 19 sincpe=1 dcrx=None
+w1_gw_-27_3_0.25_-20|gw -27 16 3 0.25 60 19 wcpe=1 dcrx=-20
+w0_gw_-27_3_0.25_-20|gw -27 16 3 0.25 60 19 sincpe=1 dcrx=-20
+w1_gw_-27_100_0.12_None|gw -27 16 100 0.12 60 19 wcpe=1 dcrx=None
+w0_gw_-27_100_0.12_None|gw -27 16 100 0.12 60 19 sincpe=1 dcrx=None
+w1_gw_-27_100_0.12_-20|gw -27 16 100 0.12 60 19 wcpe=1 dcrx=-20
+w0_gw_-27_100_0.12_-20|gw -27 16 100 0.12 60 19 sincpe=1 dcrx=-20
+w1_gw_-27_100_0.25_None|gw -27 16 100 0.25 60 19 wcpe=1 dcrx=None
+w0_gw_-27_100_0.25_None|gw -27 16 100 0.25 60 19 sincpe=1 dcrx=None
+w1_gw_-27_100_0.25_-20|gw -27 16 100 0.25 60 19 wcpe=1 dcrx=-20
+w0_gw_-27_100_0.25_-20|gw -27 16 100 0.25 60 19 sincpe=1 dcrx=-20
+w1_gw_-10_3_0.12_None|gw -10 16 3 0.12 60 19 wcpe=1 dcrx=None
+w0_gw_-10_3_0.12_None|gw -10 16 3 0.12 60 19 sincpe=1 dcrx=None
+w1_gw_-10_3_0.12_-20|gw -10 16 3 0.12 60 19 wcpe=1 dcrx=-20
+w0_gw_-10_3_0.12_-20|gw -10 16 3 0.12 60 19 sincpe=1 dcrx=-20
+w1_gw_-10_3_0.25_None|gw -10 16 3 0.25 60 19 wcpe=1 dcrx=None
+w0_gw_-10_3_0.25_None|gw -10 16 3 0.25 60 19 sincpe=1 dcrx=None
+w1_gw_-10_3_0.25_-20|gw -10 16 3 0.25 60 19 wcpe=1 dcrx=-20
+w0_gw_-10_3_0.25_-20|gw -10 16 3 0.25 60 19 sincpe=1 dcrx=-20
+w1_gw_-10_100_0.12_None|gw -10 16 100 0.12 60 19 wcpe=1 dcrx=None
+w0_gw_-10_100_0.12_None|gw -10 16 100 0.12 60 19 sincpe=1 dcrx=None
+w1_gw_-10_100_0.12_-20|gw -10 16 100 0.12 60 19 wcpe=1 dcrx=-20
+w0_gw_-10_100_0.12_-20|gw -10 16 100 0.12 60 19 sincpe=1 dcrx=-20
+w1_gw_-10_100_0.25_None|gw -10 16 100 0.25 60 19 wcpe=1 dcrx=None
+w0_gw_-10_100_0.25_None|gw -10 16 100 0.25 60 19 sincpe=1 dcrx=None
+w1_gw_-10_100_0.25_-20|gw -10 16 100 0.25 60 19 wcpe=1 dcrx=-20
+w0_gw_-10_100_0.25_-20|gw -10 16 100 0.25 60 19 sincpe=1 dcrx=-20
+w1_gw_10_1000_0.12_None|gw 10 16 1000 0.12 60 19 wcpe=1 dcrx=None
+w0_gw_10_1000_0.12_None|gw 10 16 1000 0.12 60 19 sincpe=1 dcrx=None
+w1_gw_10_1000_0.12_-20|gw 10 16 1000 0.12 60 19 wcpe=1 dcrx=-20
+w0_gw_10_1000_0.12_-20|gw 10 16 1000 0.12 60 19 sincpe=1 dcrx=-20
+w1_gw_10_1000_0.25_None|gw 10 16 1000 0.25 60 19 wcpe=1 dcrx=None
+w0_gw_10_1000_0.25_None|gw 10 16 1000 0.25 60 19 sincpe=1 dcrx=None
+w1_gw_10_1000_0.25_-20|gw 10 16 1000 0.25 60 19 wcpe=1 dcrx=-20
+w0_gw_10_1000_0.25_-20|gw 10 16 1000 0.25 60 19 sincpe=1 dcrx=-20
+w20_gw_-27_1000_0.25_-20|gw -27 16 1000 0.25 60 19 dcrx=-20
+w20_gw_0_1000_0.25_-20|gw 0 16 1000 0.25 60 19 dcrx=-20
+w20_gw_10_1000_0.25_-20|gw 10 16 1000 0.25 60 19 dcrx=-20

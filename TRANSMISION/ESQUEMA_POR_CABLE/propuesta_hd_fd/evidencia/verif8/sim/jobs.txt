@@ -1,0 +1,50 @@
+gw largo -24 dc 15|rep_gw_-24_dc
+gw largo -27 dc 15|rep_gw_-27_dc
+gw largo -24 hold 8|rep_gw_-24_hold
+gw largo -27 dc 15 60 0.0|cfo_gw_-27_0.0
+gw largo -27 dc 15 60 0.02|cfo_gw_-27_0.02
+gw largo -27 dc 15 60 0.05|cfo_gw_-27_0.05
+gw largo -27 dc 15 60 0.25|cfo_gw_-27_0.25
+gw largo -27 dc 15 60 0.5|cfo_gw_-27_0.5
+gw largo -27 dc 15 60 0.12 0.5|pn_gw_-27_0.5
+gw largo -27 dc 15 60 0.12 1.0|pn_gw_-27_1.0
+gw largo -27 dc 15 60 0.12 2.0|pn_gw_-27_2.0
+gw largo -27 dc 15 60 0.12 0.13 10|sicfo_gw_-27_10
+gw largo -27 dc 15 60 0.12 0.13 30|sicfo_gw_-27_30
+gw largo -27 dc 15 60 0.12 0.13 100|sicfo_gw_-27_100
+gw largo -24 dc 5 150|largo150_gw_-24
+gw largo -24 dc 3 250|largo250_gw_-24
+gw largo -27 dc 5 150|largo150_gw_-27
+gw largo -27 dc 3 250|largo250_gw_-27
+gw largo -27 dc 5 150 0.25 1.0 10|combo_gw_-27
+gw hd -24 dc 8|hd_gw_-24_dc
+gw hd -24 sin 8|hd_gw_-24_sin
+gw hd -24 hold 8|hd_gw_-24_hold
+gw hd -27 dc 8|hd_gw_-27_dc
+gw hd -27 sin 8|hd_gw_-27_sin
+gw hd -27 hold 8|hd_gw_-27_hold
+cli largo -24 dc 15|rep_cli_-24_dc
+cli largo -27 dc 15|rep_cli_-27_dc
+cli largo -24 hold 8|rep_cli_-24_hold
+cli largo -27 dc 15 60 0.0|cfo_cli_-27_0.0
+cli largo -27 dc 15 60 0.02|cfo_cli_-27_0.02
+cli largo -27 dc 15 60 0.05|cfo_cli_-27_0.05
+cli largo -27 dc 15 60 0.25|cfo_cli_-27_0.25
+cli largo -27 dc 15 60 0.5|cfo_cli_-27_0.5
+cli largo -27 dc 15 60 0.12 0.5|pn_cli_-27_0.5
+cli largo -27 dc 15 60 0.12 1.0|pn_cli_-27_1.0
+cli largo -27 dc 15 60 0.12 2.0|pn_cli_-27_2.0
+cli largo -27 dc 15 60 0.12 0.13 10|sicfo_cli_-27_10
+cli largo -27 dc 15 60 0.12 0.13 30|sicfo_cli_-27_30
+cli largo -27 dc 15 60 0.12 0.13 100|sicfo_cli_-27_100
+cli largo -24 dc 5 150|largo150_cli_-24
+cli largo -24 dc 3 250|largo250_cli_-24
+cli largo -27 dc 5 150|largo150_cli_-27
+cli largo -27 dc 3 250|largo250_cli_-27
+cli largo -27 dc 5 150 0.25 1.0 10|combo_cli_-27
+cli hd -24 dc 8|hd_cli_-24_dc
+cli hd -24 sin 8|hd_cli_-24_sin
+cli hd -24 hold 8|hd_cli_-24_hold
+cli hd -27 dc 8|hd_cli_-27_dc
+cli hd -27 sin 8|hd_cli_-27_sin
+cli hd -27 hold 8|hd_cli_-27_hold

@@ -1,0 +1,12 @@
+FD D_max 5 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); VS1 + un preambulo DL perdido que no cae sobre las transmisiones:
+   datos DL: peor 1.a->3.a inclusive = 16 tramas (34.5 ms); preambulo(s) DL extra perdido(s), codigo 9 (j+q, o 100*q1+q2 con dos)  (1.a 99, 2.a 108, 3.a 114; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 20 tramas (43.1 ms); preambulo(s) DL extra perdido(s), codigo 12 (j+q, o 100*q1+q2 con dos)  (1.a 100, 2.a 109, 3.a 119; VS1 en 100)
+FD D_max 5 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 21 tramas (45.2 ms); preambulo(s) DL extra perdido(s), codigo 4 (j+q, o 100*q1+q2 con dos)  (1.a 99, 2.a 109, 3.a 119; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 25 tramas (53.8 ms); preambulo(s) DL extra perdido(s), codigo -6 (j+q, o 100*q1+q2 con dos)  (1.a 91, 2.a 105, 3.a 115; VS1 en 100)
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); VS1 + un preambulo DL perdido que no cae sobre las transmisiones:
+   datos DL: peor 1.a->3.a inclusive = 9 ciclos (38.8 ms); preambulo(s) DL extra perdido(s), codigo 4 (j+q, o 100*q1+q2 con dos)  (1.a 99, 2.a 103, 3.a 107; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 10 ciclos (43.1 ms); preambulo(s) DL extra perdido(s), codigo 5 (j+q, o 100*q1+q2 con dos)  (1.a 99, 2.a 103, 3.a 108; VS1 en 100)
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 11 ciclos (47.4 ms); preambulo(s) DL extra perdido(s), codigo 1 (j+q, o 100*q1+q2 con dos)  (1.a 99, 2.a 104, 3.a 109; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 12 ciclos (51.7 ms); preambulo(s) DL extra perdido(s), codigo -3 (j+q, o 100*q1+q2 con dos)  (1.a 95, 2.a 101, 3.a 106; VS1 en 100)

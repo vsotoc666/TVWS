@@ -1,0 +1,1 @@
+V10 cli largo SIR -24 cfo 100.0 eps 0.25 F 60 INI 19 {} modo_sic ['cpe_simbolo']: control 600/600 falsas 0 SINR_ctl 34.6 min_media_trama 34.1 min_trama_corrida 29.6 p1 30.8 w_est 100.001+-0.004Hz fallos_f []

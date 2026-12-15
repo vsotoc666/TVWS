@@ -1,0 +1,9 @@
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  +40: conSIC  41.0 sinSIC  41.0 rho   1.9 modo off
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  +30: conSIC  35.7 sinSIC  31.1 rho  10.1 modo trama
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  +20: conSIC  39.9 sinSIC  21.1 rho  19.9 modo trama
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  +10: conSIC  39.6 sinSIC  11.1 rho  29.9 modo trama
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR   +0: conSIC  36.0 sinSIC   1.1 rho  39.9 modo simbolo
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  -10: conSIC  30.2 sinSIC  -8.9 rho  49.9 modo simbolo
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  -20: conSIC  20.9 sinSIC -18.9 rho  59.9 modo simbolo
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  -30: conSIC  11.0 sinSIC -28.9 rho  69.5 modo simbolo
+SNR 60 M 20 est datos modo auto eps 0.12 pn 0.0 SIR  -40: conSIC   1.0 sinSIC -38.9 rho  76.9 modo simbolo

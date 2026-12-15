@@ -1,0 +1,1 @@
+cli CFO0.12 597/600 F60 SIR-33 D+0: SINR_ctl medio 8.58 (por semilla [8.7, 8.4, 8.6, 8.5, 8.6, 8.5, 8.6, 8.7, 8.6, 8.5, 8.7, 8.7, 8.5, 8.6, 8.5]); ultima trama 12.13, resto 8.56, min trama 8.28; fallos (f-F) [-32, -22, -29]; 264s

@@ -1,0 +1,20 @@
+fugaDC45_g12_modelos_v3                  D1 antes de 60 s: 0.000
+fugaDC45_g12_modelos_v3b_ens             D1 antes de 60 s: 0.272  t50 27454.8 ms  t90  53579.8 ms
+fugaDC45_propio_modelos_v3               D1 antes de 60 s: 0.000
+fugaDC45_propio_modelos_v3b_ens          D1 antes de 60 s: 0.169  t50 30025.9 ms  t90  52723.6 ms
+fugaDC50_g12_modelos_v3                  D1 antes de 60 s: 0.000
+fugaDC50_g12_modelos_v3b_ens             D1 antes de 60 s: 1.000  t50     8.6 ms  t90    456.5 ms
+fugaDC50_propio_modelos_v3               D1 antes de 60 s: 0.000
+fugaDC50_propio_modelos_v3b_ens          D1 antes de 60 s: 1.000  t50     8.6 ms  t90    305.8 ms
+fugaDC55_g12_modelos_v3                  D1 antes de 60 s: 1.000  t50  3031.9 ms  t90  10314.4 ms
+fugaDC55_g12_modelos_v3b_ens             D1 antes de 60 s: 1.000  t50     8.6 ms  t90    314.4 ms
+fugaDC55_propio_modelos_v3               D1 antes de 60 s: 1.000  t50  2872.5 ms  t90   9858.3 ms
+fugaDC55_propio_modelos_v3b_ens          D1 antes de 60 s: 1.000  t50   155.0 ms  t90    460.8 ms
+fugaDC60_g12_modelos_v3                  D1 antes de 60 s: 1.000  t50     0.0 ms  t90      4.3 ms
+fugaDC60_g12_modelos_v3b_ens             D1 antes de 60 s: 1.000  t50   611.5 ms  t90   2131.8 ms
+fugaDC60_propio_modelos_v3               D1 antes de 60 s: 1.000  t50     0.0 ms  t90      4.3 ms
+fugaDC60_propio_modelos_v3b_ens          D1 antes de 60 s: 0.800  t50 19625.4 ms  t90  48178.4 ms
+fugaDC70_g12_modelos_v3                  D1 antes de 60 s: 1.000  t50     0.0 ms  t90      0.0 ms
+fugaDC70_g12_modelos_v3b_ens             D1 antes de 60 s: 1.000  t50     4.3 ms  t90      4.3 ms
+fugaDC70_propio_modelos_v3               D1 antes de 60 s: 1.000  t50     0.0 ms  t90      0.0 ms
+fugaDC70_propio_modelos_v3b_ens          D1 antes de 60 s: 1.000  t50   155.0 ms  t90    478.0 ms

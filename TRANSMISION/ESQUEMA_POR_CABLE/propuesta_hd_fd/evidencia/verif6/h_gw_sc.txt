@@ -1,0 +1,1 @@
+gw SIR-27 deshab_sincorte ce=0: control 320/320 fallos_f [] SINR_datos 12.62; ctl por trama 28..35 [14.2, 10.4, 8.4, 8.4, 8.4, 10.2, 14.1, 14.5] lejanas 14.16

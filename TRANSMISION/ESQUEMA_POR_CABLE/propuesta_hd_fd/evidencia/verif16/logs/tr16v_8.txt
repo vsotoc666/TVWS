@@ -1,0 +1,1 @@
+{"TR_G": 1.0, "TR_C": 1.0, "lg_regla": "sin_tope"} cap9                           sin_comun_libre    0/1000 | SIN ENCUENTRO con canal factible    0 | TTR max     285 p99     285 med    282 ms | reinicios max 0 | C_G max 242.7 ms | fases {3: 1000}

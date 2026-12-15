@@ -1,0 +1,11 @@
+H13 rt:12:0:4.17,f70,pw0: A30 en +12.00 (en captura -6.43) X28 en +0.00 N 76861 POS [-6.43, 12.0] EXCL bin False tramo False
+  X None: modelos_v3: {'crudo': 60, 'v11': 60, 'r12_sin_excl': 60, 'r12': 60, 'marc': 0, 'Anl': 0}
+  X None: modelos_v3b_ens: {'crudo': 60, 'v11': 60, 'r12_sin_excl': 58, 'r12': 58, 'marc': 0, 'Anl': 0}
+  X ('isdb', -8): modelos_v3: {'crudo': 3, 'v11': 3, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}
+  X ('isdb', -8): modelos_v3b_ens: {'crudo': 5, 'v11': 5, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}
+  X ('isdb', -6): modelos_v3: {'crudo': 0, 'v11': 0, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}
+  X ('isdb', -6): modelos_v3b_ens: {'crudo': 0, 'v11': 0, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}
+  X ('ntsc', -8): modelos_v3: {'crudo': 57, 'v11': 57, 'r12_sin_excl': 49, 'r12': 49, 'marc': 0, 'Anl': 0}
+  X ('ntsc', -8): modelos_v3b_ens: {'crudo': 60, 'v11': 60, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}
+  X ('ntsc', -6): modelos_v3: {'crudo': 51, 'v11': 51, 'r12_sin_excl': 25, 'r12': 25, 'marc': 0, 'Anl': 0}
+  X ('ntsc', -6): modelos_v3b_ens: {'crudo': 59, 'v11': 59, 'r12_sin_excl': 0, 'r12': 0, 'marc': 0, 'Anl': 0}

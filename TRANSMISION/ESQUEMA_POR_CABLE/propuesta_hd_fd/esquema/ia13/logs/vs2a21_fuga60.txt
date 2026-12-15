@@ -1,0 +1,12 @@
+IA13 POS [2.568] EXCL_X True
+V12-IA vs2a21_fuga60: A canal 30 en +21.00 MHz (en captura +2.57, visible False), X canal 26 en -3.0, dur 1.00 ms, n 60
+  X None: modelos_v3: libres {'crudo': 60, 'v11': 60, 'gen': 1, 'gen_b': 1, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X None: modelos_v3b_ens: libres {'crudo': 60, 'v11': 60, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('isdb', -8): modelos_v3: libres {'crudo': 20, 'v11': 20, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('isdb', -8): modelos_v3b_ens: libres {'crudo': 29, 'v11': 29, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('isdb', -6): modelos_v3: libres {'crudo': 0, 'v11': 0, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('isdb', -6): modelos_v3b_ens: libres {'crudo': 0, 'v11': 0, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('ntsc', -8): modelos_v3: libres {'crudo': 47, 'v11': 47, 'gen': 3, 'gen_b': 3, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('ntsc', -8): modelos_v3b_ens: libres {'crudo': 9, 'v11': 9, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('ntsc', -4): modelos_v3: libres {'crudo': 22, 'v11': 22, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}
+  X ('ntsc', -4): modelos_v3b_ens: libres {'crudo': 0, 'v11': 0, 'gen': 0, 'gen_b': 0, 'gen_excl_b': 0, 'Aocc': 0, 'marc': 0}

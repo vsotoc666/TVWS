@@ -1,0 +1,1 @@
+V9 cli largo SIR -27 modo dc est pend si_cfo 3.0 eps 0.12 pn 0.13 F 60 ini 30 kdc 20 adcfijo False: control 794/800 falsas 0 SINR_ctl 15.7 min_hueco 30.9 max_hueco 32.6 pre_hueco [10.1, 10.1, 10.6, 9.4, 10.4, 10.1, 10.3, 10.0, 10.6, 10.1] ultimas [32.0, 32.3, 32.0, 31.8] SINR_dat 13.1 fallos_f [21, 23, 24, 27, 29]

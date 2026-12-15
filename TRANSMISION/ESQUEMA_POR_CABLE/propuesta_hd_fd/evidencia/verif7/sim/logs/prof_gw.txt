@@ -1,0 +1,6 @@
+gw seed 11 Delta -120: prof datos  39.4 ctl  26.0 (cpe_simbolo)
+gw seed 11 Delta   +0: prof datos  39.4 ctl  28.5 (cpe_simbolo)
+gw seed 11 Delta   +4: prof datos  39.4 ctl  28.6 (cpe_simbolo)
+gw seed 12 Delta -120: prof datos  39.4 ctl  25.6 (cpe_simbolo)
+gw seed 12 Delta   +0: prof datos  39.4 ctl  28.7 (cpe_simbolo)
+gw seed 12 Delta   +4: prof datos  39.5 ctl  28.8 (cpe_simbolo)

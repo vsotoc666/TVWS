@@ -1,0 +1,1 @@
+cli dc_base  SIR -30 CFO 0.12: control 240/240 SINR_ctl 10.0 datos 9.7

@@ -1,0 +1,1 @@
+V9P gw largo SIR -27 eps 0.25 dcrx -20.0 pn 0.13 modo dc si_cfo 100.0 kdc 20 est media: control 600/600 falsas 0 SINR_ctl 7.3 min_trama 7.3 max 7.3 primeras [7.3, 7.3, 7.3, 7.3] ultimas [7.3, 7.3, 7.3, 7.3] fallos_f []

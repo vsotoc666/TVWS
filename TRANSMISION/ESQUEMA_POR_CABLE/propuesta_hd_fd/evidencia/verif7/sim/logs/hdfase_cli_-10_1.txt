@@ -1,0 +1,1 @@
+cli fase HD (propio en ceros, fuga -32 dBc) SIR_in -10 tono restado: control 160/160 SINR_ctl 17.8 SINR_dat 34.6

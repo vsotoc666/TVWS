@@ -1,0 +1,43 @@
+R10-2 D=+12.0 Da=-6.432 MHz: max|dif| = 3.89e-10 (D-Da)/fs = 1.000000
+R10-2 D=+15.0 Da=-3.432 MHz: max|dif| = 5.15e-10 (D-Da)/fs = 1.000000
+R10-2 D=+18.0 Da=-0.432 MHz: max|dif| = 5.03e-10 (D-Da)/fs = 1.000000
+R10-2 D=+20.0 Da=+1.568 MHz: max|dif| = 4.21e-10 (D-Da)/fs = 1.000000
+R10-2 D=-21.0 Da=-2.568 MHz: max|dif| = 3.55e-10 (D-Da)/fs = -1.000000
+R10-2 D=+36.0 Da=-0.864 MHz: max|dif| = 8.49e-10 (D-Da)/fs = 2.000000
+R10-2 D=+9.3 Da=-9.132 MHz: max|dif| = 1.62e-10 (D-Da)/fs = 1.000000
+k=+1: VS1 en X: no (+6.000); VS2 X izq (LO=fX+3): no (+6.000); VS2 X der (LO=fX-3): no (+6.000); VS1 vecino +6: no (+6.000); VS1 vecino -6: no (-12.432)
+k=-1: VS1 en X: no (-6.000); VS2 X izq (LO=fX+3): no (-6.000); VS2 X der (LO=fX-3): no (-6.000); VS1 vecino +6: no (+12.432); VS1 vecino -6: no (-6.000)
+k=+2: VS1 en X: no (-6.432); VS2 X izq (LO=fX+3): no (+12.000); VS2 X der (LO=fX-3): no (-6.432); VS1 vecino +6: no (+12.000); VS1 vecino -6: no (-6.432)
+k=-2: VS1 en X: no (+6.432); VS2 X izq (LO=fX+3): no (+6.432); VS2 X der (LO=fX-3): no (-12.000); VS1 vecino +6: no (+6.432); VS1 vecino -6: no (-12.000)
+k=+3: VS1 en X: toca (-0.432); VS2 X izq (LO=fX+3): toca (-0.432); VS2 X der (LO=fX-3): toca (-0.432); VS1 vecino +6: toca (-0.432); VS1 vecino -6: toca (-0.432)
+k=-3: VS1 en X: toca (+0.432); VS2 X izq (LO=fX+3): toca (+0.432); VS2 X der (LO=fX-3): toca (+0.432); VS1 vecino +6: toca (+0.432); VS1 vecino -6: toca (+0.432)
+k=+4: VS1 en X: no (+5.568); VS2 X izq (LO=fX+3): no (+5.568); VS2 X der (LO=fX-3): no (+5.568); VS1 vecino +6: no (+5.568); VS1 vecino -6: no (-12.864)
+k=-4: VS1 en X: no (-5.568); VS2 X izq (LO=fX+3): no (-5.568); VS2 X der (LO=fX-3): no (-5.568); VS1 vecino +6: no (+12.864); VS1 vecino -6: no (-5.568)
+k=+5: VS1 en X: no (-6.864); VS2 X izq (LO=fX+3): no (+11.568); VS2 X der (LO=fX-3): no (-6.864); VS1 vecino +6: no (+11.568); VS1 vecino -6: no (-6.864)
+k=-5: VS1 en X: no (+6.864); VS2 X izq (LO=fX+3): no (+6.864); VS2 X der (LO=fX-3): no (-11.568); VS1 vecino +6: no (+6.864); VS1 vecino -6: no (-11.568)
+k=+6: VS1 en X: toca (-0.864); VS2 X izq (LO=fX+3): toca (-0.864); VS2 X der (LO=fX-3): toca (-0.864); VS1 vecino +6: toca (-0.864); VS1 vecino -6: toca (-0.864)
+k=-6: VS1 en X: toca (+0.864); VS2 X izq (LO=fX+3): toca (+0.864); VS2 X der (LO=fX-3): toca (+0.864); VS1 vecino +6: toca (+0.864); VS1 vecino -6: toca (+0.864)
+k=+7: VS1 en X: no (+5.136); VS2 X izq (LO=fX+3): no (+5.136); VS2 X der (LO=fX-3): no (+5.136); VS1 vecino +6: no (+5.136); VS1 vecino -6: no (-13.296)
+k=-7: VS1 en X: no (-5.136); VS2 X izq (LO=fX+3): no (-5.136); VS2 X der (LO=fX-3): no (-5.136); VS1 vecino +6: no (+13.296); VS1 vecino -6: no (-5.136)
+k=+8: VS1 en X: no (-7.296); VS2 X izq (LO=fX+3): no (+11.136); VS2 X der (LO=fX-3): no (-7.296); VS1 vecino +6: no (+11.136); VS1 vecino -6: no (-7.296)
+k=-8: VS1 en X: no (+7.296); VS2 X izq (LO=fX+3): no (+7.296); VS2 X der (LO=fX-3): no (-11.136); VS1 vecino +6: no (+7.296); VS1 vecino -6: no (-11.136)
+k=+9: VS1 en X: toca (-1.296); VS2 X izq (LO=fX+3): toca (-1.296); VS2 X der (LO=fX-3): toca (-1.296); VS1 vecino +6: toca (-1.296); VS1 vecino -6: toca (-1.296)
+k=-9: VS1 en X: toca (+1.296); VS2 X izq (LO=fX+3): toca (+1.296); VS2 X der (LO=fX-3): toca (+1.296); VS1 vecino +6: toca (+1.296); VS1 vecino -6: toca (+1.296)
+k=+12: VS1 en X: toca (-1.728); VS2 X izq (LO=fX+3): toca (-1.728); VS2 X der (LO=fX-3): toca (-1.728); VS1 vecino +6: toca (-1.728); VS1 vecino -6: toca (-1.728)
+k=-12: VS1 en X: toca (+1.728); VS2 X izq (LO=fX+3): toca (+1.728); VS2 X der (LO=fX-3): toca (+1.728); VS1 vecino +6: toca (+1.728); VS1 vecino -6: toca (+1.728)
+k=+15: VS1 en X: toca (-2.160); VS2 X izq (LO=fX+3): toca (-2.160); VS2 X der (LO=fX-3): toca (-2.160); VS1 vecino +6: toca (-2.160); VS1 vecino -6: toca (-2.160)
+k=-15: VS1 en X: toca (+2.160); VS2 X izq (LO=fX+3): toca (+2.160); VS2 X der (LO=fX-3): toca (+2.160); VS1 vecino +6: toca (+2.160); VS1 vecino -6: toca (+2.160)
+k=+18: VS1 en X: toca (-2.592); VS2 X izq (LO=fX+3): toca (-2.592); VS2 X der (LO=fX-3): toca (-2.592); VS1 vecino +6: toca (-2.592); VS1 vecino -6: toca (-2.592)
+k=-18: VS1 en X: toca (+2.592); VS2 X izq (LO=fX+3): toca (+2.592); VS2 X der (LO=fX-3): toca (+2.592); VS1 vecino +6: toca (+2.592); VS1 vecino -6: toca (+2.592)
+k=+25: VS1 en X: toca (+2.544); VS2 X izq (LO=fX+3): toca (+2.544); VS2 X der (LO=fX-3): toca (+2.544); VS1 vecino +6: toca (+2.544); VS1 vecino -6: toca (+2.544)
+k=-25: VS1 en X: toca (-2.544); VS2 X izq (LO=fX+3): toca (-2.544); VS2 X der (LO=fX-3): toca (-2.544); VS1 vecino +6: toca (-2.544); VS1 vecino -6: toca (-2.544)
+k=+28: VS1 en X: toca (+2.112); VS2 X izq (LO=fX+3): toca (+2.112); VS2 X der (LO=fX-3): toca (+2.112); VS1 vecino +6: toca (+2.112); VS1 vecino -6: toca (+2.112)
+k=-28: VS1 en X: toca (-2.112); VS2 X izq (LO=fX+3): toca (-2.112); VS2 X der (LO=fX-3): toca (-2.112); VS1 vecino +6: toca (-2.112); VS1 vecino -6: toca (-2.112)
+k=+31: VS1 en X: toca (+1.680); VS2 X izq (LO=fX+3): toca (+1.680); VS2 X der (LO=fX-3): toca (+1.680); VS1 vecino +6: toca (+1.680); VS1 vecino -6: toca (+1.680)
+k=-31: VS1 en X: toca (-1.680); VS2 X izq (LO=fX+3): toca (-1.680); VS2 X der (LO=fX-3): toca (-1.680); VS1 vecino +6: toca (-1.680); VS1 vecino -6: toca (-1.680)
+k=+34: VS1 en X: toca (+1.248); VS2 X izq (LO=fX+3): toca (+1.248); VS2 X der (LO=fX-3): toca (+1.248); VS1 vecino +6: toca (+1.248); VS1 vecino -6: toca (+1.248)
+k=-34: VS1 en X: toca (-1.248); VS2 X izq (LO=fX+3): toca (-1.248); VS2 X der (LO=fX-3): toca (-1.248); VS1 vecino +6: toca (-1.248); VS1 vecino -6: toca (-1.248)
+k=+37: VS1 en X: toca (+0.816); VS2 X izq (LO=fX+3): toca (+0.816); VS2 X der (LO=fX-3): toca (+0.816); VS1 vecino +6: toca (+0.816); VS1 vecino -6: toca (+0.816)
+k=-37: VS1 en X: toca (-0.816); VS2 X izq (LO=fX+3): toca (-0.816); VS2 X der (LO=fX-3): toca (-0.816); VS1 vecino +6: toca (-0.816); VS1 vecino -6: toca (-0.816)
+distancias 1<=|k|<=37 con el alias en X en todas las geometrias decidibles: 22/74 -> [3, 6, 9, 12, 15, 18, 25, 28, 31, 34, 37]
+fraccion visible X en VS2 (offset +-3): 1.0  en VS1 vecino (+-6): 0.9642857142857143

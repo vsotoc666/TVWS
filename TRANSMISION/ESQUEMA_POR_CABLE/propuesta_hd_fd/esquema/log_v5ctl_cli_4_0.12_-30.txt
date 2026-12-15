@@ -1,0 +1,1 @@
+cli SIC M20 v5 Delta +4 CFO 0.12 SIR_in -30: control 598/600 fallos 2 SINR_ctl 11.6

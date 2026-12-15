@@ -1,0 +1,1 @@
+cfo0 cli SIC SIR -30: 83/84 SINR_ctl 11.8 datos 10.1

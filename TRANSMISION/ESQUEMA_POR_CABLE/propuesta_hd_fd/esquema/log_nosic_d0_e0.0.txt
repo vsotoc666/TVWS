@@ -1,0 +1,3 @@
+sin SIC Delta +0 eps 0.0: SIR_in    0 control OK 56/56 SINR_ctl 17.0
+sin SIC Delta +0 eps 0.0: SIR_in   -5 control OK 56/56 SINR_ctl 11.9
+sin SIC Delta +0 eps 0.0: SIR_in  -10 control OK 56/56 SINR_ctl 6.9

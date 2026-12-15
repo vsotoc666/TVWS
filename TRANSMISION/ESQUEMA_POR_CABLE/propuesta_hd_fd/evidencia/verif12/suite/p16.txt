@@ -1,0 +1,27 @@
+[OK] slot de 20 simbolos, 12 800 muestras
+[OK] DC (#256) nulo en los 20 simbolos
+[OK] referencia de control (+3 dB) en n = 12..19
+[OK] preambulo: dos mitades identicas en el tiempo
+[OK] cabecera PHY: 9 bytes, round-trip con CRC
+[OK] capacidad de datos BPSK 1/2 del slot = 7198 bits codificados (7198)
+[OK] preambulo DL detectado
+[OK] CFO estimado 0.081 ~ 0.08 subportadoras
+[OK] cabecera PHY decodificada
+[OK] palabra de control recuperada (alineada al slot)
+[OK] 2 frames MAC bit a bit tras ecualizar
+[OK] SNR por pilotos (dejar uno afuera) 22.3 dB ~ teorico 23.4 dB
+[OK] CRC MAC valido en ambos frames
+[OK] canal plano, SNR 10 dB: por pilotos 12.4 dB ~ teorico 12.9 dB
+[OK] canal plano, SNR 20 dB: por pilotos 22.9 dB ~ teorico 22.9 dB
+[OK] canal plano, SNR 30 dB: por pilotos 32.9 dB ~ teorico 32.9 dB
+[OK] un receptor que espera UL no se sincroniza con un preambulo DL
+[OK] ruido puro: no hay deteccion de preambulo
+[OK] slot solo de control (N_frames = 0): cabecera y Formato A recuperados
+[OK] UL fuerte + DL en el mismo buffer: se sincroniza con el DL
+[OK] fuga DC a 0 dB relativo: detecta y recupera los frames
+[OK] CFO de +-0.45 subportadoras estimado y corregido
+[OK] buffer que empieza a mitad del CP del preambulo: se demodula
+[OK] cabecera PHY a SNR de 5 dB decodificada
+[OK] cabeceras invalidas (mod 3, largo 0, largo de mas, no cabe) rechazadas
+
+25/25 casos aprobados

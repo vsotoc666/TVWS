@@ -1,0 +1,4 @@
+gw Delta -120: profundidad SIC datos  39.3 dB, control  25.5 dB (cpe_simbolo)
+gw Delta  -64: profundidad SIC datos  39.3 dB, control  27.5 dB (cpe_simbolo)
+gw Delta   +0: profundidad SIC datos  39.3 dB, control  29.0 dB (cpe_simbolo)
+gw Delta   +4: profundidad SIC datos  39.3 dB, control  29.0 dB (cpe_simbolo)

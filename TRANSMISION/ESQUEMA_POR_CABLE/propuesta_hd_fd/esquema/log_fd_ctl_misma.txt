@@ -1,0 +1,7 @@
+misma SIR_in  -25 dB: control OK 112/112 (1.000); SINR datos  14.6, control  11.0
+misma SIR_in  -30 dB: control OK 107/112 (0.955); SINR datos   9.8, control   6.0
+misma SIR_in  -33 dB: control OK 65/112 (0.580); SINR datos   6.7, control   3.0
+misma SIR_in  -36 dB: control OK 31/112 (0.277); SINR datos   3.9, control   0.0
+misma SIR_in  -39 dB: control OK 3/112 (0.027); SINR datos   1.0, control  -2.8
+misma SIR_in  -42 dB: control OK 1/112 (0.009); SINR datos  -2.2, control  -6.0
+misma SIR_in  -45 dB: control OK 0/112 (0.000); SINR datos  -5.2, control  -9.0

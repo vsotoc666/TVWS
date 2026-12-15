@@ -1,0 +1,1 @@
+gw SIR-27 ceros ce=0: control 320/320 fallos_f [] SINR_datos 12.64; ctl por trama 28..35 [14.2, 17.2, 33.0, 29.0, 26.3, 16.8, 14.1, 14.5] lejanas 14.19

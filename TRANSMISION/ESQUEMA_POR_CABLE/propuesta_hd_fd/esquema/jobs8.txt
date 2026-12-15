@@ -1,0 +1,44 @@
+hueco8p.py gw largo -27 dc 15 3 20 media > logs8/cfo_gw_-27_3_media20.txt
+hueco8p.py gw largo -27 dc 15 3 20 pend > logs8/cfo_gw_-27_3_pend20.txt
+hueco8p.py gw largo -27 dc 15 10 20 media > logs8/cfo_gw_-27_10_media20.txt
+hueco8p.py gw largo -27 dc 15 10 20 pend > logs8/cfo_gw_-27_10_pend20.txt
+hueco8p.py gw largo -27 dc 15 30 20 media > logs8/cfo_gw_-27_30_media20.txt
+hueco8p.py gw largo -27 dc 15 30 20 pend > logs8/cfo_gw_-27_30_pend20.txt
+hueco8p.py gw largo -27 dc 15 100 20 media > logs8/cfo_gw_-27_100_media20.txt
+hueco8p.py gw largo -27 dc 15 100 20 pend > logs8/cfo_gw_-27_100_pend20.txt
+hueco8p.py gw largo -24 dc 15 3 20 pend > logs8/cfo_gw_-24_3_pend20.txt
+hueco8p.py gw largo -24 dc 15 30 20 pend > logs8/cfo_gw_-24_30_pend20.txt
+hueco8p.py gw largo -24 dc 15 100 20 pend > logs8/cfo_gw_-24_100_pend20.txt
+hueco8p.py gw largo -27 dc 15 30 8 pend > logs8/cfo_gw_-27_30_pend8.txt
+hueco8p.py gw hdfiel -24 dc 60 > logs8/hdfiel_gw_-24_dc.txt
+hueco8p.py gw hdfiel -24 hold 30 > logs8/hdfiel_gw_-24_hold.txt
+hueco8p.py gw hdfiel -24 sin 15 > logs8/hdfiel_gw_-24_sin.txt
+hueco8p.py gw hdfiel -24 dc 30 30 20 pend > logs8/hdfiel_gw_-24_pend_si30.txt
+hueco8p.py gw hdfiel -27 dc 60 > logs8/hdfiel_gw_-27_dc.txt
+hueco8p.py gw hdfiel -27 hold 30 > logs8/hdfiel_gw_-27_hold.txt
+hueco8p.py gw hdfiel -27 sin 15 > logs8/hdfiel_gw_-27_sin.txt
+hueco8p.py gw hdfiel -27 dc 30 30 20 pend > logs8/hdfiel_gw_-27_pend_si30.txt
+hueco8p.py gw largo -27 dc 20 3 20 pend 60 0.12 30 > logs8/arranque_gw_-27_pend.txt
+ctl6.py gw 0 0.12 -27 1 600 > logs8/ctl_gw_0_0.12_-27_adcfijo.txt
+hueco8p.py cli largo -27 dc 15 3 20 media > logs8/cfo_cli_-27_3_media20.txt
+hueco8p.py cli largo -27 dc 15 3 20 pend > logs8/cfo_cli_-27_3_pend20.txt
+hueco8p.py cli largo -27 dc 15 10 20 media > logs8/cfo_cli_-27_10_media20.txt
+hueco8p.py cli largo -27 dc 15 10 20 pend > logs8/cfo_cli_-27_10_pend20.txt
+hueco8p.py cli largo -27 dc 15 30 20 media > logs8/cfo_cli_-27_30_media20.txt
+hueco8p.py cli largo -27 dc 15 30 20 pend > logs8/cfo_cli_-27_30_pend20.txt
+hueco8p.py cli largo -27 dc 15 100 20 media > logs8/cfo_cli_-27_100_media20.txt
+hueco8p.py cli largo -27 dc 15 100 20 pend > logs8/cfo_cli_-27_100_pend20.txt
+hueco8p.py cli largo -24 dc 15 3 20 pend > logs8/cfo_cli_-24_3_pend20.txt
+hueco8p.py cli largo -24 dc 15 30 20 pend > logs8/cfo_cli_-24_30_pend20.txt
+hueco8p.py cli largo -24 dc 15 100 20 pend > logs8/cfo_cli_-24_100_pend20.txt
+hueco8p.py cli largo -27 dc 15 30 8 pend > logs8/cfo_cli_-27_30_pend8.txt
+hueco8p.py cli hdfiel -24 dc 60 > logs8/hdfiel_cli_-24_dc.txt
+hueco8p.py cli hdfiel -24 hold 30 > logs8/hdfiel_cli_-24_hold.txt
+hueco8p.py cli hdfiel -24 sin 15 > logs8/hdfiel_cli_-24_sin.txt
+hueco8p.py cli hdfiel -24 dc 30 30 20 pend > logs8/hdfiel_cli_-24_pend_si30.txt
+hueco8p.py cli hdfiel -27 dc 60 > logs8/hdfiel_cli_-27_dc.txt
+hueco8p.py cli hdfiel -27 hold 30 > logs8/hdfiel_cli_-27_hold.txt
+hueco8p.py cli hdfiel -27 sin 15 > logs8/hdfiel_cli_-27_sin.txt
+hueco8p.py cli hdfiel -27 dc 30 30 20 pend > logs8/hdfiel_cli_-27_pend_si30.txt
+hueco8p.py cli largo -27 dc 20 3 20 pend 60 0.12 30 > logs8/arranque_cli_-27_pend.txt
+ctl6.py cli 0 0.12 -27 1 600 > logs8/ctl_cli_0_0.12_-27_adcfijo.txt

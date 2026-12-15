@@ -1,0 +1,1 @@
+V10P det Delta -6.0 MHz 1.0 ms esc fuga [60.0, 0.5]: marcada 0/200 (ETA 0.25; M mediana 0.028 p99 0.091 max 0.123 min 0.006)

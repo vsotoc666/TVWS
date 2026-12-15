@@ -1,0 +1,1 @@
+cli F24 SIR-27 D+0: SINR_ctl medio 14.91 (por semilla [14.7, 15.4, 14.9, 14.6]); ultima trama 18.39, resto 14.21, min trama 14.00; fallos (f-F) []; 12s

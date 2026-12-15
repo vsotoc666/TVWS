@@ -1,0 +1,16 @@
+CRC bit a bit == SDR.inband_control.crc16 (72 bits en 9 B): 5000/5000
+prbs9 propio == trama_slot.prbs9(397, 0x0B5): True
+G2 invertido False blanqueo False: slot vacio (10560 cabeceras) n=1 p99.9 mediana 17.4 p95 19.9 max 22.4 dB, pico max 23.3 dB | con datos (3000) p99.9 mediana 10.5 max 18.7 dB
+G2 invertido False blanqueo True: slot vacio (10560 cabeceras) n=1 p99.9 mediana 8.0 p95 9.4 max 11.5 dB, pico max 11.6 dB | con datos (3000) p99.9 mediana 8.0 max 11.7 dB
+G2 invertido True blanqueo False: slot vacio (10560 cabeceras) n=1 p99.9 mediana 14.9 p95 17.5 max 19.9 dB, pico max 20.2 dB | con datos (3000) p99.9 mediana 10.0 max 17.2 dB
+G2 invertido True blanqueo True: slot vacio (10560 cabeceras) n=1 p99.9 mediana 7.8 p95 9.1 max 11.3 dB, pico max 11.8 dB | con datos (3000) p99.9 mediana 8.0 max 11.1 dB
+correlacion max |<n=1 blanqueado, preambulo DL>| (circular, normalizada) sobre 127 cabeceras vacias: 0.141
+correlacion max |<n=1 blanqueado, preambulo UL>| (circular, normalizada) sobre 127 cabeceras vacias: 0.164
+CRC bit a bit == SDR.inband_control.crc16 (72 bits en 9 B): 5000/5000
+prbs9 propio == trama_slot.prbs9(397, 0x0B5): True
+agregado (estilo ESQ) n=1 slot vacio, blanqueo False: p99.9 18.4 dB, max 23.2 dB (re media de n=1)
+agregado (estilo ESQ) n=1 slot vacio, blanqueo True: p99.9 8.3 dB, max 12.7 dB (re media de n=1)
+CRC bit a bit == SDR.inband_control.crc16 (72 bits en 9 B): 5000/5000
+prbs9 propio == trama_slot.prbs9(397, 0x0B5): True
+pilotos alternados (repo): n=1 slot vacio, blanqueo False: p99.9 18.7 dB, max 23.3 dB
+pilotos alternados (repo): n=1 slot vacio, blanqueo True: p99.9 10.1 dB, max 12.8 dB

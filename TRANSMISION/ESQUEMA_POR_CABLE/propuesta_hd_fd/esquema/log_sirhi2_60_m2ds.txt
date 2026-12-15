@@ -1,0 +1,7 @@
+SNR 60 m2ds   SIR_in  +40: SINR datos  26.9  p_si_est 4.25e-03
+SNR 60 m2ds   SIR_in  +30: SINR datos  26.6  p_si_est 2.80e-03
+SNR 60 m2ds   SIR_in  +20: SINR datos  33.6  p_si_est 9.35e-03
+SNR 60 m2ds   SIR_in  +10: SINR datos  34.5  p_si_est 9.52e-02
+SNR 60 m2ds   SIR_in   +0: SINR datos  32.8  p_si_est 9.81e-01
+SNR 60 m2ds   SIR_in  -20: SINR datos  20.1  p_si_est 9.97e+01
+SNR 60 m2ds   SIR_in  -40: SINR datos   0.6  p_si_est 9.98e+03

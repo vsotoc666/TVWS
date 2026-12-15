@@ -1,0 +1,9 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+V9 det Delta +6.4 MHz ventana 1.0 ms: falsas alarmas (ruido + fuga 30 dB) preambulo 0/400 energia 0/400 OR 0/400
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR -10 dB: preambulo 0/100 energia 0/100 OR 0/100
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR -5 dB: preambulo 0/100 energia 18/100 OR 18/100
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR -3 dB: preambulo 0/100 energia 92/100 OR 92/100
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR +0 dB: preambulo 0/100 energia 100/100 OR 100/100
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR +5 dB: preambulo 0/100 energia 100/100 OR 100/100
+V9 det Delta +6.4 MHz ventana 1.0 ms: UL a SNR +10 dB: preambulo 10/100 energia 100/100 OR 100/100

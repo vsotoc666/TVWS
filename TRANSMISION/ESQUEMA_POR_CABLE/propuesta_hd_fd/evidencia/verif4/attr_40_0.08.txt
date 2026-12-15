@@ -1,0 +1,4 @@
+SIR +40 eps 0.08 M  6 solo_datos False: SIC (CPE simbolo, sin adapt)  26.6
+SIR +40 eps 0.08 M  6 solo_datos True: SIC (CPE simbolo, sin adapt)  25.9
+SIR +40 eps 0.08 M 20 solo_datos False: SIC (CPE simbolo, sin adapt)  27.7
+SIR +40 eps 0.08 M 20 solo_datos True: SIC (CPE simbolo, sin adapt)  26.8

@@ -1,0 +1,1 @@
+V9P cli largo SIR -24 eps 0.25 dcrx None pn 0.13 modo dc si_cfo 30.0 kdc 20 est hib: control 600/600 falsas 0 SINR_ctl 34.7 min_trama 33.9 max 35.9 primeras [34.9, 33.9, 35.0, 35.2] ultimas [35.1, 35.0, 35.3, 34.9] fallos_f []

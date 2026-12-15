@@ -1,0 +1,6 @@
+V11-ESQ NDC 16 det D -6.00 MHz 1.0 ms ul [-3.0]: marcadas 0/200 ETA 0.3 M med 0.237 p99 0.280 max 0.299 min 0.171
+V11-ESQ NDC 16 det D +3.00 MHz 1.0 ms ul [-3.0]: marcadas 2/200 ETA 0.3 M med 0.237 p99 0.286 max 0.321 min 0.181
+V11-ESQ NDC 16 det D -6.00 MHz 1.0 ms ul [0.0]: marcadas 200/200 ETA 0.3 M med 0.355 p99 0.408 max 0.411 min 0.300
+V11-ESQ NDC 16 det D +3.00 MHz 1.0 ms ul [0.0]: marcadas 200/200 ETA 0.3 M med 0.352 p99 0.404 max 0.410 min 0.310
+V11-ESQ NDC 16 det D +0.00 MHz 4.17 ms ul [-3.0]: marcadas 0/200 ETA 0.3 M med 0.252 p99 0.275 max 0.278 min 0.224
+V11-ESQ NDC 16 det D +0.00 MHz 4.17 ms ul [0.0]: marcadas 200/200 ETA 0.3 M med 0.381 p99 0.403 max 0.405 min 0.353

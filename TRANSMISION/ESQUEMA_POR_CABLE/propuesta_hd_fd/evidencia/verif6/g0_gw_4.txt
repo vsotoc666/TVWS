@@ -1,0 +1,1 @@
+gw CFO0.0 600/600 F60 SIR-27 D+4: SINR_ctl medio 14.55 (por semilla [14.6, 14.5, 14.5, 14.6, 14.7, 14.5, 14.5, 14.7, 14.7, 14.7, 14.6, 14.5, 14.3, 14.5, 14.7]); ultima trama 17.34, resto 14.55, min trama 14.27; fallos (f-F) []; 68s

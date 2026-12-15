@@ -1,0 +1,1 @@
+V10 gw largo SIR +30 cfo 3.0 eps 0.12 F 60 INI 19 {'modo': 'off', 'dcrx': '-20'} modo_sic ['off']: control 160/160 falsas 0 SINR_ctl 25.1 min_media_trama 24.9 min_trama_corrida 24.7 p1 24.8 w_est respaldo fallos_f []

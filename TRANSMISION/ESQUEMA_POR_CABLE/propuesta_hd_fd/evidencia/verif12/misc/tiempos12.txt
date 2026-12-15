@@ -1,0 +1,7 @@
+ciclo 4.3066 ms; 8 ciclos 34.45 ms; timeout 12 ciclos 51.68 ms
+R11-4: desde fin del UL c-1 hasta el DL c+7: 30.22 ms; sin T_off/T_on hace falta 6.37 ms -> T_off+T_on <= 23.85 ms (espec: 19.5, con 2 ciclos de alineacion)
+R11-4: margen contra el timeout si la D0 se pierde: 4 ciclos = 17.2 ms
+VS1 HD: silencio 4.377 ms; con 4.17 + 2x0.1 sobran 0.007 ms
+FD nominal (captura desde (j+1)P+6400): fin captura 7.46 ms tras j; Formato A en DL j+4 (8.61 ms): holgura de proceso 1.15 ms; evacuacion 255.5 ms; con 1 ciclo mas por latencia de proceso: 259.8 ms
+HD VS1 en j+18: fin captura 42.96 ms tras j; Formato A en DL j+20 (43.07 ms): holgura de proceso 0.11 ms; evacuacion 289.9 ms; con 1 ciclo mas por latencia de proceso: 294.2 ms
+3 perdidas, VS1 HD repetida en j+22 (DL j+20 transmitido): fin captura 51.57 ms tras j; Formato A en DL j+24 (51.68 ms): holgura de proceso 0.11 ms; evacuacion 298.5 ms; con 1 ciclo mas por latencia de proceso: 302.9 ms

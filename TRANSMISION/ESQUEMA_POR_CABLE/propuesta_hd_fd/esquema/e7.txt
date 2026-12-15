@@ -1,0 +1,12 @@
+[
+("""| H2 | SIC v3: estimación solo sobre datos, M = 20,""",
+"""| H2 | SIC v3 (en v4 se retira "solo sobre datos", ver §17): estimación solo sobre datos, M = 20,"""),
+("""| E13 | Preámbulo sobre los bins de control de la otra dirección | `IDX_PREAMBULO` sin los seis bins de control |""",
+"""| E13 | Preámbulo sobre los bins de control de la otra dirección | `IDX_PREAMBULO` sin los seis bins de control |
+| E14 | (error propio de la v3) "Los pilotos periódicos sesgan Ĥ_SI": falso | Estimación sobre todos los bins propios; la mejora se atribuye a la SIC adaptativa y a M = 20 |
+| E15 | (error propio de la v3) Control con SIC verificado con M = 6 y 308 palabras | Rehecho con M = 20 y 600 palabras; piso del control con SIC en −24 dB; gate efectivo = máximo de los pisos |"""),
+("""| −56, −32, 0, +4, +32 | 39.4 dB en todos | 25.7-29.0 dB |""",
+"""| −56, −32, 0, +4, +32 | 39.4 dB en todos | 25.7-29.0 dB |
+
+Esta corrida (`prof_v3.py`) usó la estimación "solo datos" de la v3. Con todos los bins, la verificación independiente midió ~40 dB, también plano; usar todos los bins no reduce la profundidad."""),
+]

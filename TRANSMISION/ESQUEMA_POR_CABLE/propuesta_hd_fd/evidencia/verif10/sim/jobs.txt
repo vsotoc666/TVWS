@@ -1,0 +1,179 @@
+A_grid_cli_-27_0.12_3|cli largo -27 15 3 0.12 60 19
+A_grid_cli_-27_0.12_30|cli largo -27 15 30 0.12 60 19
+A_grid_cli_-27_0.12_100|cli largo -27 15 100 0.12 60 19
+A_grid_cli_-27_0.25_3|cli largo -27 15 3 0.25 60 19
+A_grid_cli_-27_0.25_30|cli largo -27 15 30 0.25 60 19
+A_grid_cli_-27_0.25_100|cli largo -27 15 100 0.25 60 19
+A_grid_cli_-27_0.5_3|cli largo -27 15 3 0.5 60 19
+A_grid_cli_-27_0.5_30|cli largo -27 15 30 0.5 60 19
+A_grid_cli_-27_0.5_100|cli largo -27 15 100 0.5 60 19
+A_grid_cli_-24_0.12_3|cli largo -24 15 3 0.12 60 19
+A_grid_cli_-24_0.12_30|cli largo -24 15 30 0.12 60 19
+A_grid_cli_-24_0.12_100|cli largo -24 15 100 0.12 60 19
+A_grid_cli_-24_0.25_3|cli largo -24 15 3 0.25 60 19
+A_grid_cli_-24_0.25_30|cli largo -24 15 30 0.25 60 19
+A_grid_cli_-24_0.25_100|cli largo -24 15 100 0.25 60 19
+A_grid_cli_-24_0.5_3|cli largo -24 15 3 0.5 60 19
+A_grid_cli_-24_0.5_30|cli largo -24 15 30 0.5 60 19
+A_grid_cli_-24_0.5_100|cli largo -24 15 100 0.5 60 19
+A_grid_cli_-10_0.12_3|cli largo -10 15 3 0.12 60 19
+A_grid_cli_-10_0.12_30|cli largo -10 15 30 0.12 60 19
+A_grid_cli_-10_0.12_100|cli largo -10 15 100 0.12 60 19
+A_grid_cli_-10_0.25_3|cli largo -10 15 3 0.25 60 19
+A_grid_cli_-10_0.25_30|cli largo -10 15 30 0.25 60 19
+A_grid_cli_-10_0.25_100|cli largo -10 15 100 0.25 60 19
+A_grid_cli_-10_0.5_3|cli largo -10 15 3 0.5 60 19
+A_grid_cli_-10_0.5_30|cli largo -10 15 30 0.5 60 19
+A_grid_cli_-10_0.5_100|cli largo -10 15 100 0.5 60 19
+A_grid_cli_0_0.12_3|cli largo 0 15 3 0.12 60 19
+A_grid_cli_0_0.12_30|cli largo 0 15 30 0.12 60 19
+A_grid_cli_0_0.12_100|cli largo 0 15 100 0.12 60 19
+A_grid_cli_0_0.25_3|cli largo 0 15 3 0.25 60 19
+A_grid_cli_0_0.25_30|cli largo 0 15 30 0.25 60 19
+A_grid_cli_0_0.25_100|cli largo 0 15 100 0.25 60 19
+A_grid_cli_0_0.5_3|cli largo 0 15 3 0.5 60 19
+A_grid_cli_0_0.5_30|cli largo 0 15 30 0.5 60 19
+A_grid_cli_0_0.5_100|cli largo 0 15 100 0.5 60 19
+A_grid_cli_10_0.12_3|cli largo 10 15 3 0.12 60 19
+A_grid_cli_10_0.12_30|cli largo 10 15 30 0.12 60 19
+A_grid_cli_10_0.12_100|cli largo 10 15 100 0.12 60 19
+A_grid_cli_10_0.25_3|cli largo 10 15 3 0.25 60 19
+A_grid_cli_10_0.25_30|cli largo 10 15 30 0.25 60 19
+A_grid_cli_10_0.25_100|cli largo 10 15 100 0.25 60 19
+A_grid_cli_10_0.5_3|cli largo 10 15 3 0.5 60 19
+A_grid_cli_10_0.5_30|cli largo 10 15 30 0.5 60 19
+A_grid_cli_10_0.5_100|cli largo 10 15 100 0.5 60 19
+D_sincpe_cli_-27_0.12_3|cli largo -27 8 3 0.12 60 19 sincpe=1
+D_sincpe_cli_-27_0.12_100|cli largo -27 8 100 0.12 60 19 sincpe=1
+D_sincpe_cli_-27_0.12_1000|cli largo -27 8 1000 0.12 60 19 sincpe=1
+D_sincpe_cli_-10_0.12_3|cli largo -10 8 3 0.12 60 19 sincpe=1
+D_sincpe_cli_-10_0.12_100|cli largo -10 8 100 0.12 60 19 sincpe=1
+D_sincpe_cli_-10_0.12_1000|cli largo -10 8 1000 0.12 60 19 sincpe=1
+D_sincpe_cli_10_0.12_3|cli largo 10 8 3 0.12 60 19 sincpe=1
+D_sincpe_cli_10_0.12_100|cli largo 10 8 100 0.12 60 19 sincpe=1
+D_sincpe_cli_10_0.12_1000|cli largo 10 8 1000 0.12 60 19 sincpe=1
+D_sincpe_bdesc_dcrx_cli_-27_3|cli largo -27 8 3 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_cli_-27_3|cli largo -27 8 3 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_cli_-27_100|cli largo -27 8 100 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_cli_-27_100|cli largo -27 8 100 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_cli_-10_3|cli largo -10 8 3 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_cli_-10_3|cli largo -10 8 3 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_cli_-10_100|cli largo -10 8 100 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_cli_-10_100|cli largo -10 8 100 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_gw_-27_0.12_3|gw largo -27 8 3 0.12 60 19 sincpe=1
+D_sincpe_gw_-27_0.12_100|gw largo -27 8 100 0.12 60 19 sincpe=1
+D_sincpe_gw_-27_0.12_1000|gw largo -27 8 1000 0.12 60 19 sincpe=1
+D_sincpe_gw_-10_0.12_3|gw largo -10 8 3 0.12 60 19 sincpe=1
+D_sincpe_gw_-10_0.12_100|gw largo -10 8 100 0.12 60 19 sincpe=1
+D_sincpe_gw_-10_0.12_1000|gw largo -10 8 1000 0.12 60 19 sincpe=1
+D_sincpe_gw_10_0.12_3|gw largo 10 8 3 0.12 60 19 sincpe=1
+D_sincpe_gw_10_0.12_100|gw largo 10 8 100 0.12 60 19 sincpe=1
+D_sincpe_gw_10_0.12_1000|gw largo 10 8 1000 0.12 60 19 sincpe=1
+D_sincpe_bdesc_dcrx_gw_-27_3|gw largo -27 8 3 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_gw_-27_3|gw largo -27 8 3 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_gw_-27_100|gw largo -27 8 100 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_gw_-27_100|gw largo -27 8 100 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_gw_-10_3|gw largo -10 8 3 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_gw_-10_3|gw largo -10 8 3 0.12 60 19 sincpe=1 dcrx=-20
+D_sincpe_bdesc_dcrx_gw_-10_100|gw largo -10 8 100 0.12 60 19 sincpe=1 bdesc=1 dcrx=-20
+D_sincpe_dcrx_gw_-10_100|gw largo -10 8 100 0.12 60 19 sincpe=1 dcrx=-20
+G_debil_cli_20_cpe_trama_3_-20|cli largo 20 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_20_cpe_trama_200_-20|cli largo 20 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_20_cpe_simbolo_3_-20|cli largo 20 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_20_cpe_simbolo_200_-20|cli largo 20 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_20_adapt_3_-20|cli largo 20 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_cli_20_dcrx|cli largo 20 4 3 0.12 60 19 modo=off dcrx=-20
+G_debil_cli_30_cpe_trama_3_-20|cli largo 30 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_30_cpe_trama_200_-20|cli largo 30 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_30_cpe_simbolo_3_-20|cli largo 30 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_30_cpe_simbolo_200_-20|cli largo 30 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_30_adapt_3_-20|cli largo 30 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_cli_30_dcrx|cli largo 30 4 3 0.12 60 19 modo=off dcrx=-20
+G_debil_cli_40_cpe_trama_3_-20|cli largo 40 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_40_cpe_trama_200_-20|cli largo 40 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_cli_40_cpe_simbolo_3_-20|cli largo 40 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_40_cpe_simbolo_200_-20|cli largo 40 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_cli_40_adapt_3_-20|cli largo 40 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_cli_40_dcrx|cli largo 40 4 3 0.12 60 19 modo=off dcrx=-20
+G_debil_gw_20_cpe_trama_3_-20|gw largo 20 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_20_cpe_trama_200_-20|gw largo 20 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_20_cpe_simbolo_3_-20|gw largo 20 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_20_cpe_simbolo_200_-20|gw largo 20 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_20_adapt_3_-20|gw largo 20 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_gw_20_dcrx|gw largo 20 4 3 0.12 60 19 modo=off dcrx=-20
+G_debil_gw_30_cpe_trama_3_-20|gw largo 30 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_30_cpe_trama_200_-20|gw largo 30 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_30_cpe_simbolo_3_-20|gw largo 30 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_30_cpe_simbolo_200_-20|gw largo 30 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_30_adapt_3_-20|gw largo 30 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_gw_30_dcrx|gw largo 30 4 3 0.12 60 19 modo=off dcrx=-20
+G_debil_gw_40_cpe_trama_3_-20|gw largo 40 4 3 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_40_cpe_trama_200_-20|gw largo 40 4 200 0.12 60 19 modo=cpe_trama dcrx=-20
+G_debil_gw_40_cpe_simbolo_3_-20|gw largo 40 4 3 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_40_cpe_simbolo_200_-20|gw largo 40 4 200 0.12 60 19 modo=cpe_simbolo dcrx=-20
+G_debil_gw_40_adapt_3_-20|gw largo 40 4 3 0.12 60 19 adapt=1 dcrx=-20
+G_debil_off_gw_40_dcrx|gw largo 40 4 3 0.12 60 19 modo=off dcrx=-20
+E_dcrx_cli_-27_0.25_3|cli largo -27 8 3 0.25 60 19 dcrx=-20
+E_dcrx_cli_-27_0.25_100|cli largo -27 8 100 0.25 60 19 dcrx=-20
+E_dcrx_cli_-27_0.25_1000|cli largo -27 8 1000 0.25 60 19 dcrx=-20
+E_dcrx_cli_-10_0.25_3|cli largo -10 8 3 0.25 60 19 dcrx=-20
+E_dcrx_cli_-10_0.25_100|cli largo -10 8 100 0.25 60 19 dcrx=-20
+E_dcrx_cli_-10_0.25_1000|cli largo -10 8 1000 0.25 60 19 dcrx=-20
+E_dcrx_cli_10_0.25_3|cli largo 10 8 3 0.25 60 19 dcrx=-20
+E_dcrx_cli_10_0.25_100|cli largo 10 8 100 0.25 60 19 dcrx=-20
+E_dcrx_cli_10_0.25_1000|cli largo 10 8 1000 0.25 60 19 dcrx=-20
+E_dcrx_gw_-27_0.25_3|gw largo -27 8 3 0.25 60 19 dcrx=-20
+E_dcrx_gw_-27_0.25_100|gw largo -27 8 100 0.25 60 19 dcrx=-20
+E_dcrx_gw_-27_0.25_1000|gw largo -27 8 1000 0.25 60 19 dcrx=-20
+E_dcrx_gw_-10_0.25_3|gw largo -10 8 3 0.25 60 19 dcrx=-20
+E_dcrx_gw_-10_0.25_100|gw largo -10 8 100 0.25 60 19 dcrx=-20
+E_dcrx_gw_-10_0.25_1000|gw largo -10 8 1000 0.25 60 19 dcrx=-20
+E_dcrx_gw_10_0.25_3|gw largo 10 8 3 0.25 60 19 dcrx=-20
+E_dcrx_gw_10_0.25_100|gw largo 10 8 100 0.25 60 19 dcrx=-20
+E_dcrx_gw_10_0.25_1000|gw largo 10 8 1000 0.25 60 19 dcrx=-20
+B_cfo_cli_-27_0.12_200|cli largo -27 8 200 0.12 60 19
+B_cfo_cli_-27_0.12_500|cli largo -27 8 500 0.12 60 19
+B_cfo_cli_-27_0.12_1000|cli largo -27 8 1000 0.12 60 19
+B_cfo_cli_-27_0.25_200|cli largo -27 8 200 0.25 60 19
+B_cfo_cli_-27_0.25_500|cli largo -27 8 500 0.25 60 19
+B_cfo_cli_-27_0.25_1000|cli largo -27 8 1000 0.25 60 19
+B_cfo_cli_-10_0.12_200|cli largo -10 8 200 0.12 60 19
+B_cfo_cli_-10_0.12_500|cli largo -10 8 500 0.12 60 19
+B_cfo_cli_-10_0.12_1000|cli largo -10 8 1000 0.12 60 19
+B_cfo_cli_-10_0.25_200|cli largo -10 8 200 0.25 60 19
+B_cfo_cli_-10_0.25_500|cli largo -10 8 500 0.25 60 19
+B_cfo_cli_-10_0.25_1000|cli largo -10 8 1000 0.25 60 19
+B_cfo_gw_-10_0.12_200|gw largo -10 8 200 0.12 60 19
+B_cfo_gw_-10_0.12_500|gw largo -10 8 500 0.12 60 19
+B_cfo_gw_-10_0.12_1000|gw largo -10 8 1000 0.12 60 19
+B_cfo_gw_-10_0.25_200|gw largo -10 8 200 0.25 60 19
+B_cfo_gw_-10_0.25_500|gw largo -10 8 500 0.25 60 19
+B_cfo_gw_-10_0.25_1000|gw largo -10 8 1000 0.25 60 19
+C_largo_cli_-27_0.12_3|cli largo -27 3 3 0.12 200 19
+C_largo_cli_-27_0.25_100|cli largo -27 3 100 0.25 200 19
+C_largo_cli_-27_0.12_1000|cli largo -27 3 1000 0.12 200 19
+C_largo_cli_10_0.12_3|cli largo 10 3 3 0.12 200 19
+C_largo_cli_10_0.25_100|cli largo 10 3 100 0.25 200 19
+C_largo_cli_10_0.12_1000|cli largo 10 3 1000 0.12 200 19
+C_largo_cli_-27_0.25_100_dcrx|cli largo -27 3 100 0.25 200 19 dcrx=-20
+C_largo_cli_-27_0.12_100_sincpe|cli largo -27 3 100 0.12 200 19 sincpe=1
+C_largo_gw_-27_0.12_3|gw largo -27 3 3 0.12 200 19
+C_largo_gw_-27_0.25_100|gw largo -27 3 100 0.25 200 19
+C_largo_gw_-27_0.12_1000|gw largo -27 3 1000 0.12 200 19
+C_largo_gw_10_0.12_3|gw largo 10 3 3 0.12 200 19
+C_largo_gw_10_0.25_100|gw largo 10 3 100 0.25 200 19
+C_largo_gw_10_0.12_1000|gw largo 10 3 1000 0.12 200 19
+C_largo_gw_-27_0.25_100_dcrx|gw largo -27 3 100 0.25 200 19 dcrx=-20
+C_largo_gw_-27_0.12_100_sincpe|gw largo -27 3 100 0.12 200 19 sincpe=1
+F_hd_cli_-24_3|cli hdfiel -24 60 3 0.12 80 19
+F_hd_cli_-24_30|cli hdfiel -24 30 30 0.12 80 19
+F_hd_cli_-24_100|cli hdfiel -24 15 100 0.12 80 19
+F_hd_cli_-27_3|cli hdfiel -27 60 3 0.12 80 19
+F_hd_cli_-27_30|cli hdfiel -27 30 30 0.12 80 19
+F_hd_cli_-27_100|cli hdfiel -27 15 100 0.12 80 19
+F_hd_gw_-24_3|gw hdfiel -24 60 3 0.12 80 19
+F_hd_gw_-24_30|gw hdfiel -24 30 30 0.12 80 19
+F_hd_gw_-24_100|gw hdfiel -24 15 100 0.12 80 19
+F_hd_gw_-27_3|gw hdfiel -27 60 3 0.12 80 19
+F_hd_gw_-27_30|gw hdfiel -27 30 30 0.12 80 19
+F_hd_gw_-27_100|gw hdfiel -27 15 100 0.12 80 19

@@ -1,0 +1,4 @@
+cli Delta -120: profundidad SIC datos  39.3 dB, control  26.3 dB (cpe_simbolo)
+cli Delta  -64: profundidad SIC datos  39.3 dB, control  24.6 dB (cpe_simbolo)
+cli Delta   +0: profundidad SIC datos  39.3 dB, control  24.7 dB (cpe_simbolo)
+cli Delta   +4: profundidad SIC datos  39.3 dB, control  24.8 dB (cpe_simbolo)

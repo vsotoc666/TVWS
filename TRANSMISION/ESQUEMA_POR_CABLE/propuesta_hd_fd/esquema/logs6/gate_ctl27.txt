@@ -1,0 +1,12 @@
+SNR 39.0: techo con SIC 33.2 dB
+  MCS0: piso datos  -35.0 | gate efectivo  -27.0 | I >= -7.0 dB
+  MCS1: piso datos  -32.0 | gate efectivo  -27.0 | I >= -7.0 dB
+  MCS2: piso datos  -29.4 | gate efectivo  -27.0 | I >= -7.0 dB
+  MCS3: piso datos  -26.4 | gate efectivo  -26.4 | I >= -6.4 dB
+  MCS4: piso datos  -23.0 | gate efectivo  -23.0 | I >= -3.0 dB
+  MCS5: piso datos  -18.7 | gate efectivo  -18.7 | I >= +1.3 dB
+  MCS6: piso datos  -17.2 | gate efectivo  -17.2 | I >= +2.8 dB
+  MCS7: piso datos  -15.8 | gate efectivo  -15.8 | I >= +4.2 dB
+  MCS8: piso datos  -11.1 | gate efectivo  -11.1 | I >= +8.9 dB
+  MCS9: piso datos   -8.8 | gate efectivo   -8.8 | I >= +11.2 dB
+SNR 28.07: techo con SIC 27.2 dB

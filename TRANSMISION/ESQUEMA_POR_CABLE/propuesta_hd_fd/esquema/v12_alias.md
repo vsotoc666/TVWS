@@ -1,0 +1,37 @@
+**Alias de la fuga (v8, generalizado en la v9 como R9-4; acotado en la v10 como R10-3).** Sea Δ = f_TX − f_LO_RX. Si \|Δ\| > 9.216 MHz, la fuga del TX queda fuera de la banda de la captura. La parte que pase el filtro del AD9361 aparece en
+
+  Δ_a = ((Δ + 9.216) mod 18.432) − 9.216 MHz,
+
+dentro de la captura, **en otro canal**. Ejemplos: con Δ = ±12-15 MHz, Δ_a = ∓6.4..∓3.4 MHz; con Δ = 20 MHz, Δ_a = +1.6 MHz. MT-09 (§14) mide el alias para Δ hasta ±30 MHz.
+
+**(v12, R12-1; reemplaza la exclusión de R10-3 y las cuentas 22/74 de la v11) El alias es una posición de emisión propia y se tapa igual que A.** La regla está en §9.2, "Regla de uso", punto (a). Lo que cambia respecto de la v11:
+
+- Mientras MT-09 no muestre el alias bajo el piso calibrado para ese Δ, **toda imagen f_A + m·18.432 MHz que caiga en la captura se tapa ±3.2 MHz** a 0 dB sobre el piso, igual que A directo. Se retira la exclusión estrecha de la v10 (el tramo del alias y sus dos vecinos): la fuga de 70 dB derrama más allá de ±0.3 MHz, y con el alias junto a X, X sale libre con un primario de −8 dB en 57-60/60 con k = 2 (verificador, `verif12/ia/resumen.txt`).
+- **Un canal X cuya ventana de decisión (centro ± 2.8 MHz) contiene un bin tapado no se libera ni se confirma con esa captura.** Sí puede quedar ocupado. Es la misma regla de la v9 ("tramo excluido no libera"), ahora con la zona tapada.
+- **(v12) Cuántas distancias.** Con la zona de ±3.2 MHz y la ventana de ±2.8 MHz, X queda sin decidir si el alias cae a menos de 6.0 MHz de su centro: **48 de 74** distancias (\|k\| ≡ 0 o 1 mód 3 desde 3: 3, 4, 6, 7, …, 36, 37), **iguales en las 5 geometrías** [C `ESQ/ia13/alias13.py`, sobre la rejilla de bins y tramos de `nucleo`; la distancia más chica al borde de la condición es 0.43 MHz, así que la cuantización a 48 kHz no cambia la cuenta]. La v11 contaba 22-24/74 según la geometría (24 con la VS1 centrada en X o la VS2 con X a la derecha, por k = −21/+22 y −22/+21; `verif12/misc/alias12.txt`), pero eso valía para la exclusión estrecha, que se retira.
+- **Costo y salida.** Es el supuesto conservador hasta MT-09, que es previa a 4a-3 y 4a-4. Hasta entonces, esos canales se confirman solo con la captura con el TX deshabilitado (abajo) o después de un salto que cambie k. Con MT-09 medido, los Δ con el alias bajo el piso no tapan nada. El filtro de diezmado del AD9361 debería atenuar mucho un alias a 18 MHz, pero no se supone.
+- La zona DC, la banda de transición y los tramos fuera de la captura no cuentan como zona tapada (siguen con la regla de `FRACCION_DECISION`).
+
+**(v10) La posición del alias respecto del canal objetivo no depende del LO de RX.** Sea X el canal a confirmar y A el activo, con f_A = f_X + 6k MHz. En cualquier captura que contenga a X, el alias de la fuga cae en f_X + 6k − m·18.432 MHz, sea el LO de RX el centro de X (VS1 re-sintonizada), el borde de X (VS2, a cualquier lado) o el centro de un vecino de X. Mover el LO de RX corre por igual a X y al alias. [C `ESQ/alias10.py` y `ESQ/ia13/alias13.py`: cinco geometrías por canal, \|k\| ≤ 37.]
+
+| k (canales de X al activo) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Alias de la fuga respecto del centro de X: 6k − m·18.432 MHz | (A directo, adyacente) | −6.43 | **−0.43** | **+5.57** | −6.86 | **−0.86** | **+5.14** | −7.30 |
+| (v12) ¿La zona tapada (±3.2 MHz) entra en la ventana de X (±2.8 MHz)? Igual en las 5 geometrías | No (toca solo la guarda) | No | **Sí** | **Sí** (0.43 MHz) | No | **Sí** | **Sí** (0.86 MHz) | No |
+
+**(v11, R11-4; reemplaza la versión de la v10) Captura que confirma un canal tocado por el alias: con el TX del Gateway deshabilitado, solo en HD o en el arranque.**
+
+- **Excepción explícita a "el TX nunca se deshabilita en operación"** (decisión de la ronda 6, §9.3 paso 5). Es la única. No se usa nunca en FD. Si hace falta a demanda, el Gateway pasa antes a **HD planificado** (`modo` = 0, 2 concordantes) y vuelve a FD con la secuencia normal (M = 20 slots de estimación).
+- **Cuándo:** (1) en el **arranque**, antes de que ningún nodo habilite el TX (el Cliente habilita su TX recién con su primera cabecera DL válida); (2) en **HD planificado**. Se retira el caso "al volver de un enlace caído" de la v10: ahí el Cliente tiene el TX habilitado (abajo).
+- **Fuga del TX remoto (corrige la v10).** El Cliente, con el TX habilitado sin tramas, tiene su propia fuga de portadora (−32 dBc típica) en f_A, que llega al Gateway por el enlace y cae, por alias, en la misma posición que la fuga propia. En HD el Cliente calla los UL de los DL omitidos, pero su TX sigue habilitado. Por eso la captura de (2) **solo limpia el alias si la fuga remota en esa posición queda bajo el piso**. Lo mide MT-12 (§14): nivel de la fuga del Cliente en RX2 del Gateway, a través del enlace, en f_A y en el tramo del alias. Por la atenuación del enlace (72-87 dB en el banco) se espera muy por debajo de la propia, pero no se supone. Si queda sobre el piso, los canales tocados por el alias se confirman solo con (1) o después de un salto, que cambia k.
+- **Secuencia (el Gateway sensa; HD planificado).** El Gateway anuncia la ventana con una D0 de d ciclos (el Cliente no cuenta esos ciclos para su timeout) y además la ventana entera cabe holgada en el timeout, por si la D0 se pierde:
+  1. después del último UL del ciclo c − 1, deshabilita el módulo TX (T_off) y marca Ĥ_SI y el tono como inválidos;
+  2. re-sintoniza el LO de RX al canal X (T_retune) y captura 4.17 ms en geometría VS1 de X, con el margen de colocación de §9.2;
+  3. vuelve el LO de RX a A (T_retune), habilita el TX (T_on) y espera que se asiente;
+  4. retoma el DL en el primer ciclo libre.
+
+  **Cota:** desde el último DL hasta el siguiente, **≤ 8 ciclos (34.5 ms)**, contra el timeout de enlace caído del Cliente de 12 ciclos = 24 tramas = 51.7 ms: deja 4 ciclos (17.2 ms) de margen aunque se pierda la D0. **(v12)** La cota exacta, desde el fin del UL c − 1 hasta el DL c + 7 (30.22 ms) menos 2 T_retune de 1 ms, 4.17 ms de captura y 0.2 ms de márgenes, es **T_off + T_on ≤ 23.85 ms** (verificador, `verif12/misc/tiempos12.txt`). **Se mantiene el criterio de 19.5 ms**: los 4.35 ms de diferencia son la reserva para un T_retune mayor que 1 ms (sin medir; alcanza para T_retune ≤ 3.1 ms por re-sintonía) y para la alineación al ciclo. MT-09 mide T_off, T_on y T_retune. Si no entran, esta captura no se habilita y queda solo la del arranque.
+- **(v12) Relación con la VS1 HD de A y con el backoff.** Mientras dura la captura no hay VS1 HD de A: la evacuación de un primario que aparece en A al empezar queda en 251.2 + 34.5 = 285.7 ms, y en ≤ 290.0 ms con la latencia de proceso de R12-2 (tabla de evacuación). Por eso no se programa durante una extensión ni durante una evacuación. El paso a HD planificado no es una caída por contaminación: **no cambia n del backoff** ni la racha (R11-5).
+- **Ningún canal queda imposible de liberar:** la captura del arranque siempre está limpia. Durante la operación, la de HD planificado vale si MT-12 deja la fuga remota bajo el piso, y un salto cambia qué canales toca el alias.
+- **Con MT-09 medido** (parte de 4a-0, previa a 4a-3 y 4a-4), los Δ con el alias bajo el piso dejan de excluir, y esta captura no hace falta para ellos. El filtro de diezmado del AD9361 debería atenuar mucho un alias a 18 MHz, pero no se supone: se mide.
+- Prueba exigida: Prueba 18, caso "captura con el TX deshabilitado"; criterio 12, deshabilitación planificada frente a falla.

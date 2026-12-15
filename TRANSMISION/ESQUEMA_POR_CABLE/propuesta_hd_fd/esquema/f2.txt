@@ -1,0 +1,19 @@
+[
+("""4. **Orden:** la resta se hace antes de desrotar el CFO del deseado.""",
+"""4. **Orden:** la resta se hace antes de desrotar el CFO del deseado.
+5. **Cobertura temporal de la reconstrucción (v5).** El tono (a y b) se reconstruye en **todo símbolo en que el TX propio esté habilitado**, haya o no trama propia. Esto incluye:
+   - las tramas propias omitidas alrededor de una VS1, si el TX queda habilitado mandando ceros;
+   - el arranque y la parada del flujo.
+   - En esos símbolos la CPE de la SI no se puede medir (no hay señal propia): se mantiene la última estimada.
+   - Si el TX se deshabilita (`bladerf_enable_module(TX, false)`), la fuga desaparece y la reconstrucción del tono debe cortarse en el mismo instante. El estado de habilitación del TX es una entrada de la SIC.
+   - La parte de datos (conv(x_propio, ĥ_SI)) solo existe donde hay señal propia.
+   - El error de la v4 que se corrigió (B1) era exactamente esta omisión, pero en el simulador: la fuga se generaba en todo el intervalo y se reconstruía solo hasta el fin de la última trama propia (§9.5)."""),
+("""11. **Adaptación de la SIC**: el modo (apagada / CPE por trama / CPE por símbolo) solo cambia en la trama siguiente a una VS1. Con SIR_in barrido lentamente a través de ρ ≈ 10 y 30 dB, hay a lo sumo un cambio de modo por cruce de umbral (histéresis ±2 dB).""",
+"""11. **Adaptación de la SIC**: el modo (apagada / CPE por trama / CPE por símbolo) solo cambia en la trama siguiente a una VS1.
+    - **Modo inicial**, al arrancar y después de cada salto: CPE por símbolo. Es el modo seguro con SI fuerte; con SI débil la salvaguarda de §9.4 lo apaga en la primera VS1.
+    - **Barrido lento**: SIR_in variando 1 dB por VS1 (~151 ms) entre +40 y −10 dB, ida y vuelta. Exige exactamente un cambio de modo por cruce de cada umbral en cada sentido.
+    - **Oscilación**: SIR_in oscilando ±1.5 dB alrededor de los puntos con ρ = 10 dB y ρ = 30 dB (periodo de 2 VS1, durante ≥ 20 VS1). Exige **0 cambios de modo**.
+12. **Bordes de la VS1 con TX habilitado**: el TX propio omite 4 tramas (ceros, TX habilitado) y se reanuda, mientras el deseado sigue transmitiendo. En las tramas del deseado que se solapan con el hueco y con la reanudación, el control debe cumplir el criterio 5 y el SINR de datos debe quedar dentro de 1 dB de las tramas lejanas al hueco. Lo mismo, con el TX deshabilitado durante el hueco: la reconstrucción del tono debe cortarse."""),
+("""| MT-02 | CPU del Orange Pi 5: falta medir `cc_decoder` a ≥ 24.6 Mbit/s por dirección (MCS9 FD).""",
+"""| MT-02 | CPU del Orange Pi 5: falta medir `cc_decoder` a ≥ 12.3 Mbit/s (MCS9 HD) y ≥ 24.6 Mbit/s por dirección (MCS9 FD)."""),
+]

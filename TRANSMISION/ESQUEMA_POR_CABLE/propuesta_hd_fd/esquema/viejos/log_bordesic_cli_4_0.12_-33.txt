@@ -1,0 +1,1 @@
+cli con SIC adapt Delta +4 CFO 0.12 SIR_in -33: control OK 106/308  SINR_ctl 0.4 dB

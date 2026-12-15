@@ -1,0 +1,5 @@
+V12 det NDC 16 esim 1 D +0.0 4.17 ms uldl [25.0, 1000.0]: marcadas 100/100 M med 0.366 max 0.399 min 0.332
+V12 det NDC 16 esim 1 D +0.0 4.17 ms uldl [25.0, 300.0]: marcadas 100/100 M med 0.795 max 0.817 min 0.768
+V12 det NDC 16 esim 1 D +3.0 1.0 ms uldl [25.0, 1000.0]: marcadas 100/100 M med 0.796 max 0.846 min 0.727
+V12 det NDC 16 esim 1 D +3.0 1.0 ms uldl [25.0, 300.0]: marcadas 100/100 M med 0.787 max 0.838 min 0.720
+V12 det NDC 16 esim 1 D +0.0 4.17 ms uldl [10.0, 300.0]: marcadas 100/100 M med 0.714 max 0.742 min 0.693

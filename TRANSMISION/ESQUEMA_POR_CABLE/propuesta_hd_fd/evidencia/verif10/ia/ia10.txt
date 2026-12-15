@@ -1,0 +1,17 @@
+Captura re-sintonizada en geometria VS1 (LO en el centro del canal objetivo), activo a k canales:
+  k=1 Delta=-6.0 MHz: detector aplica=True; alias=- toca objetivo=False -> puede confirmar=True
+  k=2 Delta=-12.0 MHz: detector aplica=False; alias=6.432 toca objetivo=False -> puede confirmar=False
+  k=3 Delta=-18.0 MHz: detector aplica=False; alias=0.432 toca objetivo=True -> puede confirmar=False
+  k=4 Delta=-24.0 MHz: detector aplica=False; alias=-5.568 toca objetivo=False -> puede confirmar=False
+  k=5 Delta=-30.0 MHz: detector aplica=False; alias=6.864 toca objetivo=False -> puede confirmar=False
+  k=6 Delta=-36.0 MHz: detector aplica=False; alias=0.864 toca objetivo=True -> puede confirmar=False
+  k=7 Delta=-42.0 MHz: detector aplica=False; alias=-5.136 toca objetivo=False -> puede confirmar=False
+  k=8 Delta=-48.0 MHz: detector aplica=False; alias=7.296 toca objetivo=False -> puede confirmar=False
+VS2 (LO en el borde): Delta del activo = +-3, +-9, +-15 ... -> detector aplica solo con |Delta|=3
+  Delta=+3.0: detector=True alias=-
+  Delta=+9.0: detector=False alias=-
+  Delta=+15.0: detector=False alias=-3.432
+  Delta=+21.0: detector=False alias=2.568
+  Delta=+27.0: detector=False alias=8.568
+fraccion visible de los vecinos en VS1 (+-6 MHz): 0.964 FRACCION_DECISION 0.9 MEDIA_BANDA_UTIL_MHZ 8.6 MEDIA_ZONA_DC_MHZ 0.2
+tramos del canal a +6 MHz que caen fuera de la banda util: 1

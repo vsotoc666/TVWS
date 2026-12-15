@@ -1,0 +1,12 @@
+test_mac_frame.py rc=0
+test_fec_roundtrip.py rc=0
+test_puncturing_r34.py rc=0
+test_mod_demod_roundtrip.py rc=0
+test_pdu_tagged_stream.py rc=0
+test_ofdm_tx.py rc=0
+test_rx_completo.py rc=0
+test_canal_sintetico.py rc=0
+test_prueba14.py rc=0
+test_trama_slot.py rc=0
+unittest rc=0
+DONE

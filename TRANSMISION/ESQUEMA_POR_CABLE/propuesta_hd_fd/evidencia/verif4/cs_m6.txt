@@ -1,0 +1,4 @@
+gw SIC M=6 Delta +4 CFO 0.12 SIR -33: 315/320 (12s) modo cpe_simbolo
+gw SIC M=6 Delta +0 CFO 0.12 SIR -30: 319/320 (14s) modo cpe_simbolo
+cli SIC M=6 Delta +4 CFO 0.12 SIR -33: 312/320 (14s) modo cpe_simbolo
+cli SIC M=6 Delta +0 CFO 0.12 SIR -30: 317/320 (14s) modo cpe_simbolo

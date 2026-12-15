@@ -1,0 +1,4 @@
+gw SIR -10 Delta +0 CFO 0.12 pre new: 222/308  SINR por bin [7.2 5.1 5. ]
+gw SIR -10 Delta +16 CFO 0.08 pre new: 176/308  SINR por bin [4.8 3.7 4. ]
+cli SIR -10 Delta +0 CFO 0.12 pre new: 306/308  SINR por bin [6.3 8.1 6.1]
+cli SIR -10 Delta +16 CFO 0.08 pre new: 215/308  SINR por bin [5.2 5.3 3.9]

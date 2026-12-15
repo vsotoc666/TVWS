@@ -1,0 +1,1 @@
+V10 cli largo SIR +20 cfo 200.0 eps 0.12 F 60 INI 19 {'modo': 'cpe_trama', 'dcrx': '-20'} modo_sic ['cpe_trama']: control 160/160 falsas 0 SINR_ctl 40.3 min_media_trama 39.2 min_trama_corrida 37.8 p1 38.1 w_est 22.439+-31.286Hz fallos_f []

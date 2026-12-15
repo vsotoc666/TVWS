@@ -1,0 +1,19 @@
+**Evacuación con el cambio de modo (R9-8; recalculada en la v10 como R10-7; en la v12, con latencia de proceso, R12-2).**
+
+**(v12) Latencia de proceso L_p.** Es el tiempo desde la última muestra de la captura hasta que el Formato A está listo para el modulador del DL siguiente. Incluye el vaciado de los buffers de RX del driver, la PSD y la CNN (< 1 ms, `IA/README.md`), el mensaje a la Capa 4 y el armado del DL en la Capa 5. Las cifras de la v11 suponían L_p ≤ 0.11 ms en HD, que no es realista. **Requisito de la v12: L_p ≤ 4.42 ms** (1 ciclo más la holgura de 0.11 ms de la VS1 HD). Esto acota el tamaño de los buffers de RX y TX del flowgraph. Se mide en la migración a GNU Radio (criterio 12 y Prueba 18). Cada ciclo más de L_p suma 4.31 ms a todas las filas. Holguras de proceso que ya existen, sin agregar nada (verificador, `verif12/misc/tiempos12.txt`): FD, 1.15 ms (la captura termina 7.46 ms después del inicio de j y el DL j+4 empieza en 8.61 ms); VS1 HD en j+18, 0.11 ms.
+
+| Caso | Evacuación con L_p ≤ holgura (v11) | **Evacuación con L_p ≤ 4.42 ms (v12)** |
+|---|---|---|
+| Nominal FD: VS1 en j, captura en el silencio común, Formato A desde el DL j+4 (j+5 si L_p > 1.15 ms) | 255.5 ms | **≤ 259.8 ms** |
+| Nominal FD con confirmación de A no libre (R12-3: hasta 2 VS1 extra) | — | **≤ 268.4 ms** |
+| Nominal HD (VS1 implícita, un DL omitido) | 251.2 ms | **≤ 255.5 ms** |
+| Extensión sin éxito, `modo` = 0, **VS1 HD en j+18**, 0, 1 o 2 cabeceras `modo` = 0 perdidas | 289.9 ms | **294.2 ms** (Formato A desde el DL j+22) |
+| Ídem con 3 cabeceras perdidas: la VS1 HD de j+18 sale marcada | 298.5 ms (repetía la VS1 HD en j+22) | **294.2 ms** con la regla de abajo; 302.9 ms si se repitiera la VS1 HD |
+| Captura con el TX deshabilitado (R11-4) en curso cuando aparece el primario en A (HD) | 285.7 ms | **≤ 290.0 ms** (255.5 + 34.5) |
+| Esperar la VS1 FD siguiente (equivale a N = 2) | ≈ 400 ms | ≈ 404 ms |
+
+- **(v12, corrige el texto de la v11) Las 298.5 ms de la v11 suponían que el DL j+20 se transmite (con `modo` = 0) y solo se omite el DL j+22 para repetir la VS1 HD.** La v11 decía "omitiendo los DL j+20 y j+22", que no es lo que se calculó. Con L_p realista, esa repetición da 302.9 ms > 300 ms.
+- **(v12, R12-2) Regla nueva: una VS1 HD marcada después de una extensión sin éxito dispara D1 sin repetir la captura.** El Gateway trata a A como no libre y manda el Formato A desde el DL j+22, con el destino tomado de Top 4 confirmado antes. Así ningún caso pasa de 300 ms: el peor es 294.2 ms. Costo: un salto que puede ser innecesario cuando la marca se debe a 3 cabeceras `modo` = 0 perdidas seguidas. Su probabilidad por evento es HER³ (HER = tasa de error de la cabecera PHY), y el evento ya exige una VS1 FD contaminada y una extensión sin éxito. Con HER ≤ 10⁻², es ≤ 10⁻⁶ por evento. La misma regla cubre una VS1 HD marcada sin pérdidas de cabecera: el Cliente no cumple "UL k solo tras DL k", el Gateway salta y, si el Cliente no sigue, lo cubre el timeout de enlace caído (24 tramas = 51.7 ms). Ese caso es de falla y no entra en el presupuesto.
+- **(v10) La VS1 HD tras una extensión sin éxito se hace en la trama j+18** (el Gateway omite el DL HD de la trama j+18). Con j+16, perder 2 cabeceras `modo` = 0 deja al Cliente transmitiendo en la ventana (`modo10.txt`). Con j+18, la captura es válida con 0, 1 o 2 cabeceras perdidas.
+- **(v12) Captura con el TX deshabilitado y la VS1 de A.** La captura de R11-4 re-sintoniza el LO de RX a X y ocupa ≤ 8 ciclos (34.5 ms). Mientras dura no hay VS1 HD de A, así que un primario que aparece en A al empezar se ve en la VS1 HD siguiente: 251.2 + 34.5 = 285.7 ms sin L_p y ≤ 290.0 ms con L_p ≤ 4.42 ms. No se programa una captura con el TX deshabilitado durante una extensión ni en los ciclos j..j+22 de una evacuación.
+- Las VS2 no entran en el cálculo: no se solapan con una VS1, y la separación de R10-4 solo restringe D0 contra D0.

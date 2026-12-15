@@ -1,0 +1,5 @@
+V9 HER de cabecera, modelo propio (Viterbi numpy, CRC-16 bit a bit, subportadoras reales de n=1, eco40 con fases aleatorias), 20000 por punto
+AWGN 80 -5:0.1573(err 3147, CRC no detecta 0) -4:0.0299(err 597, CRC no detecta 0) -3:0.0027(err 55, CRC no detecta 0) -2:0.0003(err 7, CRC no detecta 0) -1:0.0000(err 0, CRC no detecta 0)
+AWGN 87 -5:0.2106(err 4212, CRC no detecta 0) -4:0.0410(err 820, CRC no detecta 0) -3:0.0049(err 97, CRC no detecta 0) -2:0.0001(err 1, CRC no detecta 0) -1:0.0000(err 0, CRC no detecta 0)
+eco40 80 -5:0.2359(err 4719, CRC no detecta 0) -4:0.0632(err 1264, CRC no detecta 0) -3:0.0095(err 189, CRC no detecta 0) -2:0.0011(err 22, CRC no detecta 0) -1:0.0000(err 0, CRC no detecta 0)
+eco40 87 -5:0.3189(err 6377, CRC no detecta 0) -4:0.0855(err 1710, CRC no detecta 0) -3:0.0134(err 267, CRC no detecta 0) -2:0.0010(err 20, CRC no detecta 0) -1:0.0001(err 3, CRC no detecta 0)

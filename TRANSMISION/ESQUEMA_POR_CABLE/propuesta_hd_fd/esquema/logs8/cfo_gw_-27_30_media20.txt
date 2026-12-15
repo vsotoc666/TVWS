@@ -1,0 +1,1 @@
+gw largo SIR -27 modo dc si_cfo 30.0 kdc 20 est media: control 600/600 falsas 0 SINR_ctl 22.9 min_trama 22.8 max 23.1 primeras [22.8, 22.9, 22.9, 22.8] ultimas [22.8, 22.8, 22.8, 22.9] fallos_f []

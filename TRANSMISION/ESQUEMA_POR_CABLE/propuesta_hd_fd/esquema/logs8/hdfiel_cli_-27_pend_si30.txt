@@ -1,0 +1,1 @@
+cli hdfiel SIR -27 modo dc si_cfo 30.0 kdc 20 est pend: control 600/600 falsas 0 SINR_ctl 30.7 min_trama 30.5 max 31.3 primeras [31.0, 30.9, 31.1, 30.9] ultimas [31.2, 30.8, 30.6, 30.5] fallos_f []

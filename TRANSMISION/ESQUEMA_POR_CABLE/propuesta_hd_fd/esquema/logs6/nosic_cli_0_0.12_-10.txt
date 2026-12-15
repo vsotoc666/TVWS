@@ -1,0 +1,1 @@
+cli sinSIC gap_comun Delta +0 CFO 0.12 SIR_in -10.0: control 319/320 fallos 1 falsas 0 SINR_ctl 7.1 SINR_datos -10.0 rho 48.2 modo cpe_simbolo tramas_fallidas [24]

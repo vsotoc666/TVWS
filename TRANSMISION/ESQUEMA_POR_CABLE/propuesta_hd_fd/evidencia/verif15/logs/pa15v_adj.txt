@@ -1,0 +1,5 @@
+('plld2', None, ('adj', 30))               n=  60 L_DC med  -35.7 max  -27.9 | CNN no libre v3/ens 0.000/0.000 | con guarda 0.000/0.000 | emerg 0.000/0.000 | guarda>20 0.000
+('plld2', None, ('adj', 40))               n=  60 L_DC med  -26.6 max  -21.8 | CNN no libre v3/ens 0.000/0.000 | con guarda 0.000/0.000 | emerg 0.000/0.000 | guarda>20 0.000
+('plld2', None, ('adj', 50))               n=  60 L_DC med  -16.5 max   -9.8 | CNN no libre v3/ens 0.300/0.333 | con guarda 0.300/0.333 | emerg 0.083/0.000 | guarda>20 0.000
+('plld2', None, ('adj', 60))               n=  60 L_DC med   -6.1 max   -2.5 | CNN no libre v3/ens 1.000/0.983 | con guarda 1.000/0.983 | emerg 0.967/0.817 | guarda>20 0.000
+('plld2', None, ('adj', 70))               n=  60 L_DC med    4.1 max   13.1 | CNN no libre v3/ens 1.000/1.000 | con guarda 1.000/1.000 | emerg 1.000/0.300 | guarda>20 0.000

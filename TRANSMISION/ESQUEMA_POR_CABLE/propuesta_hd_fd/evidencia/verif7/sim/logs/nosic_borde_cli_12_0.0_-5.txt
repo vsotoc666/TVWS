@@ -1,0 +1,1 @@
+cli sinSIC gap_comun Delta +12 CFO 0.0 SIR -5.0 salt 1: control 320/320 falsas 0 SINR_ctl 12.7 SINR_dat -5.0 rho 44.4 modo cpe_simbolo tramas_fallidas []

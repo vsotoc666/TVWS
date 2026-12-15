@@ -1,0 +1,1 @@
+dcrx None gw largo SIR -27 modo dc F 60 cfo 0.05 pn 0.13 si_cfo 3.0 kdc 20: control 600/600 falsas 0 SINR_ctl 39.0 min_trama_hueco 38.5 max 39.4 primeras [39.0, 38.9, 39.2, 38.5, 39.0, 39.0] ultimas [39.3, 39.1, 38.8, 39.0, 38.9, 38.8] fallos_f []

@@ -1,0 +1,8 @@
+FD D_max 4 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); VS1 + un preambulo DL perdido que no cae sobre las transmisiones:
+   ACK_ref maximo observado: 4
+FD D_max 4 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   ACK_ref maximo observado: 4
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); VS1 + un preambulo DL perdido que no cae sobre las transmisiones:
+   ACK_ref maximo observado: 2
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   ACK_ref maximo observado: 2

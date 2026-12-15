@@ -1,0 +1,10 @@
+base (EVM -40, PN 0.13, 12 b)    prof. SIC datos  38.8 dB, control  27.4 dB
+EVM TX -35 dB                    prof. SIC datos  35.3 dB, control  23.1 dB
+EVM TX -45 dB                    prof. SIC datos  43.0 dB, control  30.8 dB
+sin EVM aditiva                  prof. SIC datos  44.6 dB, control  33.3 dB
+PN 0.5 deg                       prof. SIC datos  35.8 dB, control  23.5 dB
+PN 0.05 deg                      prof. SIC datos  39.9 dB, control  27.8 dB
+ADC 10 bits                      prof. SIC datos  38.9 dB, control  26.9 dB
+sin ADC                          prof. SIC datos  39.3 dB, control  27.2 dB
+M = 2 tramas                     prof. SIC datos  39.2 dB, control  28.3 dB
+CPE sin suavizar                 prof. SIC datos  39.3 dB, control  28.1 dB

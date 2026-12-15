@@ -1,0 +1,4 @@
+i 6 M 0.600 | sin hombros 0.982 | sin ISDB 0.056 | solo ruido 0.061 | ruido+hombros 0.064
+i 1290 M 0.281 | sin hombros 0.538 | sin ISDB 0.042 | solo ruido 0.049 | ruido+hombros 0.042
+i 4057 M 0.340 | sin hombros 0.631 | sin ISDB 0.055 | solo ruido 0.046 | ruido+hombros 0.066
+fin 5999

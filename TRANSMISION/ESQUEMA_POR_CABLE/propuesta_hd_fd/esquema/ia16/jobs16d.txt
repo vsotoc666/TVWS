@@ -1,0 +1,16 @@
+gw 25 4 3 nada 0 0 cpe_trama rho_cpe=1
+gw 25 4 30 nada 0 0 cpe_trama rho_cpe=1
+gw 25 4 100 nada 0 0 cpe_trama rho_cpe=1
+cli 25 4 3 nada 0 0 cpe_trama rho_cpe=1
+cli 25 4 30 nada 0 0 cpe_trama rho_cpe=1
+cli 25 4 100 nada 0 0 cpe_trama rho_cpe=1
+gw 25 4 30 nada 0 0 cpe_simbolo rampa=1 rho_cpe=1
+gw 30 4 30 nada 0 0 cpe_simbolo rampa=1 rho_cpe=1
+gw 25 4 30 nada 0 0 off rho_cpe=1
+gw 30 4 30 nada 0 0 off rho_cpe=1
+gw 30 4 30 nada 0 0 cpe_trama rho_cpe=1
+cli 25 4 30 nada 0 0 cpe_simbolo rampa=1 rho_cpe=1
+cli 30 4 30 nada 0 0 cpe_simbolo rampa=1 rho_cpe=1
+cli 25 4 30 nada 0 0 off rho_cpe=1
+cli 30 4 30 nada 0 0 off rho_cpe=1
+cli 30 4 30 nada 0 0 cpe_trama rho_cpe=1

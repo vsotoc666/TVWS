@@ -1,0 +1,10 @@
+VS1 en X: 24 de 74 -> |k| [3, 6, 9, 12, 15, 18, 21, 22, 25, 28, 31, 34, 37]
+VS2 X izq (X en -3): 22 de 74 -> |k| [3, 6, 9, 12, 15, 18, 25, 28, 31, 34, 37]
+VS2 X der (X en +3): 24 de 74 -> |k| [3, 6, 9, 12, 15, 18, 21, 22, 25, 28, 31, 34, 37]
+VS1 vecino der (X en -6): 22 de 74 -> |k| [3, 6, 9, 12, 15, 18, 25, 28, 31, 34, 37]
+VS1 vecino izq (X en +6): 22 de 74 -> |k| [3, 6, 9, 12, 15, 18, 25, 28, 31, 34, 37]
+21 alias rel X: -3.024
+22 alias rel X: 2.976
+25 alias rel X: 2.544
+3 alias rel X: -0.432
+{'VS1 en X': [-21, 22], 'VS2 X izq (X en -3)': [], 'VS2 X der (X en +3)': [-22, 21], 'VS1 vecino der (X en -6)': [], 'VS1 vecino izq (X en +6)': []}

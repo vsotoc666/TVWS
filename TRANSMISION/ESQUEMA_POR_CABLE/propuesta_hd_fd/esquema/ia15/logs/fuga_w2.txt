@@ -1,0 +1,6 @@
+fuga w2      5 dB: L_DC   5.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga w2     10 dB: L_DC  10.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga w2     15 dB: L_DC  15.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga w2     20 dB: L_DC  20.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga w2     25 dB: L_DC  25.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000
+fuga w2     30 dB: L_DC  30.0; no libre v3/ens 0.000/0.000  emergencia 0.000/0.000

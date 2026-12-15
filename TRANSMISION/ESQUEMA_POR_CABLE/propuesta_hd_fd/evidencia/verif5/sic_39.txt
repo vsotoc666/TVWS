@@ -1,0 +1,3 @@
+SNR 39 M 20 est todos modo auto eps 0.12 pn 0.0 SIR  +30: conSIC  37.1 sinSIC  30.5 rho  11.4 modo trama
+SNR 39 M 20 est todos modo auto eps 0.12 pn 0.0 SIR   +0: conSIC  34.7 sinSIC   1.1 rho  41.0 modo simbolo
+SNR 39 M 20 est todos modo auto eps 0.12 pn 0.0 SIR  -30: conSIC  11.0 sinSIC -28.9 rho  70.6 modo simbolo

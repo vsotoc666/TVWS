@@ -1,0 +1,5 @@
+V11 modelos_v3 vs2_fuga70 (VS2, A canal 30 en +3 MHz, X canal 29 en -3 MHz), 60 capturas, umbral 0.20
+  primario X None: X libre {'crudo': 53, 'a3.0': 32, 'a3.2': 35, 'b': 53, 'a3.0+b': 32, 'a3.2+b': 35, 'A_ocupado': 0, 'marcada': 0}
+  primario X -8: X libre {'crudo': 17, 'a3.0': 0, 'a3.2': 0, 'b': 17, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}
+  primario X -6: X libre {'crudo': 1, 'a3.0': 0, 'a3.2': 0, 'b': 1, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}
+  primario X -4: X libre {'crudo': 0, 'a3.0': 0, 'a3.2': 0, 'b': 0, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}

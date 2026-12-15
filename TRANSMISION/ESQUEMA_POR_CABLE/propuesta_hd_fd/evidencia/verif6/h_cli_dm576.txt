@@ -1,0 +1,1 @@
+cli SIR-27 deshab ce=-576: control 316/320 fallos_f [29, 29, 33, 29] SINR_datos 12.70; ctl por trama 28..35 [14.6, 11.3, 36.2, 36.4, 36.6, 11.1, 13.8, 14.6] lejanas 14.24

@@ -1,0 +1,42 @@
+== FD nominal
+  margen 0.1 ms (v11)        fin captura 7.465 ms, L_p 0.11: DL de inicio de ciclo j+4 -> 255.5 ms ; si vale DL impar j+4 -> 255.5 ms
+  margen 0.1 ms (v11)        fin captura 7.465 ms, L_p 0.62: DL de inicio de ciclo j+4 -> 255.5 ms ; si vale DL impar j+4 -> 255.5 ms
+  margen 0.1 ms (v11)        fin captura 7.465 ms, L_p 1.15: DL de inicio de ciclo j+6 -> 259.8 ms ; si vale DL impar j+5 -> 257.6 ms
+  margen 0.1 ms (v11)        fin captura 7.465 ms, L_p 4.42: DL de inicio de ciclo j+6 -> 259.8 ms ; si vale DL impar j+6 -> 259.8 ms
+  centrada R12-4 (624 us)    fin captura 7.989 ms, L_p 0.11: DL de inicio de ciclo j+4 -> 255.5 ms ; si vale DL impar j+4 -> 255.5 ms
+  centrada R12-4 (624 us)    fin captura 7.989 ms, L_p 0.62: DL de inicio de ciclo j+4 -> 255.5 ms ; si vale DL impar j+4 -> 255.5 ms
+  centrada R12-4 (624 us)    fin captura 7.989 ms, L_p 1.15: DL de inicio de ciclo j+6 -> 259.8 ms ; si vale DL impar j+5 -> 257.6 ms
+  centrada R12-4 (624 us)    fin captura 7.989 ms, L_p 4.42: DL de inicio de ciclo j+6 -> 259.8 ms ; si vale DL impar j+6 -> 259.8 ms
+  silencio VS1 FD 5.4183 ms; centrado por lado 624.1 us
+== HD, VS1 en j+18 (silencio desde 17P+12800 hasta 20P)
+  silencio 4.3766 ms; centrado por lado 103.31 us
+  margen 0.1 ms : fin 42.9598 ms, holgura hasta DL j+20 106.6 us; L_p max para j+22 = 4.4133 ms
+      L_p  0.11 -> DL j+22: evacuacion 294.2 ms
+      L_p  4.41 -> DL j+22: evacuacion 294.2 ms
+      L_p  4.42 -> DL j+24: evacuacion 298.5 ms
+      L_p  8.73 -> DL j+26: evacuacion 302.9 ms
+  centrada      : fin 42.9631 ms, holgura hasta DL j+20 103.3 us; L_p max para j+22 = 4.4100 ms
+      L_p  0.11 -> DL j+22: evacuacion 294.2 ms
+      L_p  4.41 -> DL j+24: evacuacion 298.5 ms
+      L_p  4.42 -> DL j+24: evacuacion 298.5 ms
+      L_p  8.73 -> DL j+26: evacuacion 302.9 ms
+== R11-4 / M7
+  251.2 + 34.5 = 285.6  (nominal HD + 8 ciclos);  255.5+34.5 = 290.0
+  T_off+T_on max = 30.22 - 6.37 = 23.85 ms ; con T_retune 3.1: 19.65 ; 3.3: 19.25
+== R12-3 en FD: 2 VS1 extra via extension (Cliente cae al respaldo tras N_conf=4 DL perdidos)
+  1 extra (DL j+4..j+11): fin 24.69 ms -> DL j+14: evac 277.0 ms (ESPEC: 268.4)
+  2 extra (DL j+4..j+13): fin 28.86 ms -> DL j+16: evac 281.3 ms (ESPEC: 268.4)
+== Clopper-Pearson una cola 95 %
+  0/17600: tasa 0.00e+00 cota 1.70e-04
+  0/70000: tasa 0.00e+00 cota 4.28e-05
+  5/18000: tasa 2.78e-04 cota 5.84e-04
+  3/12000: tasa 2.50e-04 cota 6.46e-04
+  5/105600: tasa 4.73e-05 cota 9.96e-05
+  2/93600: tasa 2.14e-05 cota 6.73e-05
+  n minimo con 0 marcas para cota <= 1e-4: 29956
+  VS2 con adyacente, cota <= 1e-3 con 0 marcas: n >= 2995
+  VS2 con adyacente, cota <= 1e-3 con 1 marcas: n >= 4742
+  VS2 con adyacente, cota <= 1e-3 con 2 marcas: n >= 6294
+  VS2 con adyacente, cota <= 1e-3 con 3 marcas: n >= 7752
+  VS2 con adyacente, cota <= 1e-3 con 4 marcas: n >= 9151
+  VS2 con adyacente, cota <= 1e-3 con 5 marcas: n >= 10511

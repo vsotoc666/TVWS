@@ -1,0 +1,1 @@
+V10 gw largo SIR -27 cfo 1000.0 eps 0.25 F 60 INI 19 {'dcrx': '-20'} modo_sic ['cpe_simbolo']: control 320/320 falsas 0 SINR_ctl 35.7 min_media_trama 35.2 min_trama_corrida 34.1 p1 34.4 w_est 1000.004+-0.013Hz fallos_f []

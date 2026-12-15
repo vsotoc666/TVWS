@@ -1,0 +1,62 @@
+== HD (extra = 1 ciclo)
+  adyI50_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI50_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI60_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI60_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI70_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI70_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  f30_modelos_v3                     sin D1 en 10 s (3000 corridas)
+  f30_modelos_v3b_ens                sin D1 en 10 s (3000 corridas)
+  isdb-4_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  isdb-4_modelos_v3b_ens             D1 en 10 s 1.000  t50     4.3  t99     4.3  max     4.3 ms
+  isdb-6_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  isdb-6_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  isdb-8_modelos_v3                  D1 en 10 s 1.000  t50     4.3  t99     8.6  max   155.0 ms
+  isdb-8_modelos_v3b_ens             D1 en 10 s 1.000  t50     4.3  t99     4.3  max     4.3 ms
+  ntsc-4_modelos_v3                  D1 en 10 s 1.000  t50     4.3  t99   155.0  max   305.8 ms
+  ntsc-4_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  ntsc-6_modelos_v3                  D1 en 10 s 1.000  t50   766.6  t99  4870.9  max  9745.9 ms
+  ntsc-6_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  ntsc-8_modelos_v3                  sin D1 en 10 s (3000 corridas)
+  ntsc-8_modelos_v3b_ens             D1 en 10 s 1.000  t50     4.3  t99     4.3  max   155.0 ms
+  ntsc0_modelos_v3                   D1 en 10 s 1.000  t50     4.3  t99     4.3  max     4.3 ms
+  ntsc0_modelos_v3b_ens              D1 en 10 s 1.000  t50     0.0  t99     4.3  max     4.3 ms
+  piso1_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso1_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  piso2_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso2_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  piso3_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso3_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  ul-3_modelos_v3                    D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  ul-3_modelos_v3b_ens               D1 en 10 s 1.000  t50     4.3  t99     4.3  max     4.3 ms
+== FD (extra por extension: +4 y +1 ciclos)
+  adyI50_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI50_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI60_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI60_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI70_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  adyI70_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  f30_modelos_v3                     sin D1 en 10 s (3000 corridas)
+  f30_modelos_v3b_ens                sin D1 en 10 s (3000 corridas)
+  isdb-4_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  isdb-4_modelos_v3b_ens             D1 en 10 s 1.000  t50    17.2  t99    17.2  max    17.2 ms
+  isdb-6_modelos_v3                  D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  isdb-6_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  isdb-8_modelos_v3                  D1 en 10 s 1.000  t50    17.2  t99    22.8  max   168.0 ms
+  isdb-8_modelos_v3b_ens             D1 en 10 s 1.000  t50    17.2  t99    17.2  max    17.2 ms
+  ntsc-4_modelos_v3                  D1 en 10 s 1.000  t50    17.2  t99   168.0  max   318.7 ms
+  ntsc-4_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  ntsc-6_modelos_v3                  D1 en 10 s 1.000  t50   792.4  t99  5659.2  max  8118.0 ms
+  ntsc-6_modelos_v3b_ens             D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  ntsc-8_modelos_v3                  sin D1 en 10 s (3000 corridas)
+  ntsc-8_modelos_v3b_ens             D1 en 10 s 1.000  t50    17.2  t99    21.5  max   168.0 ms
+  ntsc0_modelos_v3                   D1 en 10 s 1.000  t50    17.2  t99    17.2  max    17.2 ms
+  ntsc0_modelos_v3b_ens              D1 en 10 s 1.000  t50     0.0  t99    17.2  max    17.2 ms
+  piso1_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso1_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  piso2_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso2_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  piso3_modelos_v3                   sin D1 en 10 s (3000 corridas)
+  piso3_modelos_v3b_ens              sin D1 en 10 s (3000 corridas)
+  ul-3_modelos_v3                    D1 en 10 s 1.000  t50     0.0  t99     0.0  max     0.0 ms
+  ul-3_modelos_v3b_ens               D1 en 10 s 1.000  t50    17.2  t99    17.2  max    17.2 ms

@@ -1,0 +1,16 @@
+[
+("""- Imperfecciones de TX: EVM −40 dB, PN 0.13°, imagen −50 dB, fuga −32 dBc.""",
+"""- Imperfecciones de TX: EVM −40 dB, PN 0.13°, imagen −50 dB, fuga −32 dBc.
+- DC estático del lado RX: 0 y −20 dB respecto del deseado (`dc_rx_db`)."""),
+("""10. **Preámbulo**: el preámbulo propio no tiene energía en los seis bins de control.""",
+"""11. **Adaptación de la SIC**: el modo (apagada / CPE por trama / CPE por símbolo) solo cambia en la trama siguiente a una VS1. Con SIR_in barrido lentamente a través de ρ ≈ 10 y 30 dB, hay a lo sumo un cambio de modo por cruce de umbral (histéresis ±2 dB).
+10. **Preámbulo**: el preámbulo propio no tiene energía en los seis bins de control."""),
+("""- ACK_ref con la FIFO: **caso VS1 en HD** (UL k−2, UL k−1 → 0 NACK espurios en 35 ciclos) y **caso VS1 en FD** (ACK_ref = 4 sin vencer D_max).""",
+"""- ACK_ref con la FIFO:
+  - **Caso VS1 en HD** (UL k−2, UL k−1): 0 NACK espurios en 35 ciclos.
+  - **Caso VS1 en FD**: ACK_ref = 4 sin vencer D_max.
+  - **VS1 + preámbulo DL perdido adyacente**: ACK_ref = 2 (HD) / 5 (FD) sin NACK espurio.
+  - Un slot no detectado no genera ACK y no deja retraso permanente en la cola (`ESQ/fifo_ack.py` como referencia)."""),
+("""| E5 | ACK_válido de 1 bit | ACK_ref relativo al nominal + FIFO; D_max HD = 2 |""",
+"""| E5 | ACK_válido de 1 bit | ACK_ref relativo al nominal + FIFO (solo slots detectados); D_max HD = 2, FD = 5 |"""),
+]

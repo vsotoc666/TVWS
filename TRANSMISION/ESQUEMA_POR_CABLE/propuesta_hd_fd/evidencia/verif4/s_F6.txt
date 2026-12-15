@@ -1,0 +1,9 @@
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  +40: conSIC  32.8 sinSIC  37.3 rho   0.0 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  +30: conSIC  28.1 sinSIC  30.5 rho   6.3 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  +20: conSIC  33.2 sinSIC  21.0 rho  15.8 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  +10: conSIC  33.5 sinSIC  11.1 rho  25.8 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR   +0: conSIC  32.9 sinSIC   1.1 rho  35.8 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  -10: conSIC  29.1 sinSIC  -8.9 rho  45.8 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  -20: conSIC  20.8 sinSIC -18.9 rho  55.7 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  -30: conSIC  11.0 sinSIC -28.9 rho  65.4 modo simbolo
+SNR 39 M 6 est todos modo simbolo eps 0.0 pn 0.0 SIR  -40: conSIC   1.0 sinSIC -38.9 rho  72.8 modo simbolo

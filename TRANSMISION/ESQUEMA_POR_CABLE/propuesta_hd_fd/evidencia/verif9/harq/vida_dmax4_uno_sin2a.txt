@@ -1,0 +1,1 @@
+V9 regla r8 D_max 4 extra<=1 2a_perdida False vs2 False: ACK_ref pedido max 4 (entradas vencidas max por escenario 0) | datos DL: 19 tramas (40.9 ms) perdidas (('UL', 92),) vs2 None 1a 90 2a 99 3a 108 | datos UL: 19 tramas (40.9 ms) perdidas (('DL', 90),) vs2 None 1a 87 2a 96 3a 105

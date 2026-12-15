@@ -1,0 +1,1 @@
+gw CFO0.12 600/600 F60 SIR-30 D+4: SINR_ctl medio 11.60 (por semilla [11.6, 11.7, 11.4, 11.4, 11.6, 11.5, 11.6, 11.7, 11.5, 11.9, 11.8, 11.8, 11.3, 11.7, 11.5]); ultima trama 14.83, resto 11.59, min trama 11.19; fallos (f-F) []; 268s

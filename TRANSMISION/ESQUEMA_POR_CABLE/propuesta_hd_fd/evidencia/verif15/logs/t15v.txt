@@ -1,0 +1,104 @@
+===== captura 4.1667 ms
+FD N=4: silencio 5.4183 ms, T_off+T_on <= 1.0516 ms, costo 4/70=5.71%
+FD N=6: silencio 9.7249 ms, T_off+T_on <= 5.3582 ms, costo 6/70=8.57%
+HD 1 ciclo(s): silencio 4.3766 ms, T_off+T_on <= 0.0099 ms, costo 1/35=2.86%
+HD 2 ciclo(s): silencio 8.6833 ms, T_off+T_on <= 4.3166 ms, costo 2/35=5.71%
+--- L_p = 4.4 ms
+FD N=4 nominal: DL j+6 -> 259.8 ms; holgura L_p = 4.4066
+FD N=6 nominal: DL j+8 -> 264.1
+HD 2 ciclos nominal: DL j+6 -> 259.8
+FD N=4 confirmacion (T_off 1.048), D1 con extra 1: DL omitidos j+6..j+15 = 10; DL j+16 -> 281.3 ms
+FD N=4 confirmacion (T_off 1.048), D1 con extra 2: DL omitidos j+6..j+17 = 12; DL j+18 -> 285.6 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 1: DL omitidos j+8..j+19 = 12; DL j+20 -> 289.9 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 2: DL omitidos j+8..j+21 = 14; DL j+22 -> 294.2 ms
+HD confirmacion T_off=0.000: extra 1: DL j+10 -> 268.4 ms (margen 0.0166 ms)
+HD confirmacion T_off=0.000: extra 2: DL j+12 -> 272.7 ms (margen 0.1565 ms)
+HD confirmacion T_off=4.317: extra 1: DL j+12 -> 272.7 ms (margen 0.0066 ms)
+HD confirmacion T_off=4.317: extra 2: DL j+14 -> 277.0 ms (margen 0.1466 ms)
+FD contaminada -> VS1 HD j+18: DL j+24 -> 298.5 ms
+N=6 contaminada -> VS1 HD j+20: DL j+26 -> 302.9 ms
+N=6 extension (DL j+6..j+13) sin exito -> D1: DL j+16 -> 281.3 ms
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 1: DL j+20 -> 289.9 ms 
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 2: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 1: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 2: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 1: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 2: DL j+26 -> 302.9 ms <-- >300
+R11-4 en curso: 294.2 ms
+--- L_p = 4.41 ms
+FD N=4 nominal: DL j+8 -> 264.1 ms; holgura L_p = 8.7133
+FD N=6 nominal: DL j+10 -> 268.4
+HD 2 ciclos nominal: DL j+8 -> 264.1
+FD N=4 confirmacion (T_off 1.048), D1 con extra 1: DL omitidos j+8..j+17 = 10; DL j+18 -> 285.6 ms
+FD N=4 confirmacion (T_off 1.048), D1 con extra 2: DL omitidos j+8..j+19 = 12; DL j+20 -> 289.9 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 1: DL omitidos j+10..j+21 = 12; DL j+22 -> 294.2 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 2: DL omitidos j+10..j+23 = 14; DL j+24 -> 298.5 ms
+HD confirmacion T_off=0.000: extra 1: DL j+10 -> 268.4 ms (margen 0.0066 ms)
+HD confirmacion T_off=0.000: extra 2: DL j+12 -> 272.7 ms (margen 0.1465 ms)
+HD confirmacion T_off=4.317: extra 1: DL j+14 -> 277.0 ms (margen 4.3033 ms)
+HD confirmacion T_off=4.317: extra 2: DL j+14 -> 277.0 ms (margen 0.1366 ms)
+FD contaminada -> VS1 HD j+18: DL j+26 -> 302.9 ms
+N=6 contaminada -> VS1 HD j+20: DL j+28 -> 307.2 ms
+N=6 extension (DL j+6..j+13) sin exito -> D1: DL j+18 -> 285.6 ms
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 1: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 2: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 1: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 2: DL j+26 -> 302.9 ms <-- >300
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 1: DL j+26 -> 302.9 ms <-- >300
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 2: DL j+28 -> 307.2 ms <-- >300
+R11-4 en curso: 298.5 ms
+===== captura 4.17 ms
+FD N=4: silencio 5.4183 ms, T_off+T_on <= 1.0483 ms, costo 4/70=5.71%
+FD N=6: silencio 9.7249 ms, T_off+T_on <= 5.3549 ms, costo 6/70=8.57%
+HD 1 ciclo(s): silencio 4.3766 ms, T_off+T_on <= 0.0066 ms, costo 1/35=2.86%
+HD 2 ciclo(s): silencio 8.6833 ms, T_off+T_on <= 4.3133 ms, costo 2/35=5.71%
+--- L_p = 4.4 ms
+FD N=4 nominal: DL j+6 -> 259.8 ms; holgura L_p = 4.4066
+FD N=6 nominal: DL j+8 -> 264.1
+HD 2 ciclos nominal: DL j+6 -> 259.8
+FD N=4 confirmacion (T_off 1.048), D1 con extra 1: DL omitidos j+6..j+15 = 10; DL j+16 -> 281.3 ms
+FD N=4 confirmacion (T_off 1.048), D1 con extra 2: DL omitidos j+6..j+17 = 12; DL j+18 -> 285.6 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 1: DL omitidos j+8..j+19 = 12; DL j+20 -> 289.9 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 2: DL omitidos j+8..j+21 = 14; DL j+22 -> 294.2 ms
+HD confirmacion T_off=0.000: extra 1: DL j+10 -> 268.4 ms (margen 0.0133 ms)
+HD confirmacion T_off=0.000: extra 2: DL j+12 -> 272.7 ms (margen 0.1499 ms)
+HD confirmacion T_off=4.313: extra 1: DL j+12 -> 272.7 ms (margen 0.0066 ms)
+HD confirmacion T_off=4.313: extra 2: DL j+14 -> 277.0 ms (margen 0.1433 ms)
+FD contaminada -> VS1 HD j+18: DL j+24 -> 298.5 ms
+N=6 contaminada -> VS1 HD j+20: DL j+26 -> 302.9 ms
+N=6 extension (DL j+6..j+13) sin exito -> D1: DL j+16 -> 281.3 ms
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 1: DL j+20 -> 289.9 ms 
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 2: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 1: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 2: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 1: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 2: DL j+26 -> 302.9 ms <-- >300
+R11-4 en curso: 294.2 ms
+--- L_p = 4.41 ms
+FD N=4 nominal: DL j+8 -> 264.1 ms; holgura L_p = 8.7133
+FD N=6 nominal: DL j+10 -> 268.4
+HD 2 ciclos nominal: DL j+8 -> 264.1
+FD N=4 confirmacion (T_off 1.048), D1 con extra 1: DL omitidos j+8..j+17 = 10; DL j+18 -> 285.6 ms
+FD N=4 confirmacion (T_off 1.048), D1 con extra 2: DL omitidos j+8..j+19 = 12; DL j+20 -> 289.9 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 1: DL omitidos j+10..j+21 = 12; DL j+22 -> 294.2 ms
+FD N=6 confirmacion (T_off 5.355), D1 con extra 2: DL omitidos j+10..j+23 = 14; DL j+24 -> 298.5 ms
+HD confirmacion T_off=0.000: extra 1: DL j+10 -> 268.4 ms (margen 0.0033 ms)
+HD confirmacion T_off=0.000: extra 2: DL j+12 -> 272.7 ms (margen 0.1399 ms)
+HD confirmacion T_off=4.313: extra 1: DL j+14 -> 277.0 ms (margen 4.3033 ms)
+HD confirmacion T_off=4.313: extra 2: DL j+14 -> 277.0 ms (margen 0.1333 ms)
+FD contaminada -> VS1 HD j+18: DL j+26 -> 302.9 ms
+N=6 contaminada -> VS1 HD j+20: DL j+28 -> 307.2 ms
+N=6 extension (DL j+6..j+13) sin exito -> D1: DL j+18 -> 285.6 ms
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 1: DL j+22 -> 294.2 ms 
+  contaminada + extension con silencio hasta DL j+8 + A no libre -> confirmacion extra 2: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 1: DL j+24 -> 298.5 ms 
+  contaminada + extension con silencio hasta DL j+10 + A no libre -> confirmacion extra 2: DL j+26 -> 302.9 ms <-- >300
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 1: DL j+26 -> 302.9 ms <-- >300
+  contaminada + extension con silencio hasta DL j+12 + A no libre -> confirmacion extra 2: DL j+28 -> 307.2 ms <-- >300
+R11-4 en curso: 298.5 ms
+===== regla de conmutacion (intervalos que cada nodo recibe)
+fd gw: tramas deseadas que se solapan con [fin del ultimo UL, inicio del 1.er DL] = [] -> OK
+fd cli: tramas deseadas que se solapan con [fin del ultimo UL, inicio del 1.er DL] = [] -> OK
+hd gw: tramas deseadas que se solapan con [fin del ultimo UL, inicio del 1.er DL] = [] -> OK
+hd cli: tramas deseadas que se solapan con [fin del ultimo UL, inicio del 1.er DL] = [] -> OK
+HD extras: UL deseado j+5 = [(66150, 78950)]; T_off del Gateway desde el fin del DL j+4 (65720) solaparia ese UL -> debe empezar en 78950

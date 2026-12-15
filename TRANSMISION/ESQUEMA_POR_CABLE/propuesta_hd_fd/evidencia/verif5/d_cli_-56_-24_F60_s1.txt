@@ -1,0 +1,1 @@
+cli M20 todos Delta -56 CFO 0.12 SIR -24 dc None: 600/600 fallos 0 SINR_ctl 16.2 fallos_por_bloque [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] modo cpe_simbolo (113s)

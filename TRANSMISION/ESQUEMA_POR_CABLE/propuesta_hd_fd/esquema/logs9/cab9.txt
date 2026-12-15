@@ -1,0 +1,13 @@
+CRC-16 bit a bit (0x1021, init 0xFFFF, MSB primero, sin reflexion ni xorout) == SDR.inband_control.crc16 en 2000 x 72 bits: True
+AWGN 87 bits (186 cod, 397 = 2 x 186 + 25) blanqueo False: -5:0.2564 -4:0.0544 -3:0.0045 -2:0.0001 -1:0.0000
+AWGN 87 bits (186 cod, 397 = 2 x 186 + 25) blanqueo True: -5:0.2527 -4:0.0552 -3:0.0058 -2:0.0003 -1:0.0000
+AWGN 88 bits (188 cod, 397 = 2 x 188 + 21) blanqueo False: -5:0.2612 -4:0.0525 -3:0.0047 -2:0.0002 -1:0.0000
+AWGN 88 bits (188 cod, 397 = 2 x 188 + 21) blanqueo True: -5:0.2593 -4:0.0527 -3:0.0060 -2:0.0005 -1:0.0000
+eco40 87 bits (186 cod, 397 = 2 x 186 + 25) blanqueo False: -5:0.4167 -4:0.1347 -3:0.0303 -2:0.0042 -1:0.0006
+eco40 87 bits (186 cod, 397 = 2 x 186 + 25) blanqueo True: -5:0.4244 -4:0.1370 -3:0.0290 -2:0.0041 -1:0.0005
+eco40 88 bits (188 cod, 397 = 2 x 188 + 21) blanqueo False: -5:0.4184 -4:0.1396 -3:0.0290 -2:0.0042 -1:0.0004
+eco40 88 bits (188 cod, 397 = 2 x 188 + 21) blanqueo True: -5:0.4168 -4:0.1357 -3:0.0250 -2:0.0038 -1:0.0004
+PAPR BPSK slot vacio, cabecera real de 88 bits, blanqueo False: slot p99.9 10.9 dB max 22.1 | n=1 p99.9 18.3 max 22.1 (re media del slot)
+PAPR BPSK slot vacio, cabecera real de 88 bits, blanqueo True: slot p99.9 10.4 dB max 16.1 | n=1 p99.9 10.5 max 12.2 (re media del slot)
+PAPR 64QAM slot vacio, cabecera real de 88 bits, blanqueo False: slot p99.9 10.9 dB max 22.0 | n=1 p99.9 18.2 max 22.0 (re media del slot)
+PAPR 64QAM slot vacio, cabecera real de 88 bits, blanqueo True: slot p99.9 10.5 dB max 14.2 | n=1 p99.9 10.6 max 12.3 (re media del slot)

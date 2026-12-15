@@ -1,0 +1,8 @@
+offx_cli_30_100_0.25|cli 30 16 100 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_cli_30_1000_0.25|cli 30 16 1000 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_cli_20_100_0.25|cli 20 16 100 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_cli_20_1000_0.25|cli 20 16 1000 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_gw_30_100_0.25|gw 30 16 100 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_gw_30_1000_0.25|gw 30 16 1000 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_gw_20_100_0.25|gw 20 16 100 0.25 60 19 modo=off dcoff=1 dcrx=-20
+offx_gw_20_1000_0.25|gw 20 16 1000 0.25 60 19 modo=off dcoff=1 dcrx=-20

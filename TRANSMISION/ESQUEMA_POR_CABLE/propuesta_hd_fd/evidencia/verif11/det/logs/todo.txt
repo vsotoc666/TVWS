@@ -1,0 +1,439 @@
+V11 det D +0.00 MHz 4.17 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.036 max 0.041 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.022 p99 0.033 max 0.042 min 0.013
+V11 det D +0.00 MHz 4.17 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.025 p99 0.035 max 0.038 min 0.014
+V11 det D +0.00 MHz 4.17 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.034 max 0.036 min 0.013
+V11 det D +0.00 MHz 4.17 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.025 p99 0.036 max 0.041 min 0.015
+V11 det D +0.00 MHz 4.17 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.035 max 0.044 min 0.013
+V11 det D +0.00 MHz 4.17 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.022 p99 0.037 max 0.040 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.025 p99 0.037 max 0.043 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.032 max 0.033 min 0.013
+V11 det D +0.00 MHz 4.17 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.020 p99 0.032 max 0.038 min 0.010
+V11 det D +0.00 MHz 4.17 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.022 p99 0.036 max 0.042 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.035 max 0.037 min 0.014
+V11 det D +0.00 MHz 4.17 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.034 max 0.039 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.020 p99 0.034 max 0.036 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.022 p99 0.035 max 0.038 min 0.012
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.040 max 0.046 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.027 p99 0.040 max 0.042 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.025 p99 0.036 max 0.039 min 0.015
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.037 max 0.040 min 0.014
+V11 det D +0.00 MHz 4.17 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.027 p99 0.038 max 0.051 min 0.017
+V11 det D +0.00 MHz 4.17 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.040 max 0.046 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.039 max 0.042 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.041 max 0.043 min 0.017
+V11 det D +0.00 MHz 4.17 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.040 max 0.041 min 0.017
+V11 det D +0.00 MHz 4.17 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.038 max 0.044 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.043 max 0.046 min 0.016
+V11 det D +0.00 MHz 4.17 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.020 p99 0.035 max 0.043 min 0.011
+V11 det D +0.00 MHz 4.17 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.032 max 0.035 min 0.011
+V11 det D +0.00 MHz 4.17 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.036 max 0.037 min 0.014
+V11 det D +0.00 MHz 4.17 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.020 p99 0.033 max 0.035 min 0.011
+V11 det D +0.00 MHz 4.17 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.019 p99 0.032 max 0.037 min 0.011
+V11 det D +0.00 MHz 4.17 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.023 p99 0.037 max 0.039 min 0.013
+V11 det D +0.00 MHz 4.17 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.021 p99 0.036 max 0.042 min 0.013
+V11 det D +0.00 MHz 4.17 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.022 p99 0.037 max 0.039 min 0.012
+V11 det D +0.00 MHz 4.17 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.016 max 0.017 min 0.003
+V11 det D +0.00 MHz 4.17 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.013 p99 0.019 max 0.020 min 0.007
+V11 det D +0.00 MHz 4.17 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.004 p99 0.012 max 0.015 min 0.001
+V11 det D +0.00 MHz 4.17 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.018 p99 0.030 max 0.035 min 0.011
+V11 det D +0.00 MHz 4.17 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.004 p99 0.019 max 0.026 min 0.001
+V11 det D +0.00 MHz 4.17 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.009 p99 0.013 max 0.014 min 0.006
+V11 det D +0.00 MHz 4.17 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.009 p99 0.014 max 0.014 min 0.007
+V11 det D +0.00 MHz 4.17 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.023 p99 0.037 max 0.038 min 0.014
+V11 det D +0.00 MHz 4.17 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.028 p99 0.042 max 0.043 min 0.017
+V11 det D +0.00 MHz 4.17 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.020 p99 0.034 max 0.040 min 0.013
+V11 det D +0.00 MHz 4.17 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.039 max 0.040 min 0.017
+V11 det D +0.00 MHz 4.17 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.027 p99 0.039 max 0.049 min 0.016
+V11 det D +0.00 MHz 4.17 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.009 p99 0.012 max 0.014 min 0.006
+V11 det D +0.00 MHz 4.17 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.027 p99 0.041 max 0.044 min 0.015
+V11 det D +0.00 MHz 4.17 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.024 p99 0.035 max 0.037 min 0.015
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 700.0]: marcadas 143/200 ETA 0.3 M med 0.355 p99 0.705 max 0.986 min 0.138
+V11 det D +0.00 MHz 4.17 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.678 p99 0.703 max 0.706 min 0.642
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.020 p99 0.035 max 0.046 min 0.013
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 600.0]: marcadas 75/200 ETA 0.3 M med 0.270 p99 0.456 max 0.524 min 0.105
+V11 det D +0.00 MHz 4.17 ms par [0.0]: marcadas 20/200 ETA 0.3 M med 0.290 p99 0.310 max 0.314 min 0.265
+V11 det D +0.00 MHz 4.17 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.040 max 0.043 min 0.017
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 1300.0]: marcadas 199/200 ETA 0.3 M med 0.592 p99 0.983 max 1.010 min 0.269
+V11 det D +0.00 MHz 4.17 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.037 max 0.045 min 0.015
+V11 det D +0.00 MHz 4.17 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.039 max 0.041 min 0.016
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 2000.0]: marcadas 200/200 ETA 0.3 M med 3.919 p99 4.600 max 4.763 min 2.930
+V11 det D +0.00 MHz 4.17 ms dlpre [50.0, 4000.0]: marcadas 200/200 ETA 0.3 M med 0.949 p99 1.037 max 1.058 min 0.857
+V11 det D +0.00 MHz 4.17 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.024 p99 0.034 max 0.036 min 0.014
+V11 det D +3.00 MHz 1.0 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.055 max 0.061 min 0.017
+V11 det D +3.00 MHz 1.0 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.058 max 0.070 min 0.013
+V11 det D +0.00 MHz 4.17 ms ul [5.0]: marcadas 200/200 ETA 0.3 M med 0.513 p99 0.532 max 0.536 min 0.488
+V11 det D +3.00 MHz 1.0 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.052 max 0.056 min 0.015
+V11 det D +0.00 MHz 4.17 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.791 p99 0.813 max 0.819 min 0.771
+V11 det D +0.00 MHz 4.17 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.678 p99 0.697 max 0.700 min 0.654
+V11 det D +3.00 MHz 1.0 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.054 max 0.063 min 0.017
+V11 det D +3.00 MHz 1.0 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.030 p99 0.054 max 0.061 min 0.014
+V11 det D +3.00 MHz 1.0 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.068 max 0.077 min 0.018
+V11 det D +3.00 MHz 1.0 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.057 max 0.066 min 0.018
+V11 det D +3.00 MHz 1.0 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.060 max 0.065 min 0.018
+V11 det D +0.00 MHz 4.17 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.793 p99 0.851 max 0.867 min 0.751
+V11 det D +3.00 MHz 1.0 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.056 max 0.062 min 0.017
+V11 det D +3.00 MHz 1.0 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.063 max 0.067 min 0.016
+V11 det D +3.00 MHz 1.0 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.067 max 0.072 min 0.021
+V11 det D +3.00 MHz 1.0 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.077 max 0.085 min 0.027
+V11 det D +3.00 MHz 1.0 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.051 p99 0.084 max 0.107 min 0.034
+V11 det D +3.00 MHz 1.0 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.067 max 0.074 min 0.020
+V11 det D +3.00 MHz 1.0 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.070 max 0.089 min 0.021
+V11 det D +3.00 MHz 1.0 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.078 max 0.084 min 0.030
+V11 det D +3.00 MHz 1.0 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.076 max 0.078 min 0.030
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.056 p99 0.085 max 0.087 min 0.032
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.095 max 0.101 min 0.033
+V11 det D +0.00 MHz 4.17 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.194 p99 0.215 max 0.225 min 0.172
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.087 min 0.039
+V11 det D +3.00 MHz 1.0 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.086 max 0.089 min 0.033
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.082 max 0.089 min 0.037
+V11 det D +3.00 MHz 1.0 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.085 max 0.101 min 0.034
+V11 det D +3.00 MHz 1.0 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.087 max 0.092 min 0.029
+V11 det D +3.00 MHz 1.0 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.083 max 0.092 min 0.035
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.084 max 0.088 min 0.036
+V11 det D +3.00 MHz 1.0 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.090 max 0.092 min 0.035
+V11 det D +3.00 MHz 1.0 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.057 max 0.059 min 0.016
+V11 det D +3.00 MHz 1.0 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.052 max 0.060 min 0.016
+V11 det D +3.00 MHz 1.0 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.063 max 0.068 min 0.022
+V11 det D +3.00 MHz 1.0 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.052 max 0.060 min 0.017
+V11 det D +3.00 MHz 1.0 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.047 p99 0.080 max 0.084 min 0.025
+V11 det D +3.00 MHz 1.0 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.077 max 0.085 min 0.030
+V11 det D +3.00 MHz 1.0 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.077 max 0.081 min 0.028
+V11 det D +3.00 MHz 1.0 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.058 max 0.062 min 0.013
+V11 det D +0.00 MHz 4.17 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.014 p99 0.053 max 0.084 min 0.002
+V11 det D +0.00 MHz 4.17 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.775 p99 0.794 max 0.796 min 0.751
+V11 det D +3.00 MHz 1.0 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.057 max 0.061 min 0.013
+V11 det D +3.00 MHz 1.0 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.044 p99 0.069 max 0.071 min 0.025
+V11 det D +3.00 MHz 1.0 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.062 max 0.071 min 0.014
+V11 det D +3.00 MHz 1.0 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.062 max 0.067 min 0.019
+V11 det D +3.00 MHz 1.0 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.052 p99 0.082 max 0.097 min 0.031
+V11 det D +3.00 MHz 1.0 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.040 p99 0.065 max 0.066 min 0.023
+V11 det D +3.00 MHz 1.0 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.056 p99 0.085 max 0.097 min 0.038
+V11 det D +0.00 MHz 4.17 ms ul+ady [25.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.465 p99 0.485 max 0.487 min 0.428
+V11 det D +3.00 MHz 1.0 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.080 max 0.084 min 0.035
+V11 det D +3.00 MHz 1.0 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.063 max 0.085 min 0.021
+V11 det D +3.00 MHz 1.0 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.010 p99 0.032 max 0.035 min 0.004
+V11 det D +3.00 MHz 1.0 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.055 p99 0.089 max 0.090 min 0.026
+V11 det D +3.00 MHz 1.0 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.026 max 0.029 min 0.001
+V11 det D +3.00 MHz 1.0 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.027 max 0.032 min 0.001
+V11 det D +3.00 MHz 1.0 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.050 max 0.059 min 0.017
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.052 max 0.053 min 0.016
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 1300.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.054 max 0.057 min 0.016
+V11 det D +3.00 MHz 1.0 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.549 p99 0.592 max 0.611 min 0.503
+V11 det D +3.00 MHz 1.0 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.063 p99 0.095 max 0.128 min 0.040
+V11 det D +3.00 MHz 1.0 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.056 p99 0.086 max 0.093 min 0.034
+V11 det D +3.00 MHz 1.0 ms par [0.0]: marcadas 0/200 ETA 0.3 M med 0.151 p99 0.184 max 0.188 min 0.114
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 700.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.056 max 0.070 min 0.015
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 600.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.053 max 0.057 min 0.015
+V11 det D +3.00 MHz 1.0 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.077 max 0.097 min 0.027
+V11 det D +0.00 MHz 4.17 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.190 p99 0.208 max 0.209 min 0.174
+V11 det D +3.00 MHz 1.0 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.086 max 0.100 min 0.037
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 4000.0]: marcadas 200/200 ETA 0.3 M med 1.653 p99 1.797 max 1.843 min 1.491
+V11 det D +3.00 MHz 1.0 ms dlpre [50.0, 2000.0]: marcadas 200/200 ETA 0.3 M med 0.647 p99 1.114 max 1.125 min 0.321
+V11 det D +0.00 MHz 4.17 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.453 p99 0.475 max 0.478 min 0.412
+V11 det D +3.00 MHz 1.0 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.668 p99 1.272 max 1.321 min 0.564
+V11 det D +0.00 MHz 4.17 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.774 p99 0.795 max 0.800 min 0.750
+V11 det D +3.00 MHz 1.0 ms ul [5.0]: marcadas 190/200 ETA 0.3 M med 0.329 p99 0.374 max 0.382 min 0.285
+V11 det D +3.00 MHz 1.0 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.784 p99 0.831 max 0.846 min 0.728
+V11 det D +3.00 MHz 1.0 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.549 p99 0.587 max 0.595 min 0.494
+V11 det D +3.00 MHz 1.0 ms ul+ady [25.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.401 p99 0.447 max 0.459 min 0.339
+V11 det D -3.00 MHz 1.0 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.052 max 0.064 min 0.016
+V11 det D +3.00 MHz 1.0 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.485 p99 0.540 max 0.541 min 0.363
+V11 det D -3.00 MHz 1.0 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.055 max 0.060 min 0.014
+V11 det D +3.00 MHz 1.0 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.206 p99 0.243 max 0.255 min 0.169
+V11 det D -3.00 MHz 1.0 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.054 max 0.055 min 0.016
+V11 det D +3.00 MHz 1.0 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.768 p99 0.822 max 0.826 min 0.719
+V11 det D +3.00 MHz 1.0 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.028 p99 0.109 max 0.142 min 0.003
+V11 det D +3.00 MHz 1.0 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.197 p99 0.236 max 0.257 min 0.139
+V11 det D +3.00 MHz 1.0 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.774 p99 0.817 max 0.829 min 0.718
+V11 det D -3.00 MHz 1.0 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.066 max 0.076 min 0.019
+V11 det D -3.00 MHz 1.0 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.062 max 0.070 min 0.016
+V11 det D -3.00 MHz 1.0 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.056 max 0.061 min 0.014
+V11 det D -3.00 MHz 1.0 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.056 max 0.063 min 0.014
+V11 det D -3.00 MHz 1.0 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.031 p99 0.056 max 0.065 min 0.014
+V11 det D -3.00 MHz 1.0 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.061 max 0.066 min 0.016
+V11 det D -3.00 MHz 1.0 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.067 max 0.083 min 0.020
+V11 det D -3.00 MHz 1.0 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.039 p99 0.067 max 0.076 min 0.021
+V11 det D -3.00 MHz 1.0 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.083 max 0.087 min 0.031
+V11 det D -3.00 MHz 1.0 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.068 max 0.070 min 0.021
+V11 det D -3.00 MHz 1.0 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.057 max 0.058 min 0.016
+V11 det D -3.00 MHz 1.0 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.075 max 0.086 min 0.029
+V11 det D -3.00 MHz 1.0 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.084 max 0.103 min 0.031
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.089 max 0.110 min 0.036
+V11 det D -3.00 MHz 1.0 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.076 max 0.086 min 0.031
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.088 max 0.095 min 0.037
+V11 det D -3.00 MHz 1.0 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.088 max 0.093 min 0.037
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.089 max 0.102 min 0.036
+V11 det D -3.00 MHz 1.0 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.089 max 0.094 min 0.033
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.085 max 0.091 min 0.033
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.089 max 0.114 min 0.035
+V11 det D -3.00 MHz 1.0 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.087 max 0.096 min 0.036
+V11 det D -3.00 MHz 1.0 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.056 max 0.060 min 0.016
+V11 det D -3.00 MHz 1.0 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.090 max 0.099 min 0.037
+V11 det D -3.00 MHz 1.0 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.052 max 0.055 min 0.015
+V11 det D -3.00 MHz 1.0 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.051 max 0.053 min 0.018
+V11 det D -3.00 MHz 1.0 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.081 max 0.083 min 0.025
+V11 det D -3.00 MHz 1.0 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.083 max 0.100 min 0.037
+V11 det D -3.00 MHz 1.0 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.039 p99 0.061 max 0.066 min 0.019
+V11 det D -3.00 MHz 1.0 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.079 max 0.081 min 0.025
+V11 det D -3.00 MHz 1.0 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.074 max 0.083 min 0.027
+V11 det D -3.00 MHz 1.0 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.057 max 0.081 min 0.018
+V11 det D -3.00 MHz 1.0 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.063 max 0.066 min 0.017
+V11 det D -3.00 MHz 1.0 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.054 p99 0.082 max 0.082 min 0.033
+V11 det D -3.00 MHz 1.0 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.041 p99 0.075 max 0.078 min 0.024
+V11 det D -3.00 MHz 1.0 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.039 p99 0.066 max 0.076 min 0.018
+V11 det D -3.00 MHz 1.0 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.064 max 0.072 min 0.017
+V11 det D -3.00 MHz 1.0 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.010 p99 0.033 max 0.041 min 0.004
+V11 det D -3.00 MHz 1.0 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.062 max 0.073 min 0.015
+V11 det D -3.00 MHz 1.0 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.053 p99 0.081 max 0.082 min 0.033
+V11 det D -3.00 MHz 1.0 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.028 max 0.038 min 0.002
+V11 det D -3.00 MHz 1.0 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.059 max 0.067 min 0.016
+V11 det D -3.00 MHz 1.0 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.023 max 0.027 min 0.001
+V11 det D -3.00 MHz 1.0 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.091 min 0.034
+V11 det D -3.00 MHz 1.0 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.055 min 0.014
+V11 det D -3.00 MHz 1.0 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.086 max 0.091 min 0.034
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 600.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.055 max 0.059 min 0.016
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.058 max 0.062 min 0.015
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 1300.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.051 max 0.059 min 0.013
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 700.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.062 max 0.082 min 0.017
+V11 det D -3.00 MHz 1.0 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.072 max 0.089 min 0.027
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 4000.0]: marcadas 200/200 ETA 0.3 M med 1.649 p99 1.811 max 1.836 min 1.460
+V11 det D -3.00 MHz 1.0 ms par [0.0]: marcadas 0/200 ETA 0.3 M med 0.151 p99 0.185 max 0.190 min 0.112
+V11 det D -3.00 MHz 1.0 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.550 p99 0.593 max 0.597 min 0.489
+V11 det D -3.00 MHz 1.0 ms dlpre [50.0, 2000.0]: marcadas 198/200 ETA 0.3 M med 0.653 p99 1.148 max 1.340 min 0.235
+V11 det D -3.00 MHz 1.0 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.054 p99 0.087 max 0.092 min 0.034
+V11 det D -3.00 MHz 1.0 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.086 max 0.088 min 0.032
+V11 det D -3.00 MHz 1.0 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.064 p99 0.095 max 0.100 min 0.042
+V11 det D -3.00 MHz 1.0 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.550 p99 0.590 max 0.608 min 0.498
+V11 det D -3.00 MHz 1.0 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.786 p99 0.832 max 0.833 min 0.727
+V11 det D -3.00 MHz 1.0 ms ul [5.0]: marcadas 192/200 ETA 0.3 M med 0.328 p99 0.365 max 0.379 min 0.290
+V11 det D -3.00 MHz 1.0 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.680 p99 1.198 max 1.335 min 0.584
+V11 det D -3.00 MHz 1.0 ms ul+ady [25.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.497 p99 0.541 max 0.546 min 0.414
+V11 det D -3.00 MHz 1.0 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.028 p99 0.097 max 0.131 min 0.004
+V11 det D +9.00 MHz 1.0 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.058 max 0.063 min 0.018
+V11 det D +9.00 MHz 1.0 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.057 max 0.062 min 0.020
+V11 det D +9.00 MHz 1.0 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.059 max 0.059 min 0.013
+V11 det D -3.00 MHz 1.0 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.779 p99 0.823 max 0.834 min 0.721
+V11 det D +9.00 MHz 1.0 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.061 max 0.062 min 0.016
+V11 det D +9.00 MHz 1.0 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.054 max 0.062 min 0.018
+V11 det D +9.00 MHz 1.0 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.056 max 0.060 min 0.020
+V11 det D +9.00 MHz 1.0 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.060 max 0.067 min 0.013
+V11 det D -3.00 MHz 1.0 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.205 p99 0.239 max 0.243 min 0.164
+V11 det D -3.00 MHz 1.0 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.195 p99 0.236 max 0.242 min 0.136
+V11 det D -3.00 MHz 1.0 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.391 p99 0.445 max 0.461 min 0.317
+V11 det D -3.00 MHz 1.0 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.768 p99 0.813 max 0.817 min 0.706
+V11 det D +9.00 MHz 1.0 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.060 max 0.062 min 0.018
+V11 det D +9.00 MHz 1.0 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.068 max 0.079 min 0.022
+V11 det D +9.00 MHz 1.0 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.065 max 0.070 min 0.020
+V11 det D +9.00 MHz 1.0 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.030 p99 0.050 max 0.066 min 0.015
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.083 max 0.085 min 0.039
+V11 det D +9.00 MHz 1.0 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.067 max 0.069 min 0.020
+V11 det D +9.00 MHz 1.0 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.077 max 0.093 min 0.029
+V11 det D +9.00 MHz 1.0 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.063 max 0.078 min 0.018
+V11 det D +9.00 MHz 1.0 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.080 max 0.084 min 0.029
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.093 max 0.100 min 0.034
+V11 det D +9.00 MHz 1.0 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.073 max 0.074 min 0.031
+V11 det D +9.00 MHz 1.0 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.075 max 0.083 min 0.027
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.085 max 0.089 min 0.035
+V11 det D +9.00 MHz 1.0 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.087 max 0.101 min 0.037
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.101 min 0.041
+V11 det D +9.00 MHz 1.0 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.085 max 0.092 min 0.033
+V11 det D +9.00 MHz 1.0 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.085 max 0.088 min 0.035
+V11 det D +9.00 MHz 1.0 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.088 min 0.038
+V11 det D +9.00 MHz 1.0 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.058 min 0.014
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.086 max 0.108 min 0.034
+V11 det D +9.00 MHz 1.0 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.054 max 0.067 min 0.017
+V11 det D +9.00 MHz 1.0 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.075 max 0.085 min 0.030
+V11 det D +9.00 MHz 1.0 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.087 max 0.091 min 0.038
+V11 det D +9.00 MHz 1.0 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.054 max 0.056 min 0.017
+V11 det D +9.00 MHz 1.0 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.062 max 0.070 min 0.021
+V11 det D +9.00 MHz 1.0 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.051 p99 0.080 max 0.082 min 0.025
+V11 det D +9.00 MHz 1.0 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.045 p99 0.081 max 0.083 min 0.027
+V11 det D +9.00 MHz 1.0 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.039 p99 0.066 max 0.071 min 0.020
+V11 det D +9.00 MHz 1.0 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.097 max 0.116 min 0.034
+V11 det D +9.00 MHz 1.0 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.055 max 0.068 min 0.011
+V11 det D +9.00 MHz 1.0 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.059 max 0.061 min 0.019
+V11 det D +9.00 MHz 1.0 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.073 max 0.080 min 0.017
+V11 det D +9.00 MHz 1.0 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.040 p99 0.072 max 0.077 min 0.022
+V11 det D +9.00 MHz 1.0 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.025 max 0.026 min 0.001
+V11 det D +9.00 MHz 1.0 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.010 p99 0.030 max 0.037 min 0.004
+V11 det D +9.00 MHz 1.0 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.074 max 0.082 min 0.020
+V11 det D +9.00 MHz 1.0 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.077 p99 0.121 max 0.137 min 0.040
+V11 det D +9.00 MHz 1.0 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.034 max 0.038 min 0.001
+V11 det D +9.00 MHz 1.0 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.045 p99 0.069 max 0.069 min 0.022
+V11 det D +9.00 MHz 1.0 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.080 p99 0.131 max 0.156 min 0.046
+V11 det D +9.00 MHz 1.0 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.094 max 0.107 min 0.035
+V11 det D +9.00 MHz 1.0 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.067 p99 0.109 max 0.115 min 0.033
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 700.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.053 max 0.058 min 0.014
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 600.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.051 max 0.051 min 0.015
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.051 max 0.063 min 0.015
+V11 det D +9.00 MHz 1.0 ms par [0.0]: marcadas 0/200 ETA 0.3 M med 0.150 p99 0.182 max 0.188 min 0.110
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 1300.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.054 min 0.014
+V11 det D +9.00 MHz 1.0 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.549 p99 0.585 max 0.599 min 0.502
+V11 det D +9.00 MHz 1.0 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.047 p99 0.076 max 0.079 min 0.026
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 2000.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.057 max 0.070 min 0.016
+V11 det D +9.00 MHz 1.0 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.053 p99 0.082 max 0.094 min 0.031
+V11 det D +9.00 MHz 1.0 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.066 p99 0.099 max 0.109 min 0.039
+V11 det D +9.00 MHz 1.0 ms dlpre [50.0, 4000.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.052 max 0.061 min 0.015
+V11 det D +9.00 MHz 1.0 ms ul [5.0]: marcadas 188/200 ETA 0.3 M med 0.331 p99 0.360 max 0.371 min 0.285
+V11 det D +9.00 MHz 1.0 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.547 p99 0.592 max 0.599 min 0.487
+V11 det D +9.00 MHz 1.0 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.785 p99 0.821 max 0.838 min 0.726
+V11 det D +9.00 MHz 1.0 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.093 min 0.039
+V11 det D +9.00 MHz 1.0 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.675 p99 1.264 max 1.354 min 0.575
+V11 det D -15.00 MHz 1.0 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.057 max 0.062 min 0.017
+V11 det D -15.00 MHz 1.0 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.056 max 0.070 min 0.016
+V11 det D -15.00 MHz 1.0 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.058 max 0.063 min 0.013
+V11 det D -15.00 MHz 1.0 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.055 min 0.016
+V11 det D +9.00 MHz 1.0 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.751 p99 0.791 max 0.809 min 0.689
+V11 det D +9.00 MHz 1.0 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.029 p99 0.108 max 0.150 min 0.004
+V11 det D -15.00 MHz 1.0 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.059 max 0.065 min 0.020
+V11 det D +9.00 MHz 1.0 ms ul+ady [25.0, 60.0, 6.0]: marcadas 134/200 ETA 0.3 M med 0.313 p99 0.368 max 0.376 min 0.260
+V11 det D -15.00 MHz 1.0 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.060 max 0.066 min 0.017
+V11 det D +9.00 MHz 1.0 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.197 p99 0.253 max 0.255 min 0.129
+V11 det D -15.00 MHz 1.0 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.063 max 0.065 min 0.018
+V11 det D +9.00 MHz 1.0 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.203 p99 0.239 max 0.242 min 0.161
+V11 det D +9.00 MHz 1.0 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.782 p99 0.821 max 0.848 min 0.729
+V11 det D +9.00 MHz 1.0 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.556 p99 0.634 max 0.645 min 0.440
+V11 det D -15.00 MHz 1.0 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.058 max 0.076 min 0.017
+V11 det D -15.00 MHz 1.0 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.064 max 0.085 min 0.017
+V11 det D -15.00 MHz 1.0 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.030 p99 0.054 max 0.071 min 0.014
+V11 det D -15.00 MHz 1.0 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.076 max 0.090 min 0.028
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.084 max 0.091 min 0.035
+V11 det D -15.00 MHz 1.0 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.065 max 0.066 min 0.021
+V11 det D -15.00 MHz 1.0 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.062 max 0.065 min 0.016
+V11 det D -15.00 MHz 1.0 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.064 max 0.073 min 0.020
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.085 max 0.087 min 0.038
+V11 det D -15.00 MHz 1.0 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.080 max 0.082 min 0.029
+V11 det D -15.00 MHz 1.0 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.093 max 0.102 min 0.033
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.088 max 0.092 min 0.034
+V11 det D -15.00 MHz 1.0 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.079 max 0.080 min 0.027
+V11 det D -15.00 MHz 1.0 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.083 max 0.099 min 0.032
+V11 det D -15.00 MHz 1.0 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.079 max 0.091 min 0.032
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.083 max 0.095 min 0.041
+V11 det D -15.00 MHz 1.0 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.091 max 0.092 min 0.034
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.087 max 0.092 min 0.035
+V11 det D -15.00 MHz 1.0 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.052 max 0.061 min 0.016
+V11 det D -15.00 MHz 1.0 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.085 max 0.092 min 0.037
+V11 det D -15.00 MHz 1.0 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.058 max 0.063 min 0.013
+V11 det D -15.00 MHz 1.0 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.080 max 0.081 min 0.029
+V11 det D -15.00 MHz 1.0 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.056 p99 0.083 max 0.099 min 0.034
+V11 det D -15.00 MHz 1.0 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.080 max 0.082 min 0.026
+V11 det D -15.00 MHz 1.0 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.048 max 0.051 min 0.015
+V11 det D -15.00 MHz 1.0 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.066 max 0.069 min 0.020
+V11 det D -15.00 MHz 1.0 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.083 max 0.085 min 0.026
+V11 det D -15.00 MHz 1.0 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.064 max 0.066 min 0.015
+V11 det D -15.00 MHz 1.0 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.056 max 0.062 min 0.017
+V11 det D -15.00 MHz 1.0 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.084 max 0.096 min 0.036
+V11 det D -15.00 MHz 1.0 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.058 max 0.063 min 0.016
+V11 det D -15.00 MHz 1.0 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.043 p99 0.079 max 0.088 min 0.025
+V11 det D -15.00 MHz 1.0 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.040 p99 0.067 max 0.078 min 0.021
+V11 det D -15.00 MHz 1.0 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.008 p99 0.028 max 0.032 min 0.001
+V11 det D -15.00 MHz 1.0 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.010 p99 0.026 max 0.030 min 0.004
+V11 det D -15.00 MHz 1.0 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.051 p99 0.080 max 0.088 min 0.029
+V11 det D -15.00 MHz 1.0 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.065 max 0.071 min 0.023
+V11 det D -15.00 MHz 1.0 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.055 p99 0.078 max 0.096 min 0.034
+V11 det D -15.00 MHz 1.0 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.008 p99 0.035 max 0.038 min 0.001
+V11 det D -15.00 MHz 1.0 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.055 max 0.059 min 0.017
+V11 det D -15.00 MHz 1.0 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.053 max 0.058 min 0.016
+V11 det D -15.00 MHz 1.0 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.055 p99 0.084 max 0.090 min 0.034
+V11 det D -15.00 MHz 1.0 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.055 p99 0.089 max 0.095 min 0.035
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 700.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.049 max 0.057 min 0.014
+V11 det D -15.00 MHz 1.0 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.083 max 0.086 min 0.034
+V11 det D -15.00 MHz 1.0 ms par [0.0]: marcadas 0/200 ETA 0.3 M med 0.149 p99 0.181 max 0.183 min 0.114
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.059 max 0.067 min 0.014
+V11 det D -15.00 MHz 1.0 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.074 max 0.076 min 0.026
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 600.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.054 max 0.061 min 0.015
+V11 det D -15.00 MHz 1.0 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.546 p99 0.589 max 0.598 min 0.499
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 4000.0]: marcadas 200/200 ETA 0.3 M med 1.656 p99 1.849 max 1.980 min 1.421
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 1300.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.058 max 0.062 min 0.017
+V11 det D -15.00 MHz 1.0 ms dlpre [50.0, 2000.0]: marcadas 197/200 ETA 0.3 M med 0.559 p99 0.961 max 1.020 min 0.269
+V11 det D -15.00 MHz 1.0 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.788 p99 0.828 max 0.838 min 0.723
+V11 det D -15.00 MHz 1.0 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.064 p99 0.096 max 0.103 min 0.039
+V11 det D -15.00 MHz 1.0 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.546 p99 0.597 max 0.602 min 0.495
+V11 det D -15.00 MHz 1.0 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.670 p99 1.291 max 1.369 min 0.515
+V11 det D -15.00 MHz 1.0 ms ul [5.0]: marcadas 192/200 ETA 0.3 M med 0.328 p99 0.363 max 0.371 min 0.289
+V11 det D +21.00 MHz 1.0 ms isdb [-8.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.059 max 0.073 min 0.016
+V11 det D -15.00 MHz 1.0 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.029 p99 0.114 max 0.158 min 0.003
+V11 det D +21.00 MHz 1.0 ms isdb [-8.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.057 min 0.015
+V11 det D -15.00 MHz 1.0 ms ul+ady [25.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.394 p99 0.441 max 0.452 min 0.333
+V11 det D -15.00 MHz 1.0 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.207 p99 0.240 max 0.249 min 0.163
+V11 det D +21.00 MHz 1.0 ms isdb [-8.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.059 max 0.076 min 0.014
+V11 det D +21.00 MHz 1.0 ms isdb [-8.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.059 max 0.064 min 0.013
+V11 det D +21.00 MHz 1.0 ms isdb [-3.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.060 max 0.062 min 0.016
+V11 det D +21.00 MHz 1.0 ms isdb [-3.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.059 max 0.067 min 0.017
+V11 det D -15.00 MHz 1.0 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.488 p99 0.545 max 0.547 min 0.368
+V11 det D +21.00 MHz 1.0 ms isdb [-3.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.035 p99 0.063 max 0.069 min 0.019
+V11 det D -15.00 MHz 1.0 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.764 p99 0.813 max 0.817 min 0.708
+V11 det D +21.00 MHz 1.0 ms isdb [-3.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.064 max 0.069 min 0.018
+V11 det D -15.00 MHz 1.0 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.775 p99 0.823 max 0.826 min 0.716
+V11 det D -15.00 MHz 1.0 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.193 p99 0.237 max 0.258 min 0.140
+V11 det D +21.00 MHz 1.0 ms ruido []: marcadas 0/1000 ETA 0.3 M med 0.032 p99 0.054 max 0.066 min 0.015
+V11 det D +21.00 MHz 1.0 ms isdb [0.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.038 p99 0.063 max 0.077 min 0.019
+V11 det D +21.00 MHz 1.0 ms isdb [0.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.071 max 0.076 min 0.016
+V11 det D +21.00 MHz 1.0 ms isdb [0.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.060 max 0.065 min 0.018
+V11 det D +21.00 MHz 1.0 ms isdb [0.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.036 p99 0.063 max 0.072 min 0.019
+V11 det D +21.00 MHz 1.0 ms isdb [10.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.075 max 0.080 min 0.031
+V11 det D +21.00 MHz 1.0 ms isdb [10.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.076 max 0.089 min 0.030
+V11 det D +21.00 MHz 1.0 ms isdb [50.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.083 max 0.089 min 0.039
+V11 det D +21.00 MHz 1.0 ms isdb [10.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.073 max 0.083 min 0.030
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.087 max 0.090 min 0.031
+V11 det D +21.00 MHz 1.0 ms isdb [10.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.086 max 0.087 min 0.030
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 3.0, 4.0]: marcadas 0/200 ETA 0.3 M med 0.060 p99 0.091 max 0.092 min 0.035
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.087 max 0.096 min 0.033
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.081 max 0.085 min 0.036
+V11 det D +21.00 MHz 1.0 ms ntsc [-3.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.052 max 0.056 min 0.013
+V11 det D +21.00 MHz 1.0 ms ntsc [-8.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.051 max 0.065 min 0.015
+V11 det D +21.00 MHz 1.0 ms isdb [50.0, 3.0, 16.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.085 max 0.089 min 0.034
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 1.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.087 max 0.100 min 0.038
+V11 det D +21.00 MHz 1.0 ms isdb [50.0, 3.0, 32.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.092 max 0.095 min 0.036
+V11 det D +21.00 MHz 1.0 ms isdb [30.0, 2.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.058 p99 0.085 max 0.087 min 0.038
+V11 det D +21.00 MHz 1.0 ms isdb [50.0, 3.0, 8.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.086 max 0.095 min 0.035
+V11 det D +21.00 MHz 1.0 ms ntsc [0.0]: marcadas 0/200 ETA 0.3 M med 0.029 p99 0.051 max 0.053 min 0.016
+V11 det D +21.00 MHz 1.0 ms ntsc [50.0]: marcadas 0/200 ETA 0.3 M med 0.049 p99 0.080 max 0.082 min 0.028
+V11 det D +21.00 MHz 1.0 ms ntsc [30.0]: marcadas 0/200 ETA 0.3 M med 0.048 p99 0.077 max 0.080 min 0.028
+V11 det D +21.00 MHz 1.0 ms ntsc [10.0]: marcadas 0/200 ETA 0.3 M med 0.037 p99 0.063 max 0.070 min 0.018
+V11 det D +21.00 MHz 1.0 ms ambiente [3.0]: marcadas 0/200 ETA 0.3 M med 0.039 p99 0.061 max 0.063 min 0.020
+V11 det D +21.00 MHz 1.0 ms ntsc [60.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.075 max 0.081 min 0.028
+V11 det D +21.00 MHz 1.0 ms ambiente [1.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.055 max 0.094 min 0.017
+V11 det D +21.00 MHz 1.0 ms ady [30.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.033 p99 0.053 max 0.057 min 0.019
+V11 det D +21.00 MHz 1.0 ms ambiente [2.0]: marcadas 0/200 ETA 0.3 M med 0.034 p99 0.058 max 0.077 min 0.015
+V11 det D +21.00 MHz 1.0 ms fuga [45.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.009 p99 0.024 max 0.031 min 0.004
+V11 det D +21.00 MHz 1.0 ms ady [40.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.040 p99 0.066 max 0.076 min 0.020
+V11 det D +21.00 MHz 1.0 ms ady [30.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.062 max 0.070 min 0.017
+V11 det D +21.00 MHz 1.0 ms imagen [60.0]: marcadas 0/200 ETA 0.3 M med 0.032 p99 0.053 max 0.058 min 0.017
+V11 det D +21.00 MHz 1.0 ms fuga [60.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.007 p99 0.026 max 0.063 min 0.001
+V11 det D +21.00 MHz 1.0 ms ady [50.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.086 max 0.097 min 0.037
+V11 det D +21.00 MHz 1.0 ms ady [40.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.044 p99 0.075 max 0.089 min 0.024
+V11 det D +21.00 MHz 1.0 ms ady [60.0, 6.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.085 max 0.089 min 0.037
+V11 det D +21.00 MHz 1.0 ms ady [60.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.056 p99 0.086 max 0.111 min 0.035
+V11 det D +21.00 MHz 1.0 ms fuga [70.0, 0.5]: marcadas 0/200 ETA 0.3 M med 0.008 p99 0.029 max 0.037 min 0.001
+V11 det D +21.00 MHz 1.0 ms ady [50.0, -6.0]: marcadas 0/200 ETA 0.3 M med 0.050 p99 0.086 max 0.096 min 0.029
+V11 det D +21.00 MHz 1.0 ms lte [10.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.053 p99 0.083 max 0.103 min 0.031
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 600.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.054 max 0.056 min 0.014
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 200.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.050 max 0.063 min 0.015
+V11 det D +21.00 MHz 1.0 ms lte [30.0, 5.0]: marcadas 0/200 ETA 0.3 M med 0.065 p99 0.093 max 0.103 min 0.042
+V11 det D +21.00 MHz 1.0 ms lte [10.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.046 p99 0.078 max 0.086 min 0.027
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 700.0]: marcadas 0/200 ETA 0.3 M med 0.030 p99 0.054 max 0.058 min 0.015
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 2000.0]: marcadas 200/200 ETA 0.3 M med 0.668 p99 1.310 max 1.503 min 0.342
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 1300.0]: marcadas 0/200 ETA 0.3 M med 0.031 p99 0.053 max 0.058 min 0.014
+V11 det D +21.00 MHz 1.0 ms dlpre [50.0, 4000.0]: marcadas 200/200 ETA 0.3 M med 1.639 p99 1.762 max 1.815 min 1.452
+V11 det D +21.00 MHz 1.0 ms lte [30.0, 10.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.079 max 0.084 min 0.035
+V11 det D +21.00 MHz 1.0 ms par [0.0]: marcadas 0/200 ETA 0.3 M med 0.149 p99 0.183 max 0.188 min 0.116
+V11 det D +21.00 MHz 1.0 ms par [10.0]: marcadas 200/200 ETA 0.3 M med 0.547 p99 0.584 max 0.585 min 0.496
+V11 det D +21.00 MHz 1.0 ms ul [25.0]: marcadas 200/200 ETA 0.3 M med 0.785 p99 0.833 max 0.836 min 0.740
+V11 det D +21.00 MHz 1.0 ms ul [10.0]: marcadas 200/200 ETA 0.3 M med 0.551 p99 0.600 max 0.606 min 0.498
+V11 det D +21.00 MHz 1.0 ms ul [25.0, 0.25]: marcadas 200/200 ETA 0.3 M med 0.671 p99 1.303 max 1.386 min 0.562
+V11 det D +21.00 MHz 1.0 ms ul [5.0]: marcadas 187/200 ETA 0.3 M med 0.328 p99 0.368 max 0.375 min 0.278
+V11 det D +21.00 MHz 1.0 ms ul+ady [25.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.415 p99 0.459 max 0.462 min 0.354
+V11 det D +21.00 MHz 1.0 ms fuga [60.0, 2.0]: marcadas 0/1000 ETA 0.3 M med 0.028 p99 0.109 max 0.175 min 0.002
+V11 det D +21.00 MHz 1.0 ms ul+ntsc [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.206 p99 0.239 max 0.248 min 0.154
+V11 det D +21.00 MHz 1.0 ms ul+ady [39.0, 60.0, 6.0]: marcadas 200/200 ETA 0.3 M med 0.768 p99 0.810 max 0.824 min 0.718
+V11 det D +21.00 MHz 1.0 ms ul+ady [25.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.481 p99 0.528 max 0.543 min 0.369
+V11 det D +21.00 MHz 1.0 ms ul+isdb [25.0, 30.0]: marcadas 0/200 ETA 0.3 M med 0.194 p99 0.237 max 0.239 min 0.137
+V11 det D +21.00 MHz 1.0 ms ul+ady [39.0, 60.0, -6.0]: marcadas 200/200 ETA 0.3 M med 0.775 p99 0.820 max 0.845 min 0.693
+V11 det D -3.00 MHz 1.0 ms isdbcap [50.0, 1.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.082 max 0.084 min 0.034
+V11 det D +3.00 MHz 1.0 ms isdbcap [50.0, 1.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.087 max 0.090 min 0.040
+V11 det D -3.00 MHz 1.0 ms isdbcap [30.0, 1.0]: marcadas 0/200 ETA 0.3 M med 0.057 p99 0.082 max 0.092 min 0.035
+V11 det D +3.00 MHz 1.0 ms isdbcap [30.0, 1.0]: marcadas 0/200 ETA 0.3 M med 0.059 p99 0.092 max 0.099 min 0.037
+V11 det D +0.00 MHz 4.17 ms isdbcap [30.0, 0.0]: marcadas 0/200 ETA 0.3 M med 0.026 p99 0.042 max 0.046 min 0.016
+V11 det D +0.00 MHz 4.17 ms isdbcap [50.0, 0.0]: marcadas 0/200 ETA 0.3 M med 0.027 p99 0.038 max 0.044 min 0.017
+FIN

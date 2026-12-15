@@ -15,3 +15,5 @@ IA/dataset_v3b/
 IA/modelos_v3b_s*/
 # Ensamble de las semillas v3b (entrenamiento.py --modo ensamblar), regenerable desde IA/modelos_v3b_s*/
 IA/modelos_v3b_ens/
+# Salida de los testeos iniciales con --simular (cifras inventadas, no son resultados)
+TESTEOS_INICIALES/resultados/SIM_*/

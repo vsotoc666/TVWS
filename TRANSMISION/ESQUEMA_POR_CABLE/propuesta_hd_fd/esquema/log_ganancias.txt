@@ -1,0 +1,38 @@
+fec_decoder :warning: Block (fec_decoder0) max output buffer set to 61440 instead of requested 65536
+perforado MCS2 3/4: PER10% 6.34 dB
+perforado MCS2 3/4_hoy: PER10% 6.79 dB
+perforado MCS4 3/4: PER10% 12.71 dB
+perforado MCS4 3/4_hoy: PER10% 13.21 dB
+eco40 MCS1 completo          : PER10% 5.37 dB
+eco40 MCS1 sin_entrelazador  : PER10% 7.37 dB
+eco40 MCS1 LLR_sin_ponderar  : PER10% 7.61 dB
+eco40 MCS1 decision_dura     : PER10% 9.44 dB
+eco40 MCS4 completo          : PER10% 15.33 dB
+eco40 MCS4 sin_entrelazador  : PER10% 19.98 dB
+eco40 MCS4 LLR_sin_ponderar  : PER10% 19.07 dB
+eco40 MCS4 decision_dura     : PER10% 20.73 dB
+eco40 MCS7 completo          : PER10% 22.45 dB
+eco40 MCS7 sin_entrelazador  : PER10% 27.56 dB
+eco40 MCS7 LLR_sin_ponderar  : PER10% 29.22 dB
+eco40 MCS7 decision_dura     : PER10% 30.29 dB
+p16 MCS1 completo          : PER10% 4.09 dB
+p16 MCS1 sin_entrelazador  : PER10% 6.58 dB
+p16 MCS1 LLR_sin_ponderar  : PER10% 5.09 dB
+p16 MCS1 decision_dura     : PER10% 7.14 dB
+p16 MCS4 completo          : PER10% 13.46 dB
+p16 MCS4 sin_entrelazador  : PER10% 15.5 dB
+p16 MCS4 LLR_sin_ponderar  : PER10% 14.24 dB
+p16 MCS4 decision_dura     : PER10% 16.8 dB
+p16 MCS7 completo          : PER10% 20.47 dB
+p16 MCS7 sin_entrelazador  : PER10% 22.48 dB
+p16 MCS7 LLR_sin_ponderar  : PER10% 21.36 dB
+p16 MCS7 decision_dura     : PER10% 24.69 dB
+None MCS1 completo          : PER10% 3.8 dB
+None MCS1 sin_entrelazador  : PER10% 3.85 dB
+None MCS1 decision_dura     : PER10% 5.97 dB
+None MCS4 completo          : PER10% 12.71 dB
+None MCS4 sin_entrelazador  : PER10% 12.43 dB
+None MCS4 decision_dura     : PER10% 14.95 dB
+None MCS7 completo          : PER10% 19.55 dB
+None MCS7 sin_entrelazador  : PER10% 19.45 dB
+None MCS7 decision_dura     : PER10% 22.5 dB

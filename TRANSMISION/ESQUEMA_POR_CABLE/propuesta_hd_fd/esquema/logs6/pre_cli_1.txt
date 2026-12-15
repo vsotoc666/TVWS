@@ -1,0 +1,1 @@
+cli preambulo de hoy (con #252/#254) sin SIC Delta 0 CFO 0 SIR -10: control 186/320 SINR_ctl 6.1

@@ -1,0 +1,1 @@
+V9 cli hdfiel SIR -27 modo dc est pend si_cfo 100.0 eps 0.12 pn 0.13 F 80 ini 19 kdc 20 adcfijo True: control 600/600 falsas 0 SINR_ctl 31.0 min_hueco 30.8 max_hueco 31.5 pre_hueco [] ultimas [31.1, 31.5, 31.1, 31.4] SINR_dat 34.0 fallos_f []

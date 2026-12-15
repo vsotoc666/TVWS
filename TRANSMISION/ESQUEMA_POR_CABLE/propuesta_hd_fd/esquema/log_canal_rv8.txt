@@ -1,0 +1,20 @@
+ventana adelantada 8 muestras dentro del CP
+canal  SNR | perdida hoy | perdida prop | SNR LOO | SNR residuo  (verdad)
+plano    5 |   2.17 dB   |   0.22 dB    |  -2.92  |   4.95 (+-0.17)  (5)
+plano   15 |   2.55 dB   |   0.23 dB    |  13.69  |  14.87 (+-0.11)  (15)
+plano   25 |   5.27 dB   |   0.29 dB    |  22.48  |  24.93 (+-0.14)  (25)
+plano   32 |  10.13 dB   |   0.42 dB    |  25.76  |  31.74 (+-0.24)  (32)
+p16      5 |   2.19 dB   |   0.22 dB    |  -0.91  |   5.03 (+-0.11)  (5)
+p16     15 |   2.82 dB   |   0.21 dB    |  10.33  |  14.95 (+-0.09)  (15)
+p16     25 |   6.65 dB   |   0.29 dB    |  12.98  |  24.78 (+-0.12)  (25)
+p16     32 |  12.12 dB   |   0.38 dB    |  13.31  |  31.77 (+-0.20)  (32)
+eco40    5 |   3.42 dB   |   0.21 dB    |  -6.24  |   4.94 (+-0.08)  (5)
+eco40   15 |   8.69 dB   |   0.19 dB    |  -1.93  |  14.94 (+-0.13)  (15)
+eco40   25 |  17.70 dB   |   0.28 dB    |  -0.20  |  24.93 (+-0.08)  (25)
+eco40   32 |  24.56 dB   |   0.43 dB    |  -0.13  |  31.65 (+-0.26)  (32)
+
+Sensibilidad (plano, 32 dB):
+  SFO 2 ppm compensado         perdida prop  0.33 dB, hoy 10.16 dB
+  SFO 2 ppm sin compensar      perdida prop  1.28 dB, hoy 10.08 dB
+  sin ruido de fase            perdida prop  0.25 dB, hoy 10.13 dB
+  PN 4x datasheet (0.74 deg)   perdida prop  1.26 dB, hoy 10.15 dB

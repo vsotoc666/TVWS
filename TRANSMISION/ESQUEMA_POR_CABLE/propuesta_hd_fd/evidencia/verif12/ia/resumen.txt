@@ -1,0 +1,251 @@
+escenario | X | modelo: crudo / a / b / a+b / a+b(A>=0.65) | Aocc/marc
+rt_k2                  None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2                  ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2                  ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2                  ('ntsc', -8)   v3: 57/60/57/60/60 A0/M0 | v3b_ens:  1/ 0/ 1/ 0/ 0 A0/M0
+rt_k2                  ('ntsc', -4)   v3:  7/31/ 7/31/31 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fuga60           None           v3: 60/ 0/60/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k2_fuga60           ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  5/ 0/ 5/ 0/ 0 A0/M0
+rt_k2_fuga60           ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fuga60           ('ntsc', -8)   v3: 60/ 0/60/ 0/ 0 A0/M0 | v3b_ens: 31/ 0/31/ 0/ 0 A0/M0
+rt_k2_fuga60           ('ntsc', -4)   v3: 31/ 0/31/ 0/ 0 A0/M0 | v3b_ens:  1/ 0/ 1/ 0/ 0 A0/M0
+rt_k2_fuga70           None           v3: 60/ 0/60/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k2_fuga70           ('isdb', -8)   v3: 57/ 0/57/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k2_fuga70           ('isdb', -6)   v3: 37/ 0/37/ 0/ 0 A0/M0 | v3b_ens: 58/ 0/58/ 0/ 0 A0/M0
+rt_k2_fuga70           ('ntsc', -8)   v3: 59/ 0/59/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k2_fuga70           ('ntsc', -4)   v3: 41/ 0/41/ 0/ 0 A0/M0 | v3b_ens: 52/ 0/52/ 0/ 0 A0/M0
+rt_k2_fuga70_ul        None           v3: 59/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k2_fuga70_ul        ('isdb', -8)   v3: 24/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k2_fuga70_ul        ('isdb', -6)   v3:  1/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 55/ 0/ 0/ 0/ 0 A0/M60
+rt_k2_fuga70_ul        ('ntsc', -8)   v3: 60/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k2_fuga70_ul        ('ntsc', -4)   v3: 29/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 30/ 0/ 0/ 0/ 0 A0/M60
+rt_k2_fugaL40          None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2_fugaL40          ('isdb', -8)   v3:  1/ 1/ 1/ 1/ 1 A0/M0 | v3b_ens:  1/ 1/ 1/ 1/ 1 A0/M0
+rt_k2_fugaL40          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL40          ('ntsc', -8)   v3: 55/60/55/60/60 A0/M0 | v3b_ens:  2/ 0/ 2/ 0/ 0 A0/M0
+rt_k2_fugaL40          ('ntsc', -4)   v3: 12/26/12/26/26 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL50          None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2_fugaL50          ('isdb', -8)   v3:  1/ 1/ 1/ 1/ 1 A0/M0 | v3b_ens:  3/ 0/ 3/ 0/ 0 A0/M0
+rt_k2_fugaL50          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL50          ('ntsc', -8)   v3: 60/60/60/60/60 A0/M0 | v3b_ens:  3/ 0/ 3/ 0/ 0 A0/M0
+rt_k2_fugaL50          ('ntsc', -4)   v3: 14/11/14/11/11 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL55          None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2_fugaL55          ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL55          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_fugaL55          ('ntsc', -8)   v3: 60/59/60/59/59 A0/M0 | v3b_ens: 12/ 0/12/ 0/ 0 A0/M0
+rt_k2_fugaL55          ('ntsc', -4)   v3: 27/ 4/27/ 4/ 4 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_isdbA70          None           v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_isdbA70          ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_isdbA70          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_isdbA70          ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_isdbA70          ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_ntscA60          None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2_ntscA60          ('isdb', -8)   v3:  3/ 1/ 3/ 1/ 1 A0/M0 | v3b_ens:  5/ 0/ 5/ 0/ 0 A0/M0
+rt_k2_ntscA60          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_ntscA60          ('ntsc', -8)   v3: 60/60/60/60/60 A0/M0 | v3b_ens:  3/ 1/ 3/ 1/ 1 A0/M0
+rt_k2_ntscA60          ('ntsc', -4)   v3: 55/54/55/54/54 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_ntscA70          None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+rt_k2_ntscA70          ('isdb', -8)   v3:  1/ 0/ 1/ 0/ 0 A0/M0 | v3b_ens:  1/ 1/ 1/ 1/ 1 A0/M0
+rt_k2_ntscA70          ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k2_ntscA70          ('ntsc', -8)   v3: 60/ 2/60/ 2/ 2 A0/M0 | v3b_ens:  4/ 0/ 4/ 0/ 0 A0/M0
+rt_k2_ntscA70          ('ntsc', -4)   v3: 58/ 0/58/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+rt_k4_fuga70           None           v3: 60/ 0/60/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k4_fuga70           ('isdb', -8)   v3: 31/ 0/31/ 0/ 0 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+rt_k4_fuga70           ('isdb', -6)   v3:  2/ 0/ 2/ 0/ 0 A0/M0 | v3b_ens: 49/ 0/49/ 0/ 0 A0/M0
+rt_k4_fuga70           ('ntsc', -8)   v3: 57/ 0/57/ 0/ 0 A0/M0 | v3b_ens: 58/ 0/58/ 0/ 0 A0/M0
+rt_k4_fuga70           ('ntsc', -4)   v3: 30/ 0/30/ 0/ 0 A0/M0 | v3b_ens:  6/ 0/ 6/ 0/ 0 A0/M0
+rt_k5_fuga70_ul        None           v3: 60/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k5_fuga70_ul        ('isdb', -8)   v3: 17/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k5_fuga70_ul        ('isdb', -6)   v3:  2/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 54/ 0/ 0/ 0/ 0 A0/M60
+rt_k5_fuga70_ul        ('ntsc', -8)   v3: 45/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+rt_k5_fuga70_ul        ('ntsc', -4)   v3:  2/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 39/ 0/ 0/ 0/ 0 A0/M60
+vs1_Y60                None           v3:  0/ 0/ 0/ 0/ 0 A1/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_Y60                ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_Y60                ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_Y60                ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_Y60                ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_base               None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs1_base               ('isdb', -8)   v3:  2/ 1/ 2/ 1/ 1 A0/M0 | v3b_ens:  2/ 0/ 2/ 0/ 0 A0/M0
+vs1_base               ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 1/ 0/ 1/ 1 A0/M0
+vs1_base               ('ntsc', -8)   v3:  8/ 8/ 8/ 8/ 8 A0/M0 | v3b_ens: 39/39/39/39/39 A0/M0
+vs1_base               ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1_dl1000             None           v3: 60/13/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/50/ 0/ 0/ 0 A60/M0
+vs1_dl1000             ('isdb', -8)   v3: 44/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 58/13/ 0/ 0/ 0 A60/M0
+vs1_dl1000             ('isdb', -6)   v3: 21/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 42/ 9/ 0/ 0/ 0 A60/M0
+vs1_dl1000             ('ntsc', -8)   v3: 52/ 4/ 0/ 0/ 0 A60/M0 | v3b_ens:  1/13/ 0/ 0/ 0 A60/M0
+vs1_dl1000             ('ntsc', -4)   v3: 24/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_dl2000             None           v3: 60/17/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/51/ 0/ 0/ 0 A60/M0
+vs1_dl2000             ('isdb', -8)   v3: 45/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/15/ 0/ 0/ 0 A60/M0
+vs1_dl2000             ('isdb', -6)   v3: 21/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 39/ 6/ 0/ 0/ 0 A60/M0
+vs1_dl2000             ('ntsc', -8)   v3: 51/ 1/ 0/ 0/ 0 A60/M0 | v3b_ens:  2/13/ 0/ 0/ 0 A60/M0
+vs1_dl2000             ('ntsc', -4)   v3: 27/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA-4            None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1_isdbA-4            ('isdb', -8)   v3:  6/ 1/ 0/ 0/ 0 A60/M0 | v3b_ens: 57/ 2/ 0/ 0/ 0 A60/M0
+vs1_isdbA-4            ('isdb', -6)   v3:  1/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 11/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA-4            ('ntsc', -8)   v3:  7/ 9/ 0/ 0/ 0 A60/M0 | v3b_ens: 33/33/ 0/ 0/ 0 A60/M0
+vs1_isdbA-4            ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA-8            None           v3: 60/60/ 0/ 0/ 5 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 6 A60/M0
+vs1_isdbA-8            ('isdb', -8)   v3:  3/ 0/ 0/ 0/ 0 A57/M0 | v3b_ens: 57/ 0/ 4/ 0/ 0 A55/M0
+vs1_isdbA-8            ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A59/M0 | v3b_ens:  9/ 0/ 0/ 0/ 0 A59/M0
+vs1_isdbA-8            ('ntsc', -8)   v3:  7/ 6/ 0/ 0/ 0 A59/M0 | v3b_ens: 34/35/ 0/ 0/14 A59/M0
+vs1_isdbA-8            ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA10_ul         None           v3: 60/60/ 0/ 0/ 0 A60/M60 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M60
+vs1_isdbA10_ul         ('isdb', -8)   v3:  4/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens: 58/ 0/ 0/ 0/ 0 A60/M60
+vs1_isdbA10_ul         ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  8/ 0/ 0/ 0/ 0 A60/M60
+vs1_isdbA10_ul         ('ntsc', -8)   v3: 16/13/ 0/ 0/ 0 A60/M60 | v3b_ens:  1/39/ 0/ 0/ 0 A60/M60
+vs1_isdbA10_ul         ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_isdbA30_ul         None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1_isdbA30_ul         ('isdb', -8)   v3: 29/ 1/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA30_ul         ('isdb', -6)   v3:  1/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  9/ 0/ 0/ 0/ 0 A60/M0
+vs1_isdbA30_ul         ('ntsc', -8)   v3: 32/ 8/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/36/ 0/ 0/ 0 A60/M0
+vs1_isdbA30_ul         ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA-4            None           v3: 60/60/26/26/56 A34/M0 | v3b_ens: 60/60/ 0/ 0/25 A60/M0
+vs1_ntscA-4            ('isdb', -8)   v3:  4/ 1/ 2/ 1/ 1 A39/M0 | v3b_ens: 57/ 1/ 0/ 0/ 1 A60/M0
+vs1_ntscA-4            ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A46/M0 | v3b_ens:  3/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA-4            ('ntsc', -8)   v3:  7/ 8/ 3/ 3/ 8 A26/M0 | v3b_ens: 33/35/ 0/ 0/20 A60/M0
+vs1_ntscA-4            ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A31/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA30_ul         None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1_ntscA30_ul         ('isdb', -8)   v3:  4/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 59/ 1/ 0/ 0/ 0 A60/M0
+vs1_ntscA30_ul         ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  4/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA30_ul         ('ntsc', -8)   v3: 17/10/ 0/ 0/ 0 A60/M0 | v3b_ens:  1/39/ 0/ 0/ 0 A60/M0
+vs1_ntscA30_ul         ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA50            None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1_ntscA50            ('isdb', -8)   v3: 55/ 1/ 0/ 0/ 0 A60/M0 | v3b_ens: 59/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA50            ('isdb', -6)   v3: 29/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 20/ 0/ 0/ 0/ 0 A60/M0
+vs1_ntscA50            ('ntsc', -8)   v3: 26/12/ 0/ 0/ 0 A60/M0 | v3b_ens:  1/40/ 0/ 0/ 0 A60/M0
+vs1_ntscA50            ('ntsc', -4)   v3:  1/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_ul                 None           v3: 60/60/ 0/ 0/ 0 A60/M60 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M60
+vs1_ul                 ('isdb', -8)   v3:  3/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens: 55/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul                 ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  5/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul                 ('ntsc', -8)   v3: 15/ 7/ 0/ 0/ 0 A60/M60 | v3b_ens:  2/36/ 0/ 0/ 0 A60/M60
+vs1_ul                 ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ulL-3              None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1_ulL-3              ('isdb', -8)   v3:  8/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/ 2/ 0/ 0/ 0 A60/M0
+vs1_ulL-3              ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 14/ 0/ 0/ 0/ 0 A60/M0
+vs1_ulL-3              ('ntsc', -8)   v3:  7/ 6/ 0/ 0/ 0 A60/M0 | v3b_ens: 39/39/ 0/ 0/ 0 A60/M0
+vs1_ulL-3              ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs1_ulL0               None           v3: 60/60/ 0/ 0/ 0 A60/M60 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M60
+vs1_ulL0               ('isdb', -8)   v3:  3/ 1/ 0/ 0/ 0 A60/M60 | v3b_ens: 55/ 2/ 0/ 0/ 0 A60/M60
+vs1_ulL0               ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens: 12/ 0/ 0/ 0/ 0 A60/M60
+vs1_ulL0               ('ntsc', -8)   v3:  3/ 5/ 0/ 0/ 0 A60/M60 | v3b_ens: 27/34/ 0/ 0/ 0 A60/M60
+vs1_ulL0               ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul_Y60             None           v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul_Y60             ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul_Y60             ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul_Y60             ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1_ul_Y60             ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A60/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M60
+vs1x+_base             None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs1x+_base             ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  4/ 1/ 4/ 1/ 1 A0/M0
+vs1x+_base             ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1x+_base             ('ntsc', -8)   v3: 60/60/60/60/60 A0/M0 | v3b_ens:  7/ 6/ 7/ 6/ 6 A0/M0
+vs1x+_base             ('ntsc', -4)   v3: 57/57/57/57/57 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs1x+_isdbA30_ul       None           v3: 60/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/58/ 0/ 0/ 0 A60/M0
+vs1x+_isdbA30_ul       ('isdb', -8)   v3: 49/ 1/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/ 0/ 0/ 0/ 0 A60/M0
+vs1x+_isdbA30_ul       ('isdb', -6)   v3: 19/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/ 0/ 0/ 0/ 0 A60/M0
+vs1x+_isdbA30_ul       ('ntsc', -8)   v3: 60/55/ 0/ 0/ 0 A60/M0 | v3b_ens: 10/17/ 0/ 0/ 0 A60/M0
+vs1x+_isdbA30_ul       ('ntsc', -4)   v3: 58/29/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 7/ 0/ 0/ 0 A60/M0
+vs1x+_ntscA30_ul       None           v3: 59/60/ 0/ 0/ 0 A60/M0 | v3b_ens: 60/60/ 0/ 0/ 0 A60/M0
+vs1x+_ntscA30_ul       ('isdb', -8)   v3:  0/ 2/ 0/ 0/ 0 A60/M0 | v3b_ens: 59/ 1/ 0/ 0/ 0 A60/M0
+vs1x+_ntscA30_ul       ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A60/M0 | v3b_ens: 58/ 0/ 0/ 0/ 0 A60/M0
+vs1x+_ntscA30_ul       ('ntsc', -8)   v3: 50/60/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 2/ 0/ 0/ 0 A60/M0
+vs1x+_ntscA30_ul       ('ntsc', -4)   v3: 18/55/ 0/ 0/ 0 A60/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A60/M0
+vs2_Y60                None           v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_Y60                ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_Y60                ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_Y60                ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_Y60                ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_base               None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs2_base               ('isdb', -8)   v3:  8/ 3/ 8/ 3/ 3 A0/M0 | v3b_ens: 14/ 5/14/ 5/ 5 A0/M0
+vs2_base               ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_base               ('ntsc', -8)   v3: 47/53/47/53/53 A0/M0 | v3b_ens: 13/18/13/18/18 A0/M0
+vs2_base               ('ntsc', -4)   v3: 12/29/12/29/29 A0/M0 | v3b_ens:  0/ 1/ 0/ 1/ 1 A0/M0
+vs2_fuga60             None           v3: 60/ 7/60/ 7/ 7 A0/M0 | v3b_ens: 60/ 2/60/ 2/ 2 A0/M0
+vs2_fuga60             ('isdb', -8)   v3: 13/ 0/13/ 0/ 0 A0/M0 | v3b_ens: 27/ 0/27/ 0/ 0 A0/M0
+vs2_fuga60             ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  1/ 0/ 1/ 0/ 0 A0/M0
+vs2_fuga60             ('ntsc', -8)   v3: 47/ 1/47/ 1/ 1 A0/M0 | v3b_ens: 18/ 0/18/ 0/ 0 A0/M0
+vs2_fuga60             ('ntsc', -4)   v3: 16/ 0/16/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga60_ul          None           v3: 60/ 8/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 1/ 0/ 0/ 0 A0/M60
+vs2_fuga60_ul          ('isdb', -8)   v3: 25/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 21/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga60_ul          ('isdb', -6)   v3:  2/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga60_ul          ('ntsc', -8)   v3: 54/ 2/ 0/ 0/ 0 A0/M60 | v3b_ens:  4/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga60_ul          ('ntsc', -4)   v3: 48/ 1/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga70             None           v3: 28/ 0/28/ 0/ 0 A0/M0 | v3b_ens: 51/ 0/51/ 0/ 0 A0/M0
+vs2_fuga70             ('isdb', -8)   v3: 12/ 0/12/ 0/ 0 A0/M0 | v3b_ens: 46/ 0/46/ 0/ 0 A0/M0
+vs2_fuga70             ('isdb', -6)   v3:  1/ 0/ 1/ 0/ 0 A0/M0 | v3b_ens: 21/ 0/21/ 0/ 0 A0/M0
+vs2_fuga70             ('ntsc', -8)   v3: 19/ 0/19/ 0/ 0 A0/M0 | v3b_ens: 31/ 0/31/ 0/ 0 A0/M0
+vs2_fuga70             ('ntsc', -4)   v3:  4/ 0/ 4/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_Y60         None           v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_Y60         ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_Y60         ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_Y60         ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_Y60         ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_fuga70_ul          None           v3: 54/ 0/ 1/ 0/ 0 A0/M59 | v3b_ens: 59/ 0/ 1/ 0/ 0 A0/M59
+vs2_fuga70_ul          ('isdb', -8)   v3: 21/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 48/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga70_ul          ('isdb', -6)   v3:  3/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 26/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga70_ul          ('ntsc', -8)   v3: 34/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 13/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga70_ul          ('ntsc', -4)   v3: 18/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2_fuga70_ulL0        None           v3: 28/ 0/28/ 0/ 0 A0/M0 | v3b_ens: 54/ 0/54/ 0/ 0 A0/M0
+vs2_fuga70_ulL0        ('isdb', -8)   v3: 17/ 0/17/ 0/ 0 A0/M0 | v3b_ens: 54/ 0/54/ 0/ 0 A0/M0
+vs2_fuga70_ulL0        ('isdb', -6)   v3:  2/ 0/ 2/ 0/ 0 A0/M0 | v3b_ens: 31/ 0/31/ 0/ 0 A0/M0
+vs2_fuga70_ulL0        ('ntsc', -8)   v3: 17/ 0/17/ 0/ 0 A0/M0 | v3b_ens: 26/ 0/26/ 0/ 0 A0/M0
+vs2_fuga70_ulL0        ('ntsc', -4)   v3:  4/ 0/ 4/ 0/ 0 A0/M0 | v3b_ens:  2/ 0/ 2/ 0/ 0 A0/M0
+vs2_fuga70_ul_img25    None           v3:  0/ 0/ 0/ 0/ 0 A0/M59 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M59
+vs2_fuga70_ul_img25    ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M58 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M58
+vs2_fuga70_ul_img25    ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M59 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M59
+vs2_fuga70_ul_img25    ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M59 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M59
+vs2_fuga70_ul_img25    ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2_isdbA50            None           v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50            ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50            ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50            ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50            ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50_img25      None           v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50_img25      ('isdb', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50_img25      ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50_img25      ('ntsc', -8)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_isdbA50_img25      ('ntsc', -4)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_ntscA50            None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs2_ntscA50            ('isdb', -8)   v3: 31/ 4/31/ 4/ 4 A0/M0 | v3b_ens: 15/ 8/15/ 8/ 8 A0/M0
+vs2_ntscA50            ('isdb', -6)   v3:  7/ 0/ 7/ 0/ 0 A0/M0 | v3b_ens:  1/ 0/ 1/ 0/ 0 A0/M0
+vs2_ntscA50            ('ntsc', -8)   v3: 57/54/57/54/54 A0/M0 | v3b_ens:  3/16/ 3/16/16 A0/M0
+vs2_ntscA50            ('ntsc', -4)   v3: 43/27/43/27/27 A0/M0 | v3b_ens:  0/ 1/ 0/ 1/ 1 A0/M0
+vs2_ntscA60_ul         None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs2_ntscA60_ul         ('isdb', -8)   v3: 32/ 3/32/ 3/ 3 A0/M0 | v3b_ens: 10/ 5/10/ 5/ 5 A0/M0
+vs2_ntscA60_ul         ('isdb', -6)   v3:  6/ 0/ 6/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2_ntscA60_ul         ('ntsc', -8)   v3: 57/50/57/50/50 A0/M0 | v3b_ens:  5/18/ 5/18/18 A0/M0
+vs2_ntscA60_ul         ('ntsc', -4)   v3: 52/30/52/30/30 A0/M0 | v3b_ens:  0/ 2/ 0/ 2/ 2 A0/M0
+vs2a21_fuga60_ul       None           v3: 60/ 4/ 0/ 0/ 0 A0/M60 | v3b_ens: 60/ 0/ 0/ 0/ 0 A0/M60
+vs2a21_fuga60_ul       ('isdb', -8)   v3: 24/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 14/ 0/ 0/ 0/ 0 A0/M60
+vs2a21_fuga60_ul       ('isdb', -6)   v3:  4/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2a21_fuga60_ul       ('ntsc', -8)   v3: 48/ 1/ 0/ 0/ 0 A0/M60 | v3b_ens:  3/ 0/ 0/ 0/ 0 A0/M60
+vs2a21_fuga60_ul       ('ntsc', -4)   v3: 33/ 1/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60
+vs2a21_fuga70          None           v3: 25/ 0/25/ 0/ 0 A0/M0 | v3b_ens: 50/ 0/50/ 0/ 0 A0/M0
+vs2a21_fuga70          ('isdb', -8)   v3: 13/ 0/13/ 0/ 0 A0/M0 | v3b_ens: 43/ 0/43/ 0/ 0 A0/M0
+vs2a21_fuga70          ('isdb', -6)   v3:  5/ 0/ 5/ 0/ 0 A0/M0 | v3b_ens: 22/ 0/22/ 0/ 0 A0/M0
+vs2a21_fuga70          ('ntsc', -8)   v3: 19/ 0/19/ 0/ 0 A0/M0 | v3b_ens: 26/ 0/26/ 0/ 0 A0/M0
+vs2a21_fuga70          ('ntsc', -4)   v3:  6/ 0/ 6/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2a21_fugaL50         None           v3: 59/60/59/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs2a21_fugaL50         ('isdb', -8)   v3:  7/ 1/ 7/ 1/ 1 A0/M0 | v3b_ens: 16/ 0/16/ 0/ 0 A0/M0
+vs2a21_fugaL50         ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2a21_fugaL50         ('ntsc', -8)   v3: 46/52/46/52/52 A0/M0 | v3b_ens: 15/19/15/19/19 A0/M0
+vs2a21_fugaL50         ('ntsc', -4)   v3: 18/41/18/41/41 A0/M0 | v3b_ens:  1/ 1/ 1/ 1/ 1 A0/M0
+vs2a21_fugaL60         None           v3: 59/ 4/59/ 4/ 4 A0/M0 | v3b_ens: 60/ 0/60/ 0/ 0 A0/M0
+vs2a21_fugaL60         ('isdb', -8)   v3: 18/ 0/18/ 0/ 0 A0/M0 | v3b_ens: 29/ 0/29/ 0/ 0 A0/M0
+vs2a21_fugaL60         ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  2/ 0/ 2/ 0/ 0 A0/M0
+vs2a21_fugaL60         ('ntsc', -8)   v3: 54/ 5/54/ 5/ 5 A0/M0 | v3b_ens: 15/ 0/15/ 0/ 0 A0/M0
+vs2a21_fugaL60         ('ntsc', -4)   v3: 27/ 1/27/ 1/ 1 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2borde               None           v3: 60/60/60/60/60 A0/M0 | v3b_ens: 60/60/60/60/60 A0/M0
+vs2borde               ('isdb', -8)   v3:  6/ 4/ 6/ 4/ 4 A0/M0 | v3b_ens: 14/ 3/14/ 3/ 3 A0/M0
+vs2borde               ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2borde               ('ntsc', -8)   v3: 43/51/43/51/51 A0/M0 | v3b_ens: 16/16/16/16/16 A0/M0
+vs2borde               ('ntsc', -4)   v3:  6/20/ 6/20/20 A0/M0 | v3b_ens:  0/ 1/ 0/ 1/ 1 A0/M0
+vs2borde_fuga60        None           v3: 60/ 3/60/ 3/ 3 A0/M0 | v3b_ens: 60/ 2/60/ 2/ 2 A0/M0
+vs2borde_fuga60        ('isdb', -8)   v3: 15/ 0/15/ 0/ 0 A0/M0 | v3b_ens: 32/ 0/32/ 0/ 0 A0/M0
+vs2borde_fuga60        ('isdb', -6)   v3:  0/ 0/ 0/ 0/ 0 A0/M0 | v3b_ens:  1/ 0/ 1/ 0/ 0 A0/M0
+vs2borde_fuga60        ('ntsc', -8)   v3: 39/ 0/39/ 0/ 0 A0/M0 | v3b_ens:  9/ 0/ 9/ 0/ 0 A0/M0
+vs2borde_fuga60        ('ntsc', -4)   v3:  7/ 0/ 7/ 0/ 0 A0/M0 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M0
+vs2borde_fuga70_ul     None           v3: 47/ 0/ 1/ 0/ 0 A0/M59 | v3b_ens: 57/ 0/ 1/ 0/ 0 A0/M59
+vs2borde_fuga70_ul     ('isdb', -8)   v3: 26/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 41/ 0/ 0/ 0/ 0 A0/M60
+vs2borde_fuga70_ul     ('isdb', -6)   v3:  5/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 25/ 0/ 0/ 0/ 0 A0/M60
+vs2borde_fuga70_ul     ('ntsc', -8)   v3: 31/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens: 12/ 0/ 0/ 0/ 0 A0/M60
+vs2borde_fuga70_ul     ('ntsc', -4)   v3: 12/ 0/ 0/ 0/ 0 A0/M60 | v3b_ens:  0/ 0/ 0/ 0/ 0 A0/M60

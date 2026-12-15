@@ -1,0 +1,12 @@
+p04 exit=0
+p05 exit=0
+p05r34 exit=0
+p06 exit=0
+p07 exit=0
+p10 exit=0
+p11 exit=0
+p13 exit=0
+p14 exit=0
+p16 exit=0
+inband exit=0
+DONE

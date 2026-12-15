@@ -1,0 +1,7 @@
+ M .gitignore
+ M CLAUDE.md
+?? "SPECS EQUIPOS/ACCESORIOS_BLADERF.md"
+?? TESTEOS_INICIALES/
+ .gitignore | 2 ++
+ CLAUDE.md  | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)

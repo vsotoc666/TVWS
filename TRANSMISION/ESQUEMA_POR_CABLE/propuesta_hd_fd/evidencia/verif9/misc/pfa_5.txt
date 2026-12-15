@@ -1,0 +1,9 @@
+V9 falsa alarma UL en ventana VS1 (33290 muestras), ruido: 0/400
+V9 falsa alarma UL en ventana VS1 (33290 muestras), tono30dB_3Hz: 0/400
+V9 falsa alarma UL en ventana VS1 (33290 muestras), tono30dB_100Hz: 0/400
+V9 falsa alarma UL en ventana VS1 (33290 muestras), tono45dB_100Hz: 0/400
+V9 falsa alarma UL en ventana VS1 (33290 muestras), DLpropio_20dB: 0/400
+V9 deteccion de UL contaminante (solo preambulo), SNR -5 dB, CFO 0.12: 0/100
+V9 deteccion de UL contaminante (solo preambulo), SNR 0 dB, CFO 0.12: 0/100
+V9 deteccion de UL contaminante (solo preambulo), SNR 5 dB, CFO 0.12: 29/100
+V9 deteccion de UL contaminante (solo preambulo), SNR 10 dB, CFO 0.12: 100/100

@@ -1,0 +1,1 @@
+gw deshab ce=0: control 320/320 fallos_f [] SINR_datos 12.70; SINR_ctl por trama 28..36 [14.4, 17.7, 37.0, 37.1, 37.4, 17.0, 14.4, 14.3, 14.2] lejanas 14.32; SINR_datos por trama 28..36 [12.2, 15.5, 34.4, 34.3, 34.4, 14.9, 12.3, 12.2, 12.4] lejanas 12.26

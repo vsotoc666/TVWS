@@ -1,0 +1,1 @@
+V10P det Delta +0.0 MHz 4.17 ms esc ruido []: marcada 0/400 (ETA 0.25; M mediana 0.023 p99 0.041 max 0.060 min 0.011)

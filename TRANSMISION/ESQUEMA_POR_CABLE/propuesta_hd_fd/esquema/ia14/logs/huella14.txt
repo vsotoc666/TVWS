@@ -1,0 +1,16 @@
+g12 0.5deg -140    45 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =   3.2/  1.3/  0.4/  0.5/  0.4 dB; >1 dB hasta 0.288 MHz; promedio en 1-2.8 MHz 0.45 dB
+g12 0.5deg -140    60 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  14.1/  8.2/  4.4/  2.5/  2.0 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 1.36 dB
+g12 0.5deg -140    70 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  23.8/ 17.3/ 11.9/  8.7/  7.3 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 5.82 dB
+g12 0.5deg -140    80 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  33.4/ 27.2/ 21.6/ 18.5/ 16.7 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 14.73 dB
+gv13 0.5deg -140   45 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =   2.0/  0.8/  0.6/  0.6/  0.4 dB; >1 dB hasta 0.240 MHz; promedio en 1-2.8 MHz 0.46 dB
+gv13 0.5deg -140   60 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  13.2/  8.7/  4.7/  2.6/  2.0 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 1.36 dB
+gv13 0.5deg -140   70 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  22.4/ 17.0/ 12.1/  8.7/  7.6 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 5.94 dB
+gv13 0.5deg -140   80 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  32.8/ 27.2/ 22.6/ 18.7/ 17.2 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 15.01 dB
+gv13 2deg -140     45 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =   6.1/  3.5/  1.6/  0.7/  0.7 dB; >1 dB hasta 0.864 MHz; promedio en 1-2.8 MHz 0.49 dB
+gv13 2deg -140     60 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  22.9/ 19.3/ 15.1/ 11.3/  8.6 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 5.55 dB
+gv13 2deg -140     70 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  32.0/ 27.9/ 23.5/ 19.7/ 17.3 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 13.35 dB
+gv13 2deg -140     80 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  41.8/ 37.8/ 33.3/ 29.4/ 27.0 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 23.01 dB
+gv13 0.5deg -130   45 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =   2.6/  1.1/  0.9/  0.8/  1.0 dB; >1 dB hasta 0.336 MHz; promedio en 1-2.8 MHz 0.66 dB
+gv13 0.5deg -130   60 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  13.1/  8.2/  5.7/  5.0/  5.5 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 5.01 dB
+gv13 0.5deg -130   70 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  23.2/ 19.0/ 15.4/ 14.0/ 13.6 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 13.37 dB
+gv13 0.5deg -130   80 dB: exceso (peor de 20) a 0.2/0.3/0.5/0.75/1.0 MHz =  32.9/ 28.5/ 25.3/ 23.4/ 23.7 dB; >1 dB hasta 2.784 MHz; promedio en 1-2.8 MHz 23.22 dB

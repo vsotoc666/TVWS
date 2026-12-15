@@ -1,0 +1,2 @@
+/tmp/claude-1000/s/890697729072/scratchpad/esquema/ia12.py:21: UserWarning: LO 566.000000 MHz no es ninguna posición VS2 (bordes 476, 488, ... 692 MHz) ni el centro de un canal 14-51 (VS1), con tolerancia ±1000 Hz; se usa el umbral de libre más conservador (0.2)
+  return clf.classify_entrada(Nu.escalar_entrada(rel), fLO)["canales"]

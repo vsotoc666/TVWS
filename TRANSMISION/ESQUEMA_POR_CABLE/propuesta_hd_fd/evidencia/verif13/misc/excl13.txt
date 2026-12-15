@@ -1,0 +1,15 @@
+VS1 en X               bin  : 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS1 en X               tramo: 48/74 excluidas (|k|>=2), adyacente excluido: [1]; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS2 X en -3            bin  : 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS2 X en -3            tramo: 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS2 X en +3            bin  : 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS2 X en +3            tramo: 48/74 excluidas (|k|>=2), adyacente excluido: [-1]; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS1 vecino, X en -6    bin  : 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS1 vecino, X en -6    tramo: 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS1 vecino, X en +6    bin  : 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+VS1 vecino, X en +6    tramo: 48/74 excluidas (|k|>=2), adyacente excluido: []; |k| = [3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37]
+iguales en las 5 geometrias (bin): True
+iguales bin vs tramo: True
+margen minimo a la condicion |d|<6.0: 0.432 MHz
+destinos decidibles por A (de 36): min 12 (A=14), max 15 (A=16), media 13.8
+decidibles para A=30: [16, 19, 22, 25, 28, 29, 31, 32, 35, 38, 41, 44, 47, 50]

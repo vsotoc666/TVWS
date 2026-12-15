@@ -1,0 +1,1 @@
+gw CFO0.12 600/600 F60 SIR-24 D+0: SINR_ctl medio 17.56 (por semilla [17.3, 17.8, 17.5, 17.5, 17.8, 17.5, 17.4, 17.9, 17.5, 17.5, 17.5, 17.8, 17.4, 17.6, 17.4]); ultima trama 20.51, resto 17.54, min trama 17.26; fallos (f-F) []; 268s

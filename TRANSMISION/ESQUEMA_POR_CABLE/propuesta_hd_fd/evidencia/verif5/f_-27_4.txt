@@ -1,0 +1,1 @@
+cli CFO0.12 Delta +4 SIR -27 F 60: 596/600 fallos 4; en la ultima trama (f=F-1): 4; resto: 0; palabras fuera de la ultima trama: 585; fallos [(59, 60), (59, 60), (59, 60), (59, 60)]

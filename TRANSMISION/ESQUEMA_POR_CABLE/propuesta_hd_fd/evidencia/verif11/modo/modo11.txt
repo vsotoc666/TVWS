@@ -1,0 +1,15 @@
+R10-5 cliente siempre: caidas en 60 s min/med/max 15/16/16; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 62.4 s; caidas en los primeros 4.5 s (med) 4
+R10-5 cliente p=0.5: caidas en 60 s min/med/max 15/15/15; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 57.6 s; caidas en los primeros 4.5 s (med) 4
+R10-5 cliente p=0.1: caidas en 60 s min/med/max 13/22/29; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 29.2 s; caidas en los primeros 4.5 s (med) 3
+R10-5 cliente cada 10: caidas en 60 s min/med/max 12/12/12; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 43.1 s; caidas en los primeros 4.5 s (med) 2
+R10-5 cliente cada 11: caidas en 60 s min/med/max 30/31/31; H usados [70]; tiempo en HD medio 9.3 s; caidas en los primeros 4.5 s (med) 2
+R10-5 cliente cada 30: caidas en 60 s min/med/max 12/12/12; H usados [70]; tiempo en HD medio 3.6 s; caidas en los primeros 4.5 s (med) 1
+R10-5 siempre contaminado, 1.a VS1 FD a 2 ciclos de la vuelta: 16 caidas en 60 s, primeras en [0.01, 0.37, 1.02, 2.29, 4.75, 9.63] s, H [70, 140, 280, 560, 1120, 1120, 1120]
+R10-5 siempre contaminado, 1.a VS1 FD a 35 ciclos de la vuelta: 15 caidas en 60 s, primeras en [0.15, 0.65, 1.45, 2.86, 5.47, 10.49] s, H [70, 140, 280, 560, 1120, 1120, 1120]
+R10-7 nominal FD: espera 150.73 + DL j+4 8.61 + A x20 86.13 + guarda 10.0 = 255.5 ms; fin captura 7.36 ms tras j
+R10-7 nominal HD: 251.2 ms
+R10-7 VS1 HD en j+16: fin captura 38.55 ms; Formato A desde DL j+18: evacuacion 285.6 ms
+R10-7 VS1 HD en j+18: fin captura 42.86 ms; Formato A desde DL j+20: evacuacion 289.9 ms
+R10-7 VS1 HD en j+20: fin captura 47.17 ms; Formato A desde DL j+22: evacuacion 294.2 ms
+R10-7 con 3 perdidas (VS1 HD repetida en j+20): 294.2 ms
+R10-7 nominal FD medido desde el inicio del primario (onset al fin de la captura previa): 248.1 ms

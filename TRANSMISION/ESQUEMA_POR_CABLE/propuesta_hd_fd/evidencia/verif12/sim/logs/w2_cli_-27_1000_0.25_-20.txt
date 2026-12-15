@@ -1,0 +1,1 @@
+V12 cli SIR -27 cfo 1000.0 eps 0.25 F 60 INI 19 {'wcpe': '2', 'dcrx': '-20'} modo_sic ['cpe_simbolo']: control 1920/1920 falsas 0 SINR_ctl 31.2 min_realizacion 26.5 p1 28.1 fallos_f []

@@ -1,0 +1,5 @@
+SNR 60.0 SIR +40: con SIC 26.64 | sin SIC 40.32 | modelo §9.4 33.79
+SNR 60.0 SIR +30: con SIC 28.06 | sin SIC 30.81 | modelo §9.4 33.79
+SNR 60.0 SIR +20: con SIC 32.61 | sin SIC 20.82 | modelo §9.4 33.78
+SNR 60.0 SIR +10: con SIC 34.95 | sin SIC 10.82 | modelo §9.4 33.67
+SNR 60.0 SIR +0: con SIC 33.00 | sin SIC 0.84 | modelo §9.4 32.76

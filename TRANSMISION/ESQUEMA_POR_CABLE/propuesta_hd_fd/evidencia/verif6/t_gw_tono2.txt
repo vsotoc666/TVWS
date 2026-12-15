@@ -1,0 +1,1 @@
+gw tono2    SIR -30 CFO 0.12: control 240/240 SINR_ctl 11.6 datos 9.6

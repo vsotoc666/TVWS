@@ -1,0 +1,23 @@
+[
+("""Si la cabecera pasa el CRC pero tiene MCS 10-15, N_frames 5-7, ACK_ref 5-6, versión ≠ 01, o una suma de largos mayor que la capacidad del slot a ese MCS:""",
+"""Si la cabecera pasa el CRC pero tiene MCS 10-15, N_frames 5-7, ACK_ref fuera de rango (en HD, 3-6; en FD, 6), versión ≠ 01, o una suma de largos mayor que la capacidad del slot a ese MCS:"""),
+("""- El control in-band del slot (n=1..21) **sí se procesa**, porque no depende de la cabecera.""",
+"""- El control in-band del slot (n = 1..N−1: 21 con CP 1/8, 19 con CP 1/4) **sí se procesa**, porque no depende de la cabecera."""),
+("""1. **En el aire no hay mezcla posible.** Los frames MAC v2 solo viajan dentro de slots con cabecera PHY v2: 10 B, con otro largo de CRC y otra repetición. Un receptor v1, con una cabecera de 9 B, no la decodifica: falla el CRC y descarta el slot. Además el campo `versión` (§4) deja explícito el cambio para futuras versiones.""",
+"""1. **En el aire la mezcla es improbable, no imposible.** Los frames MAC v2 solo viajan dentro de slots con cabecera PHY v2 (10 B, otro largo y otra repetición). Un receptor v1, con cabecera de 9 B, en general no la decodifica: falla el CRC-16 y descarta el slot. Pero un CRC-16 deja pasar una cabecera ajena con probabilidad ~1/2^16 por slot, así que no es una garantía. Los chequeos de coherencia de la cabecera v1 (`trama_slot.decodificar_cabecera`) bajan esa probabilidad sin anularla. Por eso el campo `versión` (§4), la validación del punto 3 y la migración conjunta de los dos nodos (§12) son las protecciones reales."""),
+("""- Cada receptor mantiene una cola de ACK pendientes, ordenada por portador nominal.""",
+"""- Cada receptor mantiene una cola de ACK pendientes, ordenada por portador nominal.
+- **Solo generan ACK los slots cuya cabecera se decodificó.** Un slot no detectado (preámbulo o cabecera perdidos) no entra en la cola; el TX lo da por NACK al vencer D_max. Sin esta regla, cada preámbulo perdido deja un retraso permanente de 1 en la cola, que una VS1 no drena (omite tantos portadores como slots de datos) [V `ESQ/fifo_ack.py`]."""),
+("""| HD | **2** | 0..2 | 1 |
+| FD | 4 | 0..4 | 4 |
+
+Valores 5 y 6 reservados; 7 = sin ACK.""",
+"""| HD | **2** | 0..2 | 1 (2 con un preámbulo DL perdido adyacente) |
+| FD | **5** | 0..5 | 4 (5 con un preámbulo DL perdido adyacente) |
+
+Valores reservados: 3-6 en HD y 6 en FD; 7 = sin ACK.
+
+Modelo [V `ESQ/fifo_ack.py`, `python3 fifo_ack.py solo_detectados`]: VS1 más un preámbulo DL perdido en cualquier posición entre −6 y +9 tramas de la VS1 (FD) o entre −4 y +5 ciclos (HD). Peor ACK_ref: FD = 5 (preámbulo perdido en la trama anterior a la VS1 o 4 tramas después de su inicio); HD = 2. Con D_max FD = 4 ese caso daba un NACK espurio, así que D_max FD pasa a 5. El valor cabe en el campo de 3 bits."""),
+("""- D_max = 2 deja un ciclo de holgura para eventos adyacentes (VS1 junto a un salto o a un D0).""",
+"""- D_max HD = 2 cubre el caso de VS1 + preámbulo perdido adyacente (retraso 2). Dos omisiones adicionales en la misma ventana ya producen un NACK espurio; se acepta, porque ese caso solo agrega un RTX redundante."""),
+]

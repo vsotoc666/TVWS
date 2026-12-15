@@ -1,0 +1,8 @@
+SNR 39 pn 1.0 SIR +34: rho [6.2, 5.3, 6.3, 6.2, 7.5, 5.8] modos ['o', 'o', 'o', 'o', 'o', 'o'] conSIC-sinSIC min +0.00 max +0.00
+SNR 39 pn 1.0 SIR +32: rho [8.0, 7.5, 8.1, 7.8, 9.0, 7.8] modos ['o', 'o', 'o', 'o', 'o', 'o'] conSIC-sinSIC min +0.00 max +0.00
+SNR 39 pn 1.0 SIR +30: rho [9.9, 9.6, 10.0, 9.6, 10.7, 9.7] modos ['o', 'o', 'o', 'o', 't', 'o'] conSIC-sinSIC min +0.00 max +3.07
+SNR 39 pn 1.0 SIR +20: rho [19.8, 19.8, 19.7, 19.6, 20.0, 19.7] modos ['t', 't', 't', 't', 't', 't'] conSIC-sinSIC min +13.01 max +16.22
+SNR 39 pn 1.0 SIR +10: rho [29.8, 29.8, 29.5, 29.7, 29.9, 29.7] modos ['t', 't', 't', 't', 't', 't'] conSIC-sinSIC min +22.48 max +24.82
+SNR 39 pn 1.0 SIR  +9: rho [30.8, 30.8, 30.5, 30.7, 30.9, 30.7] modos ['s', 's', 's', 's', 's', 's'] conSIC-sinSIC min +22.75 max +25.30
+SNR 39 pn 1.0 SIR  +0: rho [39.8, 39.8, 39.2, 39.7, 39.9, 39.5] modos ['s', 's', 's', 's', 's', 's'] conSIC-sinSIC min +26.00 max +30.91
+SNR 39 pn 1.0 SIR -30: rho [58.6, 58.2, 50.1, 55.4, 59.2, 52.3] modos ['s', 's', 's', 's', 's', 's'] conSIC-sinSIC min +26.20 max +34.14

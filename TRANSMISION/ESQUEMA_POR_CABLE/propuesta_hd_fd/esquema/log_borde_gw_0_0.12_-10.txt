@@ -1,0 +1,1 @@
+gw sin SIC Delta +0 CFO 0.12 SIR_in -10: control OK 165/308  SINR_ctl 3.2 dB

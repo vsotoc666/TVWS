@@ -1,0 +1,6 @@
+V9 residuo (dB re ruido del bin DC), w sobre todo el hueco; columnas CFO de la SI
+TNR -10 dB pend_larga: 0Hz   -9.5  3Hz   -9.4  30Hz   -8.2  100Hz   -8.7  300Hz   -8.7  1000Hz   -8.5
+TNR  +0 dB pend_larga: 0Hz   -4.8  3Hz   -9.5  30Hz   -7.6  100Hz   -5.8  300Hz   -9.0  1000Hz   -8.8
+TNR +10 dB pend_larga: 0Hz  -10.8  3Hz  -11.1  30Hz   -6.7  100Hz   -9.3  300Hz  -13.2  1000Hz  -11.5
+TNR +20 dB pend_larga: 0Hz  -11.1  3Hz  -10.0  30Hz   -9.0  100Hz   -8.9  300Hz  -10.7  1000Hz  -11.9
+TNR +30 dB pend_larga: 0Hz   -9.7  3Hz  -13.5  30Hz  -12.1  100Hz  -10.2  300Hz   -8.6  1000Hz  -10.4

@@ -1,0 +1,14 @@
+g12 nivel 30 dB: L_DC medio  30.01 dB, min  30.01, max  30.01
+g12 nivel 40 dB: L_DC medio  40.01 dB, min  40.01, max  40.01
+g12 nivel 45 dB: L_DC medio  45.01 dB, min  45.01, max  45.01
+g12 nivel 50 dB: L_DC medio  50.01 dB, min  50.01, max  50.01
+g12 nivel 60 dB: L_DC medio  60.01 dB, min  60.01, max  60.01
+g12 nivel 70 dB: L_DC medio  70.01 dB, min  70.01, max  70.01
+w2 nivel 30 dB: L_DC medio  30.01 dB, min  30.01, max  30.01
+w2 nivel 40 dB: L_DC medio  40.01 dB, min  40.01, max  40.01
+w2 nivel 45 dB: L_DC medio  45.01 dB, min  45.01, max  45.01
+w2 nivel 50 dB: L_DC medio  50.01 dB, min  50.01, max  50.01
+w2 nivel 60 dB: L_DC medio  60.01 dB, min  60.01, max  60.01
+w2 nivel 70 dB: L_DC medio  70.01 dB, min  70.01, max  70.01
+sin fuga, ISDB +10 dB en A: L_DC max -5.84 dB
+sin fuga, NTSC +30 dB en A: L_DC max 3.76 dB

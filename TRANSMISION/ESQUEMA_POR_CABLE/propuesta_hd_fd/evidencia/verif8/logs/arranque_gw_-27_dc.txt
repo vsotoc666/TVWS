@@ -1,0 +1,1 @@
+gw SIR -27 modo dc hueco desde 30: control 799/800; SINR_ctl por trama 27:10.4(min 8.5) 28:10.2(min 7.6) 29:14.4(min 9.6) 30:37.4(min 36.2) 31:37.3(min 36.0) 32:37.3(min 36.4) 33:37.1(min 35.6); fallos_f [29]

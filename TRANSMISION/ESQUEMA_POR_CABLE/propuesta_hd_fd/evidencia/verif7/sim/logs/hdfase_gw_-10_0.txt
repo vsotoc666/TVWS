@@ -1,0 +1,1 @@
+gw fase HD (propio en ceros, fuga -32 dBc) SIR_in -10 sin restar: control 160/160 SINR_ctl 25.6 SINR_dat 36.9

@@ -1,0 +1,1 @@
+cli fase HD (propio en ceros, fuga -32 dBc) SIR_in -24 sin restar: control 160/160 SINR_ctl 2.6 SINR_dat 26.3 fallos_f [] ctl 20..24 [2.6, 2.6, 2.6, 2.6, 2.6] ctl 40..44 [2.6, 2.6, 2.6, 2.6, 2.6]

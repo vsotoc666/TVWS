@@ -1,0 +1,7 @@
+SNR 39 m20ds  SIR_in  +40: SINR datos  26.9  p_si_est 5.43e-03
+SNR 39 m20ds  SIR_in  +30: SINR datos  27.5  p_si_est 4.11e-03
+SNR 39 m20ds  SIR_in  +20: SINR datos  34.0  p_si_est 1.23e-02
+SNR 39 m20ds  SIR_in  +10: SINR datos  34.9  p_si_est 1.03e-01
+SNR 39 m20ds  SIR_in   +0: SINR datos  32.8  p_si_est 1.00e+00
+SNR 39 m20ds  SIR_in  -20: SINR datos  19.8  p_si_est 9.96e+01
+SNR 39 m20ds  SIR_in  -40: SINR datos   0.1  p_si_est 9.95e+03

@@ -1,0 +1,1 @@
+sinfuga cli SIC SIR -30: 84/84 SINR_ctl 11.7 datos 9.9

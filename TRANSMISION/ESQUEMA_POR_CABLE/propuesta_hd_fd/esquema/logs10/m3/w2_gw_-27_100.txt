@@ -1,0 +1,1 @@
+V10P modo cpe_simbolo wcpe 2 dcoff True sincpe False bdesc False gw largo SIR -27 eps 0.12 dcrx -20.0 pn 0.13 modo dc si_cfo 100.0 kdc 20 est hib: control 160/160 falsas 0 SINR_ctl 36.6 min_realizacion 35.3 p1_realizacion 35.3 min_trama 35.9 max 37.3 primeras [37.0, 36.6, 36.7, 36.5] ultimas [36.9, 36.6, 36.4, 36.6] fallos_f []

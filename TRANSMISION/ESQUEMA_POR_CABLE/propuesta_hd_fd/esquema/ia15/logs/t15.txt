@@ -1,0 +1,28 @@
+L_p = 4.4 ms
+FD N=4: silencio 5.418 ms; presupuesto T_off+T_on = 1.048 ms; costo 4/70 = 5.71 %
+FD N=6: silencio 9.725 ms; presupuesto T_off+T_on = 5.355 ms; costo 6/70 = 8.57 %
+FD N=8: silencio 14.032 ms; presupuesto T_off+T_on = 9.662 ms; costo 8/70 = 11.43 %
+HD 1 ciclo(s): silencio 4.377 ms; presupuesto = 0.007 ms; costo 1/35 = 2.86 %
+HD 2 ciclo(s): silencio 8.683 ms; presupuesto = 4.313 ms; costo 2/35 = 5.71 %
+HD 3 ciclo(s): silencio 12.990 ms; presupuesto = 8.620 ms; costo 3/35 = 8.57 %
+FD nominal, N = 4: fin de la ultima captura 8.513 ms, listo 12.913, Formato A en DL j+6 (12.920 ms): evacuacion 259.8 ms
+FD nominal, N = 6 (variante): fin de la ultima captura 12.820 ms, listo 17.220, Formato A en DL j+8 (17.227 ms): evacuacion 264.1 ms
+HD nominal, VS1 de 2 ciclos: fin de la ultima captura 8.513 ms, listo 12.913, Formato A en DL j+6 (12.920 ms): evacuacion 259.8 ms
+FD confirmacion, D1 con la extra 1 (N = 4); DL omitidos j+6..j+15 = 10: fin de la ultima captura 26.845 ms, listo 31.245, Formato A en DL j+16 (34.453 ms): evacuacion 281.3 ms
+FD confirmacion, D1 con la extra 2 (N = 4); DL omitidos j+6..j+17 = 12: fin de la ultima captura 31.015 ms, listo 35.415, Formato A en DL j+18 (38.760 ms): evacuacion 285.6 ms
+FD confirmacion, extra 1, variante N = 6; DL omitidos j+8..j+17 = 10: fin de la ultima captura 31.152 ms, listo 35.552, Formato A en DL j+18 (38.760 ms): evacuacion 285.6 ms
+FD confirmacion, extra 2, variante N = 6; DL omitidos j+8..j+19 = 12: fin de la ultima captura 35.322 ms, listo 39.722, Formato A en DL j+20 (43.066 ms): evacuacion 289.9 ms
+HD confirmacion, D1 con la extra 1; DL omitidos j+6..j+8 (2 ciclos): fin de la ultima captura 17.120 ms, listo 21.520, Formato A en DL j+10 (21.533 ms): evacuacion 268.4 ms
+HD confirmacion, D1 con la extra 2; DL omitidos j+6..j+10 (3 ciclos): fin de la ultima captura 21.290 ms, listo 25.690, Formato A en DL j+12 (25.840 ms): evacuacion 272.7 ms
+HD confirmacion con T_off del Gateway = 4.31 ms (todo el presupuesto), extra 1: fin de la ultima captura 19.280 ms, listo 23.680, Formato A en DL j+12 (25.840 ms): evacuacion 272.7 ms
+HD confirmacion con T_off del Gateway = 4.31 ms (todo el presupuesto), extra 2: fin de la ultima captura 23.450 ms, listo 27.850, Formato A en DL j+14 (30.146 ms): evacuacion 277.0 ms
+FD contaminada -> extension sin exito -> VS1 HD de 2 ciclos en j+18: fin de la ultima captura 47.273 ms, listo 51.673, Formato A en DL j+24 (51.680 ms): evacuacion 298.5 ms
+idem con la VS1 FD de N = 6 (VS1 HD en j+20): fin de la ultima captura 51.580 ms, listo 55.980, Formato A en DL j+26 (55.986 ms): evacuacion 302.9 ms
+R11-4 (captura de X con TX off en HD planificado, <= 8 ciclos sin VS1 de A): 294.2 ms
+holgura de L_p en el camino contaminado: DL j+24 en 51.680, fin captura 47.273 -> L_p max 4.4066 ms
+holgura de L_p en el nominal: DL j+6 en 12.920 -> L_p max 4.4066 ms
+Con T_off despues del ultimo UL de la extension:
+  FD N=4, T_off=1.048 ms, extra 1: fin 27.893, listo 32.293 -> DL j+16: 281.3 ms
+  FD N=4, T_off=1.048 ms, extra 2: fin 32.063, listo 36.463 -> DL j+18: 285.6 ms
+  FD N=6, T_off=5.355 ms, extra 1: fin 36.507, listo 40.907 -> DL j+20: 289.9 ms
+  FD N=6, T_off=5.355 ms, extra 2: fin 40.677, listo 45.077 -> DL j+22: 294.2 ms

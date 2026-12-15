@@ -1,0 +1,1 @@
+V9 gw largo SIR -27 modo dc est pend si_cfo 100.0 eps 0.25 pn 1.0 F 150 ini 19 kdc 20 adcfijo True: control 650/650 falsas 0 SINR_ctl 27.6 min_hueco 26.8 max_hueco 28.6 pre_hueco [] ultimas [28.4, 27.9, 27.9, 27.1] SINR_dat 32.9 fallos_f []

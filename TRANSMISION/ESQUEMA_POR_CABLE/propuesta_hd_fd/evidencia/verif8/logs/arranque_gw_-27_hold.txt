@@ -1,0 +1,1 @@
+gw SIR -27 modo hold hueco desde 30: control 398/400; SINR_ctl por trama 27:9.9(min 7.4) 28:10.4(min 8.3) 29:13.0(min 10.3) 30:34.1(min 32.9) 31:29.6(min 29.0) 32:26.5(min 25.7) 33:24.3(min 23.6); fallos_f [22, 22]

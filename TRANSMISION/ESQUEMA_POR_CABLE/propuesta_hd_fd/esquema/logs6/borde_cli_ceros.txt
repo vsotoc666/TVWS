@@ -1,0 +1,1 @@
+cli ceros ce=0: control 320/320 fallos_f [] SINR_datos 12.81; SINR_ctl por trama 28..36 [14.4, 14.4, 17.3, 26.3, 20.9, 17.6, 15.4, 14.3, 14.7] lejanas 14.29; SINR_datos por trama 28..36 [12.4, 12.4, 15.5, 34.2, 34.0, 33.6, 15.2, 12.4, 12.4] lejanas 12.35

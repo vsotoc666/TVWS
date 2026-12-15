@@ -1,0 +1,1 @@
+cli hdfiel SIR -24 modo sin si_cfo 3.0 kdc 20 est media: control 300/300 falsas 0 SINR_ctl 2.6 min_trama 2.6 max 2.6 primeras [2.6, 2.6, 2.6, 2.6] ultimas [2.6, 2.6, 2.6, 2.6] fallos_f []

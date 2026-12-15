@@ -1,0 +1,8 @@
+FD nominal: fin de captura 7.36 ms tras j; Formato A desde DL j+4 (8.61 ms); evacuacion 255.5 ms
+HD nominal: fin de captura 4.10 ms tras el DL omitido; evacuacion 251.2 ms
+FD extension fallida, VS1 HD en j+16 (tolera 1 cabecera(s) modo=0 perdida(s)): fin de captura 38.55 ms; Formato A desde DL j+18 (38.76 ms); evacuacion 285.6 ms
+FD extension fallida, VS1 HD en j+18 (tolera 2 cabecera(s) modo=0 perdida(s)): fin de captura 42.86 ms; Formato A desde DL j+20 (43.07 ms); evacuacion 289.9 ms
+VS2 FD d=2: ventana comun 53350 muestras = 8.68 ms; con T_retune 0.5 ms caben 5 capturas de 1 ms (n(T_r+1)+T_r)
+VS2 FD d=2: ventana comun 53350 muestras = 8.68 ms; con T_retune 1.0 ms caben 3 capturas de 1 ms (n(T_r+1)+T_r)
+VS2 FD d=2: ventana comun 53350 muestras = 8.68 ms; con T_retune 1.5 ms caben 2 capturas de 1 ms (n(T_r+1)+T_r)
+VS2 FD d=2: ventana comun 53350 muestras = 8.68 ms; con T_retune 2.0 ms caben 2 capturas de 1 ms (n(T_r+1)+T_r)

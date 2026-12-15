@@ -1,0 +1,4 @@
+mismanosic SIR_in    5 dB: control OK 112/112 (1.000); SINR datos   5.4, control   4.2
+mismanosic SIR_in    0 dB: control OK 0/112 (0.000); SINR datos   0.4, control  -0.8
+mismanosic SIR_in   -5 dB: control OK 0/112 (0.000); SINR datos  -4.6, control  -5.8
+mismanosic SIR_in  -10 dB: control OK 0/112 (0.000); SINR datos  -9.6, control -10.8

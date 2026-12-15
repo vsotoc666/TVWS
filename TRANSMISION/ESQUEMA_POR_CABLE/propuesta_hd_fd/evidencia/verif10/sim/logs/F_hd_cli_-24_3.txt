@@ -1,0 +1,1 @@
+V10 cli hdfiel SIR -24 cfo 3.0 eps 0.12 F 80 INI 19 {} modo_sic ['cpe_simbolo']: control 1200/1200 falsas 0 SINR_ctl 34.8 min_media_trama 34.7 min_trama_corrida 31.6 p1 32.6 w_est 3.002+-0.040Hz fallos_f []

@@ -1,0 +1,1 @@
+V13 cli SIR -27 CFO 30 eps 0.25 W 2 dcrx -20.0 F 60 INI 19 n 40: control 1600/1600 falsas 0 min_realizacion 28.7 p1 30.2 media 33.9

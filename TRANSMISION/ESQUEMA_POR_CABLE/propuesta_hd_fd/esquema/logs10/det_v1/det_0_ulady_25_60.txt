@@ -1,0 +1,1 @@
+V10P det Delta +0.0 MHz 4.17 ms esc ul+ady [25.0, 60.0, 6.0]: marcada 154/200 (ETA 0.25; M mediana 0.324 p99 0.426 max 0.440 min 0.165)

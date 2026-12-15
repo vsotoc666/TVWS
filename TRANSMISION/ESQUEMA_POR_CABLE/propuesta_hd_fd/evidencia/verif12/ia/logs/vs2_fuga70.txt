@@ -1,0 +1,11 @@
+V12-IA vs2_fuga70: A canal 30 en +3.00 MHz (en captura +3.00, visible True), X canal 29 en -3.0, dur 1.00 ms, n 60
+  X None: modelos_v3: libres {'crudo': 28, 'a': 0, 'b': 28, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X None: modelos_v3b_ens: libres {'crudo': 51, 'a': 0, 'b': 51, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('isdb', -8): modelos_v3: libres {'crudo': 12, 'a': 0, 'b': 12, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('isdb', -8): modelos_v3b_ens: libres {'crudo': 46, 'a': 0, 'b': 46, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('isdb', -6): modelos_v3: libres {'crudo': 1, 'a': 0, 'b': 1, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('isdb', -6): modelos_v3b_ens: libres {'crudo': 21, 'a': 0, 'b': 21, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('ntsc', -8): modelos_v3: libres {'crudo': 19, 'a': 0, 'b': 19, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('ntsc', -8): modelos_v3b_ens: libres {'crudo': 31, 'a': 0, 'b': 31, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('ntsc', -4): modelos_v3: libres {'crudo': 4, 'a': 0, 'b': 4, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}
+  X ('ntsc', -4): modelos_v3b_ens: libres {'crudo': 0, 'a': 0, 'b': 0, 'ab': 0, 'ab65': 0, 'Aocc': 0, 'Aocc65': 0, 'marc': 0}

@@ -1,0 +1,5 @@
+V11 modelos_v3b_ens vs1_base (VS1, A canal 30 en +0 MHz, X canal 29 en -6 MHz), 60 capturas, umbral 0.20
+  primario X None: X libre {'crudo': 60, 'a3.0': 60, 'a3.2': 60, 'b': 60, 'a3.0+b': 60, 'a3.2+b': 60, 'A_ocupado': 0, 'marcada': 0}
+  primario X -8: X libre {'crudo': 3, 'a3.0': 0, 'a3.2': 0, 'b': 3, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}
+  primario X -6: X libre {'crudo': 0, 'a3.0': 0, 'a3.2': 0, 'b': 0, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}
+  primario X -4: X libre {'crudo': 0, 'a3.0': 0, 'a3.2': 0, 'b': 0, 'a3.0+b': 0, 'a3.2+b': 0, 'A_ocupado': 0, 'marcada': 0}

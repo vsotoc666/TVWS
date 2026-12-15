@@ -1,0 +1,1 @@
+V9P gw hdfiel SIR -24 eps 0.12 dcrx None pn 0.13 modo dc si_cfo 3.0 kdc 20 est hib: control 600/600 falsas 0 SINR_ctl 38.1 min_trama 37.9 max 38.3 primeras [37.9, 38.1, 38.2, 38.1] ultimas [38.3, 38.1, 38.1, 38.1] fallos_f []

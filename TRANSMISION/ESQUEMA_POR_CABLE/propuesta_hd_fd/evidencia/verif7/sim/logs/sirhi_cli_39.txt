@@ -1,0 +1,8 @@
+cli SNR 39 SIR +40.0: SIC  36.5 sin  36.5 rho   1.9 (min -0.8 max 3.3) modos ['off', 'off', 'off']
+cli SNR 39 SIR +32.0: SIC  31.3 sin  31.3 rho   8.5 (min 8.2 max 9.0) modos ['off', 'off', 'off']
+cli SNR 39 SIR +30.0: SIC  36.5 sin  29.6 rho  10.7 (min 10.2 max 11.0) modos ['cpe_trama', 'cpe_trama', 'cpe_trama']
+cli SNR 39 SIR +28.0: SIC  35.8 sin  27.7 rho  12.0 (min 11.2 max 12.6) modos ['cpe_trama', 'cpe_trama', 'cpe_trama']
+cli SNR 39 SIR +12.0: SIC  35.2 sin  12.0 rho  28.2 (min 28.1 max 28.3) modos ['cpe_trama', 'cpe_trama', 'cpe_trama']
+cli SNR 39 SIR +10.0: SIC  34.8 sin  10.0 rho  30.1 (min 30.1 max 30.1) modos ['cpe_simbolo', 'cpe_simbolo', 'cpe_simbolo']
+cli SNR 39 SIR  +8.0: SIC  34.7 sin   8.0 rho  32.1 (min 32.1 max 32.2) modos ['cpe_simbolo', 'cpe_simbolo', 'cpe_simbolo']
+cli SNR 39 SIR  +0.0: SIC  33.3 sin   0.1 rho  39.9 (min 39.8 max 39.9) modos ['cpe_simbolo', 'cpe_simbolo', 'cpe_simbolo']

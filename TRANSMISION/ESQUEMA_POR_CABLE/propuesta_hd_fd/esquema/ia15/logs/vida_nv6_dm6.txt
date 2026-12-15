@@ -1,0 +1,3 @@
+V10 FD FAM una d 2 G 0 ciclos (78 configuraciones; perdidas extra en j-30..j+20, 1.a desde 70): ACK_ref max 6; ACK vencidos sin perdidas max 6
+   datos DL: peor 1.a->3.a = 33 tramas; perdidas (('UL', -24),) (1.a 74, 2.a 85, 3.a 106; VS1 en 100; VS2 [(96, 2, 0)])
+   datos UL: peor 1.a->3.a = 38 tramas; perdidas (('UL', -30),) (1.a 70, 2.a 90, 3.a 107; VS1 en 100; VS2 [(82, 2, 1)])

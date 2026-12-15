@@ -1,0 +1,16 @@
+isdb_-4_modelos_v3               D1 1.000  t50     0.0 ms  t99     4.3 ms  max     8.6 ms
+isdb_-4_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99     8.6 ms  max     8.6 ms
+isdb_-6_modelos_v3               D1 1.000  t50     0.0 ms  t99     8.6 ms  max     8.6 ms
+isdb_-6_modelos_v3b_ens          D1 1.000  t50     0.0 ms  t99     8.6 ms  max     8.6 ms
+isdb_-8_modelos_v3               D1 1.000  t50     8.6 ms  t99     8.6 ms  max   314.4 ms
+isdb_-8_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99     8.6 ms  max     8.6 ms
+none_+0_modelos_v3               D1 0 en 10 s
+none_+0_modelos_v3b_ens          D1 0 en 10 s
+ntsc_+0_modelos_v3               D1 1.000  t50     8.6 ms  t99   163.7 ms  max   465.1 ms
+ntsc_+0_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99     8.6 ms  max     8.6 ms
+ntsc_-4_modelos_v3               D1 1.000  t50   314.4 ms  t99  1528.9 ms  max  2885.4 ms
+ntsc_-4_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99     8.6 ms  max     8.6 ms
+ntsc_-6_modelos_v3               D1 0.089  t50  4922.5 ms  t99  9978.5 ms  max  9987.1 ms
+ntsc_-6_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99     8.6 ms  max     8.6 ms
+ntsc_-8_modelos_v3               D1 0 en 10 s
+ntsc_-8_modelos_v3b_ens          D1 1.000  t50     8.6 ms  t99   163.7 ms  max   465.1 ms

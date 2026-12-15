@@ -1,0 +1,24 @@
+RACHA 10
+R11-5 cliente siempre: caidas en 60 s min/med/max 15/16/16; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 62.4 s; caidas en los primeros 4.5 
+R11-5 cliente p=0.5: caidas en 60 s min/med/max 15/15/15; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 57.6 s; caidas en los primeros 4.5 s 
+R11-5 cliente p=0.1: caidas en 60 s min/med/max 13/15/21; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 38.8 s; caidas en los primeros 4.5 s 
+R11-5 cliente cada 10: caidas en 60 s min/med/max 12/12/12; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 43.1 s; caidas en los primeros 4.5 
+R11-5 cliente cada 11: caidas en 60 s min/med/max 30/31/31; H usados [70]; tiempo en HD medio 9.3 s; caidas en los primeros 4.5 s (med) 2
+R11-5 cliente cada 20: caidas en 60 s min/med/max 18/18/18; H usados [70]; tiempo en HD medio 5.4 s; caidas en los primeros 4.5 s (med) 1
+R11-5 cliente cada 30: caidas en 60 s min/med/max 12/12/12; H usados [70]; tiempo en HD medio 3.6 s; caidas en los primeros 4.5 s (med) 1
+R11-5 cliente cada 31: caidas en 60 s min/med/max 12/12/12; H usados [70]; tiempo en HD medio 3.6 s; caidas en los primeros 4.5 s (med) 0
+R11-5 cliente cada 40: caidas en 60 s min/med/max 9/9/9; H usados [70]; tiempo en HD medio 2.7 s; caidas en los primeros 4.5 s (med) 0
+R11-5 cliente p=0.03: caidas en 60 s min/med/max 6/11/18; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 6.2 s; caidas en los primeros 4.5 s (
+R11-5 cliente p=0.05: caidas en 60 s min/med/max 10/16/21; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 15.4 s; caidas en los primeros 4.5 s
+RACHA 30
+R11-5 cliente siempre: caidas en 60 s min/med/max 15/16/16; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 62.4 s; caidas en los primeros 4.5 
+R11-5 cliente p=0.5: caidas en 60 s min/med/max 15/15/15; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 57.6 s; caidas en los primeros 4.5 s 
+R11-5 cliente p=0.1: caidas en 60 s min/med/max 10/12/14; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 44.3 s; caidas en los primeros 4.5 s 
+R11-5 cliente cada 10: caidas en 60 s min/med/max 12/12/12; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 43.1 s; caidas en los primeros 4.5 
+R11-5 cliente cada 11: caidas en 60 s min/med/max 12/12/12; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 43.1 s; caidas en los primeros 4.5 
+R11-5 cliente cada 20: caidas en 60 s min/med/max 10/10/10; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 33.5 s; caidas en los primeros 4.5 
+R11-5 cliente cada 30: caidas en 60 s min/med/max 8/8/8; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 23.8 s; caidas en los primeros 4.5 s (
+R11-5 cliente cada 31: caidas en 60 s min/med/max 12/12/12; H usados [70]; tiempo en HD medio 3.6 s; caidas en los primeros 4.5 s (med) 0
+R11-5 cliente cada 40: caidas en 60 s min/med/max 9/9/9; H usados [70]; tiempo en HD medio 2.7 s; caidas en los primeros 4.5 s (med) 0
+R11-5 cliente p=0.03: caidas en 60 s min/med/max 6/9/12; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 17.0 s; caidas en los primeros 4.5 s (
+R11-5 cliente p=0.05: caidas en 60 s min/med/max 8/11/13; H usados [70, 140, 280, 560, 1120]; tiempo en HD medio 30.7 s; caidas en los primeros 4.5 s 

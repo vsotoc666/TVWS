@@ -1,0 +1,7 @@
+SNR 60 m6d    SIR_in  +40: SINR datos  25.9  p_si_est nan
+SNR 60 m6d    SIR_in  +30: SINR datos  25.7  p_si_est nan
+SNR 60 m6d    SIR_in  +20: SINR datos  32.3  p_si_est nan
+SNR 60 m6d    SIR_in  +10: SINR datos  32.5  p_si_est nan
+SNR 60 m6d    SIR_in   +0: SINR datos  31.2  p_si_est nan
+SNR 60 m6d    SIR_in  -20: SINR datos  19.7  p_si_est nan
+SNR 60 m6d    SIR_in  -40: SINR datos   0.1  p_si_est nan

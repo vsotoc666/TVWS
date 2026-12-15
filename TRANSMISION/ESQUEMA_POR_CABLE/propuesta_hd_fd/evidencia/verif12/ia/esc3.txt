@@ -1,0 +1,5 @@
+rt_k2_fugaL40
+rt_k2_fugaL50
+rt_k2_fugaL55
+vs2a21_fugaL50
+vs2a21_fugaL60

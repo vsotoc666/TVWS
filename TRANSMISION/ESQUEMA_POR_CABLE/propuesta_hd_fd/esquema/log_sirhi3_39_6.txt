@@ -1,0 +1,8 @@
+SNR 39 M  6 SIR_in  +40: SIC adapt  35.9 | sin SIC  35.9 | rho   2.0 dB modo off
+SNR 39 M  6 SIR_in  +30: SIC adapt  30.0 | sin SIC  30.0 | rho   5.2 dB modo off
+SNR 39 M  6 SIR_in  +25: SIC adapt  29.0 | sin SIC  25.6 | rho   9.4 dB modo off
+SNR 39 M  6 SIR_in  +20: SIC adapt  32.2 | sin SIC  20.8 | rho  14.3 dB modo cpe_trama
+SNR 39 M  6 SIR_in  +10: SIC adapt  31.9 | sin SIC  10.8 | rho  24.5 dB modo cpe_trama
+SNR 39 M  6 SIR_in   +0: SIC adapt  30.6 | sin SIC   0.9 | rho  34.6 dB modo cpe_simbolo
+SNR 39 M  6 SIR_in  -20: SIC adapt  19.7 | sin SIC -19.1 | rho  52.8 dB modo cpe_simbolo
+SNR 39 M  6 SIR_in  -40: SIC adapt   0.1 | sin SIC -39.1 | rho  57.4 dB modo cpe_simbolo

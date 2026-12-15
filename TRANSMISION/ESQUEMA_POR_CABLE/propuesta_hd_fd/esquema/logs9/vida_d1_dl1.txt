@@ -1,0 +1,3 @@
+V9 FD D_max 4 VS2 d en [1] delta en [1] sep_min 0 (25 posiciones), 1 preambulo extra + 2.a perdida: ACK_ref max 4; ACK vencidos solo por la VS2 (sin perdidas) max 5
+   datos DL: peor 1.a->3.a = 25 tramas (53.8 ms); perdidas (('UL', -9),) (1.a 89, 2.a 104, 3.a 113; VS1 en 100; VS2 (2c_i, d, delta) (98, 1, 1))
+   datos UL: peor 1.a->3.a = 30 tramas (64.6 ms); perdidas (('UL', -8),) (1.a 92, 2.a 112, 3.a 121; VS1 en 100; VS2 (2c_i, d, delta) (106, 1, 1))

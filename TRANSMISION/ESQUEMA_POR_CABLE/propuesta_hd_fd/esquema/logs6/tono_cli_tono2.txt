@@ -1,0 +1,1 @@
+cli tono2    SIR -30 CFO 0.12: control 120/120 SINR_ctl 11.4 datos 9.3

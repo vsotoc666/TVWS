@@ -1,0 +1,7 @@
+SNR 60 nosic  SIR_in  +40: SINR datos  38.4  p_si_est nan
+SNR 60 nosic  SIR_in  +30: SINR datos  30.5  p_si_est nan
+SNR 60 nosic  SIR_in  +20: SINR datos  20.8  p_si_est nan
+SNR 60 nosic  SIR_in  +10: SINR datos  10.9  p_si_est nan
+SNR 60 nosic  SIR_in   +0: SINR datos   0.9  p_si_est nan
+SNR 60 nosic  SIR_in  -20: SINR datos -19.1  p_si_est nan
+SNR 60 nosic  SIR_in  -40: SINR datos -39.1  p_si_est nan

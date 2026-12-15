@@ -1,0 +1,7 @@
+fuga propio PN blanco    0 dBc/Hz, nivel 40 dB: v3: libre 1.00 >=0.95 0.00 med 0.00  v3b_ens: libre 1.00 >=0.95 0.00 med 0.00
+fuga propio PN blanco    0 dBc/Hz, nivel 50 dB: v3: libre 1.00 >=0.95 0.00 med 0.01  v3b_ens: libre 0.37 >=0.95 0.05 med 0.30
+fuga propio PN blanco    0 dBc/Hz, nivel 55 dB: v3: libre 0.85 >=0.95 0.00 med 0.05  v3b_ens: libre 0.43 >=0.95 0.02 med 0.24
+fuga propio PN blanco    0 dBc/Hz, nivel 60 dB: v3: libre 0.00 >=0.95 0.75 med 0.99  v3b_ens: libre 0.98 >=0.95 0.00 med 0.11
+fuga propio PN blanco    0 dBc/Hz, nivel 63 dB: v3: libre 0.00 >=0.95 1.00 med 1.00  v3b_ens: libre 0.95 >=0.95 0.00 med 0.13
+fuga propio PN blanco    0 dBc/Hz, nivel 66 dB: v3: libre 0.00 >=0.95 1.00 med 1.00  v3b_ens: libre 0.83 >=0.95 0.00 med 0.16
+fuga propio PN blanco    0 dBc/Hz, nivel 70 dB: v3: libre 0.00 >=0.95 1.00 med 1.00  v3b_ens: libre 0.50 >=0.95 0.02 med 0.20

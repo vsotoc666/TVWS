@@ -1,0 +1,1 @@
+dcrx None cli largo SIR -24 modo hold F 60 cfo 0.12 pn 0.13 si_cfo 3.0 kdc 20: control 224/320 falsas 0 SINR_ctl 3.5 min_trama_hueco -0.7 max 28.7 primeras [28.7, 23.6, 20.4, 18.0, 16.2, 14.6] ultimas [0.2, 0.0, -0.2, -0.4, -0.5, -0.7] fallos_f [46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]

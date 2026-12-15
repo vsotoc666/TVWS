@@ -1,0 +1,84 @@
+('w05', 25, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 25.00
+('w05', 29.9, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 29.90
+('w05', 30.5, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('w05', 33, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 33.00
+('w05', 36, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 36.00
+('w05', 40, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('w05', 43, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 43.00
+('w05', 44.9, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 44.90
+('w05', 46, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('w05', 50, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('w05', 60, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('w05', 70, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('w2', 25, None, None, 0.5)                                n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 25.00
+('w2', 29.9, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 29.90
+('w2', 30.5, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('w2', 33, None, None, 0.5)                                n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 33.00
+('w2', 36, None, None, 0.5)                                n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 36.00
+('w2', 40, None, None, 0.5)                                n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('w2', 43, None, None, 0.5)                                n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 43.00
+('w2', 44.9, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.027  emerg 0.000/0.000  Lmed 44.90
+('w2', 46, None, None, 0.5)                                n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('w2', 50, None, None, 0.5)                                n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('w2', 60, None, None, 0.5)                                n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('w2', 70, None, None, 0.5)                                n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('w05b130', 25, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 25.00
+('w05b130', 29.9, None, None, 0.5)                         n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 29.90
+('w05b130', 30.5, None, None, 0.5)                         n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('w05b130', 33, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 33.00
+('w05b130', 36, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 36.00
+('w05b130', 40, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('w05b130', 43, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 43.00
+('w05b130', 44.9, None, None, 0.5)                         n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 44.90
+('w05b130', 46, None, None, 0.5)                           n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('w05b130', 50, None, None, 0.5)                           n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('w05b130', 60, None, None, 0.5)                           n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('w05b130', 70, None, None, 0.5)                           n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('plld', 25, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 25.00
+('plld', 29.9, None, None, 0.5)                            n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 29.90
+('plld', 30.5, None, None, 0.5)                            n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('plld', 33, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 33.00
+('plld', 36, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 36.00
+('plld', 40, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('plld', 43, None, None, 0.5)                              n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 43.00
+('plld', 44.9, None, None, 0.5)                            n=150 no_juzga=  0  no libre v3/ens 0.007/0.020  emerg 0.000/0.000  Lmed 44.90
+('plld', 46, None, None, 0.5)                              n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('plld', 50, None, None, 0.5)                              n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('plld', 60, None, None, 0.5)                              n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('plld', 70, None, None, 0.5)                              n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('plld2', 25, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 25.00
+('plld2', 29.9, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 29.90
+('plld2', 30.5, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('plld2', 33, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 33.00
+('plld2', 36, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 36.00
+('plld2', 40, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('plld2', 43, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.100/0.693  emerg 0.000/0.000  Lmed 43.00
+('plld2', 44.9, None, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.913/1.000  emerg 0.000/0.080  Lmed 44.90
+('plld2', 46, None, None, 0.5)                             n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('plld2', 50, None, None, 0.5)                             n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('plld2', 60, None, None, 0.5)                             n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('plld2', 70, None, None, 0.5)                             n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('pll', 25, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.387  emerg 0.000/0.000  Lmed 25.00
+('pll', 29.9, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.047/0.400  emerg 0.000/0.000  Lmed 29.90
+('pll', 30.5, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.50
+('pll', 33, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.000/0.027  emerg 0.000/0.000  Lmed 33.00
+('pll', 36, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 0.947/1.000  emerg 0.000/0.067  Lmed 36.00
+('pll', 40, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 0.100/0.060  Lmed 40.00
+('pll', 43, None, None, 0.5)                               n=150 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/0.800  Lmed 43.00
+('pll', 44.9, None, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 44.90
+('pll', 46, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 46.00
+('pll', 50, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+('pll', 60, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 60.00
+('pll', 70, None, None, 0.5)                               n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 70.00
+('plld2', 44.9, 30, None, 0.5)                             n=150 no_juzga=111  no libre v3/ens 0.949/1.000  emerg 0.000/0.128  Lmed 45.04
+('plld2', 40, 40, None, 0.5)                               n=150 no_juzga=  3  no libre v3/ens 0.095/0.707  emerg 0.000/0.000  Lmed 43.01
+('plld2', 30.5, 44, None, 0.5)                             n=150 no_juzga=  1  no libre v3/ens 0.631/1.000  emerg 0.000/0.007  Lmed 44.19
+('plld2', 29.9, 29.9, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 32.91
+('plld2', None, 30, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 30.00
+('plld2', None, 40, None, 0.5)                             n=150 no_juzga=  0  no libre v3/ens 0.000/0.000  emerg 0.000/0.000  Lmed 40.00
+('plld2', None, 44.9, None, 0.5)                           n=150 no_juzga=  0  no libre v3/ens 0.947/1.000  emerg 0.000/0.087  Lmed 44.90
+('plld2', None, 50, None, 0.5)                             n=150 no_juzga=150  no libre v3/ens nan/nan  emerg nan/nan  Lmed 50.00
+
+real	2m0,177s
+user	28m36,663s
+sys	3m49,750s

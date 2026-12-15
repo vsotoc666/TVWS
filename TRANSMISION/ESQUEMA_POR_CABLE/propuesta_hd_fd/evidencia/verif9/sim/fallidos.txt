@@ -1,0 +1,4 @@
+debil_gw_10_media
+debil_gw_10_pend
+debil_gw_20_media
+debil_gw_20_pend

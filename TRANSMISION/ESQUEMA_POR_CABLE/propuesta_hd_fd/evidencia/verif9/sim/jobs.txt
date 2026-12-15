@@ -1,0 +1,100 @@
+gw largo -24 dc 15 3 pend|cfo_gw_-24_3_pend
+gw largo -24 dc 15 10 pend|cfo_gw_-24_10_pend
+gw largo -24 dc 15 30 pend|cfo_gw_-24_30_pend
+gw largo -24 dc 15 100 pend|cfo_gw_-24_100_pend
+gw largo -24 dc 15 200 pend|cfo_gw_-24_200_pend
+gw largo -24 dc 15 300 pend|cfo_gw_-24_300_pend
+gw largo -24 dc 15 500 pend|cfo_gw_-24_500_pend
+gw largo -24 dc 15 1000 pend|cfo_gw_-24_1000_pend
+gw largo -27 dc 15 3 pend|cfo_gw_-27_3_pend
+gw largo -27 dc 15 10 pend|cfo_gw_-27_10_pend
+gw largo -27 dc 15 30 pend|cfo_gw_-27_30_pend
+gw largo -27 dc 15 100 pend|cfo_gw_-27_100_pend
+gw largo -27 dc 15 200 pend|cfo_gw_-27_200_pend
+gw largo -27 dc 15 300 pend|cfo_gw_-27_300_pend
+gw largo -27 dc 15 500 pend|cfo_gw_-27_500_pend
+gw largo -27 dc 15 1000 pend|cfo_gw_-27_1000_pend
+gw largo -27 dc 15 200 media|cfo_gw_-27_200_media
+gw largo -27 dc 5 30 pend 150|largo150_gw_-27_30
+gw largo -24 dc 3 30 pend 250|largo250_gw_-24_30
+gw largo -27 dc 5 100 pend 150|largo150_gw_-27_100
+gw largo -24 dc 3 100 pend 250|largo250_gw_-24_100
+gw largo -27 dc 15 30 pend 60 0.0|eps_gw_-27_0.0
+gw largo -27 dc 15 30 pend 60 0.02|eps_gw_-27_0.02
+gw largo -27 dc 15 30 pend 60 0.25|eps_gw_-27_0.25
+gw largo -27 dc 15 30 pend 60 0.5|eps_gw_-27_0.5
+gw largo -27 dc 15 30 pend 60 0.12 0.5|pn_gw_-27_0.5
+gw largo -27 dc 15 30 pend 60 0.12 1.0|pn_gw_-27_1.0
+gw largo -27 dc 15 30 pend 60 0.12 2.0|pn_gw_-27_2.0
+gw largo -10 dc 8 30 pend|debil_gw_-10_pend
+gw largo -10 dc 8 30 media|debil_gw_-10_media
+gw largo 0 dc 8 30 pend|debil_gw_0_pend
+gw largo 0 dc 8 30 media|debil_gw_0_media
+gw largo 10 dc 8 30 pend|debil_gw_10_pend
+gw largo 10 dc 8 30 media|debil_gw_10_media
+gw largo 20 dc 8 30 pend|debil_gw_20_pend
+gw largo 20 dc 8 30 media|debil_gw_20_media
+gw largo -27 dc 5 100 pend 150 0.25 1.0|combo_gw_-27
+gw largo -27 dc 20 3 pend 60 0.12 0.13 30|arranque_gw_-27_fijo
+gw largo -27 dc 20 3 pend 60 0.12 0.13 30 20 0|arranque_gw_-27_rms
+gw hdfiel -24 dc 60 3 pend|hdfiel_gw_-24_3
+gw hdfiel -24 dc 30 30 pend|hdfiel_gw_-24_30
+gw hdfiel -24 dc 30 100 pend|hdfiel_gw_-24_100
+gw hdfiel -24 sin 10 3 pend|hdfiel_gw_-24_sin
+gw hdfiel -27 dc 60 3 pend|hdfiel_gw_-27_3
+gw hdfiel -27 dc 30 30 pend|hdfiel_gw_-27_30
+gw hdfiel -27 dc 30 100 pend|hdfiel_gw_-27_100
+gw hdfiel -27 sin 10 3 pend|hdfiel_gw_-27_sin
+gw hdfiel -30 dc 30 30 pend|hdfiel_gw_-30_30
+gw hdfiel -35 dc 30 30 pend|hdfiel_gw_-35_30
+gw hdfiel -40 dc 30 30 pend|hdfiel_gw_-40_30
+cli largo -24 dc 15 3 pend|cfo_cli_-24_3_pend
+cli largo -24 dc 15 10 pend|cfo_cli_-24_10_pend
+cli largo -24 dc 15 30 pend|cfo_cli_-24_30_pend
+cli largo -24 dc 15 100 pend|cfo_cli_-24_100_pend
+cli largo -24 dc 15 200 pend|cfo_cli_-24_200_pend
+cli largo -24 dc 15 300 pend|cfo_cli_-24_300_pend
+cli largo -24 dc 15 500 pend|cfo_cli_-24_500_pend
+cli largo -24 dc 15 1000 pend|cfo_cli_-24_1000_pend
+cli largo -27 dc 15 3 pend|cfo_cli_-27_3_pend
+cli largo -27 dc 15 10 pend|cfo_cli_-27_10_pend
+cli largo -27 dc 15 30 pend|cfo_cli_-27_30_pend
+cli largo -27 dc 15 100 pend|cfo_cli_-27_100_pend
+cli largo -27 dc 15 200 pend|cfo_cli_-27_200_pend
+cli largo -27 dc 15 300 pend|cfo_cli_-27_300_pend
+cli largo -27 dc 15 500 pend|cfo_cli_-27_500_pend
+cli largo -27 dc 15 1000 pend|cfo_cli_-27_1000_pend
+cli largo -27 dc 15 200 media|cfo_cli_-27_200_media
+cli largo -27 dc 5 30 pend 150|largo150_cli_-27_30
+cli largo -24 dc 3 30 pend 250|largo250_cli_-24_30
+cli largo -27 dc 5 100 pend 150|largo150_cli_-27_100
+cli largo -24 dc 3 100 pend 250|largo250_cli_-24_100
+cli largo -27 dc 15 30 pend 60 0.0|eps_cli_-27_0.0
+cli largo -27 dc 15 30 pend 60 0.02|eps_cli_-27_0.02
+cli largo -27 dc 15 30 pend 60 0.25|eps_cli_-27_0.25
+cli largo -27 dc 15 30 pend 60 0.5|eps_cli_-27_0.5
+cli largo -27 dc 15 30 pend 60 0.12 0.5|pn_cli_-27_0.5
+cli largo -27 dc 15 30 pend 60 0.12 1.0|pn_cli_-27_1.0
+cli largo -27 dc 15 30 pend 60 0.12 2.0|pn_cli_-27_2.0
+cli largo -10 dc 8 30 pend|debil_cli_-10_pend
+cli largo -10 dc 8 30 media|debil_cli_-10_media
+cli largo 0 dc 8 30 pend|debil_cli_0_pend
+cli largo 0 dc 8 30 media|debil_cli_0_media
+cli largo 10 dc 8 30 pend|debil_cli_10_pend
+cli largo 10 dc 8 30 media|debil_cli_10_media
+cli largo 20 dc 8 30 pend|debil_cli_20_pend
+cli largo 20 dc 8 30 media|debil_cli_20_media
+cli largo -27 dc 5 100 pend 150 0.25 1.0|combo_cli_-27
+cli largo -27 dc 20 3 pend 60 0.12 0.13 30|arranque_cli_-27_fijo
+cli largo -27 dc 20 3 pend 60 0.12 0.13 30 20 0|arranque_cli_-27_rms
+cli hdfiel -24 dc 60 3 pend|hdfiel_cli_-24_3
+cli hdfiel -24 dc 30 30 pend|hdfiel_cli_-24_30
+cli hdfiel -24 dc 30 100 pend|hdfiel_cli_-24_100
+cli hdfiel -24 sin 10 3 pend|hdfiel_cli_-24_sin
+cli hdfiel -27 dc 60 3 pend|hdfiel_cli_-27_3
+cli hdfiel -27 dc 30 30 pend|hdfiel_cli_-27_30
+cli hdfiel -27 dc 30 100 pend|hdfiel_cli_-27_100
+cli hdfiel -27 sin 10 3 pend|hdfiel_cli_-27_sin
+cli hdfiel -30 dc 30 30 pend|hdfiel_cli_-30_30
+cli hdfiel -35 dc 30 30 pend|hdfiel_cli_-35_30
+cli hdfiel -40 dc 30 30 pend|hdfiel_cli_-40_30

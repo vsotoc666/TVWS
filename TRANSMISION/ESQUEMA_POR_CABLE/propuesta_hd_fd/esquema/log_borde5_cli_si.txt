@@ -1,0 +1,1 @@
+cli SIR -27 CFO 0.12 omitidas=30-33: control 320/320 SINR_ctl 14.5 SINR_datos 12.6

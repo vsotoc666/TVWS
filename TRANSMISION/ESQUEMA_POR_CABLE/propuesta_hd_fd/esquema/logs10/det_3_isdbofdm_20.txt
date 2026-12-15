@@ -1,0 +1,1 @@
+V10P det Delta +3.0 MHz 1.0 ms esc isdbofdm [20.0]: marcada 0/200 (ETA 0.25; M mediana 0.059 p99 0.086 max 0.094 min 0.037)

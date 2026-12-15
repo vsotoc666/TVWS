@@ -1,0 +1,14 @@
+VS1 FD: fin captura 7.989 ms; listo 12.399; DL j+4 empieza 8.613, j+5 10.767, j+6 12.920
+  nominal FD: j+6 -> 259.8 ms
+  extension desde DL j+4 (supone decision antes de 8.61 ms, L_p<=0.62): D1 con la extra 1: fin 22.54 ms -> DL j+14: 277.0 ms; DL omitidos j+4..j+13 = 10 tramas (max R8-4: 8)
+  extension desde DL j+4 (supone decision antes de 8.61 ms, L_p<=0.62): D1 con la extra 2: fin 26.71 ms -> DL j+16: 281.3 ms; DL omitidos j+4..j+15 = 12 tramas (max R8-4: 8)
+  extension desde DL j+6 (L_p = 4.41 ms coherente): D1 con la extra 1: fin 26.84 ms -> DL j+16: 281.3 ms; DL omitidos j+6..j+15 = 10 tramas (max R8-4: 8)
+  extension desde DL j+6 (L_p = 4.41 ms coherente): D1 con la extra 2: fin 31.01 ms -> DL j+18: 285.6 ms; DL omitidos j+6..j+17 = 12 tramas (max R8-4: 8)
+VS1 HD en j+18: Formato A j+24: 298.5 ms
+VS1 HD en j+20: Formato A j+26: 302.9 ms
+HD nominal con L_p: 255.5 ms; modo TX off estacionario (+8 ciclos): 289.9 ms
+  con la VS1 de medicion (1 de cada 10, no juzga) en el medio: +35 ciclos -> 440.7 ms
+  capturas que caben en 8 ciclos sin re-sintonia con T_off+T_on=19.5: 10.52 ms -> 2 capturas (VS1 + 2 extras = 3 no caben)
+  confirmacion con 2 extras en ventanas TX-off separadas (2 x 8 ciclos mas): 358.8 ms
+Entrada FD->TX off, optimista: ventana TX-off desde j+10 (2 cabeceras modo=0 en j+6, j+8): TX vuelve en j+26, Formato A j+28: 307.2 ms
+Entrada FD->TX off, como el camino j+18 (tolera 2 cabeceras perdidas): TX vuelve en j+34, Formato A j+36: 324.4 ms

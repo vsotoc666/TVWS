@@ -1,0 +1,18 @@
+('plld2', None, None, ('isdb', 50), 0.5)                   n=60 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 33.64
+('plld2', 40, None, ('isdb', 50), 0.5)                     n=60 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 40.89
+('plld2', None, None, ('isdb', 55), 0.5)                   n=60 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 38.61
+('plld2', 40, None, ('isdb', 55), 0.5)                     n=60 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 42.38
+('plld2', None, None, ('isdb', 58), 0.5)                   n=60 no_juzga=  0  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 41.51
+('plld2', 40, None, ('isdb', 58), 0.5)                     n=60 no_juzga=  1  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 43.87
+('plld2', None, None, ('isdb', 60), 0.5)                   n=60 no_juzga=  4  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 43.54
+('plld2', 40, None, ('isdb', 60), 0.5)                     n=60 no_juzga= 42  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 45.19
+('plld2', None, None, ('isdb', 62), 0.5)                   n=60 no_juzga= 52  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 45.56
+('plld2', 40, None, ('isdb', 62), 0.5)                     n=60 no_juzga= 59  no libre v3/ens 1.000/1.000  emerg 1.000/1.000  Lmed 46.71
+('plld2', None, None, ('isdb', 65), 0.5)                   n=60 no_juzga= 60  no libre v3/ens nan/nan  emerg nan/nan  Lmed 48.69
+('plld2', 40, None, ('isdb', 65), 0.5)                     n=60 no_juzga= 60  no libre v3/ens nan/nan  emerg nan/nan  Lmed 49.15
+('plld2', None, None, ('isdb', 70), 0.5)                   n=60 no_juzga= 60  no libre v3/ens nan/nan  emerg nan/nan  Lmed 53.61
+('plld2', 40, None, ('isdb', 70), 0.5)                     n=60 no_juzga= 60  no libre v3/ens nan/nan  emerg nan/nan  Lmed 53.84
+
+real	0m14,507s
+user	2m17,144s
+sys	0m22,943s

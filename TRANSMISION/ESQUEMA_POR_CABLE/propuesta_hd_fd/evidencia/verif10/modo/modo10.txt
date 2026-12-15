@@ -1,0 +1,60 @@
+== R9-8: FD -> HD tras extension sin exito (Cliente que ignora el calendario y cumple el modo), VS1 en j=100
+ c127=igual fase_HD=vs1 VS1_HD=j+16 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 115, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 115, 119, 121, 123, 125]}
+ c127=igual fase_HD=vs1 VS1_HD=j+16 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 114, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 113, 114, 121, 123, 125]}
+ c127=igual fase_HD=vs1 VS1_HD=j+16 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=igual fase_HD=vs1 VS1_HD=j+16 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 121, 123, 125, 127, 129]}
+ c127=igual fase_HD=vs1 VS1_HD=j+16 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=igual fase_HD=vs1 VS1_HD=j+18 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 115, 117, 121, 123, 125]}
+ c127=igual fase_HD=vs1 VS1_HD=j+18 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 117, 121, 123]}
+ c127=igual fase_HD=vs1 VS1_HD=j+18 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 116, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 115, 116, 123]}
+ c127=igual fase_HD=vs1 VS1_HD=j+18 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 117, 121, 123, 125, 127]}
+ c127=igual fase_HD=vs1 VS1_HD=j+18 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 119, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 48.277994791666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=igual fase_HD=127 VS1_HD=j+16 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 115, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 115, 119, 121, 123, 125]}
+ c127=igual fase_HD=127 VS1_HD=j+16 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 114, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 113, 114, 119, 121, 123]}
+ c127=igual fase_HD=127 VS1_HD=j+16 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=igual fase_HD=127 VS1_HD=j+16 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 119, 121, 123, 125, 127]}
+ c127=igual fase_HD=127 VS1_HD=j+16 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=igual fase_HD=127 VS1_HD=j+18 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 115, 117, 121, 123, 125]}
+ c127=igual fase_HD=127 VS1_HD=j+18 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 117, 121, 123]}
+ c127=igual fase_HD=127 VS1_HD=j+18 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 116, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 115, 116, 121]}
+ c127=igual fase_HD=127 VS1_HD=j+18 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 117, 121, 123, 125, 127]}
+ c127=igual fase_HD=127 VS1_HD=j+18 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 119, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 48.277994791666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+16 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 115, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 115, 119, 121, 123, 125]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+16 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 114, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 113, 114, 121, 123, 125]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+16 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+16 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 121, 123, 125, 127, 129]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+16 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+18 perdidas=(): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 115, 117, 121, 123, 125]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+18 perdidas=(112,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 117, 121, 123]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+18 perdidas=(112, 114): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 116, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 115, 116, 123]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+18 perdidas=(114,): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 117, 121, 123, 125, 127]}
+ c127=nunca fase_HD=vs1 VS1_HD=j+18 perdidas=(112, 114, 116): {'estado_final': 'HD', 'ult_UL_antes_VS1HD': 119, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 48.277994791666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=127 VS1_HD=j+16 perdidas=(): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112]}
+ c127=nunca fase_HD=127 VS1_HD=j+16 perdidas=(112,): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 114, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112, 113, 114]}
+ c127=nunca fase_HD=127 VS1_HD=j+16 perdidas=(112, 114): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=127 VS1_HD=j+16 perdidas=(114,): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 38.553059895833336, 'ul_hd': [112]}
+ c127=nunca fase_HD=127 VS1_HD=j+16 perdidas=(112, 114, 116): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 117, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 43.971354166666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+ c127=nunca fase_HD=127 VS1_HD=j+18 perdidas=(): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112]}
+ c127=nunca fase_HD=127 VS1_HD=j+18 perdidas=(112,): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 114, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114]}
+ c127=nunca fase_HD=127 VS1_HD=j+18 perdidas=(112, 114): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 116, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112, 113, 114, 115, 116]}
+ c127=nunca fase_HD=127 VS1_HD=j+18 perdidas=(114,): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 112, 'ventana_muestras': 26890, 'captura_valida': True, 'fin_captura_ms_desde_j': 42.859700520833336, 'ul_hd': [112]}
+ c127=nunca fase_HD=127 VS1_HD=j+18 perdidas=(112, 114, 116): {'estado_final': 'SIL', 'ult_UL_antes_VS1HD': 119, 'ventana_muestras': -6400, 'captura_valida': False, 'fin_captura_ms_desde_j': 48.277994791666664, 'ul_hd': [112, 113, 114, 115, 116, 117]}
+== cabecera espuria modo=0 en FD (Cliente que cumple), cuantas tramas UL calla
+== cabecera espuria modo=0 en FD (Cliente que cumple), cuantas tramas UL calla
+  espuria en t=20, 0 DL perdidos despues: UL callados en 21..49 = 2, estado final FD
+  espuria en t=20, 1 DL perdidos despues: UL callados en 21..49 = 3, estado final FD
+  espuria en t=20, 2 DL perdidos despues: UL callados en 21..49 = 4, estado final FD
+  espuria en t=20, 3 DL perdidos despues: UL callados en 21..49 = 5, estado final FD
+== tasa de espurias q por cabecera (Bernoulli), HER p_loss; fraccion de UL FD callados (sin VS1), 200000 tramas
+  q=1e-08 p_perdida=0.0: UL callados 0.0000 %
+  q=1e-08 p_perdida=0.01: UL callados 0.0000 %
+  q=1e-08 p_perdida=0.1: UL callados 0.0000 %
+  q=0.0001 p_perdida=0.0: UL callados 0.0160 %
+  q=0.0001 p_perdida=0.01: UL callados 0.0150 %
+  q=0.0001 p_perdida=0.1: UL callados 0.0145 %
+  q=0.001 p_perdida=0.0: UL callados 0.1900 %
+  q=0.001 p_perdida=0.01: UL callados 0.2040 %
+  q=0.001 p_perdida=0.1: UL callados 0.1880 %
+  q=0.01 p_perdida=0.0: UL callados 1.9685 %
+  q=0.01 p_perdida=0.01: UL callados 1.9880 %
+  q=0.01 p_perdida=0.1: UL callados 1.9395 %

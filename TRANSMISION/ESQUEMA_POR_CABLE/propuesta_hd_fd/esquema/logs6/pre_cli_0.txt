@@ -1,0 +1,1 @@
+cli preambulo v6 (sin bins de control) sin SIC Delta 0 CFO 0 SIR -10: control 320/320 SINR_ctl 30.7

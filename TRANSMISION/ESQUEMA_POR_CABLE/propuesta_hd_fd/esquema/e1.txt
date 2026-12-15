@@ -1,0 +1,34 @@
+[
+("""# Esquema de transmisión del banco cableado: 4a-3 (HD TDD) y 4a-4 (FD). Especificación v3""",
+"""# Esquema de transmisión del banco cableado: 4a-3 (HD TDD) y 4a-4 (FD). Especificación v4"""),
+("""- v3 = v2 corregida según la segunda verificación independiente (H1-H13). La tabla de cambios entre versiones está en §16.""",
+"""- v4 = v3 corregida según la tercera verificación independiente (ítems 1-13 de la ronda 4). Las tablas de cambios entre versiones están en §16 (v2→v3) y §17 (v3→v4)."""),
+("""**En cualquier caso es obligatoria una regresión 4a-3 con CP 1/4** (la configuración de campo vigente) antes de dar por buena una corrida 4a-3 con CP 1/8 (§13.2).
+
+El resto del documento describe la propuesta (D-A y D-B adoptadas). Si se elige la alternativa, cambian solo §1.1-§1.2 (pool y control UL por variante) y §12.3 (alcance de la migración).""",
+"""**En cualquier caso es obligatoria una regresión 4a-3 con CP 1/4** (la configuración de campo vigente) antes de dar por buena una corrida 4a-3 con CP 1/8 (§13.2).
+
+El resto del documento describe la propuesta (D-A y D-B adoptadas).
+
+**Si se elige la alternativa de D-A** (pool 457 en campo y en 4a-3, pool 454 solo en 4a-4), cambian además [C, `ESQ/throughput_v2.py` con `POOL_HOY`]:
+
+| Sección | Con pool 454 (propuesta) | Con pool 457 (alternativa, campo y 4a-3) |
+|---|---|---|
+| §1.1 datos por símbolo | 397 / 398 | 399 (offset 0) / 400 (offsets 1-7) |
+| §2.2 entrelazador | podado a 397/398 | podado a 399/400 |
+| §4 cabecera (n=1) | 397 sc = 2 × 172 + 53 | 399 sc = 2 × 172 + 55 |
+| §1.2 y §5.2 capacidad de campo (CP 1/4) | 7150 sc/slot | 7198 sc/slot (+0.67 %; las B/slot de §5.2 suben en la misma proporción; la cantidad de fragmentos de 1500 B no cambia) |
+| §1.2 capacidad del banco (CP 1/8), solo 4a-3 | 7944 sc/slot | 7998 sc/slot |
+| §8 throughput HD | tabla de §8 | ×1.0067 (campo) / ×1.0068 (banco 4a-3) |
+| §13.1 Prueba 17 | rejilla común | sin cambio (4a-4 sigue con 454) |
+| §13.2 regresión 4a-3 | 454 con CP 1/4 y CP 1/8 | 457 con CP 1/4 (= Prueba 16 vigente) y con CP 1/8 |
+| §12.3 | `CONTROL_IDX` por dirección en todo el código | `CONTROL_IDX` por dirección **y por modo** (HD/FD), dos pools en `ofdm_symbol.py` |
+
+### 0.3 Decisiones de `TRANSMISION/ESQUEMA_POR_CABLE/README.md` que esta propuesta CAMBIA (pendientes de aprobación humana)
+
+| Texto vigente | Dónde | Por qué cambia | Reemplazo propuesto |
+|---|---|---|---|
+| 4a-4: "Nada en la trama — cambia solo el scheduling" | §1.1, tabla de esquemas | La contradicen D-A (control UL en otros bins, necesario en FD aun con la alternativa de D-A) y el ciclo de 46 símbolos con CP 1/8 en 4a-4 (necesario aun con la alternativa de D-B, salvo FD con CP 1/4, ver §0.2) | "4a-4 cambia la trama: control UL en #252/#253/#259 y la otra dirección nula en sus bins de control (incluido el preámbulo); tramas continuas de 23 símbolos con CP 1/8" |
+| Criterio 2 de 4a-4: el control remoto se decodifica "en los mismos bins" que el propio fugado | §1.2 | Con la rejilla separada el control propio y el remoto ya no comparten bins: la misma rejilla falla sin SIC en SIR_in 0 dB [V v2] | "El receptor decodifica el control del nodo remoto en su conjunto de bins (DL #254/#255/#257, UL #252/#253/#259) con el conjunto propio nulo, con los umbrales de §9.5-§9.6" |
+| Criterio 0 de 4a-4: gate de aislamiento intra-chip ≥ ~90-110 dB | §1.2 (y §1.1, "~90-110 dB necesarios") | Esa cifra viene del enlace de campo (pérdida de trayecto ~100 dB, sin SIC). En el banco el deseado llega con A ≈ 19-20 dB de atenuación, y la SIC aporta G ≈ 40 dB | Gate por SIR_in de §9.6. Con ganancias TX iguales, SIR_in = I − A (I = aislamiento intra-placa medido en MT-11, A = atenuación del cable). El requisito pasa a ser I ≥ A + max(piso de datos del MCS, piso de control con SIC, −4 dB del control sin SIC). Con A = 20 dB y MCS0, I ≥ 16 dB. Además debe cumplirse que el RX no sature (MT-05) |"""),
+]

@@ -1,0 +1,107 @@
+CLAUDE.md:11:**There is no LoRa or any other out-of-band control channel in this design** — it was eliminated for budget reasons. Channel-hop signaling is in-band only (OFDM subcarriers #254/255/257 of the data channel itself; #256 is DC and stays null), with Targeted Rendezvous over a pre-agreed backup list (Top 4, kept updated by Format B) as the fallback if the link drops. Don't reintroduce LoRa/serial-control assumptions when touching this code.
+CLAUDE.md:24:| TRANSMISION (MAC/FEC/MOD/OFDM) | Fases 1-3 de software aprobadas, 16/16 pruebas, sin hardware SDR (FEC CCSDS K=7 + perforado 3/4, LDPC descartado; pilotos comb escalonado stride 8; fragmentación TDD implementada). **Reformulación 09/11/2026** (`claudedocs/riesgos_arquitectura_transmision.md`, Problemas 6-9): OFDM a 6.144 MSPS, interfaz fija de 18.432 MSPS, sensado en ventanas de silencio por el LO compartido, regla "UL solo tras DL", Formato C remapeado y Formato D nuevo, disparadores explícitos del `CognitiveEngine`. 07/12/2026: Formato A con `next_ch` = canal − 14 y `t_hop` en ciclos TDD de 4.307 ms (`SDR/inband_control.py`); Capas 2/3 con interfaz v3. Fuga DC (Problema 2): magnitud resuelta por datasheet, falta medir su ancho. Fase 4a (banco cableado): brief abierto; atenuación objetivo 72-87 dB y el kit comprado llega a 42 dB (pedido de 2 kits más en §6.1 del brief); Prueba 4a-1 diseñada y auto-validada en software; plan de 4a-3 (2 bladeRF por cable, half-duplex, una dirección a la vez) en `TRANSMISION/ESQUEMA_POR_CABLE/README.md`. Regla de seguridad: nunca conectar TX↔RX con el atenuador en 0 dB (`SPECS EQUIPOS/SDR_ENLACE`). **10/12/2026:** procedimientos de las 29 mediciones de transmisión (MT-01 a MT-29: conexión, configuración, pasos, dónde registrar) en `claudedocs/protocolo_mediciones.md`, sin correr. **10/12/2026, revisión de OFDM y control** (15 inconsistencias, riesgos §"Revisión del 10/12/2026"): DC = #256 nulo, control en #254/#255/#257 a +3 dB; slot cerrado (n=0 preámbulo distinto DL/UL, n=1 cabecera PHY, n=2..19 datos; control en n=1..11, referencia en n=12..19; pilotos (n−1)%8), `README.md` §5.4; CRC una vez por slot + confirmación doble + planificador (`SDR/inband_control.py`, 17/17); SNR por pilotos "dejando uno afuera"; Prueba 16 (trama de slot con CFO, multitrayecto, fuga DC y slot solo de control) 25/25; evacuación ~250 ms | Prueba 4a-0 (un solo bladeRF, MT-01 a MT-15): medir T_retune, tasa compartida RX/TX, USB a 18.432 MSPS y emisión fuera de canal — bloquea VS2 y el Art. 10; MT-09 decide si hace falta el plan B del DC. Llevar la trama de slot (Prueba 16) a GNU Radio y migrar las Pruebas 12-15 a ella; probar QPSK/16-QAM de punta a punta. Resolver el checklist de `TRANSMISION/ESQUEMA_POR_CABLE/README.md` antes de la primera corrida de 4a-3. Full-duplex de banco (4a-4 en adelante) espera a 4a-1 con bladeRF real | `TRANSMISION/pruebas/README.md`, `claudedocs/brief_pruebas_banco_cableado_fullduplex.md`, `TRANSMISION/ESQUEMA_POR_CABLE/README.md` |
+CLAUDE.md:39:- `claudedocs/riesgos_arquitectura_transmision.md` — the "why" behind the decisions above, plus risks not yet closed. Decided (don't re-litigate): software TDD instead of real full-duplex (Problema 1), FEC (3), pilot pattern (4), max frame size (5). Open: control subcarriers next to the DC leak (2, half resolved), and the **09/11/2026 reformulation**: RX1/RX2 share the AD9361 RX LO, so sensing happens only in TDD silent windows (6); the own PA couples into the node's RX front-ends and needs ≥ ~52 dB isolation (6b); OFDM rate corrected (7); Format C remapped and Format D added (8); explicit `CognitiveEngine` hop triggers, SNR-driven AMC and the PHY header, designed 10/12/2026 (README §5.4, Prueba 16) but not yet in GNU Radio (9). The 10/12/2026 OFDM/control review (DC = #256, slot structure, slot-aligned control) has its own section. **Read this before proposing RF/full-duplex/TDD/FEC/OFDM design changes.**
+claudedocs/arquitectura_enlace_datos.md:409:    el #256 y pone control en −24, −12 y +12 kHz. Si la fuga ocupa más de ±1
+README.md:65:│  │  Subportadoras OFDM #254–257         │                        │
+README.md:136:Implementa la señalización bidireccional in-band (DL y UL, cada uno dentro de su propio slot TDD — ver §3.1) mediante 4 formatos de mensaje de 32 bits sobre las subportadoras OFDM #254, #255 y #257 (BPSK, 3 bits/símbolo, un mensaje por slot en los símbolos n = 1..11). **Formato A** (DL): Salto Inmediato. **Formato B** (DL): Actualización de Respaldo Proactiva con canal, modulación recomendada, flag de potencia y flag de silencio. **Formato C** (UL): ACK del Cliente con métricas RSSI/SNR. **Formato D** (DL): silencio programado para sensar, o ajuste de modulación y potencia del UL. Ver §7 para la especificación completa y el protocolo de contingencia Targeted Rendezvous.
+README.md:140:- **TX (`InbandControlTX`)**: existe en **ambos nodos** (Gateway: A, B y D; Cliente: C). Bloque de flujo con puerto de mensajes de entrada `orden_control`, por el que el `CognitiveEngine` (Gateway) o la lógica de métricas (Cliente) publica la orden con sus campos. El handler la entrega a `PlanificadorControl`, que elige la palabra de cada slot por prioridad (A > D0 > D1 > B; §7.5). La palabra solo cambia en el borde de slot, nunca a mitad de un mensaje. En cada símbolo, `work()` únicamente escribe los 3 bits que tocan en #254/#255/#257 — el CRC y el empaquetado nunca ocurren dentro de `work()`. Implementación: `SDR/inband_control.py`.
+README.md:182:El full-duplex real (DL y UL simultáneos con antenas dedicadas) se descartó: requiere ~90-110 dB de aislamiento TX→RX y la separación de antenas da ~30-50 dB. Se adoptó **TDD por software**: el mismo hardware de 2 antenas dedicadas por nodo, sin switch ni filtro, con DL y UL alternando en el tiempo y el TX propio apagado digitalmente en el slot de recepción. Análisis y alternativas descartadas (SIC, FDD con filtro): `claudedocs/riesgos_arquitectura_transmision.md`, Problema 1.
+README.md:196:| **Control** | Subportadoras OFDM #254–257 | Bidireccional (DL + UL, dentro de sus respectivos slots TDD) | In-Band: 4 formatos (Salto, Respaldo Proactivo, ACK Uplink, Silencio/Ajuste UL) + Targeted Rendezvous, ~1.15 ms de transmisión por mensaje |
+README.md:304:| Subportadoras de guarda | 51 (26 abajo, índices 0–25; 25 arriba, 487–511) | Ocupado simétrico: ±230 subportadoras alrededor del DC (#256) |
+README.md:305:| Subportadoras de control | 3 útiles (#254, #255, #257) a +3 dB; #256 = DC, nulo | Campo de control in-band (Formatos A-D, §7) |
+README.md:316:Índice 254–257:  Campo de control in-band (ver §7), BPSK a ±√2 (+3 dB)
+README.md:317:                   #254 → bit 0 del símbolo de control (−24 kHz)
+README.md:318:                   #255 → bit 1 del símbolo de control (−12 kHz)
+README.md:319:                   #256 → DC (0 Hz): NULO (fuga del LO del AD9361, ambos nodos)
+README.md:320:                   #257 → bit 2 del símbolo de control (+12 kHz)
+README.md:327:el DC. Hasta esa fecha los docs decían que el DC era el #255 y el bit 1
+README.md:330:subportadora alrededor del DC: #255↔#257 y #254↔#258. El bit 1 y el bit 2
+README.md:357:  (#254-257), porque el peine ignora ese hueco al calcular las
+README.md:397:| 1..11 | **Control in-band** (en #254/#255/#257, a la par de lo anterior): mensaje de 32 bits + 1 de relleno |
+README.md:425:[OFDM] Carrier Allocator 512 sub (pilotos + control #254/#255/#257) → IFFT → CP 128 muestras
+README.md:450:[CTRL] Extrae #254, #255, #257 en n = 1..11 → CRC-16 una vez por slot → Formatos A, B o D → confirmación doble (§7.6)
+README.md:489:El sistema opera control bidireccional **íntegramente in-band**, embebido en las subportadoras OFDM #254, #255 y #257 (BPSK a +3 dB; el #256 es el DC y queda nulo, §5.2). No requiere hardware adicional ni canal fuera de banda. Capacidad: **3 bits por símbolo OFDM**.
+README.md:501:| `t_hop` | 8 | Tiempo hasta el salto, en ciclos TDD de ~4.307 ms (0–255, máx. ~1.1 s) |
+README.md:729:| Señalización control in-band | 1 mensaje por slot (~1.25 ms: preámbulo + 11 símbolos) + hasta ~4.31 ms de espera de slot | Subportadoras #254, #255, #257 |
+LINK_BUDGET/app.py:329:            "de antenas sola (30-50 dB reales) no alcanza frente a los 90-110 dB típicamente necesarios en IBFD.",
+IA/README.md:39:              │ Control in-band: subportadoras OFDM #254/256/257
+claudedocs/protocolo_mediciones.md:191:| MT-09 | Ancho espectral de la fuga DC en RX1 y residuo de portadora TX en el bin DC | C2 + C1 | 4a-0 | Subportadoras de control #254/255/257 junto al DC #256 (Problema 2) |
+claudedocs/protocolo_mediciones.md:482:- **Por qué:** el control in-band usa #254, #255 y #257 (−24, −12 y
+claudedocs/protocolo_mediciones.md:483:  +12 kHz) y deja nulo el #256, que es el DC (corregido 10/12/2026). El
+claudedocs/protocolo_mediciones.md:509:  #254, #255 y #257 respecto del piso.
+claudedocs/protocolo_mediciones.md:510:- **Criterio:** si #254, #255 o #257 quedan > 3 dB sobre el piso (en (a)) o
+claudedocs/protocolo_mediciones.md:830:  control in-band (#254/255/257) de cada dirección con la otra dirección
+claudedocs/protocolo_mediciones.md:834:  full-duplex del banco, sin depender de la cifra de campo de 90-110 dB.
+.claude/agents/tvws-transmision-proposer.md:32:  in-band, en las subportadoras OFDM #254/255/257 (#256 = DC, nulo). No reintroduzcas
+claudedocs/riesgos_arquitectura_transmision.md:13:| 2. Subportadoras de control junto a la fuga DC | 🟡 Índices corregidos (10/12/2026: DC = #256, control en #254/#255/#257). Falta medir el ancho espectral de la fuga (MT-09) |
+claudedocs/riesgos_arquitectura_transmision.md:25:en la misma frecuencia hacen falta típicamente **90-110 dB** de aislamiento
+claudedocs/riesgos_arquitectura_transmision.md:33:- **SIC** para cerrar ~90-110 dB es investigación de punta (p. ej.
+claudedocs/riesgos_arquitectura_transmision.md:91:**Hallazgo del 10/12/2026: el bin DC era el #256, no el #255.** En
+claudedocs/riesgos_arquitectura_transmision.md:95:lado del 256). Consecuencia: el nulo #255 estaba a −12 kHz y el **bit de
+claudedocs/riesgos_arquitectura_transmision.md:96:control #256 caía justo sobre la fuga DC**. Además, el bin DC del enlace
+claudedocs/riesgos_arquitectura_transmision.md:102:mueve el campo: **#256 nulo, control en #254/#255/#257** (bits 0/1/2, a
+claudedocs/riesgos_arquitectura_transmision.md:109:- **Imagen IQ.** El #255 y el #257 son imagen uno del otro alrededor del
+claudedocs/riesgos_arquitectura_transmision.md:110:  DC; el #254, del #258 (dato). El +3 dB y la referencia conocida en
+claudedocs/riesgos_arquitectura_transmision.md:120:la Prueba 10 verifica que el #256 da componente DC.
+claudedocs/riesgos_arquitectura_transmision.md:400:| Ciclo TDD (guarda 2 × 70 µs) | 4.307 ms, con 96.7 % de eficiencia |
+claudedocs/riesgos_arquitectura_transmision.md:534:| 1 | El DC era el #256 y un bit de control caía sobre la fuga | #256 nulo, control en #254/#255/#257 (Problema 2) |
+claudedocs/riesgos_arquitectura_transmision.md:545:| 12 | La imagen IQ cruza bits de control | Documentada (#255↔#257); mitigada por el +3 dB y la referencia |
+claudedocs/brief_pruebas_banco_cableado_fullduplex.md:69:   #254/255/257) funciona igual de bien cuando DL y UL corren
+claudedocs/brief_pruebas_banco_cableado_fullduplex.md:93:**requerido** (~90-110 dB, para que el receptor de un nodo no se sature con
+TRANSMISION/pruebas/fase1_unitarias/prueba04_mac_encap_decap/mac_frame.py:19:  subportadoras #254/255/257, no el header MAC). Repurpuesar ese byte
+TRANSMISION/pruebas/fase3_loopback_completo/prueba16_trama_slot/test_trama_slot.py:9:estructura del slot (DC nulo, control en #254/#255/#257, referencia en
+TRANSMISION/pruebas/fase3_loopback_completo/prueba16_trama_slot/test_trama_slot.py:61:    res.append(_check("DC (#256) nulo en los 20 simbolos", all(v[DC_IDX] == 0 for v in vect)))
+TRANSMISION/pruebas/fase3_loopback_completo/prueba16_trama_slot/README.md:21:| 1..11 | Mensaje de control en #254/#255/#257 |
+TRANSMISION/pruebas/fase3_loopback_completo/prueba16_trama_slot/README.md:27:2. DC (#256) nulo en los 20 símbolos.
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:19:| Control in-band | #254, #255, #257 = bits BPSK a ±√2 (+3 dB); **#256 = DC** (fuga del LO) → 0. Corregido 10/12/2026 |
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:25:el 10/12/2026 se creía que era el #255 y se anulaba ese; el caso 3 lo
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:48:  mapeados a BPSK ±√2 en #254/#255/#257, el DC #256 en cero, y el resto
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:76:2. Control (#254/#255/#257 = BPSK ±√2 del mensaje, #256 = 0) en su índice.
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:77:3. El índice 256 del vector centrado es el DC: un 1 solo en el #256 da una
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:78:   señal constante en el tiempo; un 1 en el #255, no.
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/README.md:102:[OK] subportadoras de control (#254/#255/#257=BPSK +3 dB del mensaje, DC #256=0) en su indice
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba11_rx_completo/rx_chain.py:40:    """CONTROL_IDX = #254/#255/#257 -> 3 bits (BPSK). El DC (#256) no lleva
+claudedocs/arquitectura_transmision_datos.md:190:- Entrada/Salida streaming: `gr_complex[512]` (pre-IFFT) con el índice de símbolo en el slot (tag) — pass-through, con #254/#255/#257 sobreescritas en `work()`: bits del mensaje en n = 1..11, referencia (1, 1, 1) en n = 12..19. El #256 (DC) queda en 0
+claudedocs/arquitectura_transmision_datos.md:198:**Ejecutor del salto** (suscrito a `control_recibido`): programa la re-sintonía de `RadioInterfaceDatos` a `t_hop` ciclos TDD (~4.307 ms cada uno). `next_ch` y `Channel_ID` son canal − 14. También despacha el **Formato D**: silencio programado (el Cliente no transmite ni cuenta esos ciclos para su timeout) y ajuste de modulación/potencia del UL. Además aplica la regla de MAC "UL solo tras DL": el Cliente no transmite en un slot UL si no recibió el DL anterior.
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/test_output.txt:4:[OK] subportadoras de control (#254/#255/#257=BPSK +3 dB del mensaje, DC #256=0) en su indice
+TRANSMISION/pruebas/fase1_unitarias/prueba04_mac_encap_decap/README.md:18:(subportadoras #254/255/257 desde el 10/12/2026), no el header MAC — así que se **repurpuseó
+TRANSMISION/pruebas/README.md:59:(#256 nulo, control en #254/#255/#257) y se cerró la estructura del slot
+SDR/inband_control.py:6:en las subportadoras OFDM #254, #255 y #257 (el #256 es el DC y queda nulo;
+SDR/inband_control.py:50:    # banda legal); t_hop en ciclos TDD de ~4.307 ms (máx. 255 ≈ 1.1 s). Antes
+SDR/inband_control.py:54:    CICLO_TDD_MS = 4.307
+SDR/inband_control.py:227:        """Añade los 3 bits (CONTROL_IDX #254, #255, #257) de un símbolo."""
+SDR/inband_control.py:474:# SDR/test_inband_control.py. El #256 es el DC y no lleva control.
+SDR/inband_control.py:476:CONTROL_IDX = (254, 255, 257)
+SDR/inband_control.py:511:        """Decisión BPSK dura (> 0 → 1) en #254, #255 y #257 de un vector YA
+TRANSMISION/pruebas/fase3_loopback_completo/README.md:39:3. **El bin DC era el #256 y el slot no tenía estructura** (Prueba 16,
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/test_output.txt:3:Referencia (claudedocs/riesgos_arquitectura_transmision.md, Problema 1): el full-duplex real por antena se descartó porque el aislamiento requerido (~90-110 dB) superaba por mucho el disponible por separación de antena (~30-50 dB). Comparar el número de arriba contra ese rango de 90-110 dB para saber si la hipótesis del brief (banco cableado sí permite full-duplex real, claudedocs/brief_pruebas_banco_cableado_fullduplex.md §2) se sostiene.
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/README.md:9:disponible por separación de antena vs. ~90-110 dB requerido).
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/README.md:170:Comparar el número de `calcular_aislamiento.py` contra el rango **90-110
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/README.md:174:- **Si el aislamiento medido (o su cota inferior) ≥ ~90-110 dB**: la
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/calcular_aislamiento.py:87:        "por antena se descartó porque el aislamiento requerido (~90-110 dB) superaba por mucho el "
+TRANSMISION/pruebas/fase4a_banco_cableado_fd/prueba4a1_aislamiento_intrachip/calcular_aislamiento.py:89:        "de 90-110 dB para saber si la hipótesis del brief (banco cableado sí permite full-duplex real, "
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba11_rx_completo/README.md:48:- **`extraer_control(vector_freq)`**: lee #254/#255/#257 (decisión BPSK
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba11_rx_completo/README.md:49:  dura — el control sí se demodula duro, porque no pasa por FEC); el #256
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/test_ofdm_tx.py:76:        f"subportadoras de control (#254/#255/#257=BPSK +3 dB del mensaje, DC #{CONTROL_EVITADA}=0) en su indice",
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/test_ofdm_tx.py:83:    senal constante en el tiempo; un 1 en el #255 no (hallazgo 10/12/2026)."""
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:64:#254/255/257, estructura de slot de `README.md` raíz §5.4 — `claudedocs/arquitectura_enlace_datos.md`):
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:79:full-duplex, cada nodo recibe su **propio control leakeado** (#254/255/257)
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:88:aislamiento no alcanza (~90-110dB necesarios), no es la estructura de
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:97:alcanza frente a los ~90-110dB requeridos. El diseño de campo sigue siendo
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:133:| 3 | Control in-band | Los Formatos A/B/C/D en #254/255/257 se decodifican correctamente de punta a punta con hardware real — primera vez que se valida con SDR real en vez de canal sintético |
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:140:| 0 | Gate de entrada | La Prueba 4a-1 debe reportar aislamiento intra-chip TX1→RX1 ≥ ~90-110 dB (o cota inferior en ese rango) antes de intentar 4a-4. Si no alcanza, 4a-4 se marca **bloqueada** con el hallazgo documentado como "Problema 1b" en `claudedocs/riesgos_arquitectura_transmision.md` (mismo criterio que ya prevé el brief §5) — no se fuerza la prueba igual |
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:142:| 2 | Control in-band bajo auto-fuga | El receptor decodifica el control **del nodo remoto** en #254/255/257 a pesar de recibir superpuesto su propio control leakeado en los mismos bins — es la pregunta central del brief (§1, pregunta 1), nunca antes probada |
+TRANSMISION/ESQUEMA_POR_CABLE/README.md:374:      aislamiento intra-chip TX1→RX1 reportado ≥ ~90-110dB (o cota
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:3:en 0-25 y 487-511, campo de control in-band en 254-257.
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:10:codigo anulaba el #255 creyendo que era el DC, y el bit de control 1 viajaba
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:11:sobre el DC real (#256); ver claudedocs/riesgos_arquitectura_transmision.md,
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:13:    #254 (-24 kHz) -> bit 0 del mensaje de control (BPSK, +3 dB)
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:14:    #255 (-12 kHz) -> bit 1
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:15:    #256 (  0 kHz) -> DC, siempre 0 (fuga del LO de RX y portadora del TX remoto)
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:16:    #257 (+12 kHz) -> bit 2
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:28:8 a 12 alrededor del hueco de control (#254-257), porque el peine ignora
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:49:CAMPO_CONTROL = (254, 255, 256, 257)  # hueco del peine de pilotos (README S5.2)
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:50:CONTROL_IDX = (254, 255, 257)         # bits 0, 1, 2 del mensaje de control, en ese orden
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:106:    % 8. bits_control: 3 bits (0/1) para CONTROL_IDX = #254/#255/#257 (BPSK:
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:107:    1->+AMPLITUD_CONTROL, 0->-AMPLITUD_CONTROL); el DC (#256) queda en 0. Las posiciones piloto de este simbolo (PILOTOS_POR_OFFSET[offset])
+TRANSMISION/pruebas/fase2_integracion_por_pares/prueba10_ofdm_tx/ofdm_symbol.py:122:        raise ValueError("bits_control debe tener exactamente 3 bits (#254, #255, #257)")

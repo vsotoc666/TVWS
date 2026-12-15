@@ -1,0 +1,8 @@
+FD D_max 5 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (2, 3, 3, 2); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 25 tramas (53.8 ms); perdidas (('UL', -9), ('UL', -8))  (1.a 90, 2.a 104, 3.a 114; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 25 tramas (53.8 ms); perdidas (('UL', -9),)  (1.a 91, 2.a 105, 3.a 115; VS1 en 100)
+   ACK_ref maximo observado: 3
+HD D_max 2 mapeo (d_DL, RTX_DL, d_UL, RTX_UL) = (1, 2, 2, 1); 2.a transmision perdida (+ un preambulo DL extra en cualquier posicion):
+   datos DL: peor 1.a->3.a inclusive = 12 ciclos (51.7 ms); perdidas (('UL', -9),)  (1.a 90, 2.a 95, 3.a 101; VS1 en 100)
+   datos UL: peor 1.a->3.a inclusive = 13 ciclos (56.0 ms); perdidas (('DL', 6), ('UL', -5))  (1.a 95, 2.a 101, 3.a 107; VS1 en 100)
+   ACK_ref maximo observado: 1

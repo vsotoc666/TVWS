@@ -1,0 +1,16 @@
+[
+("""# Esquema de transmisión del banco cableado: 4a-3 (HD TDD) y 4a-4 (FD). Especificación v4""",
+"""# Esquema de transmisión del banco cableado: 4a-3 (HD TDD) y 4a-4 (FD). Especificación v5"""),
+("""- v4 = v3 corregida según la tercera verificación independiente (ítems 1-13 de la ronda 4). Las tablas de cambios entre versiones están en §16 (v2→v3) y §17 (v3→v4).""",
+"""- v5 = v4 corregida según la cuarta verificación independiente (bloqueante B1 y menores M1-M6 de la ronda 5). Las tablas de cambios entre versiones están en §16 (v2→v3), §17 (v3→v4) y §18 (v4→v5)."""),
+("""A cambio, el campo gana 0.66 % de capacidad y no cambia nada de lo cerrado.""",
+"""A cambio, el campo gana +0.67 % de capacidad (7198/7150 sc/slot; el pool pierde 3 de 457 posiciones = 0.66 %, y la capacidad sube 0.67 % porque se mide sobre la base menor) y no cambia nada de lo cerrado."""),
+("""| Palabra de control | 32 bits en n=1..11 (3 bits por símbolo, 33 posiciones; la 33.ª es 1 fijo) |""",
+"""| Palabra de control | 32 bits en n=1..11 (3 bits por símbolo, 33 posiciones; la 33.ª es relleno 0, como hoy: README.md:491, `SDR/inband_control.py:209`, `inject` con `+[0]`) |"""),
+("""- Vida del buffer HARQ: 7 ciclos (HD) / 14 tramas (FD).""",
+"""- Vida del buffer HARQ: **8 ciclos (HD) / 16 tramas (FD)**, contados desde la primera transmisión. Con VS1 más un preámbulo perdido adyacente, de la 1.ª a la 3.ª transmisión pasan 8 ciclos / 15 tramas (verificación independiente, `/tmp/claude-1000/s/890697729072/scratchpad/verif5/v5_vida.py` y `v5_vida_hd.py`); 7/14 solo cubría la VS1 sola."""),
+("""| −20 | 52.4 | CPE por símbolo | 19.9 / −19.2 (SNR 60) | |""",
+"""| −20 | 52.4 | CPE por símbolo | 19.8 / −19.2 | 19.9 / −19.2 |"""),
+("""  - MT-02: el procedimiento usa `ccsds_fec.py` y el criterio es ≥ 11.5 Mbit/s en FD. Cambiar a `fec.cc_decoder` (§2.2) y a **≥ 24.6 Mbit/s por dirección** (MCS9 FD, §9.1), o el máximo MCS que se habilite en""",
+"""  - MT-02: el procedimiento usa `ccsds_fec.py` y los criterios son ≥ 5.6 Mbit/s (TDD) y ≥ 11.5 Mbit/s (FD); los dos quedan obsoletos. Cambiar a `fec.cc_decoder` (§2.2) y a **≥ 12.3 Mbit/s** en TDD (MCS9 HD: 52 960 bits cada 4.3125 ms en la dirección que decodifica el nodo) y **≥ 24.6 Mbit/s por dirección** en FD (MCS9 FD, §9.1), o el máximo MCS que se habilite en"""),
+]

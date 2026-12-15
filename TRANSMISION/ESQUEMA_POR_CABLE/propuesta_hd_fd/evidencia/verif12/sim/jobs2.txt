@@ -1,0 +1,7 @@
+w1_cli_-27_1000_0.12_None|cli -27 24 1000 0.12 60 19 wcpe=1 dcrx=None
+w1_cli_-24_1000_0.25_None|cli -24 24 1000 0.25 60 19 wcpe=1 dcrx=None
+w1_cli_-10_1000_0.25_None|cli -10 24 1000 0.25 60 19 wcpe=1 dcrx=None
+w1_cli_0_1000_0.25_None|cli 0 24 1000 0.25 60 19 wcpe=1 dcrx=None
+w1_gw_-27_1000_0.25_None|gw -27 24 1000 0.25 60 19 wcpe=1 dcrx=None
+w1_cli_-27_30_0.25_None|cli -27 24 30 0.25 60 19 wcpe=1 dcrx=None
+w2_cli_-24_1000_0.25_None|cli -24 24 1000 0.25 60 19 wcpe=2 dcrx=None

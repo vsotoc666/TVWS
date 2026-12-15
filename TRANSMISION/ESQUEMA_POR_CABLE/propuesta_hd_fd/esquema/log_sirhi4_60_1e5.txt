@@ -1,0 +1,6 @@
+SNR 60 M 20 k_sim 50 dB SIR_in  +10: SIC adapt  36.6 modo cpe_trama
+SNR 60 M 20 k_sim 50 dB SIR_in   +0: SIC adapt  29.7 modo cpe_trama
+SNR 60 M 20 k_sim 50 dB SIR_in  -10: SIC adapt  20.5 modo cpe_trama
+SNR 60 M 20 k_sim 50 dB SIR_in  -20: SIC adapt  19.8 modo cpe_simbolo
+SNR 60 M 20 k_sim 50 dB SIR_in  -30: SIC adapt  10.0 modo cpe_simbolo
+SNR 60 M 20 k_sim 50 dB SIR_in  -40: SIC adapt   0.1 modo cpe_simbolo

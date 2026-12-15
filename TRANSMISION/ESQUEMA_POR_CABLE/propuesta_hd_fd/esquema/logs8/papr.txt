@@ -1,0 +1,3 @@
+BPSK ceros_fec: p99.9 24.5 dB, max 25.3 dB | prbs15: p99.9 10.5 dB, max 15.9 dB | aleatorio: p99.9 10.5 dB, max 13.7 dB
+QPSK ceros_fec: p99.9 24.5 dB, max 25.3 dB | prbs15: p99.9 10.6 dB, max 13.6 dB | aleatorio: p99.9 10.5 dB, max 14.0 dB
+64QAM ceros_fec: p99.9 24.9 dB, max 25.7 dB | prbs15: p99.9 10.5 dB, max 14.2 dB | aleatorio: p99.9 10.5 dB, max 13.5 dB

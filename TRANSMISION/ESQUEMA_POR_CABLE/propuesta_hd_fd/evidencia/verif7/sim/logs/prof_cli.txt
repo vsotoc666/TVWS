@@ -1,0 +1,6 @@
+cli seed 11 Delta -120: prof datos  39.4 ctl  26.0 (cpe_simbolo)
+cli seed 11 Delta   +0: prof datos  39.5 ctl  26.0 (cpe_simbolo)
+cli seed 11 Delta   +4: prof datos  39.5 ctl  25.8 (cpe_simbolo)
+cli seed 12 Delta -120: prof datos  39.5 ctl  26.4 (cpe_simbolo)
+cli seed 12 Delta   +0: prof datos  39.5 ctl  24.8 (cpe_simbolo)
+cli seed 12 Delta   +4: prof datos  39.5 ctl  25.0 (cpe_simbolo)

@@ -1,0 +1,1 @@
+V10 cli largo SIR +40 cfo 3.0 eps 0.12 F 60 INI 19 {'adapt': '1', 'dcrx': '-20'} modo_sic ['off']: control 160/160 falsas 0 SINR_ctl 16.0 min_media_trama 16.0 min_trama_corrida 15.9 p1 15.9 w_est respaldo fallos_f []

@@ -1,0 +1,1 @@
+gw sinSIC contigua Delta +0 CFO 0.0 SIR -5.0 salt 1: control 7/320 falsas 0 SINR_ctl -0.6 SINR_dat -4.8 rho 44.5 modo cpe_simbolo tramas_fallidas [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
