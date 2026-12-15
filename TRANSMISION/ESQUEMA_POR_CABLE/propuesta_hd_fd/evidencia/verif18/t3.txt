@@ -1,0 +1,4 @@
+T3 no oye+arr comun 3016 max 3004 | sin comun 984 max 12656
+T4 LG13 comun 3014 max 3110 | sin comun 986 max 12576
+T4 LG17 comun 3010 max 3426 | sin comun 990 max 13754
+T4 LG29 comun 3006 max 5621 | sin comun 994 max 18467

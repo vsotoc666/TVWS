@@ -1,0 +1,15 @@
+## {"pfa": 0.05, "p_dec": 0.7, "p_ul": 0.7, "SEG": 2}
+ok           con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     191 p99     840 max    3083 | fase max 3 lista fija 0 | parciales 4178 caidas GW 841 enlace falso Cli 6
+arr          con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     193 p99    3250 max    9958 | fase max 4 lista fija 2 | parciales 4680 caidas GW 953 enlace falso Cli 78
+uno          con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     210 p99    5618 max   11687 | fase max 4 lista fija 3 | parciales 4757 caidas GW 836 enlace falso Cli 92
+no_oye       con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     488 p99    1143 max   10088 | fase max 4 lista fija 1 | parciales 4386 caidas GW 70 enlace falso Cli 26
+viejo        con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     490 p99    1181 max    4058 | fase max 3 lista fija 0 | parciales 4344 caidas GW 36 enlace falso Cli 28
+mezcla       con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     440 p99     837 max    4188 | fase max 3 lista fija 0 | parciales 4153 caidas GW 457 enlace falso Cli 17
+vencido      con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med     489 p99    1317 max   10483 | fase max 4 lista fija 3 | parciales 4356 caidas GW 27 enlace falso Cli 23
+no_oye+arr   con canal comun n  3010 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    2352 p99    8319 max   13947 | fase max 4 lista fija 31 | parciales 4633 caidas GW 81 enlace falso Cli 270
+no_oye+arr   sin canal comun n   990 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    8916 p99   20849 max   30198 | fase max 4 lista fija 990 | parciales 1494 caidas GW 9 enlace falso Cli 88
+viejo+arr    con canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    1191 p99    8976 max   15009 | fase max 4 lista fija 62 | parciales 6171 caidas GW 64 enlace falso Cli 399
+mezcla+arr   con canal comun n  3999 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    1108 p99    5552 max   13529 | fase max 4 lista fija 21 | parciales 5514 caidas GW 504 enlace falso Cli 212
+mezcla+arr   sin canal comun n     1 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    8806 p99    8806 max    8806 | fase max 4 lista fija 1 | parciales 0 caidas GW 0 enlace falso Cli 0
+vencido+arr  sin canal comun n  4000 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med    8937 p99   16542 max   24749 | fase max 4 lista fija 3989 | parciales 6051 caidas GW 53 enlace falso Cli 343
+solo_50      sin canal comun n  3099 |L_G| 9 D_C   600 | SIN ENCUENTRO 0 | TTR med   56038 p99  163753 max  383428 | fase max 4 lista fija 3011 | parciales 4315 caidas GW 36 enlace falso Cli 250

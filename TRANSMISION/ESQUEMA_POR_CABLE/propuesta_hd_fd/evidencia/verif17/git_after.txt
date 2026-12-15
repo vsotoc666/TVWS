@@ -1,0 +1,18 @@
+ M TESTEOS_INICIALES/README.md
+ M TESTEOS_INICIALES/comun.py
+ M TESTEOS_INICIALES/t01_identificar.py
+ M TESTEOS_INICIALES/t03_rx_antena.py
+?? TESTEOS_INICIALES/resultados/
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/ESPEC_v16.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/ia17/
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/mk_v16.py
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_02k.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_123.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_14.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_15.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_29.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_c14.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_evac.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_p18.md
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_sic.txt
+?? TRANSMISION/ESQUEMA_POR_CABLE/propuesta_hd_fd/esquema/v16_tr.md

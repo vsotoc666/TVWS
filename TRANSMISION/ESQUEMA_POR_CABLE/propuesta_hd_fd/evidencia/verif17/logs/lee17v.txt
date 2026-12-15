@@ -1,0 +1,87 @@
+lado SIR CFO op | disparos (max exceso) | control pre->post (min) fallos W>=2 falsas | datos pre; dif en 1.a, 5-7, 10-12, >=20 | idem tramo 20-23
+cli  -27     3 {}             | 0/8 (max  +0.2) |  14.5 ->  14.3 (min  12.5) fallos 0 falsas 0 |  12.4;  -0.1  -0.2  -0.0  +0.0
+cli  -27   100 {}             | 0/8 (max  +0.1) |  14.4 ->  14.3 (min  12.3) fallos 0 falsas 0 |  12.3;  -0.0  -0.0  -0.1  -0.0
+cli  -27  1000 {}             | 0/8 (max  +0.2) |  14.4 ->  14.3 (min  12.3) fallos 0 falsas 0 |   8.6;  -0.3  -0.1  -0.1  -0.0
+cli  -27  1000 {'cpet': 0}    | 0/6 (max  +0.0) |  12.0 ->  12.3 (min  10.5) fallos 0 falsas 0 |  -7.2;  -0.0  +0.0  -0.0  +0.0
+cli  -27    30 {'hg': 6.0}    | 6/6 (max +20.6) |  14.2 ->  -4.6 (min  -6.5) fallos 150 falsas 0 |  12.3; -19.1 -19.8 -19.7 -19.7
+cli  -24    30 {'hg': 6.0}    | 6/6 (max +20.1) |  17.4 ->  -1.7 (min  -4.4) fallos 148 falsas 0 |  15.4; -20.0 -20.0 -19.7 -19.9
+cli  -10     3 {}             | 0/8 (max  +0.3) |  30.7 ->  31.0 (min  26.6) fallos 0 falsas 0 |  28.1;  -1.3  -0.5  -0.1  +0.0
+cli  -10    30 {'rh': 1}      | 6/8 (max  +3.6) |  30.9 ->  30.9 (min  28.5) fallos 0 falsas 0 |  28.3;  -3.3  -3.3  -3.2  -3.2
+cli  -10   100 {}             | 0/8 (max  +0.3) |  30.9 ->  30.8 (min  27.9) fallos 0 falsas 0 |  28.2;  -2.2  -0.7  -0.4  -0.0
+cli  -10  1000 {}             | 0/8 (max  +0.7) |  30.9 ->  30.8 (min  28.7) fallos 0 falsas 0 |  25.2;  -1.3  -0.8  -0.4  -0.3
+cli  -10    30 {'hg': 6.0}    | 6/6 (max +19.5) |  30.9 ->  12.8 (min  11.0) fallos 0 falsas 0 |  28.2; -18.4 -18.2 -18.3 -18.1
+cli   +0    30 {'hg': 3.0}    | 7/8 (max  +6.6) |  38.3 ->  33.2 (min  27.7) fallos 0 falsas 0 |  33.5;  -6.0  -4.8  -4.5  -3.6
+cli   +0    30 {'hg': 6.0}    | 8/8 (max +13.0) |  38.1 ->  25.0 (min  21.7) fallos 0 falsas 0 |  33.5; -12.0 -11.3 -11.4 -11.3
+cli   +5    30 {'hg': 3.0}    | 0/8 (max  +2.6) |  40.3 ->  37.6 (min  32.5) fallos 0 falsas 0 |  34.4;  -4.8  -2.9  -2.4  -1.6
+cli   +5    30 {'hg': 6.0}    | 8/8 (max  +7.3) |  40.3 ->  32.1 (min  28.5) fallos 0 falsas 0 |  34.6;  -8.0  -6.1  -6.3  -5.9
+cli  +10     3 {}             | 0/8 (max  +1.2) |  41.0 ->  40.9 (min  37.3) fallos 0 falsas 0 |  34.8;  -3.9  -2.1  -0.5  +0.1
+cli  +10    30 {'rh': 1}      | 8/8 (max  +8.5) |  41.3 ->  40.8 (min  37.7) fallos 0 falsas 0 |  34.9;  -7.5  -7.5  -7.5  -7.6
+cli  +10   100 {}             | 0/8 (max  +1.6) |  41.4 ->  41.4 (min  38.6) fallos 0 falsas 0 |  35.1;  -5.3  -2.5  -1.1  -0.0
+cli  +10  1000 {}             | 0/8 (max  +1.4) |  41.8 ->  41.5 (min  38.2) fallos 0 falsas 0 |  34.9;  -5.0  -2.5  -0.9  -0.3
+cli  +10     3 {'hg': 6.0}    | 2/12 (max  +3.2) |  40.8 ->  38.0 (min  33.9) fallos 0 falsas 0 |  35.0;  -5.4  -3.8  -2.5  -1.6
+cli  +10  1000 {'hg': 6.0}    | 2/12 (max  +3.1) |  41.6 ->  38.3 (min  33.6) fallos 0 falsas 0 |  34.8;  -5.6  -3.7  -2.8  -2.3
+gw  -27     3 {}             | 0/8 (max  +1.0) |  14.7 ->  14.3 (min  12.8) fallos 0 falsas 0 |  12.7;  -0.6  -0.6  -0.6  -0.4
+gw  -27   100 {}             | 0/8 (max  +0.4) |  14.7 ->  14.4 (min  12.9) fallos 0 falsas 0 |  12.6;  -0.3  -0.3  -0.3  -0.3
+gw  -27  1000 {}             | 0/8 (max  +0.3) |  14.6 ->  14.2 (min  12.8) fallos 0 falsas 0 |   8.9;  -0.4  -0.4  -0.3  -0.3
+gw  -27  1000 {'cpet': 0}    | 0/6 (max  +0.5) |  14.6 ->  14.3 (min  12.3) fallos 0 falsas 0 |   8.9;  -0.4  -0.4  -0.4  -0.4
+gw  -27    30 {'hg': 6.0}    | 6/6 (max +20.1) |  14.7 ->  -4.6 (min  -6.5) fallos 156 falsas 0 |  12.6; -20.7 -20.1 -19.9 -20.0
+gw  -24    30 {'hg': 6.0}    | 6/6 (max +20.2) |  17.8 ->  -1.7 (min  -3.7) fallos 155 falsas 0 |  15.7; -20.5 -19.9 -20.1 -20.1
+gw  -10     3 {}             | 0/8 (max  +0.8) |  31.3 ->  30.8 (min  28.6) fallos 0 falsas 0 |  28.6;  -1.0  -0.7  -0.4  -0.5
+gw  -10    30 {'rh': 1}      | 0/8 (max  +0.3) |  31.2 ->  30.9 (min  28.3) fallos 0 falsas 0 |  28.6;  -0.0  -0.2  -0.1  -0.1
+gw  -10   100 {}             | 0/8 (max  +0.5) |  31.1 ->  30.9 (min  28.9) fallos 0 falsas 0 |  28.4;  -0.6  -0.5  -0.3  -0.1
+gw  -10  1000 {}             | 0/8 (max  +0.5) |  31.2 ->  30.8 (min  28.6) fallos 0 falsas 0 |  25.4;  -0.9  -0.7  -0.3  -0.3
+gw  -10    30 {'hg': 6.0}    | 6/6 (max +19.6) |  31.2 ->  12.8 (min  10.7) fallos 0 falsas 0 |  28.4; -18.5 -18.5 -18.2 -18.5
+gw   +0    30 {'hg': 3.0}    | 8/8 (max  +6.1) |  38.0 ->  33.0 (min  28.2) fallos 0 falsas 0 |  33.6;  -5.3  -4.6  -4.2  -4.0
+gw   +0    30 {'hg': 6.0}    | 8/8 (max +13.9) |  38.1 ->  24.9 (min  21.2) fallos 0 falsas 0 |  33.7; -11.4 -11.4 -11.7 -11.6
+gw   +5    30 {'hg': 3.0}    | 0/8 (max  +2.4) |  40.2 ->  37.6 (min  33.6) fallos 0 falsas 0 |  34.7;  -3.4  -2.9  -2.1  -1.7
+gw   +5    30 {'hg': 6.0}    | 8/8 (max  +7.5) |  39.9 ->  32.1 (min  28.4) fallos 0 falsas 0 |  34.5;  -6.0  -6.0  -6.0  -6.1
+gw  +10     3 {}             | 0/8 (max  +2.3) |  41.2 ->  41.1 (min  36.6) fallos 0 falsas 0 |  35.2;  -2.6  -1.8  -1.1  -0.6
+gw  +10    30 {'rh': 1}      | 0/8 (max  -0.1) |  41.0 ->  41.2 (min  36.8) fallos 0 falsas 0 |  35.0;  +1.1  +1.4  +1.5  +1.5
+gw  +10   100 {}             | 0/8 (max  +1.7) |  41.3 ->  41.2 (min  38.5) fallos 0 falsas 0 |  35.3;  -2.3  -2.1  -1.3  -0.6
+gw  +10  1000 {}             | 0/8 (max  +1.3) |  41.6 ->  41.6 (min  38.4) fallos 0 falsas 0 |  35.0;  -2.9  -1.8  -0.8  -0.4
+gw  +10     3 {'hg': 6.0}    | 4/12 (max  +4.0) |  41.1 ->  38.1 (min  33.3) fallos 0 falsas 0 |  35.1;  -3.5  -2.9  -2.1  -2.1
+gw  +10  1000 {'hg': 6.0}    | 1/12 (max  +3.4) |  41.5 ->  38.2 (min  33.0) fallos 0 falsas 0 |  35.0;  -3.7  -3.2  -2.5  -2.2
+
+histeresis: ventanas tramas 20-39; dif en pilotos cpe-off, SINR datos; perdida contra 'apagada' si se queda en cpe con dif>-2
+('cli', 3.0, 22.0) cpe 32.2 off 22.0 dif pil +10.27 sd 1.83 | cambios/1000 0 | perdida media -10.36 max por ventana -7.26
+('cli', 3.0, 24.0) cpe 30.1 off 23.9 dif pil +6.16 sd 1.38 | cambios/1000 0 | perdida media -6.22 max por ventana -4.48
+('cli', 3.0, 26.0) cpe 28.3 off 25.8 dif pil +2.50 sd 0.86 | cambios/1000 0 | perdida media -2.52 max por ventana -1.36
+('cli', 3.0, 27.0) cpe 27.3 off 26.8 dif pil +0.47 sd 1.06 | cambios/1000 0 | perdida media -0.47 max por ventana 0.94
+('cli', 3.0, 28.0) cpe 26.8 off 27.7 dif pil -0.89 sd 0.93 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 3.0, 29.0) cpe 26.1 off 28.7 dif pil -2.58 sd 0.68 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 3.0, 30.0) cpe 26.5 off 29.6 dif pil -3.09 sd 0.61 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 100.0, 22.0) cpe 32.4 off 22.0 dif pil +10.49 sd 1.35 | cambios/1000 0 | perdida media -10.42 max por ventana -7.80
+('cli', 100.0, 24.0) cpe 29.3 off 23.9 dif pil +5.43 sd 2.06 | cambios/1000 0 | perdida media -5.42 max por ventana -2.19
+('cli', 100.0, 26.0) cpe 26.0 off 25.8 dif pil +0.18 sd 0.63 | cambios/1000 0 | perdida media -0.11 max por ventana 0.67
+('cli', 100.0, 27.0) cpe 25.4 off 26.8 dif pil -1.35 sd 0.70 | cambios/1000 1 | perdida media 0.02 max por ventana 2.36
+('cli', 100.0, 28.0) cpe 25.5 off 27.7 dif pil -2.21 sd 0.79 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 100.0, 29.0) cpe 25.2 off 28.7 dif pil -3.41 sd 0.40 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 100.0, 30.0) cpe 25.4 off 29.5 dif pil -4.07 sd 0.49 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 1000.0, 22.0) cpe 28.5 off 22.0 dif pil +6.54 sd 3.46 | cambios/1000 0 | perdida media -6.43 max por ventana 0.04
+('cli', 1000.0, 24.0) cpe 24.8 off 23.9 dif pil +0.94 sd 1.28 | cambios/1000 0 | perdida media -0.90 max por ventana 1.75
+('cli', 1000.0, 26.0) cpe 24.6 off 25.8 dif pil -1.19 sd 0.88 | cambios/1000 1 | perdida media 0.00 max por ventana 2.33
+('cli', 1000.0, 27.0) cpe 24.3 off 26.8 dif pil -2.42 sd 0.39 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 1000.0, 28.0) cpe 24.5 off 27.7 dif pil -3.22 sd 0.11 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 1000.0, 29.0) cpe 24.7 off 28.7 dif pil -3.91 sd 0.14 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('cli', 1000.0, 30.0) cpe 25.2 off 29.6 dif pil -4.36 sd 0.22 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 3.0, 22.0) cpe 32.0 off 22.0 dif pil +10.04 sd 2.04 | cambios/1000 0 | perdida media -10.10 max por ventana -7.17
+('gw', 3.0, 24.0) cpe 30.7 off 23.9 dif pil +6.80 sd 1.74 | cambios/1000 0 | perdida media -6.78 max por ventana -3.47
+('gw', 3.0, 26.0) cpe 27.8 off 25.8 dif pil +1.97 sd 0.60 | cambios/1000 0 | perdida media -2.03 max por ventana -1.01
+('gw', 3.0, 27.0) cpe 27.7 off 26.8 dif pil +0.95 sd 0.80 | cambios/1000 0 | perdida media -0.89 max por ventana 0.53
+('gw', 3.0, 28.0) cpe 26.7 off 27.7 dif pil -1.00 sd 0.76 | cambios/1000 1 | perdida media 0.00 max por ventana 2.24
+('gw', 3.0, 29.0) cpe 26.5 off 28.7 dif pil -2.18 sd 0.87 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 3.0, 30.0) cpe 26.3 off 29.6 dif pil -3.21 sd 0.61 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 100.0, 22.0) cpe 31.9 off 22.0 dif pil +9.95 sd 2.16 | cambios/1000 0 | perdida media -10.03 max por ventana -6.10
+('gw', 100.0, 24.0) cpe 28.6 off 23.9 dif pil +4.69 sd 2.52 | cambios/1000 0 | perdida media -4.63 max por ventana -0.64
+('gw', 100.0, 26.0) cpe 26.9 off 25.8 dif pil +1.03 sd 1.82 | cambios/1000 0 | perdida media -0.96 max por ventana 1.28
+('gw', 100.0, 27.0) cpe 25.0 off 26.8 dif pil -1.70 sd 0.87 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 100.0, 28.0) cpe 25.0 off 27.7 dif pil -2.66 sd 0.50 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 100.0, 29.0) cpe 25.1 off 28.7 dif pil -3.56 sd 0.38 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 100.0, 30.0) cpe 25.4 off 29.5 dif pil -4.15 sd 0.28 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 1000.0, 22.0) cpe 28.3 off 22.0 dif pil +6.39 sd 2.67 | cambios/1000 0 | perdida media -6.40 max por ventana -2.04
+('gw', 1000.0, 24.0) cpe 24.7 off 23.9 dif pil +0.78 sd 0.82 | cambios/1000 0 | perdida media -0.76 max por ventana -0.00
+('gw', 1000.0, 26.0) cpe 23.9 off 25.8 dif pil -1.88 sd 0.76 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 1000.0, 27.0) cpe 24.2 off 26.8 dif pil -2.55 sd 0.38 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 1000.0, 28.0) cpe 24.5 off 27.7 dif pil -3.21 sd 0.25 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 1000.0, 29.0) cpe 24.8 off 28.7 dif pil -3.74 sd 0.20 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00
+('gw', 1000.0, 30.0) cpe 25.2 off 29.6 dif pil -4.32 sd 0.24 | cambios/1000 0 | perdida media 0.00 max por ventana 0.00

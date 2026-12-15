@@ -1,0 +1,20 @@
+nominal                                    n 2500 SIN ENCUENTRO 0 | TTR med     379 p99     421 max     421 ms | lista fija 0 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+arranque ocupado                           n 2500 SIN ENCUENTRO 0 | TTR med     912 p99    1216 max    1216 ms | lista fija 0 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+L_C fuera de L_G                           n 2500 SIN ENCUENTRO 0 | TTR med    7987 p99   10582 max   11927 ms | lista fija 2500 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+solo 51                                    n 2500 SIN ENCUENTRO 0 | TTR med   61248 p99   61377 max   61381 ms | lista fija 2195 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+solo azar                                  n 2500 SIN ENCUENTRO 0 | TTR med   30525 p99   61249 max   61377 ms | lista fija 2176 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+solo azar, adelanto<=30 s                  n 2500 SIN ENCUENTRO 0 | TTR med   31311 p99   61350 max   61600 ms | lista fija 2451 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+L_C fuera, adelanto<=10 s                  n 2500 SIN ENCUENTRO 0 | TTR med    6515 p99    9022 max   11651 ms | lista fija 2500 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+3 libres, 10 sordos, adel 5 s, 1000 ppm    n 2468 SIN ENCUENTRO 0 | TTR med   14039 p99   56306 max   60673 ms | lista fija 1820 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+|L_G| 29, faltan 10, arr. ocupado          n 2500 SIN ENCUENTRO 0 | TTR med    1638 p99    2137 max    2141 ms | lista fija 0 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+|L_G| 29, 3 libres                         n 2500 SIN ENCUENTRO 0 | TTR med   16921 p99   52281 max   61303 ms | lista fija 1615 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+perdidas 30 %+Pfa 5 %                      n 2500 SIN ENCUENTRO 0 | TTR med     421 p99     941 max    3655 ms | lista fija 0 | edad max conf 159.4 ms | emis. en no libre 0 | parc 18 caidas 583
+idem, arranque ocupado                     n 2500 SIN ENCUENTRO 0 | TTR med    1116 p99    9206 max   18617 ms | lista fija 73 | edad max conf 159.4 ms | emis. en no libre 0 | parc 17 caidas 636
+idem, L_C fuera de L_G                     n 2500 SIN ENCUENTRO 0 | TTR med    9082 p99   16783 max   25089 ms | lista fija 2500 | edad max conf 159.4 ms | emis. en no libre 0 | parc 22 caidas 70
+idem, solo azar, adel 30 s, 25 ppm         n 2500 SIN ENCUENTRO 0 | TTR med   34478 p99  144419 max  211222 ms | lista fija 2439 | edad max conf 159.4 ms | emis. en no libre 0 | parc 22 caidas 63
+idem, solo 51                              n 2500 SIN ENCUENTRO 0 | TTR med   61804 p99  174145 max  287560 ms | lista fija 2230 | edad max conf 159.4 ms | emis. en no libre 0 | parc 20 caidas 117
+rafagas 50 ms 30 %, Pfa 5 %, 3 libres      n 2500 SIN ENCUENTRO 0 | TTR med   12599 p99   54051 max   61569 ms | lista fija 1637 | edad max conf 159.4 ms | emis. en no libre 0 | parc 3 caidas 50
+rafagas 50 ms, solo azar                   n 2500 SIN ENCUENTRO 0 | TTR med   33146 p99  117946 max  279176 ms | lista fija 2159 | edad max conf 159.4 ms | emis. en no libre 0 | parc 4 caidas 47
+Pfa 18 %, perdidas 30 %, 3 libres          n 2500 SIN ENCUENTRO 0 | TTR med   13149 p99   61127 max  116204 ms | lista fija 1625 | edad max conf 159.4 ms | emis. en no libre 0 | parc 20 caidas 179
+T_retune 28, solo azar                     n 2500 SIN ENCUENTRO 0 | TTR med   47614 p99  100399 max  100671 ms | lista fija 2174 | edad max conf 159.4 ms | emis. en no libre 0 | parc 0 caidas 0
+T_on 4.5, solo azar                        n 2500 SIN ENCUENTRO 0 | TTR med   30212 p99   61929 max   61931 ms | lista fija 2169 | edad max conf 159.6 ms | emis. en no libre 0 | parc 0 caidas 0

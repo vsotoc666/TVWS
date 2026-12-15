@@ -1,0 +1,78 @@
+umbrales {0: 1.3, 1: 4.3, 2: 6.9, 3: 9.9, 4: 13.2, 5: 17.4, 6: 18.8, 7: 20.1, 8: 24.0, 9: 25.6}
+perfil ('cli', -27.0) base 8.6 [-0.2, -0.1, -0.0, -0.0, -0.0, -0.0, 0, -0.0, -0.0, -0.0, -0.0, -0.0]
+perfil ('cli', -10.0) base 28.2 [-1.7, -1.2, -0.7, -0.6, -0.4, -0.4, -0.5, -0.3, -0.1, -0.0, 0, 0]
+perfil ('cli', 10.0) base 34.8 [-5.4, -4.1, -3.5, -3.4, -2.4, -1.6, -1.5, -2.1, -1.6, -0.7, -0.7, -0.4]
+perfil ('gw', -27.0) base 8.9 [-0.7, -0.5, -0.5, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4]
+perfil ('gw', -10.0) base 28.5 [-0.9, -0.9, -0.7, -0.6, -0.5, -0.6, -0.2, -0.1, -0.4, -0.8, -0.6, -0.2]
+perfil ('gw', 10.0) base 35.2 [-2.3, -2.1, -1.8, -1.2, -0.7, -1.3, -0.5, -0.7, -1.4, -1.4, -1.0, -1.1]
+real ('cli', -27.0) base 8.6 | con perfil: Mbit/s 4.55 BLER1 0.085 MCS 2.21 bajadas/VS1 0.36 perdidos/VS1 0.000 | sin: 4.56 0.087 2.22 0.35 0.000
+real ('cli', -10.0) base 28.2 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+real ('cli', 10.0) base 34.8 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+real ('gw', 10.0) base 35.2 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+realista: el error de estimacion de la H_SI se suma al ruido del enlace (potencias), SNR de enlace variable
+   ('cli', 10.0) base 15.0 1.a trama -0.1 dB | 9.35 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 9.35 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 16.0 1.a trama -0.1 dB | 9.20 Mb/s BLER1 0.068 baj/VS1 0.27 perd 0.000 | sin 9.20 0.072 0.29 | costo 0.0 %
+   ('cli', 10.0) base 17.0 1.a trama -0.2 dB | 11.54 Mb/s BLER1 0.075 baj/VS1 0.01 perd 0.000 | sin 11.59 0.073 0.01 | costo 0.4 %
+   ('cli', 10.0) base 18.0 1.a trama -0.2 dB | 12.09 Mb/s BLER1 0.098 baj/VS1 0.25 perd 0.000 | sin 12.12 0.098 0.22 | costo 0.2 %
+   ('cli', 10.0) base 19.0 1.a trama -0.3 dB | 13.15 Mb/s BLER1 0.098 baj/VS1 0.33 perd 0.000 | sin 13.17 0.099 0.29 | costo 0.1 %
+   ('cli', 10.0) base 20.0 1.a trama -0.3 dB | 15.03 Mb/s BLER1 0.037 baj/VS1 0.00 perd 0.000 | sin 15.08 0.034 0.00 | costo 0.4 %
+   ('cli', 10.0) base 21.0 1.a trama -0.4 dB | 15.52 Mb/s BLER1 0.004 baj/VS1 0.00 perd 0.000 | sin 15.53 0.004 0.00 | costo 0.0 %
+   ('cli', 10.0) base 22.0 1.a trama -0.5 dB | 15.59 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 15.59 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 23.0 1.a trama -0.7 dB | 15.35 Mb/s BLER1 0.055 baj/VS1 0.31 perd 0.000 | sin 15.40 0.068 0.22 | costo 0.3 %
+   ('cli', 10.0) base 24.0 1.a trama -0.8 dB | 17.77 Mb/s BLER1 0.053 baj/VS1 0.00 perd 0.000 | sin 17.96 0.042 0.00 | costo 1.0 %
+   ('cli', 10.0) base 25.0 1.a trama -1.0 dB | 18.23 Mb/s BLER1 0.098 baj/VS1 0.30 perd 0.000 | sin 18.66 0.094 0.08 | costo 2.3 %
+   ('cli', 10.0) base 26.0 1.a trama -1.2 dB | 20.40 Mb/s BLER1 0.020 baj/VS1 0.00 perd 0.000 | sin 20.63 0.009 0.00 | costo 1.1 %
+   ('cli', 10.0) base 27.0 1.a trama -1.5 dB | 20.70 Mb/s BLER1 0.005 baj/VS1 0.00 perd 0.000 | sin 20.74 0.003 0.00 | costo 0.2 %
+   ('cli', 10.0) base 28.0 1.a trama -1.8 dB | 20.80 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 29.0 1.a trama -2.2 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 30.0 1.a trama -2.6 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 31.0 1.a trama -3.1 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 32.0 1.a trama -3.6 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 33.0 1.a trama -4.2 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 34.0 1.a trama -4.9 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', 10.0) base 35.0 1.a trama -5.6 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+  costo maximo ('cli', 10.0) 2.3 %
+   ('cli', -10.0) base 15.0 1.a trama -0.1 dB | 9.35 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 9.35 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 16.0 1.a trama -0.1 dB | 9.20 Mb/s BLER1 0.069 baj/VS1 0.27 perd 0.000 | sin 9.20 0.072 0.29 | costo -0.0 %
+   ('cli', -10.0) base 17.0 1.a trama -0.2 dB | 11.56 Mb/s BLER1 0.075 baj/VS1 0.01 perd 0.000 | sin 11.59 0.073 0.01 | costo 0.3 %
+   ('cli', -10.0) base 18.0 1.a trama -0.2 dB | 12.10 Mb/s BLER1 0.098 baj/VS1 0.25 perd 0.000 | sin 12.12 0.098 0.22 | costo 0.2 %
+   ('cli', -10.0) base 19.0 1.a trama -0.2 dB | 13.15 Mb/s BLER1 0.098 baj/VS1 0.32 perd 0.000 | sin 13.17 0.099 0.29 | costo 0.1 %
+   ('cli', -10.0) base 20.0 1.a trama -0.3 dB | 15.04 Mb/s BLER1 0.036 baj/VS1 0.00 perd 0.000 | sin 15.08 0.034 0.00 | costo 0.3 %
+   ('cli', -10.0) base 21.0 1.a trama -0.4 dB | 15.52 Mb/s BLER1 0.004 baj/VS1 0.00 perd 0.000 | sin 15.53 0.004 0.00 | costo 0.0 %
+   ('cli', -10.0) base 22.0 1.a trama -0.5 dB | 15.59 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 15.59 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 23.0 1.a trama -0.6 dB | 15.35 Mb/s BLER1 0.059 baj/VS1 0.29 perd 0.000 | sin 15.40 0.068 0.22 | costo 0.3 %
+   ('cli', -10.0) base 24.0 1.a trama -0.7 dB | 17.83 Mb/s BLER1 0.050 baj/VS1 0.00 perd 0.000 | sin 17.96 0.042 0.00 | costo 0.8 %
+   ('cli', -10.0) base 25.0 1.a trama -0.9 dB | 18.32 Mb/s BLER1 0.097 baj/VS1 0.24 perd 0.000 | sin 18.66 0.094 0.08 | costo 1.8 %
+   ('cli', -10.0) base 26.0 1.a trama -1.1 dB | 20.46 Mb/s BLER1 0.017 baj/VS1 0.00 perd 0.000 | sin 20.63 0.009 0.00 | costo 0.8 %
+   ('cli', -10.0) base 27.0 1.a trama -1.4 dB | 20.71 Mb/s BLER1 0.005 baj/VS1 0.00 perd 0.000 | sin 20.74 0.003 0.00 | costo 0.1 %
+   ('cli', -10.0) base 28.0 1.a trama -1.7 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 29.0 1.a trama -2.0 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 30.0 1.a trama -2.4 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 31.0 1.a trama -2.8 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 32.0 1.a trama -3.4 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 33.0 1.a trama -3.9 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 34.0 1.a trama -4.5 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('cli', -10.0) base 35.0 1.a trama -5.2 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+  costo maximo ('cli', -10.0) 1.8 %
+   ('gw', 10.0) base 15.0 1.a trama -0.0 dB | 9.35 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 9.35 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 16.0 1.a trama -0.0 dB | 9.20 Mb/s BLER1 0.070 baj/VS1 0.28 perd 0.000 | sin 9.20 0.072 0.29 | costo -0.0 %
+   ('gw', 10.0) base 17.0 1.a trama -0.0 dB | 11.57 Mb/s BLER1 0.074 baj/VS1 0.01 perd 0.000 | sin 11.59 0.073 0.01 | costo 0.1 %
+   ('gw', 10.0) base 18.0 1.a trama -0.1 dB | 12.11 Mb/s BLER1 0.098 baj/VS1 0.22 perd 0.000 | sin 12.12 0.098 0.22 | costo 0.1 %
+   ('gw', 10.0) base 19.0 1.a trama -0.1 dB | 13.16 Mb/s BLER1 0.099 baj/VS1 0.30 perd 0.000 | sin 13.17 0.099 0.29 | costo 0.1 %
+   ('gw', 10.0) base 20.0 1.a trama -0.1 dB | 15.07 Mb/s BLER1 0.035 baj/VS1 0.00 perd 0.000 | sin 15.08 0.034 0.00 | costo 0.1 %
+   ('gw', 10.0) base 21.0 1.a trama -0.1 dB | 15.53 Mb/s BLER1 0.004 baj/VS1 0.00 perd 0.000 | sin 15.53 0.004 0.00 | costo 0.0 %
+   ('gw', 10.0) base 22.0 1.a trama -0.1 dB | 15.59 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 15.59 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 23.0 1.a trama -0.2 dB | 15.39 Mb/s BLER1 0.060 baj/VS1 0.26 perd 0.000 | sin 15.40 0.068 0.22 | costo 0.0 %
+   ('gw', 10.0) base 24.0 1.a trama -0.2 dB | 17.91 Mb/s BLER1 0.045 baj/VS1 0.00 perd 0.000 | sin 17.96 0.042 0.00 | costo 0.3 %
+   ('gw', 10.0) base 25.0 1.a trama -0.3 dB | 18.53 Mb/s BLER1 0.096 baj/VS1 0.14 perd 0.000 | sin 18.66 0.094 0.08 | costo 0.7 %
+   ('gw', 10.0) base 26.0 1.a trama -0.4 dB | 20.59 Mb/s BLER1 0.011 baj/VS1 0.00 perd 0.000 | sin 20.63 0.009 0.00 | costo 0.2 %
+   ('gw', 10.0) base 27.0 1.a trama -0.4 dB | 20.74 Mb/s BLER1 0.004 baj/VS1 0.00 perd 0.000 | sin 20.74 0.003 0.00 | costo 0.0 %
+   ('gw', 10.0) base 28.0 1.a trama -0.5 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 29.0 1.a trama -0.7 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 30.0 1.a trama -0.8 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 31.0 1.a trama -1.0 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 32.0 1.a trama -1.3 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 33.0 1.a trama -1.5 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 34.0 1.a trama -1.9 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+   ('gw', 10.0) base 35.0 1.a trama -2.2 dB | 20.81 Mb/s BLER1 0.000 baj/VS1 0.00 perd 0.000 | sin 20.81 0.000 0.00 | costo 0.0 %
+  costo maximo ('gw', 10.0) 0.7 %

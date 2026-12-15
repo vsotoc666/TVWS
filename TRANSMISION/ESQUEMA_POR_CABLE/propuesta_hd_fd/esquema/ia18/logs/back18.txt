@@ -1,0 +1,35 @@
+(A) VS1 con UL dentro del silencio / total, peor solape en ms
+  HD cumple             DL perdidos 0%: 0/4000, 0.00 ms
+  HD cumple             DL perdidos 10%: 0/4000, 0.00 ms
+  HD cumple             DL perdidos 50%: 0/4000, 0.00 ms
+  HD ignora_calendario  DL perdidos 0%: 0/4000, 0.00 ms
+  HD ignora_calendario  DL perdidos 10%: 0/4000, 0.00 ms
+  HD ignora_calendario  DL perdidos 50%: 0/4000, 0.00 ms
+  HD siempre_HD         DL perdidos 0%: 4000/4000, 4.17 ms
+  HD siempre_HD         DL perdidos 10%: 4000/4000, 4.17 ms
+  HD siempre_HD         DL perdidos 50%: 4000/4000, 4.17 ms
+  FD cumple             DL perdidos 0%: 0/4000, 0.00 ms
+  FD cumple             DL perdidos 10%: 0/4000, 0.00 ms
+  FD cumple             DL perdidos 50%: 0/4000, 0.00 ms
+  FD ignora_calendario  DL perdidos 0%: 4000/4000, 10.56 ms
+  FD ignora_calendario  DL perdidos 10%: 4000/4000, 10.56 ms
+  FD ignora_calendario  DL perdidos 50%: 4000/4000, 10.56 ms
+(B) 400 corridas: saltos min/med/max | % del tiempo en FD (media) | cese
+con backoff R11-5, n sobrevive al salto, y cese al 3.er evento en HD
+  cumple                              60 s: 0/0/0 | FD  99.8 %   600 s: 0/0/0 | FD 100.0 %
+  cumple, detector a 1e-4 por VS1     60 s: 0/0/1 | FD  99.8 %   600 s: 0/0/4 | FD 100.0 %
+  falla 1 de cada 11 (FD)             60 s: 12/12/12 | FD  34.1 %   600 s: 94/94/94 | FD  26.7 %
+  falla con p=1/11 (FD)               60 s: 10/12/14 | FD  34.1 %   600 s: 91/96/102 | FD  27.4 %
+  nunca calla (FD; limpio en HD)      60 s: 15/15/15 | FD   4.9 %   600 s: 122/123/123 | FD   4.0 %
+  nunca calla, tambien en HD          60 s: 2/2/3 | FD   0.2 % | cese 400/400 a los 0.6 s (max 1.0)   600 s: 2/2/3 | FD   0.0 % | cese 400/400 a los 0.6 s (max 0.9)
+  1 de cada 11, tambien en HD         60 s: 5/5/5 | FD   8.5 % | cese 400/400 a los 10.2 s (max 10.6)   600 s: 5/5/5 | FD   0.9 % | cese 400/400 a los 10.2 s (max 10.5)
+  p=1/11, tambien en HD               60 s: 3/5/11 | FD   9.6 % | cese 400/400 a los 9.7 s (max 41.4)   600 s: 3/5/11 | FD   0.9 % | cese 400/400 a los 9.9 s (max 35.3)
+SIN backoff ni cese (texto anterior de §30-5)
+  cumple                              60 s: 0/0/0 | FD  99.8 %   600 s: 0/0/0 | FD 100.0 %
+  cumple, detector a 1e-4 por VS1     60 s: 0/0/1 | FD  99.8 %   600 s: 0/0/4 | FD 100.0 %
+  falla 1 de cada 11 (FD)             60 s: 33/33/33 | FD  94.4 %   600 s: 331/332/334 | FD  94.5 %
+  falla con p=1/11 (FD)               60 s: 20/33/46 | FD  94.4 %   600 s: 292/334/375 | FD  94.5 %
+  nunca calla (FD; limpio en HD)      60 s: 196/203/209 | FD  66.4 %   600 s: 2016/2034/2052 | FD  66.4 %
+  nunca calla, tambien en HD          60 s: 248/265/281 | FD  40.8 %   600 s: 2595/2648/2696 | FD  40.7 %
+  1 de cada 11, tambien en HD         60 s: 33/34/35 | FD  94.1 %   600 s: 345/347/350 | FD  94.1 %
+  p=1/11, tambien en HD               60 s: 21/35/49 | FD  93.9 %   600 s: 301/348/393 | FD  94.0 %

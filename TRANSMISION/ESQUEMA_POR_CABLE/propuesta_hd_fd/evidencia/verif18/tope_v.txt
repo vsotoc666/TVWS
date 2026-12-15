@@ -1,0 +1,26 @@
+sin primarios nuevos
+cumple 24 h, Pfa 1e-4 toda arruina     86400 s: saltos ext 43/59/78 | FD 100.0 % | FD deshab 0/40 a 0.0 s | cese 0/40 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/11 FD                                600 s: saltos ext 5/5/5 | FD 1.4 % | FD deshab 300/300 a 13.9 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/30 FD                                600 s: saltos ext 5/5/5 | FD 3.8 % | FD deshab 300/300 a 28.2 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/31 FD                                600 s: saltos ext 115/116/116 | FD 90.4 % | FD deshab 0/300 a 0.0 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+nunca calla FD                         600 s: saltos ext 5/5/5 | FD 0.1 % | FD deshab 300/300 a 6.3 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+nunca calla FD y HD                    600 s: saltos ext 2/2/2 | FD 0.0 % | FD deshab 0/300 a 0.0 s | cese 300/300 a 0.5 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/11 FD y HD                           600 s: saltos ext 5/5/5 | FD 0.8 % | FD deshab 300/300 a 8.5 s | cese 300/300 a 10.1 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/31 FD y HD                           600 s: saltos ext 126/127/127 | FD 15.7 % | FD deshab 300/300 a 113.3 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/31 solo HD tras deshab (1/11 FD)     600 s: saltos ext 129/129/130 | FD 1.1 % | FD deshab 300/300 a 11.6 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+primarios dinamicos
+cumple 24 h, Pfa 1e-4 toda arruina     86400 s: saltos ext 43/56/75 | FD 99.9 % | FD deshab 0/40 a 0.0 s | cese 0/40 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 26 | D1 por primario 5703
+1/11 FD                                600 s: saltos ext 5/5/5 | FD 1.4 % | FD deshab 300/300 a 13.9 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 12 | D1 por primario 283
+1/30 FD                                600 s: saltos ext 5/5/5 | FD 3.8 % | FD deshab 300/300 a 28.2 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 18 | D1 por primario 300
+1/31 FD                                600 s: saltos ext 115/116/116 | FD 90.3 % | FD deshab 0/300 a 0.0 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 341 | D1 por primario 622
+nunca calla FD                         600 s: saltos ext 5/5/5 | FD 0.1 % | FD deshab 300/300 a 6.3 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 1 | D1 por primario 280
+nunca calla FD y HD                    600 s: saltos ext 2/2/2 | FD 0.0 % | FD deshab 0/300 a 0.0 s | cese 300/300 a 0.5 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 0 | D1 por primario 0
+1/11 FD y HD                           600 s: saltos ext 5/5/6 | FD 0.8 % | FD deshab 300/300 a 8.5 s | cese 300/300 a 10.1 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 6 | D1 por primario 11
+1/31 FD y HD                           600 s: saltos ext 126/127/127 | FD 15.7 % | FD deshab 300/300 a 113.3 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 387 | D1 por primario 664
+1/31 solo HD tras deshab (1/11 FD)     600 s: saltos ext 129/129/130 | FD 1.1 % | FD deshab 300/300 a 11.6 s | cese 0/300 a 0.0 s | saltos sin destino 0 | llega a canal que se ocupo tras confirmar 373 | D1 por primario 666
+
+real	8m37,295s
+user	8m37,454s
+sys	0m0,342s
+
+[exited with code 0]

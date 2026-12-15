@@ -1,0 +1,23 @@
+fila | DL | evacuacion (L_p=4.40) | L_p max sin cambiar de DL | L_p max con < 300 ms
+1 nominal FD N=4 / HD                        j+6  259.79 | 4.406 | 17.999
+2 FD N=4, confirmacion, extra 1              j+16  281.32 | 4.406 | 13.019
+3 FD N=4, confirmacion, extra 2              j+18  285.62 | 4.406 | 11.003
+4 HD, confirmacion, extra 1                  j+12  272.71 | 4.406 | 17.326
+4 HD, confirmacion, extra 2                  j+14  277.01 | 4.406 | 13.156
+5 N=4, extension con exito hasta j+8         j+10  268.40 | 4.406 | 17.999
+5 N=4, extension con exito hasta j+10        j+12  272.71 | 4.406 | 17.999
+5 N=4, extension con exito hasta j+12        j+14  277.01 | 4.406 | 17.999
+6 N=4, extension sin exito, D1 directo       j+14  277.01 | 4.406 | 17.999
+7 R11-4, 8 ciclos                            j+None  294.24 | 4.406 | 8.713
+8 N=6, nominal                               j+8  264.09 | 4.406 | 17.999
+9 N=6, confirmacion, extra 1                 j+20  289.93 | 4.406 | 8.713
+9 N=6, confirmacion, extra 2                 j+22  294.24 | 4.406 | 6.696
+10 N=6, extension con exito hasta j+10       j+12  272.71 | 4.406 | 17.999
+10 N=6, extension con exito hasta j+12       j+14  277.01 | 4.406 | 17.999
+10 N=6, extension con exito hasta j+14       j+16  281.32 | 4.406 | 17.999
+11 N=6, extension sin exito, D1 directo      j+16  281.32 | 4.406 | 17.999
+12 balizas                                   j+None  163.75 | 4.400 | 17.999
+(retirada) N=4, VS1 HD en j+18               j+24  298.54 | 4.406 | 4.406
+peor de la tabla: (294.23828125, '9 N=6, confirmacion, extra 2')
+peor con L_p 4.41: (298.544921875, '9 N=6, confirmacion, extra 2')
+L_p max para toda la tabla < 300 ms: (6.696, '9 N=6, confirmacion, extra 2') | solo N=4 y HD: (8.713000000000001, '7 R11-4, 8 ciclos')

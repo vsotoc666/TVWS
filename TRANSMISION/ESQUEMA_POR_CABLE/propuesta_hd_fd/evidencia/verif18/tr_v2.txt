@@ -1,0 +1,25 @@
+T1                                     n 2000 SIN 0 | TTR_G med 128 p99 185 max 202 | TTR_2 med 145 p99 202 max 219 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T1 arr ocupado                         n 2000 SIN 0 | TTR_G med 128 p99 185 max 202 | TTR_2 med 146 p99 202 max 219 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T1 d=16                                n 2000 SIN 0 | TTR_G med 188 p99 236 max 236 | TTR_2 med 205 p99 253 max 253 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T2 no oye                              n 2000 SIN 0 | TTR_G med 462 p99 532 max 532 | TTR_2 med 479 p99 549 max 549 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T2 viejo                               n 2000 SIN 0 | TTR_G med 463 p99 532 max 532 | TTR_2 med 480 p99 549 max 549 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T2 viejo d=16                          n 2000 SIN 0 | TTR_G med 517 p99 566 max 566 | TTR_2 med 534 p99 583 max 583 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T3 no oye+arr                          n 2000 SIN 0 | TTR_G med 2708 p99 10179 max 11412 | TTR_2 med 2726 p99 10196 max 11430 | SEG 0 | caidas 0 falsos 0 parc 71 emis ocupado 0
+T3 viejo+arr                           n 2000 SIN 0 | TTR_G med 1122 p99 1654 max 1800 | TTR_2 med 1139 p99 1671 max 1817 | SEG 0 | caidas 0 falsos 0 parc 81 emis ocupado 0
+T4 LG13                                n 2000 SIN 0 | TTR_G med 1174 p99 1625 max 1913 | TTR_2 med 1191 p99 1642 max 1930 | SEG 0 | caidas 0 falsos 0 parc 1 emis ocupado 0
+T4 LG17                                n 2000 SIN 0 | TTR_G med 1464 p99 2046 max 2133 | TTR_2 med 1481 p99 2063 max 2150 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T4 LG29                                n 2000 SIN 0 | TTR_G med 2324 p99 3375 max 3450 | TTR_2 med 2341 p99 3392 max 3467 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+T5 ajeno+arr                           n 2000 SIN 0 | TTR_G med 8877 p99 10326 max 11422 | TTR_2 med 8894 p99 10343 max 11439 | SEG 0 | caidas 0 falsos 0 parc 42 emis ocupado 0
+T6 solo 50                             n 370 SIN 0 | TTR_G med 56058 p99 56091 max 56091 | TTR_2 med 56075 p99 56108 max 56108 | SEG 0 | caidas 0 falsos 0 parc 0 emis ocupado 0
+perd T1                                n 2000 SIN 0 | TTR_G med 237 p99 891 max 3048 | TTR_2 med 769 p99 3714 max 6482 | SEG 0 | caidas 2452 falsos 1 parc 15181 emis ocupado 0
+perd viejo+arr                         n 2000 SIN 0 | TTR_G med 1181 p99 10132 max 17735 | TTR_2 med 1307 p99 17340 max 26049 | SEG 0 | caidas 527 falsos 1 parc 15738 emis ocupado 0
+perd ajeno+arr                         n 2000 SIN 0 | TTR_G med 8906 p99 15648 max 22980 | TTR_2 med 9055 p99 24073 max 33001 | SEG 0 | caidas 491 falsos 0 parc 16059 emis ocupado 0
+perd solo 50                           n 377 SIN 0 | TTR_G med 56026 p99 119799 max 158198 | TTR_2 med 56155 p99 170324 max 209145 | SEG 0 | caidas 74 falsos 0 parc 2684 emis ocupado 0
+Pfa18+30% viejo+arr                    n 2000 SIN 0 | TTR_G med 1173 p99 9971 max 15280 | TTR_2 med 1351 p99 19950 max 28473 | SEG 0 | caidas 625 falsos 1 parc 15632 emis ocupado 0
+UL muerto en X                         n 2000 SIN 0 | TTR_G med 713 p99 764 max 772 | TTR_2 med 731 p99 782 max 789 | SEG 0 | caidas 0 falsos 2000 parc 0 emis ocupado 0
+UL muerto en X, arr                    n 2000 SIN 0 | TTR_G med 604 p99 10191 max 13869 | TTR_2 med 621 p99 10208 max 13886 | SEG 0 | caidas 0 falsos 2000 parc 2993 emis ocupado 0
+UL muerto en X y C0                    n 2000 SIN 0 | TTR_G med 1297 p99 10334 max 12832 | TTR_2 med 1314 p99 10351 max 12849 | SEG 0 | caidas 0 falsos 4000 parc 6584 emis ocupado 0
+UL 10% en X y C0                       n 2000 SIN 0 | TTR_G med 631 p99 3852 max 5300 | TTR_2 med 632 p99 3852 max 5317 | SEG 0 | caidas 5359 falsos 5370 parc 0 emis ocupado 0
+UL 10% en X, arr, perdidas             n 2000 SIN 0 | TTR_G med 2887 p99 26523 max 50255 | TTR_2 med 3230 p99 36707 max 89992 | SEG 0 | caidas 5543 falsos 2217 parc 47437 emis ocupado 0
+UL muerto X y C0, excl solo ultimo X   n 2000 SIN 0 | TTR_G med 3785 p99 10332 max 12844 | TTR_2 med 3802 p99 10349 max 12861 | SEG 0 | caidas 0 falsos 4000 parc 6946 emis ocupado 0
+perd viejo+arr, excl solo ultimo X     n 2000 SIN 0 | TTR_G med 1177 p99 10044 max 18396 | TTR_2 med 1341 p99 18800 max 44660 | SEG 0 | caidas 600 falsos 0 parc 16709 emis ocupado 0

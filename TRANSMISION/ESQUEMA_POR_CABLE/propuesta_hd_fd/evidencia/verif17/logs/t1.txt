@@ -1,0 +1,8 @@
+T1 arranque libre max fases 1-3 169 ms lista fija 0 sin 0
+T1 arranque ocupado max fases 1-3 169 ms lista fija 0 sin 0
+T3 no oye/viejo arranque ocupado 9 canales, 10 sordos max fases 1-3 2996 ms lista fija 182 sin 0
+T3 |L_G| 17 max fases 1-3 3736 ms lista fija 78 sin 0
+T3 |L_G| 29 max fases 1-3 5807 ms lista fija 55 sin 0
+gw tramas propias minimas entre VS1: 54 ; trama j+x en que cae la 23.a: 30 (sin VS2: 26 )
+cli tramas propias minimas entre VS1: 38 ; trama j+x en que cae la 23.a: 45 (sin VS2: 27 )
+fuga del Cliente tras rafaga de 20 ms (t desde inicio de rafaga): ultimo DL decodificable termina 19.309895833333332 ; DL faltante detectado 23.616536458333332 ; silencio con T_off 1.05 / 4.31: 24.666536458333333 27.92653645833333 ; captura del canal siguiente desde 24.650000000000002 (T_off 1.05) / 27.91

@@ -4,15 +4,15 @@
 docs canónicos ni al código. Si una cifra de aquí choca con un doc canónico
 (tabla en `CLAUDE.md`), manda el canónico.
 
-- **Versión vigente:** `esquema/ESPEC_v15.md`, confirmada por un verificador
-  independiente en la ronda 12. Quedan 14 menores, que van en la v16; la v16
-  quedó a medio escribir (los bloques `esquema/v16_*`, si existen, no están
-  verificados).
-- **Historial:** `esquema/ESPEC_v2.md` … `ESPEC_v14.md`. Cada versión trae su
+- **Versión vigente:** `esquema/ESPEC_v16.md`, confirmada por dos verificadores
+  independientes (`evidencia/verif17` y `verif18`). Los últimos 8 ajustes de
+  texto (§30, filas 11 a 18) se aplicaron después y no se volvieron a verificar.
+  Todo es simulación: nada se probó en GNU Radio ni en las placas.
+- **Historial:** `esquema/ESPEC_v2.md` … `ESPEC_v15.md`. Cada versión trae su
   changelog al final.
 - **Scripts y logs del proponente:** `esquema/` (simuladores FD/SIC, HARQ,
   cabecera, detector, Targeted Rendezvous, arneses de la CNN en solo lectura).
-- **Evidencia de los verificadores:** `evidencia/verif2` … `verif16`, una
+- **Evidencia de los verificadores:** `evidencia/verif2` … `verif18`, una
   carpeta por ronda.
 - **Análisis previo del link budget y del FEC:** `analisis_previo/`.
 
@@ -28,12 +28,11 @@ docs canónicos ni al código. Si una cifra de aquí choca con un doc canónico
 
 ## Pendiente
 
-1. v16 con los 14 menores, y su verificación.
-2. Llevar el esquema a los docs canónicos con `tvws-docs-proposer` /
+1. Llevar el esquema a los docs canónicos con `tvws-docs-proposer` /
    `tvws-docs-verifier`: README §5/§7, `claudedocs/arquitectura_enlace_datos.md`,
    `riesgos_arquitectura_transmision.md`, `protocolo_mediciones.md`,
    `ESQUEMA_POR_CABLE/README.md`, `CLAUDE.md`.
-3. Migrar el código (§12.3 de la ESPEC) e implementar las Pruebas 17 y 18.
-4. Pedido al chat de IA (§12.3 de la ESPEC): máscara de las emisiones propias,
+2. Migrar el código (§12.3 de la ESPEC) e implementar las Pruebas 17 y 18.
+3. Pedido al chat de IA (§12.3 de la ESPEC): máscara de las emisiones propias,
    falta de monotonía de la CNN frente a fugas y tonos, y NTSC débil leído como
    libre por `modelos_v3`.

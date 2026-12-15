@@ -1,0 +1,185 @@
+== L_p, periodo VS1, pre-anuncio: (4.4,)
+  N=4 nominal                                      k=6  259.79 
+  N=4 confirmacion extra 1                         k=16  281.32 
+  N=4 confirmacion extra 2                         k=18  285.62 
+  N=4 extension ok hasta j+8                       k=10  268.40 
+  N=4 extension ok hasta j+10                      k=12  272.71 
+  N=4 extension ok hasta j+12                      k=14  277.01 
+  N=6 nominal                                      k=8  264.09 
+  N=6 confirmacion extra 1                         k=20  289.93 
+  N=6 confirmacion extra 2                         k=22  294.24 
+  N=6 extension ok hasta j+10                      k=12  272.71 
+  N=6 extension ok hasta j+12                      k=14  277.01 
+  N=6 extension ok hasta j+14                      k=16  281.32 
+  HD nominal                                       k=6  259.79 
+  HD confirmacion extra 1                          k=12  272.71 
+  HD confirmacion extra 2                          k=14  277.01 
+  N=4 extension sin exito, VS1 HD j+18             k=24  298.54 
+  N=4 extension sin exito, D1 directo (como N=6)   k=14  277.01 
+  N=6 extension sin exito, D1 directo              k=16  281.32 
+  N=6 ext. sin exito con VS1 HD                    k=26  302.85 > 300
+  R11-4 (8 ciclos)                                 k=None  294.24 
+  balizas                                          k=None  163.75 
+== L_p, periodo VS1, pre-anuncio: (4.4066,)
+  N=4 nominal                                      k=6  259.79 
+  N=4 confirmacion extra 1                         k=16  281.32 
+  N=4 confirmacion extra 2                         k=18  285.62 
+  N=4 extension ok hasta j+8                       k=10  268.40 
+  N=4 extension ok hasta j+10                      k=12  272.71 
+  N=4 extension ok hasta j+12                      k=14  277.01 
+  N=6 nominal                                      k=8  264.09 
+  N=6 confirmacion extra 1                         k=20  289.93 
+  N=6 confirmacion extra 2                         k=22  294.24 
+  N=6 extension ok hasta j+10                      k=12  272.71 
+  N=6 extension ok hasta j+12                      k=14  277.01 
+  N=6 extension ok hasta j+14                      k=16  281.32 
+  HD nominal                                       k=6  259.79 
+  HD confirmacion extra 1                          k=12  272.71 
+  HD confirmacion extra 2                          k=14  277.01 
+  N=4 extension sin exito, VS1 HD j+18             k=24  298.54 
+  N=4 extension sin exito, D1 directo (como N=6)   k=14  277.01 
+  N=6 extension sin exito, D1 directo              k=16  281.32 
+  N=6 ext. sin exito con VS1 HD                    k=26  302.85 > 300
+  R11-4 (8 ciclos)                                 k=None  294.24 
+  balizas                                          k=None  163.75 
+== L_p, periodo VS1, pre-anuncio: (4.407,)
+  N=4 nominal                                      k=8  264.09 
+  N=4 confirmacion extra 1                         k=18  285.62 
+  N=4 confirmacion extra 2                         k=20  289.93 
+  N=4 extension ok hasta j+8                       k=12  272.71 
+  N=4 extension ok hasta j+10                      k=14  277.01 
+  N=4 extension ok hasta j+12                      k=16  281.32 
+  N=6 nominal                                      k=10  268.40 
+  N=6 confirmacion extra 1                         k=22  294.24 
+  N=6 confirmacion extra 2                         k=24  298.54 
+  N=6 extension ok hasta j+10                      k=14  277.01 
+  N=6 extension ok hasta j+12                      k=16  281.32 
+  N=6 extension ok hasta j+14                      k=18  285.62 
+  HD nominal                                       k=8  264.09 
+  HD confirmacion extra 1                          k=14  277.01 
+  HD confirmacion extra 2                          k=14  277.01 
+  N=4 extension sin exito, VS1 HD j+18             k=26  302.85 > 300
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  281.32 
+  N=6 extension sin exito, D1 directo              k=18  285.62 
+  N=6 ext. sin exito con VS1 HD                    k=28  307.16 > 300
+  R11-4 (8 ciclos)                                 k=None  298.54 
+  balizas                                          k=None  163.75 
+== L_p, periodo VS1, pre-anuncio: (4.41,)
+  N=4 nominal                                      k=8  264.09 
+  N=4 confirmacion extra 1                         k=18  285.62 
+  N=4 confirmacion extra 2                         k=20  289.93 
+  N=4 extension ok hasta j+8                       k=12  272.71 
+  N=4 extension ok hasta j+10                      k=14  277.01 
+  N=4 extension ok hasta j+12                      k=16  281.32 
+  N=6 nominal                                      k=10  268.40 
+  N=6 confirmacion extra 1                         k=22  294.24 
+  N=6 confirmacion extra 2                         k=24  298.54 
+  N=6 extension ok hasta j+10                      k=14  277.01 
+  N=6 extension ok hasta j+12                      k=16  281.32 
+  N=6 extension ok hasta j+14                      k=18  285.62 
+  HD nominal                                       k=8  264.09 
+  HD confirmacion extra 1                          k=14  277.01 
+  HD confirmacion extra 2                          k=14  277.01 
+  N=4 extension sin exito, VS1 HD j+18             k=26  302.85 > 300
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  281.32 
+  N=6 extension sin exito, D1 directo              k=18  285.62 
+  N=6 ext. sin exito con VS1 HD                    k=28  307.16 > 300
+  R11-4 (8 ciclos)                                 k=None  298.54 
+  balizas                                          k=None  163.76 
+== L_p, periodo VS1, pre-anuncio: (8.7,)
+  N=4 nominal                                      k=8  264.09 
+  N=4 confirmacion extra 1                         k=20  289.93 
+  N=4 confirmacion extra 2                         k=22  294.24 
+  N=4 extension ok hasta j+8                       k=12  272.71 
+  N=4 extension ok hasta j+10                      k=14  277.01 
+  N=4 extension ok hasta j+12                      k=16  281.32 
+  N=6 nominal                                      k=10  268.40 
+  N=6 confirmacion extra 1                         k=24  298.54 
+  N=6 confirmacion extra 2                         k=26  302.85 > 300
+  N=6 extension ok hasta j+10                      k=14  277.01 
+  N=6 extension ok hasta j+12                      k=16  281.32 
+  N=6 extension ok hasta j+14                      k=18  285.62 
+  HD nominal                                       k=8  264.09 
+  HD confirmacion extra 1                          k=14  277.01 
+  HD confirmacion extra 2                          k=16  281.32 
+  N=4 extension sin exito, VS1 HD j+18             k=26  302.85 > 300
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  281.32 
+  N=6 extension sin exito, D1 directo              k=18  285.62 
+  N=6 ext. sin exito con VS1 HD                    k=28  307.16 > 300
+  R11-4 (8 ciclos)                                 k=None  298.54 
+  balizas                                          k=None  168.05 
+== L_p, periodo VS1, pre-anuncio: (4.41, 68)
+  N=4 nominal                                      k=8  259.79 
+  N=4 confirmacion extra 1                         k=18  281.32 
+  N=4 confirmacion extra 2                         k=20  285.62 
+  N=4 extension ok hasta j+8                       k=12  268.40 
+  N=4 extension ok hasta j+10                      k=14  272.71 
+  N=4 extension ok hasta j+12                      k=16  277.01 
+  N=6 nominal                                      k=10  264.09 
+  N=6 confirmacion extra 1                         k=22  289.93 
+  N=6 confirmacion extra 2                         k=24  294.24 
+  N=6 extension ok hasta j+10                      k=14  272.71 
+  N=6 extension ok hasta j+12                      k=16  277.01 
+  N=6 extension ok hasta j+14                      k=18  281.32 
+  HD nominal                                       k=8  259.79 
+  HD confirmacion extra 1                          k=14  272.71 
+  HD confirmacion extra 2                          k=14  272.71 
+  N=4 extension sin exito, VS1 HD j+18             k=26  298.54 
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  277.01 
+  N=6 extension sin exito, D1 directo              k=18  281.32 
+  N=6 ext. sin exito con VS1 HD                    k=28  302.85 > 300
+  R11-4 (8 ciclos)                                 k=None  294.24 
+  balizas                                          k=None  159.45 
+== L_p, periodo VS1, pre-anuncio: (8.7, 68)
+  N=4 nominal                                      k=8  259.79 
+  N=4 confirmacion extra 1                         k=20  285.62 
+  N=4 confirmacion extra 2                         k=22  289.93 
+  N=4 extension ok hasta j+8                       k=12  268.40 
+  N=4 extension ok hasta j+10                      k=14  272.71 
+  N=4 extension ok hasta j+12                      k=16  277.01 
+  N=6 nominal                                      k=10  264.09 
+  N=6 confirmacion extra 1                         k=24  294.24 
+  N=6 confirmacion extra 2                         k=26  298.54 
+  N=6 extension ok hasta j+10                      k=14  272.71 
+  N=6 extension ok hasta j+12                      k=16  277.01 
+  N=6 extension ok hasta j+14                      k=18  281.32 
+  HD nominal                                       k=8  259.79 
+  HD confirmacion extra 1                          k=14  272.71 
+  HD confirmacion extra 2                          k=16  277.01 
+  N=4 extension sin exito, VS1 HD j+18             k=26  298.54 
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  277.01 
+  N=6 extension sin exito, D1 directo              k=18  281.32 
+  N=6 ext. sin exito con VS1 HD                    k=28  302.85 > 300
+  R11-4 (8 ciclos)                                 k=None  294.24 
+  balizas                                          k=None  163.74 
+== L_p, periodo VS1, pre-anuncio: (4.41, 70, 19)
+  N=4 nominal                                      k=8  259.79 
+  N=4 confirmacion extra 1                         k=18  281.32 
+  N=4 confirmacion extra 2                         k=20  285.62 
+  N=4 extension ok hasta j+8                       k=12  268.40 
+  N=4 extension ok hasta j+10                      k=14  272.71 
+  N=4 extension ok hasta j+12                      k=16  277.01 
+  N=6 nominal                                      k=10  264.09 
+  N=6 confirmacion extra 1                         k=22  289.93 
+  N=6 confirmacion extra 2                         k=24  294.24 
+  N=6 extension ok hasta j+10                      k=14  272.71 
+  N=6 extension ok hasta j+12                      k=16  277.01 
+  N=6 extension ok hasta j+14                      k=18  281.32 
+  HD nominal                                       k=8  259.79 
+  HD confirmacion extra 1                          k=14  272.71 
+  HD confirmacion extra 2                          k=14  272.71 
+  N=4 extension sin exito, VS1 HD j+18             k=26  298.54 
+  N=4 extension sin exito, D1 directo (como N=6)   k=16  277.01 
+  N=6 extension sin exito, D1 directo              k=18  281.32 
+  N=6 ext. sin exito con VS1 HD                    k=28  302.85 > 300
+  R11-4 (8 ciclos)                                 k=None  294.24 
+  balizas                                          k=None  163.76 
+holgura exacta (ms): 4.4066406250000005
+timeout maximo en HD = 12 ciclos + VS1 (2) + D0 de d ciclos, + T_off 4.313:
+  d 0 64.6 ms
+  d 1 68.9 ms
+  d 2 73.2 ms
+  d 3 77.5 ms
+  d 4 81.8 ms
+  d 8 99.1 ms
+  d 16 133.5 ms

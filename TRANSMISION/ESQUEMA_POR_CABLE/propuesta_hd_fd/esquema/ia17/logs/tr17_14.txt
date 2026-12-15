@@ -1,0 +1,7 @@
+## {"N": 1, "pfa": 0.05, "p_dec": 0.7, "p_ul": 0.7}
+no_oye+arranque_oc       |L_G|  9 D_C   600 C_G max    308 | sin canal comun en fase 3  797/3000 | SIN ENCUENTRO con canal audible 0 | TTR max   17758 p99   10085 med    2814 | fases 1-3 max   3335 | por lista fija 882 | parciales max 13
+viejo+arranque_oc        |L_G|  9 D_C   600 C_G max    308 | sin canal comun en fase 3    0/3000 | SIN ENCUENTRO con canal audible 0 | TTR max    3134 p99    2170 med    1124 | fases 1-3 max   3134 | por lista fija 0 | parciales max 16
+uno_libre                |L_G|  9 D_C   600 C_G max    168 | sin canal comun en fase 3    0/3000 | SIN ENCUENTRO con canal audible 0 | TTR max   92043 p99    3153 med     163 | fases 1-3 max   3238 | por lista fija 9 | parciales max 11
+mezcla+arranque_oc       |L_G|  9 D_C   600 C_G max    308 | sin canal comun en fase 3    0/3000 | SIN ENCUENTRO con canal audible 0 | TTR max    8774 p99    3005 med     989 | fases 1-3 max   3294 | por lista fija 11 | parciales max 14
+vencido+arranque_oc      |L_G|  9 D_C   600 C_G max    308 | sin canal comun en fase 3 3000/3000 | SIN ENCUENTRO con canal audible 0 | TTR max   18300 p99   12258 med    6056 | fases 1-3 max      0 | por lista fija 3000 | parciales max 15
+solo_51                  |L_G|  9 D_C   600 C_G max    148 | sin canal comun en fase 3 2331/2331 | SIN ENCUENTRO con canal audible 0 | TTR max  227931 p99  154401 med   58803 | fases 1-3 max      0 | por lista fija 2331 | parciales max 15

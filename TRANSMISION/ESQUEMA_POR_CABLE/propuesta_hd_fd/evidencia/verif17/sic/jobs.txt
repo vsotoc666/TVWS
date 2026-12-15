@@ -1,0 +1,84 @@
+gw -27 3 8 ldb=6
+gw -27 100 8 ldb=6
+gw -27 1000 8 ldb=6
+gw -10 3 8 ldb=6
+gw -10 100 8 ldb=6
+gw -10 1000 8 ldb=6
+gw 10 3 8 ldb=6
+gw 10 100 8 ldb=6
+gw 10 1000 8 ldb=6
+gw 10 3 12 hg=6
+gw 10 1000 12 hg=6
+gw -27 30 6 hg=6
+gw -24 30 6 hg=6
+gw -10 30 6 hg=6
+gw 0 30 8 hg=3
+gw 0 30 8 hg=6
+gw 5 30 8 hg=3
+gw 5 30 8 hg=6
+gw 10 30 8 rh=1 crec=0
+gw -10 30 8 rh=1 crec=0
+gw -27 1000 6 cpet=0
+gw 22 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 22 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 22 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 24 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 24 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 24 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 26 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 26 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 26 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 27 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 27 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 27 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 28 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 28 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 28 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 29 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 29 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 29 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 30 3 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 30 100 8 geom=nada F=41 modo=cpe_simbolo,off
+gw 30 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli -27 3 8 ldb=6
+cli -27 100 8 ldb=6
+cli -27 1000 8 ldb=6
+cli -10 3 8 ldb=6
+cli -10 100 8 ldb=6
+cli -10 1000 8 ldb=6
+cli 10 3 8 ldb=6
+cli 10 100 8 ldb=6
+cli 10 1000 8 ldb=6
+cli 10 3 12 hg=6
+cli 10 1000 12 hg=6
+cli -27 30 6 hg=6
+cli -24 30 6 hg=6
+cli -10 30 6 hg=6
+cli 0 30 8 hg=3
+cli 0 30 8 hg=6
+cli 5 30 8 hg=3
+cli 5 30 8 hg=6
+cli 10 30 8 rh=1 crec=0
+cli -10 30 8 rh=1 crec=0
+cli -27 1000 6 cpet=0
+cli 22 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 22 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 22 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 24 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 24 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 24 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 26 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 26 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 26 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 27 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 27 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 27 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 28 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 28 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 28 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 29 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 29 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 29 1000 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 30 3 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 30 100 8 geom=nada F=41 modo=cpe_simbolo,off
+cli 30 1000 8 geom=nada F=41 modo=cpe_simbolo,off

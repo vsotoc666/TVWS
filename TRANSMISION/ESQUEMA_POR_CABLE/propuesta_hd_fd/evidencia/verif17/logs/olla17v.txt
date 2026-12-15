@@ -1,0 +1,42 @@
+umbrales {0: 1.3, 1: 4.3, 2: 6.9, 3: 9.9, 4: 13.2, 5: 17.4, 6: 18.8, 7: 20.1, 8: 24.0, 9: 25.6}
+perfil ('cli', -27.0) base 8.6 [-0.2, -0.1, -0.0, -0.0, -0.0, -0.0, 0, -0.0, -0.0, -0.0, -0.0, -0.0]
+perfil ('cli', -10.0) base 28.2 [-1.7, -1.2, -0.7, -0.6, -0.4, -0.4, -0.5, -0.3, -0.1, -0.0, 0, 0]
+perfil ('cli', 10.0) base 34.8 [-5.4, -4.1, -3.5, -3.4, -2.4, -1.6, -1.5, -2.1, -1.6, -0.7, -0.7, -0.4]
+perfil ('gw', -27.0) base 8.9 [-0.7, -0.5, -0.5, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4, -0.4]
+perfil ('gw', -10.0) base 28.5 [-0.9, -0.9, -0.7, -0.6, -0.5, -0.6, -0.2, -0.1, -0.4, -0.8, -0.6, -0.2]
+perfil ('gw', 10.0) base 35.2 [-2.3, -2.1, -1.8, -1.2, -0.7, -1.3, -0.5, -0.7, -1.4, -1.4, -1.0, -1.1]
+real ('cli', -27.0) base 8.6 | con perfil: Mbit/s 4.55 BLER1 0.085 MCS 2.21 bajadas/VS1 0.36 perdidos/VS1 0.000 | sin: 4.56 0.087 2.22 0.35 0.000
+real ('cli', -10.0) base 28.2 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+real ('cli', 10.0) base 34.8 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+real ('gw', 10.0) base 35.2 | con perfil: Mbit/s 20.81 BLER1 0.000 MCS 9.00 bajadas/VS1 0.00 perdidos/VS1 0.000 | sin: 20.81 0.000 9.00 0.00 0.000
+pesimista: perfil cli +10 a cualquier SNR base
+  base  6.0 | 2.82 Mb/s BLER1 0.099 MCS 1.00 baj/VS1 0.97 perd/VS1 0.000 | sin 3.33 0.098 1.38 0.31 | costo 15.1 %
+  base  7.0 | 3.62 Mb/s BLER1 0.091 MCS 1.50 baj/VS1 1.00 perd/VS1 0.000 | sin 4.58 0.020 2.00 0.00 | costo 21.1 %
+  base  8.0 | 4.18 Mb/s BLER1 0.085 MCS 1.91 baj/VS1 0.25 perd/VS1 0.000 | sin 4.67 0.001 2.00 0.00 | costo 10.5 %
+  base  9.0 | 4.39 Mb/s BLER1 0.098 MCS 2.10 baj/VS1 0.86 perd/VS1 0.000 | sin 4.86 0.098 2.46 0.27 | costo 9.7 %
+  base 10.0 | 5.04 Mb/s BLER1 0.092 MCS 2.50 baj/VS1 1.00 perd/VS1 0.000 | sin 6.09 0.025 3.00 0.00 | costo 17.2 %
+  base 11.0 | 5.64 Mb/s BLER1 0.085 MCS 2.93 baj/VS1 0.20 perd/VS1 0.000 | sin 6.23 0.001 3.00 0.00 | costo 9.5 %
+  base 12.0 | 5.81 Mb/s BLER1 0.073 MCS 3.00 baj/VS1 0.01 perd/VS1 0.000 | sin 6.24 0.002 3.00 0.01 | costo 6.8 %
+  base 13.0 | 6.93 Mb/s BLER1 0.096 MCS 3.42 baj/VS1 0.99 perd/VS1 0.000 | sin 8.85 0.056 4.00 0.00 | costo 21.6 %
+  base 14.0 | 7.59 Mb/s BLER1 0.085 MCS 3.63 baj/VS1 0.96 perd/VS1 0.000 | sin 9.31 0.005 4.00 0.00 | costo 18.5 %
+  base 15.0 | 8.65 Mb/s BLER1 0.080 MCS 4.00 baj/VS1 0.01 perd/VS1 0.000 | sin 9.35 0.000 4.00 0.00 | costo 7.5 %
+  base 16.0 | 8.83 Mb/s BLER1 0.076 MCS 4.06 baj/VS1 0.35 perd/VS1 0.000 | sin 9.20 0.072 4.20 0.29 | costo 4.0 %
+  base 17.0 | 9.58 Mb/s BLER1 0.093 MCS 4.35 baj/VS1 0.99 perd/VS1 0.000 | sin 11.59 0.073 4.98 0.01 | costo 17.4 %
+  base 18.0 | 10.29 Mb/s BLER1 0.099 MCS 4.68 baj/VS1 1.81 perd/VS1 0.000 | sin 12.12 0.098 5.55 0.22 | costo 15.1 %
+  base 19.0 | 11.77 Mb/s BLER1 0.100 MCS 5.40 baj/VS1 1.81 perd/VS1 0.000 | sin 13.17 0.099 6.31 0.29 | costo 10.6 %
+  base 20.0 | 13.09 Mb/s BLER1 0.095 MCS 6.17 baj/VS1 1.38 perd/VS1 0.000 | sin 15.08 0.034 7.00 0.00 | costo 13.2 %
+  base 21.0 | 14.01 Mb/s BLER1 0.087 MCS 6.77 baj/VS1 0.69 perd/VS1 0.000 | sin 15.53 0.004 7.00 0.00 | costo 9.8 %
+  base 22.0 | 14.49 Mb/s BLER1 0.076 MCS 7.00 baj/VS1 0.01 perd/VS1 0.000 | sin 15.59 0.000 7.00 0.00 | costo 7.1 %
+  base 23.0 | 14.81 Mb/s BLER1 0.071 MCS 7.10 baj/VS1 0.40 perd/VS1 0.000 | sin 15.40 0.068 7.30 0.22 | costo 3.8 %
+  base 24.0 | 15.60 Mb/s BLER1 0.094 MCS 7.45 baj/VS1 1.00 perd/VS1 0.000 | sin 17.96 0.042 8.00 0.00 | costo 13.1 %
+  base 25.0 | 16.31 Mb/s BLER1 0.100 MCS 7.80 baj/VS1 1.78 perd/VS1 0.000 | sin 18.66 0.094 8.82 0.08 | costo 12.6 %
+  base 26.0 | 18.25 Mb/s BLER1 0.087 MCS 8.52 baj/VS1 1.00 perd/VS1 0.000 | sin 20.63 0.009 9.00 0.00 | costo 11.6 %
+  base 27.0 | 19.14 Mb/s BLER1 0.085 MCS 8.98 baj/VS1 0.04 perd/VS1 0.000 | sin 20.74 0.003 9.00 0.00 | costo 7.7 %
+  base 28.0 | 19.58 Mb/s BLER1 0.062 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 5.9 %
+  base 29.0 | 19.96 Mb/s BLER1 0.043 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 4.1 %
+  base 30.0 | 20.57 Mb/s BLER1 0.012 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 1.2 %
+  base 31.0 | 20.78 Mb/s BLER1 0.002 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 0.2 %
+  base 32.0 | 20.81 Mb/s BLER1 0.000 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 0.0 %
+  base 33.0 | 20.81 Mb/s BLER1 0.000 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 0.0 %
+  base 34.0 | 20.81 Mb/s BLER1 0.000 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 0.0 %
+  base 35.0 | 20.81 Mb/s BLER1 0.000 MCS 9.00 baj/VS1 0.00 perd/VS1 0.000 | sin 20.81 0.000 9.00 0.00 | costo 0.0 %

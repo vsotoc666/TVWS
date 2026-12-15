@@ -1,0 +1,8 @@
+AWGN HER a -4.5 dB ~ 0.117 P(24 seguidas)=4.5e-23 esperadas por hora 7.5e-17
+eco40 HER a -4.5 dB ~ 0.238 P(24 seguidas)=1.1e-15 esperadas por hora 1.9e-09
+saltos que caen a < 24 tramas de la VS1 siguiente: 36 %
++3 dB: palabra ok 0.99, P(menos de 2 de 20 Formato A) = 1.2e-34
++4 dB: palabra ok 0.83, P(menos de 2 de 20 Formato A) = 4.0e-14
++4.5 dB: palabra ok 0.62, P(menos de 2 de 20 Formato A) = 1.3e-07
++5 dB: palabra ok 0.32, P(menos de 2 de 20 Formato A) = 4.7e-03
++6 dB: palabra ok 0.01, P(menos de 2 de 20 Formato A) = 9.8e-01

@@ -1,0 +1,97 @@
+   - **(v15, R15-3; corregido en la v16, R16-3 y R16-14) Reemplazado.** Hay dos modos: "apagada" y "CPE por símbolo con rampa".
+     - **Recta de CPE y rampa.** La fase se ajusta con una recta sobre el **instante real del centro de cada símbolo**, en muestras, y se interpola dentro del símbolo. No vale usar el índice de símbolo: el UL lleva una guarda interna de 430 muestras entre los símbolos 9 y 10. El mismo eje de tiempo se usa para el ω grueso del punto 1 de R9-1.
+     - **Elección.** Después de cada VS1 se calcula el SINR en los pilotos del deseado con los dos modos, sobre las mismas muestras de la ventana de decisión (M = 20 tramas). **Cambia solo si el otro modo gana por ≥ 2 dB.**
+     - **Por qué 2 dB** [V `ESQ/ia17/hist17.py`, `logs/hist17.txt`; 8 a 40 ventanas por punto, dos lados, CFO de 3 a 1000 Hz]:
+
+       | Regla | Cambios por cruce en el barrido lento (máx) | Cambios en 1000 VS1 con SIR_in fijo en el peor punto del cruce |
+       |---|---|---|
+       | 1 dB (v15) | 1.00-1.10 (3) | 346 |
+       | 1 dB, promedio de 2 ventanas | 1.00-1.01 (3) | 127 |
+       | **2 dB (elegida)** | **1.00 (1)** | **80** (1 cada 12 VS1, ~1.9 s) |
+       | 2 dB y promedio de 2 ventanas | 1.00 (1) | 10 |
+
+       Se elige 2 dB sola porque ya da un solo cambio por cruce sin agregar memoria. Los cambios que quedan están en el cruce, donde los dos modos dan el mismo SINR medio dentro de 1 dB, así que no cuestan nada medible. La última fila queda como referencia por si MT-11 muestra un CFO ≥ 100 Hz y los cambios molestan.
+     - **Dónde está el cruce:** SIR_in +27 a +28 dB con 3-30 Hz, +26 con 100 Hz y +25 con 300-1000 Hz.
+     - **Caso de 25.8 dB.** Alrededor del cruce los dos modos dan 24-27 dB de SINR de datos (la SIC apagada da 25.8 dB a SIR_in +26). La OLLA lo cubre: **se sube a MCS9 solo con SINR ≥ 27.6 dB** (umbral 25.6 + 2 dB), así que ahí no se entra a MCS9 en ninguno de los dos modos. Un enlace que ya venía en MCS9 lo mantiene hasta 24.6 dB, y Δ_OLLA lo baja por los NACK si no alcanza.
+     - ρ se calcula después de desrotar la CPE por símbolo y queda solo como diagnóstico. Se retiran los umbrales 10 / 30 dB y el modo "CPE por trama". La tabla y las notas que siguen quedan como historia.
+%%
+**(v16, R16-1 y R16-2)** Al volver se reinicia la CPE y se re-estima el tono a con las tramas propias con señal desde T_on. **Ĥ_SI se re-estima con una ventana creciente:** la trama n desde T_on usa las n tramas propias con señal que haya, hasta M = 20; después la ventana desliza. Cada trama se cancela con la Ĥ_SI de su propia ventana (incluida ella misma), sin costo de aire. Con la ventana completa el SINR de datos queda a ≤ 1 dB del de antes del silencio; con una sola trama, el Cliente pierde hasta 2.0 dB a SIR_in −10 dB y 5.6 dB a +10 dB (criterio 14).
+%%
+**(v16, R16-1 y R16-2)** Ĥ_SI se re-estima con la ventana creciente de 1 a 20 tramas propias con señal desde T_on, sin pasar por HD. **Control de profundidad:** el residuo en los pilotos del deseado, promediado en las tramas propias 20 a 23 desde T_on, se compara con la media de las 10 tramas anteriores al silencio, en el mismo modo de SIC y con la misma ganancia de RX. Si lo supera en **más de 3 dB**, se repite la secuencia de arranque (HD, M = 20). Si entre las dos medidas cambió el modo de SIC, la ganancia de RX o la potencia del otro nodo, la comparación no vale: se omite y se guarda una referencia nueva.
+%%
+- **Salvaguarda (v16, R16-12):** es la misma elección de modo de §9.3, paso 2: en cada VS1 se comparan los dos modos sobre las mismas muestras. No hay un umbral aparte. La v15 tenía acá uno de 0.5 dB, incompatible con la histéresis: con 2 dB, el modo en uso puede estar hasta 2 dB por debajo del otro sin que cambie.
+%%
+3. **Nunca peor que sin SIC, dentro de la histéresis (v16, R16-12)**: SINR(con la elección de R16-14) ≥ SINR(sin SIC) − **2.5 dB** en todos los puntos del barrido, promediado en la ventana de decisión (2 dB de histéresis más 0.5 dB de error). Fuera de la zona del cruce (SIR_in entre +22 y +29 dB) la tolerancia sigue siendo 0.5 dB.
+%%
+11. **Adaptación de la SIC (reescrito en la v16, R16-12 y R16-14)**: dos modos, "apagada" y "CPE por símbolo con rampa". El modo se elige por el SINR medido en pilotos con los dos modos sobre las mismas muestras, con **2 dB de histéresis**, y solo cambia en la trama siguiente a una VS1.
+    - **Estado inicial (M6):** la prueba arranca desde un estado convergido. FD se habilita después de la estimación en HD (§9.3, paso 5) en "CPE por símbolo con rampa"; el cambio que pueda ocurrir en la **primera** VS1 después de habilitar FD **no se cuenta**.
+    - **Barrido lento:** SIR_in variando 1 dB por VS1 (~151 ms) entre +40 y −10 dB, ida y vuelta, con CFO de la SI de 3, 30, 100, 300 y 1000 Hz y en los dos lados. Exige **exactamente un cambio de modo por sentido**. Referencia: 1.00 en 400 cruces por punto (`ESQ/ia17/logs/hist17.txt`).
+    - **Punto fijo cerca del cruce:** SIR_in fijo de +22 a +30 dB, en pasos de 1 dB, ≥ 100 VS1 por punto. Exige **≤ 15 cambios por cada 100 VS1** en el peor punto, y **0 cambios** (después del inicial) con SIR_in ≤ +22 o ≥ +29 dB. Referencia: ≤ 8 por 100 entre +24 y +27 dB, y 0 fuera. Con 1 dB de histéresis la prueba tiene que ver ~35 por 100.
+    - **Independencia del CFO:** el modo elegido a SIR_in ≤ +20 dB es siempre "CPE por símbolo con rampa", y a ≥ +30 dB siempre "apagada", con cualquier CFO de la grilla. Con la regla por ρ de la v14 esto falla desde ~20 Hz.
+    - **Referencia de SINR de datos** (media; Gateway / Cliente):
+
+      | SIR_in | "CPE con rampa", 3 Hz | "CPE con rampa", 100 Hz | "CPE con rampa", 1000 Hz | "Apagada" |
+      |---|---|---|---|---|
+      | +20 | 34.0 / 34.2 | 34.0 / 34.2 | 30.7 / 31.4 | 20.0 / 20.0 |
+      | +22 | 32.0 / 31.8 | 31.6 / 32.0 | 26.7 / 27.1 | 22.0 / 22.0 |
+      | +24 | 30.2 / 31.0 | 28.4 / 28.9 | 25.6 / 24.7 | 23.9 / 23.9 |
+      | +25 | 29.3 / 29.1 | 27.4 / 27.2 | 24.7 / 24.0 | 24.9 / 24.9 |
+      | +26 | 28.2 / 27.7 | 25.9 / 26.4 | 24.4 / 24.1 | 25.8 / 25.9 |
+      | +28 | 27.2 / 27.0 | 25.0 / 25.7 | 24.6 / 24.6 | 27.7 / 27.7 |
+      | +30 | 26.4 / 26.4 | 25.3 / 25.3 | 25.1 / 25.1 | 29.6 / 29.6 |
+      | +34 | 26.3 / 26.4 | 26.2 / 26.0 | 25.9 / 26.1 | 32.9 / 32.9 |
+      | +40 | 26.5 / 26.5 | — | 26.5 / 26.5 | 36.6 / 36.7 |
+    - **MCS:** con SINR < 27.6 dB la OLLA no sube a MCS9, en ninguno de los dos modos.
+%%
+14. **(v14, R14-2; rehecho en la v15 y en la v16, R16-1 a R16-4) Vuelta del TX después de la VS1 (requerido).** Modelo `ESQ/ia17/sim17.py` (el `sim16v.py` del verificador más la ventana creciente, la CPE en tiempo real y el residuo en pilotos) con `ESQ/ia17/s17.py`.
+    - **Geometría real de S** (j = 30):
+      - En el Cliente se omiten los UL j+1..j+4 y los DL j..j+3; en el Gateway, al revés.
+      - El TX está apagado solo dentro del silencio común: [(j+1)·P + 6400 muestras + 0.1 ms, (j+4)·P − 0.3 ms).
+      - El UL j+4 del Cliente sale en ceros con su fuga.
+      - La fuga cambia ±6 dB con fase nueva y la SI da un salto de fase en T_on. SIR_in es el de antes del silencio.
+      - En el Cliente, la 1.ª trama con W ≥ 2 es el DL j+7: pierde 3 palabras (DL j+4..j+6), entre ellas la 1.ª repetición del Formato A del DL j+6. No cambia ninguna latencia: el Formato A se repite 20 veces y el `ConfirmadorControl` pide 2. En el Gateway la 1.ª trama con W ≥ 2 es la j+6.
+    - **Grilla:** los dos lados, SIR_in −27, −10 y +10 dB, CFO de la SI de 3, 30, 100, 300 y 1000 Hz, fuga ±6 dB.
+    - **Requerido, control:** 0 fallos en las tramas con W ≥ 2 y 0 palabras falsas. SINR de control ≥ 11.5 dB por palabra a −27 dB y ≥ 25 dB a −10 dB. Referencia [V `ESQ/ia17/logs/r152.jsonl`, `lee17.txt`; 8 semillas por punto, 60 puntos]:
+
+      | Lado | −27 dB: media antes → después (mín) | −10 dB: después (mín) | +10 dB: después (mín) |
+      |---|---|---|---|
+      | Gateway | 14.6-15.0 → 14.2-14.5 (12.0) | 30.9-31.0 (27.1) | 41.0-41.7 (35.9) |
+      | Cliente | 14.2-14.5 → 14.4 (12.3) | 30.9-31.0 (27.1) | 41.0-41.7 (36.6) |
+
+      Con 1000 Hz, el Cliente a −27 dB da 14.4 dB (mín 12.6). La v15 daba 11.4 (9.6) porque ajustaba la recta de CPE sin contar la guarda interna del UL (R16-3).
+    - **Requerido, recuperación de datos (R16-2):** con la ventana creciente, el SINR de datos a −10 y +10 dB, en los dos lados, vuelve a **≤ 1 dB del de antes del silencio cuando la ventana junta 20 tramas** (≈ 43 ms), y a ≤ 1.5 dB con 8 a 10 tramas. Referencia, diferencia contra el valor de antes (media; peor punto de la grilla):
+
+      | Tramas en la ventana | Gateway −10 | Gateway +10 | Cliente −10 | Cliente +10 |
+      |---|---|---|---|---|
+      | 1.ª con W ≥ 2 (2 a 3 tramas) | −0.9; −1.2 | −2.4; −3.0 | −1.4; −2.0 | −5.1; −5.6 |
+      | 5 a 7 | −0.6; −0.9 | −1.4; −1.8 | −0.5; −0.8 | −2.2; −2.7 |
+      | 10 a 12 | −0.5; −0.7 | −0.7; −1.3 | −0.2; −0.3 | −1.0; −1.3 |
+      | ≥ 20 | −0.4; −0.5 | −0.1; −0.6 | 0.0; −0.1 | 0.0; −0.4 |
+
+      A −27 dB la diferencia es ≤ 0.8 dB desde la 1.ª trama. Con la ventana fija de 1 trama de la v15, el Cliente queda en −3.1 dB (a −10) y en −8.2 dB (a +10) **hasta la VS1 siguiente**; la prueba tiene que ver esa pérdida al fijar la ventana en 1.
+    - **Requerido, control de profundidad (R16-1):** el control compara el residuo en los pilotos del deseado, promediado en las tramas propias 20 a 23 desde T_on, con la media de las 10 tramas anteriores al silencio. Dispara con > 3 dB.
+      - **0 disparos en toda la grilla con ganancia 0** (los 60 puntos).
+      - **Disparo siempre con +6 dB de ganancia de la SI a SIR_in −27 y −10 dB.**
+      - Referencia [V `ESQ/ia17/prof17.py`, `logs/prof17.txt`]:
+
+        | Cambio de la SI en T_on | SIR_in −27 dB | −10 dB | +10 dB |
+        |---|---|---|---|
+        | Ninguno (fuga ±6 dB, 3 a 1000 Hz) | **0 / 160** | **0 / 160** | **0 / 160** (exceso máximo 2.8 dB) |
+        | Retardo de 1 o 3 muestras | 0 / 32 | 0 / 32 | 0 / 32 |
+        | −6 dB | 0 / 16 | 0 / 16 | 0 / 16 |
+        | +1 dB | 0 / 16 | 0 / 16 | 0 / 16 |
+        | +3 dB | 16 / 16 (exceso de 7 dB) | 16 / 16 | 0 / 16 |
+        | **+6 dB** | **32 / 32** (16 a 20 dB) | **32 / 32** (16 a 19 dB) | 5 / 32 |
+
+      - A +10 dB, +6 dB de ganancia no siempre dispara, y no hace falta: el SINR de datos baja de 35 a 33 dB y el control queda en 38.5 dB. Ahí el residuo lo pone el error de estimación, no la SI.
+      - Evaluar antes no sirve: con 4 tramas en la ventana hay 36 disparos falsos en 160 a +10 dB, y con 8 tramas, 5 en 160.
+      - El exceso (7 dB con +3, hasta 20 con +6) es mayor que el cambio de ganancia porque el ADC satura: su fondo de escala es fijo.
+      - **Costo:** la falla se detecta a los 23 tramas (≈ 50 ms) de T_on. Con +6 dB a −27 dB el control falla durante esos 50 ms; con +3 dB falla el 9 % de las palabras.
+    - **Requerido (Ĥ_SI nueva en T_on):** con retardos de 1 y 3 muestras y con +1 dB, 0 fallos en W ≥ 2. El control queda a ≤ 0.6 dB del de antes con los retardos (14.4-14.5 dB a −27) y en 13.2-13.3 dB con +1 dB. Sin re-estimar Ĥ_SI, +0.5 dB lleva el control a 8.6 (Gateway) y 11.3 dB (Cliente), y los datos a −2.7 dB.
+    - **Requerido (la prueba detecta los errores de la v14), por SINR (R16-4):** el criterio es la **media del SINR de control en las 5 primeras tramas con W ≥ 2 por debajo de 12 dB**.
+      - Con el tono re-estimado incluyendo el UL j+4 en ceros, el Cliente a −27 dB da 5.0, 6.9, 8.3, 9.6 y 10.1 dB en esas tramas (mínimo por palabra 4.6) contra 14.2-14.8 dB en nominal. Puede no haber ningún fallo de decodificación (0 en mi corrida), así que contar fallos no sirve.
+      - Con la ventana creciente el efecto se diluye y 8 tramas después vuelve a 11.9 dB: por eso se miran solo las primeras.
+      - Sin re-estimar el tono, 143 (Gateway) y 200 (Cliente) palabras fallan.
+      - Con el modo elegido por los umbrales de ρ de la v14 a 20-100 Hz, el control falla (verificador: 0/104 a −27 dB con 20 Hz).
+    - **Requerido:** el silencio no cuenta como falla para el gate (§9.6) ni para la detección de deshabilitación del criterio 12. Es una deshabilitación planificada, en el silencio común.
+    - **Se reporta:** el SINR de datos en los dos modos de SIC contra la tabla del criterio 11. Con 1000 Hz y −27 dB los datos bajan de 12.3-12.7 a 8.6-9.1 dB, antes y después del silencio: es el costo del CFO de la SI dentro del símbolo, no de la vuelta del TX.

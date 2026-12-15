@@ -1,0 +1,12 @@
+gw SIR -10 salto +6 dB Hsi fija  | control ok 143/432, racha max de fallos 13 de 27 | exceso de residuo +38.1 [+38.5] | datos 28.2 -> -9.8 dB | control 31.0 -> 2.3 dB
+gw SIR -24 salto +3 dB Hsi fija  | control ok 0/432, racha max de fallos 27 de 27 | exceso de residuo +31.6 [+32.0] | datos 15.3 -> -16.3 dB | control 17.4 -> -3.5 dB
+gw SIR -24 salto +4 dB Hsi nueva | control ok 360/432, racha max de fallos 3 de 27 | exceso de residuo +11.4 [+13.3] | datos 15.3 -> 4.0 dB | control 17.3 -> 6.8 dB
+gw SIR -24 salto +3 dB Hsi nueva | control ok 426/432, racha max de fallos 1 de 27 | exceso de residuo +7.1 [+8.5] | datos 15.3 -> 8.3 dB | control 17.4 -> 11.0 dB
+gw SIR -24 salto +5 dB Hsi nueva | control ok 140/432, racha max de fallos 11 de 27 | exceso de residuo +15.8 [+16.7] | datos 15.4 -> -0.3 dB | control 17.4 -> 2.4 dB
+gw SIR -24 salto +4 dB Hsi nueva | control ok 279/432, racha max de fallos 5 de 27 | exceso de residuo +13.6 [+14.7] | datos 15.3 -> 1.8 dB | control 17.4 -> 4.6 dB
+cli SIR -24 salto +4 dB Hsi nueva | control ok 355/432, racha max de fallos 4 de 27 | exceso de residuo +11.5 [+12.4] | datos 15.3 -> 4.1 dB | control 17.3 -> 6.8 dB
+cli SIR -24 salto +3 dB Hsi nueva | control ok 427/432, racha max de fallos 1 de 27 | exceso de residuo +7.2 [+8.1] | datos 15.4 -> 8.4 dB | control 17.4 -> 10.9 dB
+cli SIR -24 salto +3 dB Hsi fija  | control ok 28/432, racha max de fallos 27 de 27 | exceso de residuo +31.7 [+32.1] | datos 15.4 -> -16.3 dB | control 17.4 -> -1.2 dB
+cli SIR -10 salto +6 dB Hsi fija  | control ok 316/432, racha max de fallos 6 de 27 | exceso de residuo +38.2 [+38.7] | datos 28.2 -> -9.8 dB | control 30.9 -> 3.8 dB
+cli SIR -24 salto +4 dB Hsi nueva | control ok 254/432, racha max de fallos 7 de 27 | exceso de residuo +13.5 [+15.1] | datos 15.4 -> 2.0 dB | control 17.3 -> 4.6 dB
+cli SIR -24 salto +5 dB Hsi nueva | control ok 140/432, racha max de fallos 16 de 27 | exceso de residuo +15.8 [+16.6] | datos 15.4 -> -0.3 dB | control 17.5 -> 2.6 dB
