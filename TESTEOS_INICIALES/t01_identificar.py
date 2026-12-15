@@ -70,13 +70,15 @@ def main():
                 err = c["freq_leida_hz"] - f
                 sint.append({**c, "canal": canal, "error_hz": err})
                 print(f"  {p} canal {canal}: {f/1e6:.3f} → {c['freq_leida_hz']/1e6:.6f} MHz "
-                      f"(error {err:+.0f} Hz), fs {c['fs_hz']}, bw {c['bw_hz']}, g {c['ganancia_leida_db']}")
+                      f"(error {err:+.0f} Hz), fs {c['fs_hz']}, bw {c['bw_hz']}")
         datos["sintonia"] = sint
         criterios.append(K.veredicto("Frecuencia releída a < 1 kHz de la pedida",
                                      all(abs(s["error_hz"]) < 1000 for s in sint),
                                      f"error máx {max(abs(s['error_hz']) for s in sint):.0f} Hz"))
-        criterios.append(K.veredicto("Tasa releída = 18.432 MSPS",
-                                     all(s["fs_hz"] == K.FS_HZ for s in sint)))
+        # la placa relee 18431999: 1 Hz de redondeo (0.05 ppm), muy por debajo del ±1 ppm del VCTCXO
+        criterios.append(K.veredicto("Tasa releída = 18.432 MSPS (± 2 Hz)",
+                                     all(abs(s["fs_hz"] - K.FS_HZ) <= 2 for s in sint),
+                                     f"{sorted({s['fs_hz'] for s in sint})}"))
         criterios.append(K.veredicto("BW releído ≥ 18 MHz", all(s["bw_hz"] >= K.BW_HZ for s in sint),
                                      f"{sorted({s['bw_hz'] for s in sint})}"))
 

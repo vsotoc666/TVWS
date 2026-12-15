@@ -5,9 +5,11 @@ La antena tribanda de Nuand cubre 700-2600 MHz (`SPECS EQUIPOS/ACCESORIOS_BLADER
 **no es una antena TVWS** y no sirve para el dataset ni para medir la banda 470-698 MHz.
 Aquí solo se usa para ver señales reales y fuertes y confirmar que cada RX recibe.
 
-Para cada frecuencia de la lista se captura con antena y se compara contra el piso
-de esa misma placa con la entrada en 50 Ω (o sin nada), medido al inicio:
-- Se cuentan las "señales": tramos de la PSD ≥ 10 dB sobre el piso de referencia.
+Para cada frecuencia de la lista se captura con antena y se compara, bin por bin, contra
+la PSD de ese mismo puerto y frecuencia con la entrada en 50 Ω, medida al inicio. Un piso
+único no sirve: el ruido propio sube en los bordes y la placa tiene tonos internos, así que
+daba "señales" sin antena (comprobado el 14/12/2026 en la placa A).
+- Se cuentan las "señales": tramos de la PSD ≥ 10 dB sobre esa referencia.
 - Se registra el nivel del pico más fuerte.
 - Con --comparar_puertos se mide lo mismo en RX1 y RX2 moviendo la antena de puerto:
   los niveles deberían parecerse (±3 dB, con la antena en el mismo lugar).
@@ -35,9 +37,10 @@ FRECUENCIAS_MHZ = [98, 587, 770, 881.5, 1960]
 N = 1 << 19
 
 
-def senales(f, p, piso_ref, umbral_db=10.0, min_bins=3):
-    """Agrupa bins contiguos ≥ umbral sobre el piso de referencia (excluye ±100 kHz de DC)."""
-    sobre = (p - piso_ref >= umbral_db) & (np.abs(f) > 100e3)
+def senales(f, p, ref, umbral_db=10.0, min_bins=3):
+    """Agrupa bins contiguos ≥ umbral sobre la PSD de referencia ``ref`` (excluye ±100 kHz de DC)."""
+    exceso = p - ref
+    sobre = (exceso >= umbral_db) & (np.abs(f) > 100e3)
     grupos, i = [], 0
     while i < len(sobre):
         if sobre[i]:
@@ -45,22 +48,31 @@ def senales(f, p, piso_ref, umbral_db=10.0, min_bins=3):
             while j < len(sobre) and sobre[j]:
                 j += 1
             if j - i >= min_bins:
-                k = i + int(np.argmax(p[i:j]))
+                k = i + int(np.argmax(exceso[i:j]))
                 grupos.append({"f_rel_mhz": round(f[k] / 1e6, 3), "ancho_khz": round((f[j - 1] - f[i]) / 1e3, 1),
-                               "pico_sobre_piso_db": round(float(p[k] - piso_ref), 1)})
+                               "pico_sobre_piso_db": round(float(exceso[k]), 1)})
             i = j
         else:
             i += 1
     return grupos
 
 
-def medir(t, puerto, frecuencias_mhz, g, piso_ref):
+def referencia(t, puerto, frecuencias_mhz, g):
+    """PSD sin antena de cada frecuencia en ese puerto."""
+    refs = {}
+    for fm in frecuencias_mhz:
+        t.configurar(puerto, fm * 1e6, g)
+        refs[fm] = K.psd_dbfs(t.rx(puerto, N)[0])[1]
+    return refs
+
+
+def medir(t, puerto, frecuencias_mhz, g, refs):
     filas, curvas = [], {}
     for fm in frecuencias_mhz:
         t.configurar(puerto, fm * 1e6, g)
         iq, est = t.rx(puerto, N)
         f, p = K.psd_dbfs(iq)
-        s = senales(f, p, piso_ref)
+        s = senales(f, p, refs[fm])
         fila = {"puerto": puerto, "f_centro_mhz": fm, "ganancia_db": g, "n_senales": len(s),
                 "pico_max_sobre_piso_db": max([x["pico_sobre_piso_db"] for x in s], default=0.0),
                 "recorte": K.recorte(iq), "senales": s[:20], **est}
@@ -91,19 +103,21 @@ def main():
             t.biastee(p, False)
         puertos = [args.rx] + ([{"rx1": "rx2", "rx2": "rx1"}[args.rx]] if args.comparar_puertos else [])
 
-        # piso de referencia sin antena, en el primer puerto
-        K.confirmar(f"Referencia: {args.rx.upper()} con carga de 50 Ω (o sin nada). Sin antenas.", sim)
-        t.configurar(args.rx, K.CANALES_PRUEBA_HZ[33], args.ganancia)
-        iq, _ = t.rx(args.rx, N)
-        piso_ref = K.piso_dbfs(K.psd_dbfs(iq)[1])
-        print(f"  piso de referencia {piso_ref:.2f} dBFS/bin a g={args.ganancia:g} dB")
+        # referencia sin antena, por puerto y por frecuencia
+        K.confirmar(f"Referencia: {' y '.join(p.upper() for p in puertos)} con carga de 50 Ω. Sin antenas.", sim)
+        refs = {p: referencia(t, p, args.frecuencias_mhz, args.ganancia) for p in puertos}
+        pisos = {p: {fm: round(K.piso_dbfs(v), 2) for fm, v in r.items()} for p, r in refs.items()}
+        falsas = {p: sum(r["n_senales"] for r in medir(t, p, args.frecuencias_mhz, args.ganancia, refs[p])[0])
+                  for p in puertos}
+        criterios.append(K.veredicto("Control: sin antena no aparece ninguna señal",
+                                     not any(falsas.values()), str(falsas)))
 
         curvas_por_puerto = {}
         for puerto in puertos:
             if sim:
                 K.BancoSimulado.antena = {(t.serial(), puerto): True}
             K.confirmar(f"Antena tribanda en {puerto.upper()}. El otro RX en 50 Ω o sin nada. TX sin nada.", sim)
-            filas, curvas = medir(t, puerto, args.frecuencias_mhz, args.ganancia, piso_ref)
+            filas, curvas = medir(t, puerto, args.frecuencias_mhz, args.ganancia, refs[puerto])
             todas += filas
             curvas_por_puerto[puerto] = curvas
 
@@ -112,14 +126,15 @@ def main():
     for ax, fm in zip(ejes, args.frecuencias_mhz):
         for puerto, curvas in curvas_por_puerto.items():
             f, p = curvas[fm]
-            ax.plot((f + fm * 1e6) / 1e6, p, lw=0.6, label=puerto.upper())
-        ax.axhline(piso_ref + 10, color="k", ls=":", lw=0.8)
+            linea, = ax.plot((f + fm * 1e6) / 1e6, p, lw=0.6, label=puerto.upper())
+            ax.plot((f + fm * 1e6) / 1e6, refs[puerto][fm], lw=0.5, ls=":", alpha=0.7,
+                    color=linea.get_color(), label=f"{puerto.upper()} sin antena")
         ax.set_title(f"{fm} MHz")
         ax.set_xlabel("MHz")
         ax.grid(alpha=0.3)
     ejes[0].set_ylabel("dBFS por bin")
     ejes[0].legend(fontsize=7)
-    fig.suptitle(f"T03 — {etiqueta}: antena tribanda, g={args.ganancia:g} dB (línea: piso ref + 10 dB)")
+    fig.suptitle(f"T03 — {etiqueta}: antena tribanda, g={args.ganancia:g} dB (punteado: sin antena)")
 
     # --- criterios ---
     for puerto in curvas_por_puerto:
@@ -140,7 +155,7 @@ def main():
         criterios.append(K.veredicto("Pico más fuerte RX1 vs RX2 a ≤ 3 dB (misma antena y lugar)",
                                      bool(difs) and max(abs(d) for d in difs) <= 3, f"RX1−RX2 {difs} dB"))
 
-    ruta = K.guardar("t03", etiqueta, {"info": info, "piso_ref_dbfs_por_bin": piso_ref,
+    ruta = K.guardar("t03", etiqueta, {"info": info, "piso_ref_dbfs_por_bin": pisos,
                                        "mediciones": todas, "criterios": criterios}, args, fig)
     K.resumen(criterios)
     print(f"Bitácora: {ruta}")

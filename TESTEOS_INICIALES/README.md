@@ -32,8 +32,8 @@ Cliente) y anotar el serial de cada una en el §6.
 bash t00_preparar_host.sh
 ```
 
-En la laptop de pruebas (13/12/2026) falla un solo punto: **no está la imagen
-FPGA del xA4**. Sin ella la placa abre pero no recibe ni transmite. Instalarla:
+Si falla por la **imagen FPGA del xA4** (sin ella la placa abre pero no recibe
+ni transmite), instalarla:
 
 ```bash
 sudo apt install bladerf-fpga-hostedxa4   # descarga hostedxA4.rbf a /usr/share/Nuand/bladeRF/
@@ -110,19 +110,19 @@ Para los 30 dB con el kit: pads 20 + 10. Para 40 dB: 20 + 10 + 6 + 3 + 1.
 - Piso calibrado de RX2 por ganancia para la IA → `IA/herramientas/calibrar_piso.py`.
 - Recepción en TVWS con antena: necesita la discone/LPDA, no la tribanda.
 
-**Sin verificar en hardware (13/12/2026):** `comun.py` escribe los enums de
-libbladeRF de memoria (no está instalado `libbladerf-dev`) y los criterios
-numéricos (≥ 10 dB, ≤ 3 dB entre puertos, etc.) son de sentido común, no de
-una hoja técnica. Si T01 falla al abrir o configurar, sospechar primero de
-`comun.py`. Corregir aquí lo que resulte mal con la primera placa.
+**Sin verificar en hardware (14/12/2026):** los enums, estructuras y firmas de
+`comun.py` ya se compararon con `libbladeRF.h` (`libbladerf-dev` 0.2021.10-2) y
+coinciden, pero todavía no se usaron con una placa. Los criterios numéricos
+(≥ 10 dB, ≤ 3 dB entre puertos, etc.) son de sentido común, no de una hoja
+técnica. Corregir aquí lo que resulte mal con la primera placa.
 
 ## 6. Estado
 
-| Test | Placa A (serial: —) | Placa B (serial: —) |
+| Test | Placa A (serial: b068405c47284439bc022155cadac1a9) | Placa B (serial: 48a951717d214f44a884a155a358c2b5) |
 |---|---|---|
-| T00 host (laptop) | ⏳ falta FPGA xA4 | — |
-| T01 identificación | ⏳ | ⏳ |
-| T02 RX sin antena | ⏳ | ⏳ |
+| T00 host (PC de escritorio, Ryzen 7 7700X) | ✅ 14/12/2026, 8/8, USB 5000M | ✅ 14/12/2026, 8/8, USB 5000M |
+| T01 identificación | ✅ 14/12/2026, 7/7, `t01_20261214-230857.json`. FX3 2.4.0, FPGA 0.14.0, libbladeRF 2.4.1. La corrida previa (`t01_20261214-230811.json`, 6/7) falló por exigir la tasa exacta: la placa relee 18431999 (1 Hz de redondeo); se puso tolerancia de ± 2 Hz | ✅ 14/12/2026, 7/7, `t01_20261214-233100.json`. Mismas versiones que A |
+| T02 RX sin antena | ✅ 14/12/2026, 5/5, `t02_20261214-234305.json` (mismos pads que B). RX1−RX2 ≤ 1.2 dB a 60 dB; 30.7 °C. Mismos tonos fijos y misma subida en los bordes que B | ✅ 14/12/2026, 5/5, `t02_20261214-233831.json` (RX terminados con pads de 20 dB y 10+6 dB de extremo abierto). RX1−RX2 ≤ 0.6 dB a 60 dB; 37.7 °C. Observado: a 0-20 dB el ruido sube ~25 dB hacia los bordes (plano solo en ±4 MHz); tonos fijos sin antena, iguales en RX1 y RX2, en 471.2, 479.232, 581.6, 589.826, 594.434 y 691.2 MHz |
 | T03 RX con antena | ⏳ | ⏳ |
 | T04 loopback interno | ⏳ | ⏳ |
 | T04 loopback TX1→RX1 / TX2→RX2 | ⏳ | ⏳ |

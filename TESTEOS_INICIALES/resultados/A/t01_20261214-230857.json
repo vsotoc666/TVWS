@@ -1,0 +1,214 @@
+{
+  "test": "t01",
+  "fecha": "2026-12-14T23:08:57",
+  "host": "victors-B650-Pro-RS",
+  "plataforma": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "simulado": false,
+  "etiqueta": "A",
+  "puertos": "rx1=abierto,rx2=abierto,tx1=abierto,tx2=abierto",
+  "nota": "",
+  "info": {
+    "serial": "b068405c47284439bc022155cadac1a9",
+    "usb": "SuperSpeed (USB 3)",
+    "libbladerf": "2.4.1 (2.4.1-0.2021.10-2)",
+    "firmware_fx3": "2.4.0 (2.4.0-git-a3d5c55f)",
+    "fpga_cargada": true,
+    "fpga": "0.14.0 (0.14.0)",
+    "fpga_tamano_kle": 49,
+    "temperatura_rfic_c": 21.9
+  },
+  "rangos_ganancia_db": {
+    "rx1": [
+      -15.0,
+      60.0,
+      1.0
+    ],
+    "rx2": [
+      -15.0,
+      60.0,
+      1.0
+    ],
+    "tx1": [
+      -23.75000112806447,
+      66.00000313483179,
+      0.2500000118743628
+    ],
+    "tx2": [
+      -23.75000112806447,
+      66.00000313483179,
+      0.2500000118743628
+    ]
+  },
+  "sintonia": [
+    {
+      "puerto": "rx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 473000000.0,
+      "freq_leida_hz": 472999998,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 60,
+      "canal": 14,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "rx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 587000000.0,
+      "freq_leida_hz": 587000000,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 10,
+      "canal": 33,
+      "error_hz": 0.0
+    },
+    {
+      "puerto": "rx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 695000000.0,
+      "freq_leida_hz": 694999998,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 10,
+      "canal": 51,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "rx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 473000000.0,
+      "freq_leida_hz": 472999998,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 60,
+      "canal": 14,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "rx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 587000000.0,
+      "freq_leida_hz": 587000000,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 10,
+      "canal": 33,
+      "error_hz": 0.0
+    },
+    {
+      "puerto": "rx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 695000000.0,
+      "freq_leida_hz": 694999998,
+      "ganancia_pedida_db": 10.0,
+      "ganancia_leida_db": 10,
+      "canal": 51,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "tx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 473000000.0,
+      "freq_leida_hz": 472999998,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 14,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "tx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 587000000.0,
+      "freq_leida_hz": 587000000,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 33,
+      "error_hz": 0.0
+    },
+    {
+      "puerto": "tx1",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 695000000.0,
+      "freq_leida_hz": 694999998,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 51,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "tx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 473000000.0,
+      "freq_leida_hz": 472999998,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 14,
+      "error_hz": -2.0
+    },
+    {
+      "puerto": "tx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 587000000.0,
+      "freq_leida_hz": 587000000,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 33,
+      "error_hz": 0.0
+    },
+    {
+      "puerto": "tx2",
+      "fs_hz": 18431999,
+      "bw_hz": 18000000,
+      "freq_pedida_hz": 695000000.0,
+      "freq_leida_hz": 694999998,
+      "ganancia_pedida_db": -23.75000112806447,
+      "ganancia_leida_db": -24,
+      "canal": 51,
+      "error_hz": -2.0
+    }
+  ],
+  "temperatura_final_c": 23.7,
+  "criterios": [
+    {
+      "criterio": "USB 3 (SuperSpeed)",
+      "pasa": true,
+      "detalle": "SuperSpeed (USB 3)"
+    },
+    {
+      "criterio": "FPGA cargada",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "criterio": "FPGA de 49 kLE (xA4)",
+      "pasa": true,
+      "detalle": "49 kLE"
+    },
+    {
+      "criterio": "Temperatura AD9361 en reposo < 70 °C",
+      "pasa": true,
+      "detalle": "21.9 °C"
+    },
+    {
+      "criterio": "Frecuencia releída a < 1 kHz de la pedida",
+      "pasa": true,
+      "detalle": "error máx 2 Hz"
+    },
+    {
+      "criterio": "Tasa releída = 18.432 MSPS (± 2 Hz)",
+      "pasa": true,
+      "detalle": "[18431999]"
+    },
+    {
+      "criterio": "BW releído ≥ 18 MHz",
+      "pasa": true,
+      "detalle": "[18000000]"
+    }
+  ]
+}

@@ -17,9 +17,9 @@ Convenciones (las mismas de ``claudedocs/protocolo_mediciones.md`` §1.2):
 tasa 18.432 MSPS, BW 18 MHz, ganancia manual, SC16 Q11, descartar las primeras
 8192 muestras. Puertos: ``rx1``, ``rx2``, ``tx1``, ``tx2``.
 
-**Sin verificar en hardware** (10/12/2026 no había placas): los valores de los
-enums de libbladeRF están escritos de memoria de ``libbladeRF.h`` 2.x porque el
-encabezado no está instalado (``libbladerf-dev``). El primer test con placa
+Los enums, las estructuras y las firmas de las funciones se compararon el
+14/12/2026 con ``libbladeRF.h`` (paquete ``libbladerf-dev`` 0.2021.10-2) y
+coinciden. **Sin verificar en hardware**: el primer test con placa
 (``t01_identificar.py``) es también la prueba de este archivo.
 """
 
@@ -46,6 +46,8 @@ import numpy as np
 FS_HZ = 18_432_000            # tasa de interfaz fija (arquitectura_enlace_datos.md §2.5)
 BW_HZ = 18_000_000            # BW analógico (IA/nucleo.py::BW_RF_RX2_HZ_DEFECTO)
 DESCARTE = 8192               # transitorio tras arrancar el RX
+ARRANQUE = 65536              # muestras que se leen y tiran antes (3.6 ms): al habilitar el RX hay un
+                              # salto de timestamp en las primeras 16256 (medido el 14/12/2026, placa A)
 CANALES_PRUEBA_HZ = {14: 473e6, 33: 587e6, 51: 695e6}   # protocolo_mediciones.md §1.2
 
 # Potencia TX del bladeRF: ≈ +6 dBm a 66 dB, ≈ 0 dBm a 60 dB (SPECS EQUIPOS/SDR_ENLACE,
@@ -253,6 +255,9 @@ class Tarjeta:
         if PUERTOS[puerto][1] == "rx":
             _ok(L.bladerf_set_gain_mode(d, ch, _GAIN_MGC), "AGC apagado")
         _ok(L.bladerf_set_gain(d, ch, int(round(ganancia_db))), "ganancia")
+        # En RX, la ganancia releída aquí es la de la última vez que el receptor estuvo
+        # activo (visto el 14/12/2026): la pedida se aplica al habilitarlo. La lectura
+        # válida es ``ganancia_en_rx_db``, que devuelve ``rx()``.
         f_leida, g_leida = C.c_uint64(), C.c_int()
         _ok(L.bladerf_get_frequency(d, ch, C.byref(f_leida)), "leer frecuencia")
         _ok(L.bladerf_get_gain(d, ch, C.byref(g_leida)), "leer ganancia")
@@ -281,7 +286,8 @@ class Tarjeta:
     # --- recepción ---
     def rx(self, puerto: str, n: int, descartar: int = DESCARTE) -> tuple[np.ndarray, dict]:
         """Captura ``n`` muestras de un RX. Devuelve IQ complejo (1.0 = fondo de escala)
-        y estadísticas de continuidad: muestras perdidas por timestamp y overruns."""
+        y estadísticas de continuidad: muestras perdidas por timestamp y overruns. Las del
+        arranque (primeras ``ARRANQUE`` muestras) se tiran y se informan aparte."""
         L, d, ch = self._L, self._dev, _canal(puerto)
         bloque = 32768
         _ok(L.bladerf_sync_config(d, _RX_X1, _SC16_Q11_META, 32, bloque, 16, 3500), "sync_config RX")
@@ -290,6 +296,7 @@ class Tarjeta:
         buf = np.empty(2 * bloque, dtype=np.int16)
         salida = np.empty(2 * (total + bloque), dtype=np.int16)
         llenas, perdidas, overruns, ts_esperado = 0, 0, 0, None
+        tiradas, perdidas_arranque = 0, 0
         t0 = time.time()
         try:
             while llenas < total:
@@ -297,19 +304,29 @@ class Tarjeta:
                 meta.flags = _META_FLAG_RX_NOW
                 _ok(L.bladerf_sync_rx(d, buf.ctypes.data, bloque, C.byref(meta), 5000), "sync_rx")
                 k = meta.actual_count
+                if tiradas < ARRANQUE:
+                    if ts_esperado is not None:
+                        perdidas_arranque += int(meta.timestamp) - int(ts_esperado)
+                    ts_esperado = meta.timestamp + k
+                    tiradas += k
+                    continue
                 if meta.status & _META_STATUS_OVERRUN:
                     overruns += 1
-                if ts_esperado is not None and meta.timestamp != ts_esperado and llenas >= descartar:
+                if meta.timestamp != ts_esperado:
                     perdidas += int(meta.timestamp) - int(ts_esperado)
                 ts_esperado = meta.timestamp + k
                 salida[2 * llenas:2 * (llenas + k)] = buf[:2 * k]
                 llenas += k
+            g_rx = C.c_int()
+            _ok(L.bladerf_get_gain(d, ch, C.byref(g_rx)), "leer ganancia en RX")
         finally:
             L.bladerf_enable_module(d, ch, False)
         dur = time.time() - t0
         iq = salida[2 * descartar:2 * total].astype(np.float32).view(np.complex64) / 2048.0
         return iq, {"muestras": int(n), "perdidas_por_timestamp": int(perdidas),
-                    "overruns": int(overruns), "segundos": round(dur, 3)}
+                    "overruns": int(overruns), "segundos": round(dur, 3),
+                    "perdidas_en_arranque": int(perdidas_arranque),
+                    "ganancia_en_rx_db": g_rx.value}
 
     # --- transmisión de un tono continuo (hilo) ---
     def tx_tono(self, puerto: str, offset_hz: float, amplitud: float = 0.5, fs_hz: int = FS_HZ):
@@ -485,7 +502,8 @@ class TarjetaSimulada:
         xi = np.clip(np.round(x.real * 2048), -2048, 2047)
         xq = np.clip(np.round(x.imag * 2048), -2048, 2047)
         iq = ((xi + 1j * xq) / 2048).astype(np.complex64)
-        return iq, {"muestras": int(n), "perdidas_por_timestamp": 0, "overruns": 0, "segundos": n / fs}
+        return iq, {"muestras": int(n), "perdidas_por_timestamp": 0, "overruns": 0, "segundos": n / fs,
+                    "ganancia_en_rx_db": int(round(g))}
 
     def tx_tono(self, puerto, offset_hz, amplitud=0.5, fs_hz=FS_HZ):
         _bloque_tono(offset_hz, amplitud, fs_hz)       # mismas validaciones
